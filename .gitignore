@@ -1,0 +1,15 @@
+# Planilhas reais e documentos NÃO entram no repositório (dado de cliente - LGPD).
+# Vai o esqueleto em texto (Layouts/Excel/Esqueleto*.txt).
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+*.pdf
+*.docx
+~$*
+# EXCEÇÃO TEMPORÁRIA (autorizada pelo auditor em 02/12/2026): cópias reais para a
+# análise inicial. Depois da análise, o chat as apaga E as tira do histórico do git.
+!Arquivos de referência/*.xlsx
+!Arquivos de referência/*.xlsm
+__pycache__/
+*.pyc
