@@ -325,3 +325,25 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
   barradas pelo `.gitignore` (corrigido em 03/12).
 - ⚠️ Os atendentes não têm o repositório: proposta de o `Atualizar módulos` copiar
   `Modelos/` para uma pasta do SharePoint, de onde a macro de cadastro lê.
+
+### CORREÇÃO do caminho (auditor, 03/12/2026, 6ª rodada) — substitui a tabela anterior
+
+| Caso | Caminho (exemplo real do auditor) |
+|---|---|
+| sem parceria | `Setor jurídico - Documentos\Direito da saúde\Clientes\C0000070 - Jean Pereira Almeida [ENCERRADO]` |
+| com parceria | `Setor jurídico - Documentos\Processos em parceria\1 - Dra. Miriam Dantas\Previdenciário\C0000005 - Bernardo Rodrigues [ENCERRADO]` |
+
+- **As pastas de clientes ficam no `Setor jurídico`.** O `Setor de acolhimento` não
+  tem pastas de cliente (a `Processos em parceria` de lá é para o auditor conferir).
+- A pasta de área tem **nomes diferentes nos dois caminhos** (`Direito da saúde` ×
+  `Previdenciário`), e a coluna F da `B_Legenda` traz `Saúde`/`Previdenciário`. Por
+  isso a macro acha a pasta da área **por aproximação** (sem acento e sem
+  maiúsculas, o texto da coluna F contido no nome da pasta) e exige **uma** só
+  candidata — achando zero ou duas, não cria nada e diz quais viu.
+- Colchete: coluna **Siglas/Cor** em maiúsculas (`[BPC]`); padronizar as pastas
+  antigas fica para depois.
+- **Cópia dos modelos para a equipe:** `Arquivos gerais - Documentos\Outros\Automações - arquivos auxiliares`
+  — feita pelo `Atualizar módulos`; ninguém edita lá à mão.
+- Modelo em uso: `Modelos/Pasta modelo - completo` — `Ficha de atendimento.xlsx`,
+  `Checklist inicial de documentos.xlsx`, `7 - Peças/Modelo - peças.docx` e
+  `1 - Documentos pessoais/OAB - Dra. Marcella.pdf`.
