@@ -31,7 +31,7 @@ baixa no Trello; o chat atualiza este arquivo.
 ### Preparação
 | # | Palavras-chave | O que é | Origem |
 |---|---|---|---|
-| 1.1 | Repositório · histórico limpo | recriar o repositório para descartar as cópias com dado de cliente | 03/12 |
+| 1.1 | ✅ Repositório · histórico limpo | recriar o repositório para descartar as cópias com dado de cliente — **feito 03/12** | 03/12 |
 | 1.2 | Power Query · novo endereço | apontar a consulta da Base para o site Setor de controladoria | 03/12 |
 | 1.3 | O_Cadastro · listas quebradas | repontar as 4 listas suspensas com `#REF!` (V19, V21, AC13, AC15) | Medição 03/12 |
 
@@ -81,6 +81,7 @@ baixa no Trello; o chat atualiza este arquivo.
 | 1.32 | Atualizar consultas · painel | escolher quais consultas atualizar, todas marcadas por padrão (inclui o refresh das abas dos estagiários) | Macro 10 parte 1 · item solto · 03/12 |
 | 1.33 | Ao abrir | não atualizar o Power Query; registrar a abertura no log | Macro 4 |
 | 1.34 | Ao fechar | salvar e registrar o fechamento no log | Macro 5 |
+| 1.36 | Importar dados · consultas do Power Query | criar ou corrigir consultas por arquivo de importação, sem editar à mão (as atuais foram corrigidas à mão em 03/12) | 03/12 |
 | 1.35 | Salvamento por evento | salvar ao lançar, ao fechar e 10 minutos depois de atualizar o Power Query; nada de salvar de tempo em tempo | item solto |
 
 ## ETAPA 2 — Otimização (quando sobrar tempo)
@@ -104,6 +105,7 @@ baixa no Trello; o chat atualiza este arquivo.
 | 2.15 | Painel de erros | ligar o botão Ligar/Desligar da `O_Erros` | Medição 03/12 |
 | 2.16 | Desempenho do arquivo | reduzir fórmulas pesadas e as 10.000 linhas pré-criadas | Medição 03/12 |
 | 2.17 | Diagnóstico | conferência de prontidão do arquivo e da máquina | Herança SF |
+| 2.19 | Power Query · arquivo exato | a consulta-mãe lista TODOS os arquivos do site antes de filtrar; apontar direto para a Base deixa a atualização mais rápida | 03/12 |
 | 2.18 | Barra de atalho do Excel | relembrar o que era e decidir se vale | item solto |
 
 ## ETAPA 3 — Só se um dia for necessário
