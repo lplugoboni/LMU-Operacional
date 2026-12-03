@@ -307,3 +307,5 @@ Registro no início e no encerramento.
   está em pasta sincronizada do OneDrive/SharePoint: cada máquina abre a **sua**
   cópia local, e a trava de arquivo do Windows é local. Decisão pendente com o
   auditor (resposta de 02/12/2026).
+
+- **03/12/2026** — a especificação inteira foi convertida em checklist por etapa em `Handoffs/HANDOFF - Pendências por etapa.md` (coluna *Origem* liga cada item a esta especificação; a seção *substituído* lista o que mudou). Os cards antigos do Trello podem ser descartados.
