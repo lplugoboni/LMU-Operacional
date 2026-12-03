@@ -1,130 +1,125 @@
 # HANDOFF — Pendências do projeto por etapa (espelho do Trello)
 
-**Criado em 03/12/2026; refeito no mesmo dia** a pedido do auditor, para
-**substituir os cards antigos**: cobre a especificação original inteira (as
-Macros 1 a 12, as 12 etapas da Macro 1, a arquitetura geral e os itens soltos —
-`HANDOFF - Checklist e especificação original.md`) mais tudo que foi decidido
-depois. A coluna **Origem** diz de onde veio cada item, para o card antigo poder
-ser descartado sem perder nada.
+Criado em 03/12/2026 e refeito no mesmo dia, depois do fluxo de trabalho que o
+auditor descreveu. Substitui os cards antigos: cobre a especificação original
+inteira (Macros 1 a 12, as 12 etapas da Macro 1, arquitetura e itens soltos) e
+tudo o que foi decidido depois. O texto entre parênteses é a origem do item.
+O formato em linhas com "-" é proposital: é colado direto no Trello. O auditor
+dá baixa lá; o chat marca aqui com "(FEITO dd/mm)".
 
-Critérios de etapa (auditor, 02/12/2026): velocidade de implementação, impacto
-contra erro e falha silenciosa, escala sem complicar o layout. O auditor dá
-baixa no Trello; o chat atualiza este arquivo.
+Itens marcados com "(PROPOSTA)" dependem da confirmação do auditor sobre a
+avaliação de 03/12 (HANDOFF - Arquitetura do escritório, fim).
 
-## REGRAS FIXAS (não são tarefas — valem para toda macro)
+```
+REGRAS FIXAS (valem para toda macro, não são tarefas)
+- Base única: a Base de dados é a única fonte de verdade; controles e fichas só consomem (Arquitetura geral)
+- Gravação só por macro: ninguém digita na Base (Arquitetura geral)
+- Power Query só lê: o Controle lê a Base só pelo Power Query, sem vínculo externo (Arquitetura geral)
+- Aba QB_ intocável: nenhuma macro grava em aba importada (Arquitetura geral)
+- Sem atualização ao abrir: o Power Query só atualiza depois de gravar ou por botão (Arquitetura, Macro 4)
+- Sem lock, retry ou timeout: só conferência por ID com recibos (Arquitetura geral)
+- Escala 7 a 10 usuários: o desenho serve à equipe maior sem mudar a lógica (Arquitetura geral)
+- Simples de manter: Power Query só por cliques; a complexidade fica no código (Diretriz 02/12)
+- Nomes de aba: B_ Base, QB_ consulta da Base, O_ trabalho, QO_ controles futuros (Diretriz 03/12)
+- Não ordenar as abas B_: o caso C<n> é a linha n do Comercial e do Jurídico (Medição 03/12)
+- Ficha é cópia de leitura: o que a macro escreve nela vem da Base e pode ser refeito; só o histórico comercial é do usuário (Fluxo 03/12)
 
-| Palavras-chave | Regra | Origem |
-|---|---|---|
-| Base única | a `Base de dados` é a única fonte de verdade; os controles só consomem | Arquitetura geral |
-| Gravação só por macro | ninguém digita na Base; toda gravação é por macro | Arquitetura geral |
-| Power Query só lê | o Controle lê a Base só pelo Power Query; nada de vínculo externo clássico | Arquitetura geral |
-| Aba QB_ intocável | nenhuma macro grava em aba importada pelo Power Query | Arquitetura geral |
-| Sem refresh ao abrir | o Power Query só atualiza depois de gravar ou por botão | Arquitetura geral · Macro 4 |
-| Sem lock · retry · timeout | nada de trava complexa; o que existe é conferência por ID (recibos) | Arquitetura geral |
-| Escala 7–10 usuários | o desenho tem de servir a equipe maior sem mudar a lógica | Arquitetura geral |
-| Simples de manter | Power Query só por cliques; complexidade fica no código | Diretriz 02/12 |
-| Nomes de aba | `B_` Base · `QB_` consulta da Base · `O_` trabalho · `QO_` controles futuros | Diretriz 03/12 |
-| Não ordenar as B_ | o caso `C<n>` é a linha n do Comercial e do Jurídico; ordenar desalinha | Medição 03/12 |
+ETAPA 1 - MVP
 
-## ETAPA 1 — MVP (o essencial para retomar a operação)
+Preparação
+- 1.1 Repositório, histórico limpo: recriar o repositório sem as cópias com dado de cliente (FEITO 03/12)
+- 1.2 Power Query, novo endereço: consulta da Base apontada para o site Setor de controladoria (FEITO 03/12)
+- 1.3 O_Cadastro, listas quebradas: repontar as listas com #REF! do formulário de Tarefas (AC13, AC15); V19 e V21 caem junto com o formulário de Histórico (PROPOSTA)
+- 1.4 Modelos no repositório: trazer os modelos vazios da ficha do cliente e do checklist de documentação para o chat analisar (Fluxo 03/12)
 
-### Preparação
-| # | Palavras-chave | O que é | Origem |
-|---|---|---|---|
-| 1.1 | ✅ Repositório · histórico limpo | recriar o repositório para descartar as cópias com dado de cliente — **feito 03/12** | 03/12 |
-| 1.2 | Power Query · novo endereço | apontar a consulta da Base para o site Setor de controladoria | 03/12 |
-| 1.3 | O_Cadastro · listas quebradas | repontar as 4 listas suspensas com `#REF!` (V19, V21, AC13, AC15) | Medição 03/12 |
+Manutenção (painel do administrador)
+- 1.5 Aba de configuração, máquinas: tabela de máquinas e caminhos que as macros consultam (Herança SF)
+- 1.6 Painel do administrador: aba com os botões de manutenção (03/12)
+- 1.7 Importar dados, máquinas do SF: trazer as máquinas já cadastradas no SF (02/12)
+- 1.8 Importar dados, consultas do Power Query: criar ou corrigir consultas por arquivo, sem editar à mão (03/12)
+- 1.9 Configurar PC: cadastrar a máquina e conferir o que ela precisa (Herança SF)
+- 1.10 Atualizar módulos, esqueleto: instalar o código novo e enviar a estrutura da planilha ao chat (Herança SF)
+- 1.11 Reinstalar M3: consertar o Atualizar módulos se ele quebrar (Herança SF)
+- 1.12 Corrigir botões: consertar botão que o SharePoint faz abrir um 2º Excel (Herança SF)
+- 1.13 Biblioteca comum: funções compartilhadas por todas as macros (Herança SF)
 
-### Manutenção (painel do administrador)
-| # | Palavras-chave | O que é | Origem |
-|---|---|---|---|
-| 1.4 | Aba de configuração · máquinas | tabela de máquinas e caminhos que as macros consultam | Herança SF |
-| 1.5 | Painel do administrador | aba auxiliar com os botões de manutenção | 03/12 |
-| 1.6 | Importar dados · máquinas do SF | trazer as máquinas já cadastradas no projeto SF | 02/12 |
-| 1.7 | Configurar PC | cadastrar a máquina e conferir o que ela precisa | Herança SF |
-| 1.8 | Atualizar módulos · esqueleto | instalar o código novo e enviar a estrutura da planilha ao chat | Herança SF |
-| 1.9 | Reinstalar M3 | consertar o Atualizar módulos se ele quebrar | Herança SF |
-| 1.10 | Corrigir botões | consertar botão que o SharePoint faz abrir um 2º Excel | Herança SF |
-| 1.11 | Biblioteca comum | funções compartilhadas por todas as macros | Herança SF |
+Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 1 a 12)
+- 1.14 Preparar e restaurar ambiente: desligar tela, eventos e alertas no início e religar sempre no fim (M1 etapas 1 e 12)
+- 1.15 Tratamento de erro: erro não trava o arquivo; registra, restaura e encerra (M1 etapa 12, item On error)
+- 1.16 Log das execuções: data, hora, usuário, macro, caso, status e observação, no início e no fim (M1, Macro 11)
+- 1.17 Validar formulário: obrigatórios, "Selecione uma opção", datas, números, código, uso 1x por caso, fase (M1 etapa 2)
+- 1.18 Confirmar antes de gravar: caixa com cliente, caso, tipo e campos críticos, Sim/Não (M1 etapa 3)
+- 1.19 Gravação segura, recibos: todo lançamento vira recibo; antes de gravar, recupera o que ficou para trás (substitui a M1 etapa 4)
+- 1.20 Conflito do OneDrive, recuperação: reconhecer a cópia de conflito e puxar as linhas que faltam (03/12)
+- 1.21 Backup da Base, 10 últimos: cópia antes de cada gravação, apagando a mais antiga (03/12)
+- 1.22 Abrir a Base invisível: abrir, conferir que abriu e fechar sem salvar se algo falhar (M1 etapa 5)
+- 1.23 Validar a estrutura da Base: aba, tabela e colunas existem; caso duplicado; conflito de código (M1 etapa 6)
+- 1.24 Padronizar os dados: espaços, maiúsculas, datas, números, links com https://, vazios (M1 etapa 7)
+- 1.25 Gravar na 1ª linha vazia: preencher a 1ª linha livre da tabela e reler para confirmar (substitui o ListRows.Add)
+- 1.26 Alinhamento caso x linha: conferir que o caso está na linha certa do Comercial e do Jurídico (Medição 03/12)
+- 1.27 Salvar e fechar a Base: salvar, esperar meio segundo e fechar (M1 etapa 9)
+- 1.28 Atualizar só as consultas: tabelas do Power Query, sem recálculo geral nem pivôs (M1 etapa 10)
+- 1.29 Limpar o formulário: limpar campos, restaurar listas, mensagem de sucesso (M1 etapa 11)
+- 1.30 Gravar na ficha do cliente: escrever na aba certa da ficha o que foi gravado na Base (Fluxo 03/12)
 
-### Motor de lançamento (o que TODO botão Cadastrar usa — Macro 1, etapas 1 a 12)
-| # | Palavras-chave | O que é | Origem |
-|---|---|---|---|
-| 1.12 | Preparar · restaurar ambiente | desligar tela/eventos/alertas no início e religar sempre no fim, mesmo com erro | M1 etapas 1 e 12 |
-| 1.13 | Tratamento de erro | erro não trava o arquivo: registra, restaura e encerra | M1 etapa 12 · item "On error" |
-| 1.14 | Log das execuções | data, hora, usuário, macro, código do caso, status e observação — no início e no fim | M1 etapas 1 e 12 · Macro 11 |
-| 1.15 | Validar formulário | obrigatórios, "Selecione uma opção", datas, números, formato do código, uso 1x por caso, fase compatível | M1 etapa 2 |
-| 1.16 | Confirmar antes de gravar | caixa com cliente, caso, tipo e campos críticos — Sim/Não | M1 etapa 3 |
-| 1.17 | Gravação segura · recibos | todo lançamento vira recibo; antes de gravar, recupera o que ficou para trás, em ordem | 03/12 · **substitui a M1 etapa 4** |
-| 1.18 | Conflito do OneDrive · recuperação | reconhecer a cópia `Base de dados-<PC>` e puxar as linhas que faltam | 03/12 |
-| 1.19 | Backup da Base · 10 últimos | cópia antes de cada gravação, apagando a mais antiga | 03/12 |
-| 1.20 | Abrir a Base invisível | abrir, conferir que abriu e fechar sem salvar se algo falhar | M1 etapa 5 |
-| 1.21 | Validar a estrutura da Base | aba, tabela e colunas existem; caso duplicado; conflito de código | M1 etapa 6 |
-| 1.22 | Padronizar os dados | espaços, maiúsculas, datas, números, links com https://, vazios | M1 etapa 7 |
-| 1.23 | Gravar na 1ª linha vazia | preencher a primeira linha livre da tabela (ela já tem 10.000 linhas criadas) e reler para confirmar | M1 etapa 8 · **substitui o ListRows.Add** |
-| 1.24 | Alinhamento caso × linha | conferir que o caso está na linha certa do Comercial e do Jurídico antes de gravar | Medição 03/12 |
-| 1.25 | Salvar e fechar a Base | salvar, esperar meio segundo e fechar | M1 etapa 9 |
-| 1.26 | Atualizar só as consultas | refresh das tabelas do Power Query, sem recálculo geral nem pivôs | M1 etapa 10 |
-| 1.27 | Limpar o formulário | limpar campos, restaurar listas e mensagem de sucesso | M1 etapa 11 |
+Cadastro comercial (fluxo passo 2)
+- 1.31 Cadastro comercial na Base: formulário 1 grava na B_Comercial (Macro 1)
+- 1.32 Pasta do cliente: criar a pasta do cliente no padrão de nome combinado (Fluxo 03/12)
+- 1.33 Ficha do cliente: criar a ficha a partir do modelo, já preenchida com os dados do cadastro (Fluxo 03/12, substitui a Macro 8)
+- 1.34 Abrir a pasta: abrir o Explorer na pasta do cliente ao terminar (Fluxo 03/12)
+- 1.35 Checklist de documentação: copiar o modelo para a pasta do cliente, se for um por cliente (Fluxo 03/12, a confirmar)
 
-### Botões de lançamento
-| # | Palavras-chave | O que é | Origem |
-|---|---|---|---|
-| 1.28 | Cadastro · Comercial | botão Cadastrar grava na `B_Comercial` | Macro 1 |
-| 1.29 | Cadastro · Jurídico 1 e 2 | botões Cadastrar gravam na `B_Jurídico` | Macro 1 |
-| 1.30 | Cadastro · Histórico | botão Cadastrar grava na `B_Histórico` | Macro 1 |
-| 1.31 | Andamentos do dia · Jurídico | lançar os andamentos com data de hoje na coluna de última atualização; avisar se não houver; lembrete acima do botão | Macro 9 · item solto |
+Jurídico (fluxo passos 3, 4 e 5)
+- 1.36 Cadastro jurídico: formulário 2 grava na B_Jurídico e na aba C.Jurídico da ficha (Macro 1, Fluxo 03/12)
+- 1.37 Registrar andamentos: botão da O_Jurídico grava na B_Histórico e no histórico jurídico da ficha os casos com data de hoje na última atualização; avisa se não houver; lembrete acima do botão (Macro 9, Fluxo 03/12)
+- 1.38 Trânsito em julgado: formulário 3 grava na B_Jurídico e na ficha (Macro 1, Fluxo 03/12)
+- 1.39 Refazer ficha: botão que reescreve as abas da ficha a partir da Base, se uma escrita falhar (Fluxo 03/12)
 
-### Abrir, fechar, atualizar e salvar
-| # | Palavras-chave | O que é | Origem |
-|---|---|---|---|
-| 1.32 | Atualizar consultas · painel | escolher quais consultas atualizar, todas marcadas por padrão (inclui o refresh das abas dos estagiários) | Macro 10 parte 1 · item solto · 03/12 |
-| 1.33 | Ao abrir | não atualizar o Power Query; registrar a abertura no log | Macro 4 |
-| 1.34 | Ao fechar | salvar e registrar o fechamento no log | Macro 5 |
-| 1.36 | Importar dados · consultas do Power Query | criar ou corrigir consultas por arquivo de importação, sem editar à mão (as atuais foram corrigidas à mão em 03/12) | 03/12 |
-| 1.35 | Salvamento por evento | salvar ao lançar, ao fechar e 10 minutos depois de atualizar o Power Query; nada de salvar de tempo em tempo | item solto |
+Produtividade (fluxo passo 6, pronta agora e usada depois)
+- 1.40 Cadastro de tarefas: formulário 4 grava na B_Tarefas (Macro 1, Fluxo 03/12)
 
-## ETAPA 2 — Otimização (quando sobrar tempo)
+Abrir, fechar, atualizar e salvar
+- 1.41 Atualizar consultas, painel: escolher quais consultas atualizar, todas marcadas por padrão, inclui as abas dos estagiários (Macro 10 parte 1)
+- 1.42 Ao abrir: não atualizar o Power Query; registrar a abertura (Macro 4)
+- 1.43 Ao fechar: salvar e registrar o fechamento (Macro 5)
+- 1.44 Salvamento por evento: salvar ao lançar, ao fechar e 10 min após atualizar o Power Query (item solto)
 
-| # | Palavras-chave | O que é | Origem |
-|---|---|---|---|
-| 2.1 | Cadastro · Tarefas · produtividade | formulário de tarefas e pontuação, junto com o controle tático | Macro 1 · 03/12 |
-| 2.2 | Ocultar QB_Tarefas | esconder a única aba `QB_` visível | Medição 03/12 |
-| 2.3 | Modo view · estagiários | modo de exibição pessoal na aba comercial, por botão | item solto · 03/12 |
-| 2.4 | Filtros · menu lateral | até 3 filtros prontos por aba; nunca em coluna com fórmula ou formatação condicional | item solto |
-| 2.5 | Pesquisa por código | buscar o caso na tabela importada e preencher o formulário, sem abrir a Base | Macro 7 |
-| 2.6 | Ficha do cliente | tela só de leitura com tudo do cliente, sem abrir a Base | Macro 8 |
-| 2.7 | Atualizar relatórios | botão separado para tabelas dinâmicas e painéis | Macro 10 parte 2 |
-| 2.8 | Desbloqueio do gestor | senha → desprotege abas e estrutura, mostra abas técnicas, registra no log | Macro 2 |
-| 2.9 | Bloqueio manual | protege abas e estrutura, oculta abas técnicas, registra no log | Macro 3 |
-| 2.10 | Proteger ao abrir e ao fechar | garantir abas protegidas e técnicas ocultas | Macros 4 e 5 (parte da proteção) |
-| 2.11 | Acesso à Base · permissão | restringir quem abre a Base pela permissão da pasta no SharePoint | item solto |
-| 2.12 | Registro de versões de macro | formulário que grava na `B_Macros` (versão, data, macro, regra) | item solto (card de macros) |
-| 2.13 | Senha gov.br · segurança | decidir se e como guardar senha de cliente | Medição 03/12 |
-| 2.14 | O_Movts · Meu processo | refazer ou eliminar a aba de movimentações conforme o novo portal | 03/12 |
-| 2.15 | Painel de erros | ligar o botão Ligar/Desligar da `O_Erros` | Medição 03/12 |
-| 2.16 | Desempenho do arquivo | reduzir fórmulas pesadas e as 10.000 linhas pré-criadas | Medição 03/12 |
-| 2.17 | Diagnóstico | conferência de prontidão do arquivo e da máquina | Herança SF |
-| 2.19 | Power Query · arquivo exato | a consulta-mãe lista TODOS os arquivos do site antes de filtrar; apontar direto para a Base deixa a atualização mais rápida | 03/12 |
-| 2.18 | Barra de atalho do Excel | relembrar o que era e decidir se vale | item solto |
+ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
+- 2.1 Relatórios de produtividade: pontuação mensal, metas e bônus a partir da B_Tarefas (Fluxo 03/12, controle tático)
+- 2.2 Ocultar QB_Tarefas: esconder a única aba QB_ visível (Medição 03/12)
+- 2.3 Modo view, estagiários: modo de exibição pessoal na aba comercial, por botão (item solto)
+- 2.4 Filtros, menu lateral: até 3 filtros por aba; nunca em coluna com fórmula ou formatação condicional (item solto)
+- 2.5 Pesquisa por código: busca o caso e preenche o formulário, sem abrir a Base (Macro 7)
+- 2.6 Atualizar relatórios: botão separado para tabelas dinâmicas e painéis (Macro 10 parte 2)
+- 2.7 Desbloqueio do gestor: senha, desprotege, mostra abas técnicas, registra no log (Macro 2)
+- 2.8 Bloqueio manual: protege, oculta abas técnicas, registra no log (Macro 3)
+- 2.9 Proteger ao abrir e ao fechar: garantir abas protegidas e técnicas ocultas (Macros 4 e 5)
+- 2.10 Acesso à Base, permissão: restringir quem abre a Base pela permissão do SharePoint (item solto)
+- 2.11 Registro de versões de macro: formulário que grava na B_Macros (item solto)
+- 2.12 Senha gov.br, segurança: decidir se e como guardar senha de cliente (Medição 03/12)
+- 2.13 O_Movts, Meu processo: refazer ou eliminar a aba conforme o novo portal (03/12)
+- 2.14 Painel de erros: ligar o botão Ligar/Desligar da O_Erros (Medição 03/12)
+- 2.15 Desempenho do arquivo: reduzir fórmulas pesadas e as 10.000 linhas pré-criadas (Medição 03/12)
+- 2.16 Power Query, arquivo exato: apontar a consulta direto para a Base, para atualizar mais rápido (03/12)
+- 2.17 Diagnóstico: conferência de prontidão do arquivo e da máquina (Herança SF)
+- 2.18 Barra de atalho do Excel: relembrar o que era e decidir se vale (item solto)
 
-## ETAPA 3 — Só se um dia for necessário
+ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO
+- 3.1 Senha no VBA: esconde o código; impede o Atualizar módulos (Macro 12)
+- 3.2 Input universal, versão 3.0: lançamento único, com histórico e correção de lançamentos (Arquitetura, obs. v3.0)
+- 3.3 Log de alterações: histórico de cada mudança manual (item solto)
+- 3.4 Caso por código, não por linha: desacoplar Jurídico e Comercial da posição da linha (Medição 03/12)
+- 3.5 Controles tático, estratégico e B.I.: arquivos que puxam do Operacional, abas QO_ (Estrutura macro)
+- 3.6 Python: só se surgir tarefa de site ou PDF que o VBA não faça (02/12)
+- 3.7 Consulta de Macros: trazer a B_Macros ao Controle (Medição 03/12)
+- 3.8 Histórico comercial na Base: só se um relatório precisar dele; hoje fica só na ficha (PROPOSTA)
 
-| # | Palavras-chave | O que é | Origem |
-|---|---|---|---|
-| 3.1 | Senha no VBA | esconder o código; impede o Atualizar módulos | Macro 12 |
-| 3.2 | Input universal · versão 3.0 | planilha única de lançamento, com histórico e correção de lançamentos anteriores | Arquitetura (obs. v3.0) |
-| 3.3 | Log de alterações | histórico de cada mudança manual | item solto |
-| 3.4 | Caso por código, não por linha | desacoplar Jurídico e Comercial da posição da linha | Medição 03/12 |
-| 3.5 | Controles tático · estratégico · B.I. | arquivos que puxam do Operacional (`QO_`) | Estrutura macro |
-| 3.6 | Python | só se surgir tarefa de site ou PDF que o VBA não faça | 02/12 |
-| 3.7 | Consultas de Histórico e Macros | trazer ao Controle as tabelas da Base que hoje não têm consulta | Medição 03/12 |
-
-## O que da especificação original foi SUBSTITUÍDO (para não reaparecer)
-
-| Original | Substituído por | Por quê |
-|---|---|---|
-| M1 etapa 4 — "verificar se a Base está aberta por outro usuário" | 1.17 recibos + 1.18 recuperação | com OneDrive cada máquina abre a sua cópia; a verificação nunca enxerga o outro |
-| M1 etapa 8 — `ListRows.Add` | 1.23 gravar na 1ª linha vazia | as tabelas já têm 10.000 linhas criadas |
-| "Sem arquivo auxiliar" | recibos e backups | pedido do auditor de 03/12 (recuperação automática) |
-| "Sistema de lock complexo" | — (continua fora) | — |
+SUBSTITUÍDO DA ESPECIFICAÇÃO ORIGINAL (não reaparece)
+- M1 etapa 4 "Base em uso por outro usuário": virou 1.19 e 1.20, porque com OneDrive a verificação nunca enxerga o outro usuário
+- M1 etapa 8 "ListRows.Add": virou 1.25, porque as tabelas já têm 10.000 linhas criadas
+- "Sem arquivo auxiliar": virou recibos e backups (decisão do auditor de 03/12)
+- Sistema de lock complexo: continua fora
+- Macro 8 "Ficha do cliente no Controle": virou a ficha-arquivo na pasta do cliente, 1.33 (Fluxo 03/12)
+- Abas auxiliares antigas da ficha: saem; a macro escreve direto na ficha (Fluxo 03/12)
+- Formulário de Histórico do O_Cadastro: sai; comercial vai na ficha, jurídico pela O_Jurídico (PROPOSTA)
+```
