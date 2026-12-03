@@ -259,3 +259,22 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
   `C.Histórico` (histórico comercial, manual); `C.Jurídico` (rótulo na col. A,
   valor na col. B, 44 campos); e as abas auxiliares antigas `B.Jurídico` e
   `B.Histórico` (fórmulas com `#REF!`), que **saem**.
+
+### Pasta do cliente — regra decidida (auditor, 03/12/2026)
+
+- O formulário comercial ganhou **Serviço**, **O caso será realizado em parceria?**
+  e **Nome do(a) parceiro(a)**: com essas três respostas a macro sabe a pasta de área.
+- *"o código na pasta é o código do cliente e não do caso, um cliente pode ter mais
+  de um caso […] ao pesquisar o código aparecem automaticamente todos os casos
+  daquele cliente"*.
+- *"dificilmente um cliente vai ter mais de um caso da mesma área de serviço e se
+  tiver separamos dentro da própria pasta do cliente naquela área"* → **regra: uma
+  pasta por cliente por área**; 2º caso na mesma área = subpasta.
+- ⚠️ Medido: hoje o **código do cliente** (`CT<n>`, coluna `Cód. do cliente` da
+  `TB_Jurídico`) só nasce no **cadastro jurídico**, pelo CPF (fórmula do
+  `O_Cadastro!N91`); as pastas existentes usam `C0000057`, que é o formato do
+  `Cód. do caso`. Decisão pendente: como o código do cliente nasce no 1º formulário.
+- Ficha: abas renomeadas com prefixo **`A.`** (arquivo de Atendimento) —
+  `A.Benefícios`, `A.Saúde`, `A.Aposentadoria`, `A.Ped.ant.`, `A.Comercial`
+  (histórico comercial), `A.Jurídico` (histórico jurídico, criado em 03/12) e
+  `A.Cadastro` (dados do caso). As abas `B.` antigas saíram.

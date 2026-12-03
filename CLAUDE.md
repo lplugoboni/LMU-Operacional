@@ -21,7 +21,7 @@ Projeto irmão e fonte da doutrina: **`lplugoboni/SEFAZ523-VBA`** (o "projeto SF
 | `Handoffs/HANDOFF - Mapa dos arquivos.md` | **prefixos de aba (`B_`, `QB_`, `O_`, `QO_`)**, abas, tabelas e consultas |
 | `Handoffs/HANDOFF - Gravação na Base (multiusuário).md` | como a macro grava na Base sem perder lançamento com várias pessoas |
 | `Handoffs/HANDOFF - Checklist e especificação original.md` | a especificação das macros, literal |
-| `Handoffs/HANDOFF - Pendências por etapa.md` | o checklist (espelho do Trello) |
+| **`Pendências.txt`** (raiz) | o checklist do projeto, espelho do Trello |
 | `Manuais/` | manuais para o usuário, em linguagem simples |
 | `Handoffs/HANDOFF - Herança do projeto SF.md` | **toda** regra herdada do SF, classificada (HERDA / ADAPTA / NÃO SE APLICA) |
 
@@ -77,6 +77,8 @@ de commitar qualquer `.xlsx`/`.xlsm`/`.csv`/PDF, conferir se tem nome, CPF, tele
 número de processo ou e-mail de cliente. Tendo, não vai.
 
 ## Fim de rodada
+🚩 **Toda resposta atualiza o `Pendências.txt`** (raiz do repositório): marca `(FEITO dd/mm)`, acrescenta o que surgiu e faz commit+push — pedido do auditor de 03/12/2026, para o Trello não precisar ser atualizado à mão. Resposta que mudou uma pendência e não atualizou o arquivo deixa a lista mentindo.
+
 Toda resposta que entrega código fecha com a **tabela do que depende do auditor**
 (`#`, `Tipo`, `Aba`, `Coordenada`, `O que fazer`) e depois com:
 - ✅ **`Pode atualizar módulos e rodar.`** — com o que esperar; ou
