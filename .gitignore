@@ -7,9 +7,6 @@
 *.pdf
 *.docx
 ~$*
-# EXCEÇÃO TEMPORÁRIA (autorizada pelo auditor em 02/12/2026): cópias reais para a
-# análise inicial. Depois da análise, o chat as apaga E as tira do histórico do git.
-!Arquivos de referência/*.xlsx
-!Arquivos de referência/*.xlsm
+# (03/12/2026: exceção temporária das cópias de análise retirada.)
 __pycache__/
 *.pyc

@@ -1,0 +1,137 @@
+# ESTRUTURA MEDIDA DAS CÓPIAS DE 03/12/2026 (só estrutura — sem dado de cliente; links externos removidos)
+######################################################################
+ARQUIVO: /home/user/lmu-operacional/Arquivos de referência/Base de dados.xlsx
+NOMES DEFINIDOS: 2
+
+=== ABA: B_Legenda | visible | cor aba theme4 tint0.59999389629810485 | dim A1:G1009 | linhas 1009 | formulas 1004 | formatcond 0 | validacoes 1 | protegida False
+   TABELA TB_Legenda ref=A5:G1009 (7 cols): Cód. de registro | Cód. de legenda | Campo | Siglas/Cor | Significado/pts. | Sigla de ação/Msg de saudação | Link de página
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3'] | macros: [] | textos: []
+
+=== ABA: B_Comercial | visible | cor aba theme4 tint0.59999389629810485 | dim A1:P10005 | linhas 10005 | formulas 10000 | formatcond 0 | validacoes 0 | protegida False
+   TABELA TB_Comercial ref=A5:P10005 (16 cols): Cód. de registro | Data do registro | Registrador(a) | Atendente inicial | Cliente | Representante | Já possui caso anterior? | Telefone | Data do 1º contato | Horário do_x000a_1º contato | Data da 1ª resposta_x000a_humana | Horário da 1ª resposta humana | Sigla de origem | Cód. de origem | Cód. raíz do caso | Cód. do caso
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3'] | macros: [] | textos: []
+
+=== ABA: B_Jurídico | visible | cor aba theme4 tint0.59999389629810485 | dim A1:BA10005 | linhas 10005 | formulas 50000 | formatcond 1 | validacoes 2 | protegida False
+   TABELA TB_Jurídico ref=A5:BA10005 (53 cols): Cód. de registro | Cód. do caso | Cliente | Representante | Telefone | Data do registro | Registrador(a) | Cód. do caso 2 | Tipo | Serviço | Subtema | Público | Data do fechamento | Responsável pelo fechamento | Data do protocolo | Link do proc./prot. atual | CPF do(a) requerente | CPF do(a) requerente normalizado | Senha gov.br | Nº do proc./prot. atual | Nº do proc/prot. originário | Nº do benefício (NB) | Advogado(a) responsável | Advogado(a) parceiro(a) 1 | Advogado(a) parceiro(a) 2 | Parte contrária | Órgão | Tribunal | Comarca | Vara/agência | Valor da causa (R$) | Honorários contratuais (R$) | Qtde de parcelas (hon. contratuais) | Honorários de benefícios atrasados (R$) | Percentual do escritório (%) | Plano/SUS | Tratamento completo? | Cidade | Estado | Profissão | E-mail | Data de nascimento | Idade | Data de venc. Cád. Único | Data de venc. Relatório médico | Cód. do cliente | Cód. do caso 3 | Data do trânsito em julgado | Data do arquivamento | Resultado do processo | Dano moral | Honorários sucumbenciais | Percentual dos honorários sucumbenciais (%)
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 4', 'Retângulo 5', 'Gráfico 6'] | macros: [] | textos: []
+
+=== ABA: B_Histórico | visible | cor aba theme4 tint0.59999389629810485 | dim A1:O30005 | linhas 30005 | formulas 59996 | formatcond 0 | validacoes 0 | protegida False
+   TABELA TB_Histórico ref=A5:O30005 (15 cols): Cód. de registro | Data_x000a_de registro2 | Registrador(a) | Código do caso | Código do registro | Código final | Data do andamento | Tipo do andamento | Tipo de pedido/processo | Fase | Andamento | Próximo andamento | Data para o próximo andamento | Responsável pelo próximo andamento | Observações
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3'] | macros: [] | textos: []
+
+=== ABA: B_Tarefas | visible | cor aba theme4 tint0.59999389629810485 | dim A1:I30005 | linhas 30005 | formulas 60000 | formatcond 0 | validacoes 0 | protegida False
+   TABELA TB_Tarefas ref=A5:I30005 (9 cols): Cód. de registro | Pontuação da tarefa | Pontuação total | Data do registro | Registrador(a) | Data da realização | Tarefa | Quantidade | Detalhamento
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 4', 'Retângulo 5', 'Gráfico 6'] | macros: [] | textos: []
+
+=== ABA: B_Macros | visible | cor aba theme4 tint0.59999389629810485 | dim A1:I10005 | linhas 10005 | formulas 0 | formatcond 0 | validacoes 1 | protegida False
+   TABELA TB_Macros ref=A5:I10005 (9 cols): Cód. de registro | Versão atual2 | Data da atualização | Registrado por | Código da macro | Arquivo | Aba | Regra | Descrição da ultima alteração_x000a_(se houver)
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3'] | macros: [] | textos: []
+######################################################################
+ARQUIVO: /home/user/lmu-operacional/Arquivos de referência/Controle - Operacional.xlsx
+NOMES DEFINIDOS: 8
+
+=== ABA: QB_Legenda | hidden | cor aba theme3 tint0.59999389629810485 | dim A5:G1009 | linhas 1005 | formulas 0 | formatcond 0 | validacoes 0 | protegida False
+   TABELA TQB_Legenda ref=A5:G1009 (7 cols): Cód. de registro | Cód. de legenda | Campo | Siglas/Cor | Significado/pts. | Sigla de ação/Msg de saudação | Link de página
+
+=== ABA: QB_Comercial | hidden | cor aba theme3 tint0.59999389629810485 | dim A5:P10005 | linhas 10001 | formulas 0 | formatcond 0 | validacoes 0 | protegida False
+   TABELA TQB_Comercial ref=A5:P10005 (16 cols): Cód. de registro | Data do registro | Registrador(a) | Atendente inicial | Cliente | Representante | Já possui caso anterior? | Telefone | Data do 1º contato | Horário do_x000a_1º contato | Data da 1ª resposta_x000a_humana | Horário da 1ª resposta humana | Sigla de origem | Cód. de origem | Cód. raíz do caso | Cód. do caso
+
+=== ABA: QB_Jurídico | hidden | cor aba theme3 tint0.59999389629810485 | dim A5:BA10005 | linhas 10001 | formulas 0 | formatcond 0 | validacoes 0 | protegida False
+   TABELA TQB_Jurídico ref=A5:BA10005 (53 cols): Cód. de registro | Cód. do caso | Cliente | Representante | Telefone | Data do registro | Registrador(a) | Cód. do caso 2 | Tipo | Serviço | Subtema | Público | Data do fechamento | Responsável pelo fechamento | Data do protocolo | Link do proc./prot. atual | CPF do(a) requerente | CPF do(a) requerente normalizado | Senha gov.br | Nº do proc./prot. atual | Nº do proc/prot. originário | Nº do benefício (NB) | Advogado(a) responsável | Advogado(a) parceiro(a) 1 | Advogado(a) parceiro(a) 2 | Parte contrária | Órgão | Tribunal | Comarca | Vara/agência | Valor da causa (R$) | Honorários contratuais (R$) | Qtde de parcelas (hon. contratuais) | Honorários de benefícios atrasados (R$) | Percentual do escritório (%) | Plano/SUS | Tratamento completo? | Cidade | Estado | Profissão | E-mail | Data de nascimento | Idade | Data de venc. Cád. Único | Data de venc. Relatório médico | Cód. do cliente | Cód. do caso 3 | Data do trânsito em julgado | Data do arquivamento | Resultado do processo | Dano moral | Honorários sucumbenciais | Percentual dos honorários sucumbenciais (%)
+
+=== ABA: QB_Base_de_dados | hidden | cor aba theme3 tint0.39997558519241921 | dim A1 | linhas 0 | formulas 0 | formatcond 0 | validacoes 0 | protegida False
+
+=== ABA: Miriam | visible | cor aba theme4 tint-0.249977111117893 | dim A1:M22 | linhas 22 | formulas 0 | formatcond 3 | validacoes 0 | protegida False
+
+=== ABA: O_Cadastro | visible | cor aba theme4 tint-0.499984740745262 | dim A1:AF115 | linhas 115 | formulas 9 | formatcond 1 | validacoes 9 | protegida True
+   DESENHO: 8 formas ['Retângulo: Cantos Arredondados 4', 'Retângulo: Cantos Arredondados 6', 'Imagem 11', 'Conector reto 13', 'Retângulo 18', 'Retângulo: Cantos Arredondados 1', 'Retângulo: Cantos Arredondados 7', 'Retângulo: Cantos Arredondados 5'] | macros: [] | textos: ['Cadastrar', 'Cadastrar', 'Cadastro de dados', 'Cadastrar', 'Cadastrar', 'Cadastrar']
+
+=== ABA: O_Fluxo | visible | cor aba theme4 tint-0.499984740745262 | dim A1:E24 | linhas 24 | formulas 0 | formatcond 0 | validacoes 1 | protegida False
+   DESENHO: 2 formas ['Imagem 1', 'Conector reto 2'] | macros: [] | textos: []
+   TABELA TO_Fluxo ref=A5:E99 (5 cols): Ordem | Tipo | Setor | Atividade | Observação
+
+=== ABA: O_Legenda | visible | cor aba theme4 tint-0.499984740745262 | dim A1:G1005 | linhas 1005 | formulas 7000 | formatcond 3 | validacoes 0 | protegida False
+   TABELA TO_Legenda ref=A5:G1005 (7 cols): Cód. de registro | Cód. de legenda | Campo | Siglas/Cor | Significado/pts. | Sigla de ação / Msg. de saudação | Link da página
+   DESENHO: 5 formas ['Imagem 1', 'Conector reto 2', 'Retângulo: Cantos Arredondados 3', 'Retângulo 10', 'Gráfico 12'] | macros: [] | textos: []
+
+=== ABA: O_Comercial | visible | cor aba theme4 tint-0.249977111117893 | dim A1:AI10005 | linhas 10005 | formulas 150000 | formatcond 10 | validacoes 9 | protegida True
+   TABELA TO_Comercial ref=A5:AI10005 (35 cols): Cód. de registro | Cliente | Representante | Telefone | Cód. do caso | CPF | Senha Gov.br | Atendente inicial | Cód._x000a_do cliente | Cód. de registro2 | Cód. de fase | Status_x000a_Followup | Próximo contato (término em dia últil ou não) | Próximo contato  | Score de Prioridade | Origem_x000a_(sigla) | Atendente atual | Fase | Pendência | Objeção | Detalhamento da objeção | Último contato ou data agendada | Data agendada? | Qtd. de contatos | Total de contatos | Histórico de ligações (datas) | Classe | Serviço | Detalhamento_x000a_do serviço | Subtema | Público | Qualificado? | Detalhamento_x000a_da qualificação | Motivo do _x000a_encerramento | Detalhamento
+   DESENHO: 6 formas ['Retângulo: Cantos Arredondados 4', 'Retângulo 5', 'Gráfico 6', 'Retângulo: Cantos Arredondados 11', 'Retângulo: Cantos Arredondados 12', 'Retângulo: Cantos Arredondados 1'] | macros: [] | textos: ['Modo view', 'Painel de Opções', 'Atualizar Planilha']
+
+=== ABA: O_Jurídico | visible | cor aba theme4 tint-0.249977111117893 | dim A1:AT10005 | linhas 10005 | formulas 289999 | formatcond 21 | validacoes 18 | protegida True
+   TABELA TO_Jurídico ref=A5:AT10005 (46 cols): Cód. de registro | Cliente | Representante | Cód. do caso | Cód. do cliente | Cód. da pendência | Cód. de origem | Cód. da fase | Sigla de origem | Data de vec. do cad. Único | Data de venc. do rel. méd. | Telefone | CPF | Senha Gov.br | Nº do proc./prot. atual | Link do proc./prot. atual | Link resumido do proc./prot. atual | Serviço | Público | Fase | Pendência | Documentos vencidos | Cadastro 1 | Cadastro 2 | Vinculação da procuração | Status | Dias faltantes | Prioridade | Última atualização | Controller | Responsável | Data do próx. andam. | Data fatal | Tipo | Cobrança frequente? | Último impuls. | Próximo impuls. | Perícia médica | Status _x000a_perícia méd. | Av. social | Status _x000a_Av. social | Atribuir tarefa (Trello) | Status da atribuição | Última tarefa atribuída (Trello) | Próximo andamento | Coluna1
+   DESENHO: 8 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3', 'Retângulo: Cantos Arredondados 7', 'Retângulo: Cantos Arredondados 8', 'Retângulo: Cantos Arredondados 9', 'Retângulo: Cantos Arredondados 10', 'Retângulo: Cantos Arredondados 5'] | macros: [] | textos: ['Modo view', 'Filtros', 'Cadastrar', 'Desbloquear']
+
+=== ABA: O_Pós_vendas | visible | cor aba theme4 tint-0.249977111117893 | dim A1:P10005 | linhas 10005 | formulas 120001 | formatcond 3 | validacoes 1 | protegida False
+   TABELA TO_Pós_vendas ref=A5:P10005 (16 cols): Cód. de registro | Cód. do caso | Fase | Pendência | Serviço | Subtema | Público | Cliente | Representante | Atendente atual | Data de nascimento | Data de aniversário | Aniversário hoje? | Último parabéns enviado | Avaliação solicitada? | Indicação solicitada?
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3'] | macros: [] | textos: []
+
+=== ABA: O_Parcerias | visible | cor aba theme4 tint-0.249977111117893 | dim A1:O1005 | linhas 1005 | formulas 0 | formatcond 0 | validacoes 7 | protegida True
+   TABELA TO_Parcerias ref=A5:O1005 (15 cols): Cód. de registro | Status | Nome | Empresa | Contato | Estado | Cidade | Cód. De origem | Tipo | Detalhamento_x000a_da parceria | Permuta? | Valor | Frequência | Participação_x000a_do parceiro | Detalhamento_x000a_da participação
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3'] | macros: [] | textos: []
+
+=== ABA: O_Clínicas | visible | cor aba theme4 tint-0.249977111117893 | dim A1:P1005 | linhas 1005 | formulas 0 | formatcond 0 | validacoes 0 | protegida True
+   TABELA TO_Clínicas ref=A5:P1005 (16 cols): Cod. de registro | Estado | Cidade  | Potencial | Alvo | Público | Serviço | Nome | Ponte | Contato | Responsável | Contato2 | Proprietário_x000a_Majoritário | Proprietário minoritário | Contato3 | Endereço
+   DESENHO: 3 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3'] | macros: [] | textos: []
+
+=== ABA: O_Movts | visible | cor aba theme4 tint-0.249977111117893 | dim A1:CE126 | linhas 126 | formulas 2352 | formatcond 3 | validacoes 0 | protegida False
+   TABELA TO_Movts ref=A5:CE126 (83 cols): Cód. de registro | Código do caso  | Telefone | Cliente | Representante | CPF do cliente | Senha Gov.br | Advogado(a) responsável | Link do proc./prot. atual  | Link | Tipo | Fim do prazo | Dias restantes | Nº do proc. /pedido normalizado | JC | JF | JT | TST | STJ | STF | ADM | INT | Nº do proc. /prot. atual  | Entidade | Polo ativo | Polo passivo | Data de disponibilização | Data de publicação | Sigla de jurisdição | Prazo (dias) | Teor da publicação | Coluna1 | Coluna2 | Coluna3 | Coluna4 | Coluna5 | Coluna6 | Coluna7 | Coluna8 | Coluna9 | Coluna10 | Coluna11 | Coluna12 | Coluna13 | Coluna14 | Coluna15 | Coluna16 | Coluna17 | Coluna18 | Coluna19 | Coluna20 | Coluna21 | Coluna22 | Coluna23 | Coluna24 | Coluna25 | Coluna26 | Coluna27 | Coluna28 | Coluna29 | Coluna30 | Coluna31 | Coluna32 | Coluna33 | Coluna34 | Coluna35 | Coluna36 | Coluna37 | Coluna38 | Coluna39 | Coluna40 | Coluna41 | Coluna42 | Coluna43 | Coluna44 | Coluna45 | Coluna46 | Coluna47 | Coluna48 | Coluna49 | Coluna50 | Coluna51 | Coluna52
+   DESENHO: 6 formas ['Retângulo: Cantos Arredondados 1', 'Retângulo 2', 'Gráfico 3', 'Retângulo: Cantos Arredondados 4', 'Conector reto 5', 'Retângulo: Cantos Arredondados 6'] | macros: [] | textos: ['Limpar', 'Caixa de entrada', 'Filtrar', ' Casos do Escritório']
+
+=== ABA: O_Calculadora | visible | cor aba theme8 tint0.59999389629810485 | dim A1:Y248 | linhas 248 | formulas 11 | formatcond 1 | validacoes 1 | protegida False
+   TABELA TO_Calculadora ref=A5:X6 (24 cols): Disponibilização_x000a_(remessa/fechamento) | Prazo_x000a_(dias) | Jurisdição | Publicação /_x000a_ciência | Fim do prazo | Dias restantes | Coluna1 | Coluna2 | Feriados_x000a_JC_x000a_(TJSP) | Feriados_x000a_JF_x000a_(TRF3) | Feriados_x000a_JT_x000a_(TRT15) | Feriados_x000a_TST | Feriados_x000a_STJ | Feriados_x000a_STF | Feriados_x000a_ADM_x000a_ (Gov.br) | Feriados_x000a_INT_x000a_(Pref. de Suzano) | Prazo JC | Prazo JF | Prazo JT | Prazo TST | Prazo STJ | Prazo STF | Prazo ADM | Prazo INT
+   DESENHO: 2 formas ['Imagem 1', 'Conector reto 2'] | macros: [] | textos: []
+
+=== ABA: O_Agenda | visible | cor aba theme8 tint0.59999389629810485 | dim A1:M1005 | linhas 1005 | formulas 0 | formatcond 1 | validacoes 3 | protegida False
+   TABELA TO_Agenda ref=A5:M1005 (13 cols): Cód. de registro | Data | Cliente | Representante | Prestador(a) de serviço | Evento | Detalhamento | Advogado(a) responsável | Advogado(a) parceiro(a) | Produto | Detalhamento2 | Assunto | Observações
+   DESENHO: 2 formas ['Imagem 1', 'Conector reto 2'] | macros: [] | textos: []
+
+=== ABA: O_Erros | visible | cor aba theme8 tint0.59999389629810485 | dim A1:U185 | linhas 185 | formulas 120 | formatcond 4 | validacoes 2 | protegida False
+   TABELA TO_Erros ref=B5:H20 (7 cols): Tabela | Colunas c/ erros de cálculo | Colunas c/ #REF! na fórmula | Colunas c/ fórmulas pesadas | Divergência de linhas esperadas e atuais | Linhas esperadas | Linhas atuais
+   DESENHO: 5 formas ['Imagem 5', 'Conector reto 6', 'Retângulo: Cantos Arredondados 3', 'Retângulo 2', 'Conector reto 4'] | macros: [] | textos: ['Ligar/Desligar', ' ', '➜', ' ', 'Painel', ' de erros']
+
+=== ABA: QB_Tarefas | visible | cor aba theme3 tint0.59999389629810485 | dim A5:I30005 | linhas 30001 | formulas 0 | formatcond 0 | validacoes 0 | protegida False
+   TABELA TQB_Tarefas ref=A5:I30005 (9 cols): Cód. de registro | Pontuação da tarefa | Pontuação total | Data do registro | Registrador(a) | Data da realização | Tarefa | Quantidade | Detalhamento
+
+CONEXOES:
+   id=1 nome=Consulta - QB_Base_de_dados refreshOnLoad=None bg=None | Provider=Microsoft.Mashup.OleDb.1;Data Source=$Workbook$;Location=QB_Base_de_dados;Extended Properties=""
+   id=2 nome=Consulta - QB_Comercial refreshOnLoad=None bg=None | Provider=Microsoft.Mashup.OleDb.1;Data Source=$Workbook$;Location=QB_Comercial;Extended Properties=""
+   id=3 nome=Consulta - QB_Jurídico refreshOnLoad=None bg=None | Provider=Microsoft.Mashup.OleDb.1;Data Source=$Workbook$;Location=QB_Jurídico;Extended Properties=""
+   id=4 nome=Consulta - QB_Legenda refreshOnLoad=None bg=None | Provider=Microsoft.Mashup.OleDb.1;Data Source=$Workbook$;Location=QB_Legenda;Extended Properties=""
+   id=5 nome=Consulta - QB_Tarefas refreshOnLoad=None bg=None | Provider=Microsoft.Mashup.OleDb.1;Data Source=$Workbook$;Location=QB_Tarefas;Extended Properties=""
+
+POWER QUERY (M) - Controle - Operacional
+section Section1;
+
+shared QB_Comercial = let
+    Fonte = QB_Base_de_dados,
+    TB_Comercial_Table = Fonte{[Item="TB_Comercial",Kind="Table"]}[Data]
+in
+    TB_Comercial_Table;
+
+shared QB_Jurídico = let
+    Fonte = QB_Base_de_dados,
+    TB_Jurídico_Table = Fonte{[Item="TB_Jurídico",Kind="Table"]}[Data]
+in
+    TB_Jurídico_Table;
+
+shared QB_Tarefas = let
+    Fonte = QB_Base_de_dados,
+    TB_Tarefas_Table = Fonte{[Item="TB_Tarefas",Kind="Table"]}[Data]
+in
+    TB_Tarefas_Table;
+
+shared QB_Legenda = let
+    Fonte = QB_Base_de_dados,
+    TB_Legenda_Table = Fonte{[Item="TB_Legenda",Kind="Table"]}[Data]
+in
+    TB_Legenda_Table;
+
+shared QB_Base_de_dados = let
+    Fonte = SharePoint.Files("https://lmuadvogados.sharepoint.com/sites/Setoresgerais", [ApiVersion = 15]),
+    Arquivo = Table.SelectRows(Fonte, each [Name] = "Base de dados.xlsx"),
+    ArquivoBuffer = Table.Buffer(Arquivo),
+    Conteudo = ArquivoBuffer{0}[Content],
+    Excel = Excel.Workbook(Conteudo, null, true)
+in
+    Excel;
