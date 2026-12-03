@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 03/12/2026 (4ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 03/12/2026 (5ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -16,6 +16,7 @@ REGRAS FIXAS (valem para toda macro, não são tarefas)
 - Uma pasta por CASO: nome "<Cód. do caso> - Nome [SERVIÇO]"; o mesmo cliente com outro caso tem outra pasta (decidido 03/12)
 - Fase nunca no nome da pasta: todo controle de fase fica no Excel; o nome só ganha [CONCLUÍDO] ou [ENCERRADO], para saber o que pode ser apagado se faltar espaço na nuvem (decidido 03/12)
 - Uma função, um lugar de controle: não espalhar a mesma informação em pasta, nome de arquivo e planilha (decidido 03/12)
+- Modelos moram no repositório (pasta Modelos): o gestor define a pasta-modelo do caso; o usuário não monta pasta (decidido 03/12)
 - Prefixos da ficha: abas A. (arquivo de Atendimento) (Fluxo 03/12)
 - Ficha é cópia de leitura: o que a macro escreve nela vem da Base e pode ser refeito; só o histórico comercial é do usuário (Fluxo 03/12)
 
@@ -60,9 +61,12 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 
 Cadastro comercial (fluxo passo 2)
 - 1.31 Cadastro comercial na Base: formulário 1 grava na B_Comercial (Macro 1)
-- 1.32 Pasta do caso: criar em Setor de acolhimento\<área>, nome "<Cód. do caso> - Nome [SERVIÇO]"; a área sai de Serviço + Parceria? + Parceiro, do formulário comercial (decidido 03/12)
-- 1.32c Tabela serviço -> área: na aba de configuração, qual pasta de área cada serviço/parceria usa (03/12)
-- 1.33 Ficha do cliente: criar a ficha a partir do modelo, já preenchida com os dados do cadastro (Fluxo 03/12, substitui a Macro 8)
+- 1.32 Pasta do caso: copiar a "Pasta modelo - completo" com o nome "<Cód. do caso> - Nome [SERVIÇO]"; sem parceria vai em Setor de acolhimento\<pasta da B_Legenda>\Clientes; com parceria vai em Setor jurídico\Processos em parceria\<pasta do parceiro>\<área> (decidido 03/12)
+- 1.32d Parceiro: achar a pasta do parceiro pelo 1º nome, ou pelos 2 primeiros se houver mais de uma, com normalização (decidido 03/12)
+- 1.32e Texto entre colchetes: definir de qual coluna da B_Legenda sai o [SERVIÇO] (03/12, decisão pendente)
+- 1.32f Serviços sem pasta: definir a pasta de "Prev.em.verif.", "Saúde.em.verif." e "Outro" (03/12, pendente)
+- 1.32c Serviço -> pasta: coluna F da B_Legenda nas linhas de Serviço (FEITO 03/12)
+- 1.33 Ficha do cliente: nome "Ficha de atendimento - <Cód. do caso> - <Nome>", já preenchida com os dados do cadastro; encurtar se o caminho passar do limite (decidido 03/12, substitui a Macro 8)
 - 1.34 Abrir a pasta: abrir o Explorer na pasta do cliente ao terminar (Fluxo 03/12)
 - 1.35 Checklist de documentação: copiar o modelo para a pasta do cliente, um por cliente (Fluxo 03/12, confirmado)
 
@@ -72,8 +76,10 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.38 Trânsito em julgado: formulário 3 grava na B_Jurídico e na ficha (Macro 1, Fluxo 03/12)
 - 1.45 Modelo da ficha, ajuste: abas renomeadas com prefixo A. e histórico jurídico criado (FEITO 03/12)
 - 1.46 Modelo da ficha no repositório: versão nova commitada (FEITO 03/12)
-- 1.47 Modelo da ficha, colunas repetidas: A.Jurídico e A.Comercial têm "Tipo do andamento" (C) e "Tipo de andamento" (H); deixar uma só (03/12)
-- 1.48 Modelo da ficha, abas B. ocultas: apagar B.Jurídico e B.Histórico do modelo (13 mil fórmulas com #REF! copiadas para cada ficha) (03/12)
+- 1.46b Modelos no repositório, ajuste: as planilhas de dentro das subpastas e as pastas vazias da pasta-modelo ainda não subiram (03/12)
+- 1.46c Modelos para a equipe: o Atualizar módulos copia a pasta Modelos do repositório para o SharePoint, de onde a macro de cadastro copia (03/12, decisão pendente)
+- 1.47 Modelo da ficha, colunas repetidas: resolvido (FEITO 03/12)
+- 1.48 Modelo da ficha, abas B. ocultas: apagadas (FEITO 03/12)
 - 1.39 Refazer ficha: botão que reescreve as abas da ficha a partir da Base, se uma escrita falhar (Fluxo 03/12)
 
 Produtividade (fluxo passo 6, pronta agora e usada depois)

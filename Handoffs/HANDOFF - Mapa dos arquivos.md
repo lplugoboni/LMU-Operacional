@@ -79,3 +79,13 @@ do `HANDOFF - Arquitetura do escritório.md`** e entra na análise de cada aba.
 
 ⚠️ `TB_Histórico` e `TB_Macros` **não têm consulta** no Controle. Nenhuma consulta
 atualiza ao abrir (medido: `refreshOnLoad` ausente nas 5).
+
+## `B_Legenda` — a coluna F muda de sentido conforme a coluna `Campo` (03/12/2026)
+
+| `Campo` | Coluna F (`Sigla de ação/Msg de saudação`) |
+|---|---|
+| `Serviço` | **nome da pasta de área** (`Previdenciário`, `Saúde`…) onde ficam as pastas dos casos |
+| outros | sigla de ação ou mensagem de saudação |
+
+Serviços medidos no print de 03/12: `S1.1`–`S1.15` → `Previdenciário`; `S2.1`–`S2.11`
+→ `Saúde`. **Sem pasta:** `S0 Outro`, `S1.0 Prev.em.verif.`, `S2.0 Saúde.em.verif.`.

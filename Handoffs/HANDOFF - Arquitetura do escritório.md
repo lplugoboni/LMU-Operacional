@@ -303,3 +303,25 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 > com exceção da marcação de encerrado ou concluído que só serve pra sabermos o
 > que pode ser deletado […] concentramos cada função em um tipo único de controle
 > sem pulverizar"*.
+
+### Onde a pasta do caso nasce e de onde vem o modelo (auditor, 03/12/2026, 5ª rodada)
+
+| Caso | Caminho |
+|---|---|
+| sem parceria | `Setor de acolhimento - Documentos\<pasta>\Clientes\<caso>` — `<pasta>` = coluna F da `B_Legenda` na linha do Serviço |
+| com parceria | `Setor jurídico - Documentos\Processos em parceria\<pasta do parceiro>\<área>\<caso>` — **sem** a subpasta `Clientes` |
+
+- Pasta do parceiro: nome como `1 - Dra. Miriam Dantas`; a macro acha pelo 1º nome
+  (ou pelos 2 primeiros, se houver mais de uma), com normalização.
+- `<caso>` = `<Cód. do caso> - Nome [SERVIÇO]` (ex.: `C0000057 - Luciana Dantas [BPC-LOAS]`).
+- Ficha: `Ficha de atendimento - <Cód. do caso> - <Nome>`; encurtar se o caminho
+  passar do limite (lição do SF).
+- 🚩 **Os modelos moram no repositório** (`Modelos/`): *"já que o usuário não vai
+  montar a pasta, a arquitetura da pasta vai ser pré-definida pelo gestor […] o
+  ideal é que os modelos fiquem e sejam atualizados direto no repositório"*. Em uso:
+  `Modelos/Pasta modelo - completo` (subpastas numeradas e `.txt` com a sugestão de
+  nome de cada arquivo). A macro copia a pasta inteira, renomeia e a deixa aberta.
+- ⚠️ git não guarda **pasta vazia**, e as planilhas dentro das subpastas ficavam
+  barradas pelo `.gitignore` (corrigido em 03/12).
+- ⚠️ Os atendentes não têm o repositório: proposta de o `Atualizar módulos` copiar
+  `Modelos/` para uma pasta do SharePoint, de onde a macro de cadastro lê.
