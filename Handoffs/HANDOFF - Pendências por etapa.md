@@ -7,8 +7,7 @@ tudo o que foi decidido depois. O texto entre parênteses é a origem do item.
 O formato em linhas com "-" é proposital: é colado direto no Trello. O auditor
 dá baixa lá; o chat marca aqui com "(FEITO dd/mm)".
 
-Itens marcados com "(PROPOSTA)" dependem da confirmação do auditor sobre a
-avaliação de 03/12 (HANDOFF - Arquitetura do escritório, fim).
+A avaliação de 03/12 foi aprovada pelo auditor no mesmo dia (resposta "a) de acordo").
 
 ```
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -29,8 +28,8 @@ ETAPA 1 - MVP
 Preparação
 - 1.1 Repositório, histórico limpo: recriar o repositório sem as cópias com dado de cliente (FEITO 03/12)
 - 1.2 Power Query, novo endereço: consulta da Base apontada para o site Setor de controladoria (FEITO 03/12)
-- 1.3 O_Cadastro, listas quebradas: repontar as listas com #REF! do formulário de Tarefas (AC13, AC15); V19 e V21 caem junto com o formulário de Histórico (PROPOSTA)
-- 1.4 Modelos no repositório: trazer os modelos vazios da ficha do cliente e do checklist de documentação para o chat analisar (Fluxo 03/12)
+- 1.3 O_Cadastro, listas quebradas: repontar as listas com #REF! do formulário de Tarefas (AC13, AC15); V19 e V21 caem junto com o formulário de Histórico (decidido 03/12)
+- 1.4 Modelos no repositório: modelos vazios da ficha e do checklist em Modelos/ (FEITO 03/12)
 
 Manutenção (painel do administrador)
 - 1.5 Aba de configuração, máquinas: tabela de máquinas e caminhos que as macros consultam (Herança SF)
@@ -64,15 +63,16 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 
 Cadastro comercial (fluxo passo 2)
 - 1.31 Cadastro comercial na Base: formulário 1 grava na B_Comercial (Macro 1)
-- 1.32 Pasta do cliente: criar a pasta do cliente no padrão de nome combinado (Fluxo 03/12)
+- 1.32 Pasta do cliente: criar em Setor de acolhimento\<área>, nome "C0000000 - Nome [SERVIÇO]" (Fluxo 03/12; regra da área a definir)
 - 1.33 Ficha do cliente: criar a ficha a partir do modelo, já preenchida com os dados do cadastro (Fluxo 03/12, substitui a Macro 8)
 - 1.34 Abrir a pasta: abrir o Explorer na pasta do cliente ao terminar (Fluxo 03/12)
-- 1.35 Checklist de documentação: copiar o modelo para a pasta do cliente, se for um por cliente (Fluxo 03/12, a confirmar)
+- 1.35 Checklist de documentação: copiar o modelo para a pasta do cliente, um por cliente (Fluxo 03/12, confirmado)
 
 Jurídico (fluxo passos 3, 4 e 5)
 - 1.36 Cadastro jurídico: formulário 2 grava na B_Jurídico e na aba C.Jurídico da ficha (Macro 1, Fluxo 03/12)
 - 1.37 Registrar andamentos: botão da O_Jurídico grava na B_Histórico e no histórico jurídico da ficha os casos com data de hoje na última atualização; avisa se não houver; lembrete acima do botão (Macro 9, Fluxo 03/12)
 - 1.38 Trânsito em julgado: formulário 3 grava na B_Jurídico e na ficha (Macro 1, Fluxo 03/12)
+- 1.45 Modelo da ficha, ajuste: tirar as abas auxiliares antigas B.Jurídico e B.Histórico e criar a aba de histórico jurídico (Fluxo 03/12)
 - 1.39 Refazer ficha: botão que reescreve as abas da ficha a partir da Base, se uma escrita falhar (Fluxo 03/12)
 
 Produtividade (fluxo passo 6, pronta agora e usada depois)
@@ -102,6 +102,7 @@ ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
 - 2.15 Desempenho do arquivo: reduzir fórmulas pesadas e as 10.000 linhas pré-criadas (Medição 03/12)
 - 2.16 Power Query, arquivo exato: apontar a consulta direto para a Base, para atualizar mais rápido (03/12)
 - 2.17 Diagnóstico: conferência de prontidão do arquivo e da máquina (Herança SF)
+- 2.19 Pasta do cliente, status: acrescentar [CONCLUÍDO]/[ENCERRADO] ao nome quando o caso termina (Fluxo 03/12)
 - 2.18 Barra de atalho do Excel: relembrar o que era e decidir se vale (item solto)
 
 ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO
@@ -112,7 +113,7 @@ ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO
 - 3.5 Controles tático, estratégico e B.I.: arquivos que puxam do Operacional, abas QO_ (Estrutura macro)
 - 3.6 Python: só se surgir tarefa de site ou PDF que o VBA não faça (02/12)
 - 3.7 Consulta de Macros: trazer a B_Macros ao Controle (Medição 03/12)
-- 3.8 Histórico comercial na Base: só se um relatório precisar dele; hoje fica só na ficha (PROPOSTA)
+- 3.8 Histórico comercial na Base: só se um relatório precisar dele; hoje fica só na ficha (decidido 03/12)
 
 SUBSTITUÍDO DA ESPECIFICAÇÃO ORIGINAL (não reaparece)
 - M1 etapa 4 "Base em uso por outro usuário": virou 1.19 e 1.20, porque com OneDrive a verificação nunca enxerga o outro usuário
@@ -121,5 +122,5 @@ SUBSTITUÍDO DA ESPECIFICAÇÃO ORIGINAL (não reaparece)
 - Sistema de lock complexo: continua fora
 - Macro 8 "Ficha do cliente no Controle": virou a ficha-arquivo na pasta do cliente, 1.33 (Fluxo 03/12)
 - Abas auxiliares antigas da ficha: saem; a macro escreve direto na ficha (Fluxo 03/12)
-- Formulário de Histórico do O_Cadastro: sai; comercial vai na ficha, jurídico pela O_Jurídico (PROPOSTA)
+- Formulário de Histórico do O_Cadastro: sai; comercial vai na ficha, jurídico pela O_Jurídico (decidido 03/12)
 ```
