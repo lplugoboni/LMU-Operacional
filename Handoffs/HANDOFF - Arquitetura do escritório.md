@@ -162,7 +162,7 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 
 ### Respostas do auditor (02/12/2026, 2ª mensagem)
 
-- **Pasta local do repositório:** `C:\Automações\LMU - Operacional` (criada por ele; vale para todas as máquinas do administrador, mesmo caminho).
+- **Pasta local do repositório:** `C:\Automações\LMU-Operacional` (criada por ele; vale para todas as máquinas do administrador, mesmo caminho).
 - **Power Query:** fica no `Controle - Operacional` e puxa da `Base de dados` *"sem tratamentos de dados, apenas puxa de forma simples"*. Caminho local × URL: **a medir no próprio arquivo** (M das consultas).
 - **Git só nas máquinas do administrador** (ele). Atendentes usam só o arquivo.
 - **Dado pessoal:** há, mas poucos clientes efetivados; *"a maioria é contato comercial"*. Ele autorizou commitar cópia real para análise, com a condição de depois convertê-la no formato essencial ou apagá-la.
@@ -194,3 +194,48 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
   casos do escritório; limpar a lista). Pode ser refeita ou eliminada: ele vai
   assinar o "Meu processo" e decidir depois de ver como a lista vem. **Fica fora
   do MVP.**
+
+### O fluxo de trabalho da ferramenta (auditor, 03/12/2026) — literal
+
+1) Primeiro contato do lead (cliente em potencial) no chat de atendimento
+
+2) Cadastro comercial:
+> usuário preenche o primeiro formulário no controle operacional e clica em cadastrar
+> a macro já registra os dados no arquivo de base de dados, gera a pasta do cliente, cria a ficha do cliente e atualiza a query no controle operacional, abre o explorer na pasta do cliente
+> usuário abre a ficha do cliente e o arquivo de checklist de documentação (anexei uma cópia deles na pasta de arquivos de referência no repositório, ela ainda sofrerá atualizações, ela tem abas por assunto cada um é uma triagem diferente e abas de históricos) e começa o atendimento, preenche os dados da triagem na ficha durante o atendimento e faz o controle do follow-up por meio da aba O_comercial nos campos abertos (fundo branco)
+> verifica se ele tem pedidos anteriores e registra o histórico na aba da ficha do cliente
+> quando o usuário encerra seu expediente ou interrompe o atendimento por algum motivo atualiza no histórico onde parou e o próximo passo
+* aqui é onde surge a primeira dúvida de arquitetura: tenho 2 opções (preciso que você avalie) - a opção a) o usuário registra o andamento atual na própria ficha manualmente na aba já criada de C.Histórico . b) Usuário cadastra no formulário de histórico na aba de cadastro do controle operacional e a macro grava na ficha, a princípio eu tinha ocultado o formulário porque estava optando na fase teste de deixar o usuário preencher manualmente considerando que seria menos maçante no dia a dia considerando que ele pode estar com a ficha já aberta, nesse caso eu não sei se tem necessidade de uma aba de histórico na base de dados, talvez possa deixar exclusivamente na ficha o histórico comercial.
+* outra dúvida: pensei em separar o histórico comercial do histórico jurídico (pós fechamento de contrato) ...no histórico jurídico apenas o controlador registra a partir do próprio controle jurídico da aba do controle operacional de uso exclusivo dele ele marca o estado atual do caso e clica em registrar a macro registra na ficha na aba de histórico jurídico aquele lançamento criando um histórico para consulta posterior caso necessite relembrar a história do caso
+* eu havia antes criado um sistema que não considerava tanto o uso de macros então como não necessariamente o usuário que consulta a ficha teria acesso aos arquivos origem eu criava duas abas auxiliares em que o administrador puxada os dados e depois via formula puxada pra outra aba que era de acesso geral, mas pretendo simplificar isso agora que temos a capacidade de fazer tudo via código com fluxo o mais simples possível pros usuários e gestor
+
+3) cadastro jurídico:
+> após o fechamento do contrato o jurídico cadastra o caso no segundo formulário e clica em cadastrar
+> a macro lança os dados na base de dados e atualiza a query no controle operacional (penso em também lançar os dados na aba C.Jurídico da ficha do cliente para consulta do jurídico caso haja necessidade
+
+4) gestor cria tarefa no trello:
+> gestor faz o follow-up do caso inclusive prazos pela aba O_Jurídico e gerencia tarefas para a equipe por meio de quadro específico no trello e vai lançando no histórico por meio da macro de registrar nessa aba conforme o caso avança
+> gestor puxa as intimações e lança na aba O_Movts depois cria tarefas no trello e atualiza o follow-up, inclusive consultando no gerid casos administrativos e seguindo o mesmo fluxo
+
+4.1) o usuário que executa a tarefa faz a solicitação de documentação e controle de entrega pelo arquivo de checklist de documentação
+
+5) após o trânsito em julgado o usuário cadastra o terceiro formulário e clica em registrar
+> macro registra na base de dados e na ficha e atualiza a query e o usuário atualiza a fase no controle jurídico encerrando o casso
+
+6) controle de produtividade (pretendo postergar o uso prático pra um segundo momento após a contratação do segundo estagiário mas quero já deixar pronto porque é relativamente simples deixando os relatórios táticos extraídos desse controle pra elaborar em um segundo momento)
+> ao final de cada dia de trabalho o usuário preenche o quarto formulário ("Tarefas") e clica em registrar
+> a macro registra na base de dados
+> a composição dos dados futuramente é extraída pelo controle tático gerando relatórios de pontuação mensal para estipulação de metas e bônus por produção
+
+### Avaliação do chat (03/12/2026) — PROPOSTA, aguarda confirmação do auditor
+
+| Dúvida | Proposta | Por quê |
+|---|---|---|
+| Histórico COMERCIAL | **(a) manual na aba `C.Histórico` da ficha**, sem formulário e sem tabela na Base | é texto de trabalho do atendente, consultado só naquele cliente; a ficha já está aberta; o que o follow-up precisa de estruturado (próximo contato, fase) já mora nos campos brancos da `O_Comercial` |
+| Separar comercial × jurídico | **sim** | têm autores, ritmo e uso diferentes |
+| Histórico JURÍDICO | **macro a partir da `O_Jurídico`** grava na `B_Histórico` **e** na aba de histórico jurídico da ficha | é o que conta a história do caso e alimenta relatório futuro: tem de estar na Base (fonte única); a ficha leva uma cópia para leitura |
+| Abas auxiliares antigas da ficha | **saem** — a macro escreve direto na ficha | a ficha é um arquivo próprio na pasta do cliente: quem tem a pasta lê, sem depender dos arquivos de origem |
+| Ficha × Base | **a Base manda; a ficha é cópia de leitura** (menos a aba de histórico comercial, que é do usuário) | se uma escrita na ficha falhar, um botão a refaz a partir da Base — nada se perde |
+| Formulário de Histórico do `O_Cadastro` | **sai** (comercial vai na ficha; jurídico vai pela `O_Jurídico`) | as listas quebradas V19/V21 deixam de importar |
+| Macro 8 "Ficha do cliente" (consolidar no Controle) | **substituída** pela ficha-arquivo criada pela macro | — |
+| Tarefas | **pronta já no MVP**, uso prático depois | com o motor de lançamento pronto, é só mais um formulário |

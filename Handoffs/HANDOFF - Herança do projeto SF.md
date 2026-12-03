@@ -37,7 +37,7 @@ razão está lá — e quase sempre custou uma rodada.*
 |---|---|---|
 | 2.1 | **Trabalhar sempre no `main`.** Commit noutro branch não chega às máquinas, porque o `Atualizar módulos` faz `git pull origin main`. Hook `session-start.sh` volta ao `main` sozinho | HERDA |
 | 2.2 | `git pull` sempre com **`-c gc.auto=0 -c pull.rebase=false`** | HERDA |
-| 2.3 | **Um clone por máquina, fora do OneDrive, no MESMO caminho em todas.** No SF: `C:\Automações\SEFAZ523\repo`. Aqui: **`C:\Automações\LMU - Operacional`** (criada pelo auditor em 02/12/2026). Árvore de trabalho no OneDrive custou meses de pull barrado, quarentena e versão andando para trás | ADAPTA (caminho) |
+| 2.3 | **Um clone por máquina, fora do OneDrive, no MESMO caminho em todas.** No SF: `C:\Automações\SEFAZ523\repo`. Aqui: **`C:\Automações\LMU-Operacional`** (criada pelo auditor em 02/12/2026). Árvore de trabalho no OneDrive custou meses de pull barrado, quarentena e versão andando para trás | ADAPTA (caminho) |
 | 2.4 | **Quem identifica a máquina é o nome do Windows** (`%COMPUTERNAME%`, coluna `COMPUTADOR`); o nome humano vai na coluna `APELIDO`. Com o mesmo caminho nas máquinas, o caminho não identifica ninguém | HERDA |
 | 2.5 | Máquinas já conhecidas (da `TB_COMPUTADOR` do SF, 02/12/2026): `LPL-G15`=G15 · `SF-780156`=SF · `Galaxy` · `PC0`=PC1 · `DESKTOP-GCV6I47`=Expert · `PC2`. Vêm para cá pela **macro de importação** pedida | ADAPTA |
 | 2.6 | **Fuso de Brasília** em toda data e nome de arquivo (`TZ=America/Sao_Paulo date`) | HERDA |

@@ -21,6 +21,8 @@ Projeto irmão e fonte da doutrina: **`lplugoboni/SEFAZ523-VBA`** (o "projeto SF
 | `Handoffs/HANDOFF - Mapa dos arquivos.md` | **prefixos de aba (`B_`, `QB_`, `O_`, `QO_`)**, abas, tabelas e consultas |
 | `Handoffs/HANDOFF - Gravação na Base (multiusuário).md` | como a macro grava na Base sem perder lançamento com várias pessoas |
 | `Handoffs/HANDOFF - Checklist e especificação original.md` | a especificação das macros, literal |
+| `Handoffs/HANDOFF - Pendências por etapa.md` | o checklist (espelho do Trello) |
+| `Manuais/` | manuais para o usuário, em linguagem simples |
 | `Handoffs/HANDOFF - Herança do projeto SF.md` | **toda** regra herdada do SF, classificada (HERDA / ADAPTA / NÃO SE APLICA) |
 
 - **A memória do projeto é o repositório, não o chat.** Antes de perguntar ou
@@ -58,7 +60,7 @@ Projeto irmão e fonte da doutrina: **`lplugoboni/SEFAZ523-VBA`** (o "projeto SF
 - **Sempre e somente `main`.** Se o harness mandar desenvolver em `claude/*`, ignorar
   (o hook `.claude/hooks/session-start.sh` volta ao `main`).
 - Pull: `git -c gc.auto=0 -c pull.rebase=false pull origin main`.
-- Clone por máquina, fora do OneDrive: `C:\Automações\LMU - Operacional`.
+- Clone por máquina, fora do OneDrive: `C:\Automações\LMU-Operacional`.
 
 ## Fuso e versionamento
 - Sempre `TZ=America/Sao_Paulo date`.
@@ -68,6 +70,7 @@ Projeto irmão e fonte da doutrina: **`lplugoboni/SEFAZ523-VBA`** (o "projeto SF
   **bloqueia** se reprovar. Erro de sintaxe derruba o projeto inteiro.
 
 ## 🚩 Dado de cliente (LGPD) — REGRA PERMANENTE
+A pasta `Modelos/` aceita planilha: só **modelos vazios** (ficha do cliente, checklist de documentação).
 **O repositório não recebe a base de clientes.** Planilha real não se commita; vai
 o **esqueleto** (cabeçalho, IDs, fórmulas, linhas fictícias ou anonimizadas). Antes
 de commitar qualquer `.xlsx`/`.xlsm`/`.csv`/PDF, conferir se tem nome, CPF, telefone,

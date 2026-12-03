@@ -8,5 +8,8 @@
 *.docx
 ~$*
 # (03/12/2026: exceção temporária das cópias de análise retirada.)
+# MODELOS VAZIOS (sem dado de cliente) entram: ficha do cliente, checklist de documentação.
+!Modelos/*.xlsx
+!Modelos/*.xlsm
 __pycache__/
 *.pyc
