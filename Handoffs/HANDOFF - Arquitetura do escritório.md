@@ -227,7 +227,7 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 > a macro registra na base de dados
 > a composição dos dados futuramente é extraída pelo controle tático gerando relatórios de pontuação mensal para estipulação de metas e bônus por produção
 
-### Avaliação do chat (03/12/2026) — PROPOSTA, aguarda confirmação do auditor
+### Avaliação do chat (03/12/2026) — APROVADA pelo auditor no mesmo dia ("a) de acordo")
 
 | Dúvida | Proposta | Por quê |
 |---|---|---|
@@ -239,3 +239,42 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 | Formulário de Histórico do `O_Cadastro` | **sai** (comercial vai na ficha; jurídico vai pela `O_Jurídico`) | as listas quebradas V19/V21 deixam de importar |
 | Macro 8 "Ficha do cliente" (consolidar no Controle) | **substituída** pela ficha-arquivo criada pela macro | — |
 | Tarefas | **pronta já no MVP**, uso prático depois | com o motor de lançamento pronto, é só mais um formulário |
+
+### Pasta do cliente e checklist (auditor, 03/12/2026)
+
+- Pastas dos clientes ficam em `Setor de acolhimento - Documentos`, numa
+  subpasta por área: `Família`, `Gerais`, `Previdenciário`, `Processos em
+  parceria`, `Saúde` (também há `Tutoriais para atendimentos`). *"a pasta filha
+  depende do assunto e se está sendo feito em conjunto com parcerias ...precisamos
+  definir depois uma forma de identificar a pasta correta"*.
+- Nome: `C0000057 - Nome do cliente [SERVIÇO]`, e depois `[CONCLUÍDO]` ou
+  `[ENCERRADO]` quando termina — *"isso ajuda pra limpar a pasta futuramente"*.
+  Saúde segue a mesma lógica (`[TERAPIA]`, `[CIRURGIA]`, `[MEDICAÇÃO]`…).
+- O código tem o formato do `Cód. do caso` da `B_Comercial` (C + 7 dígitos).
+  ⚠️ Medido no print: **`C0000167` aparece em duas pastas de clientes diferentes**.
+- **Checklist de documentação: um arquivo por cliente**, copiado pela macro;
+  cada aba é o checklist de um tipo de serviço.
+- **Modelo da ficha** (`Modelos/Ficha de atendimento.xlsx`, medido): triagens
+  `T.Benefícios`, `T.Saúde`, `T.Aposentadoria`; `C.Ped.ant.` (pedidos anteriores);
+  `C.Histórico` (histórico comercial, manual); `C.Jurídico` (rótulo na col. A,
+  valor na col. B, 44 campos); e as abas auxiliares antigas `B.Jurídico` e
+  `B.Histórico` (fórmulas com `#REF!`), que **saem**.
+
+### Pasta do cliente — regra decidida (auditor, 03/12/2026)
+
+- O formulário comercial ganhou **Serviço**, **O caso será realizado em parceria?**
+  e **Nome do(a) parceiro(a)**: com essas três respostas a macro sabe a pasta de área.
+- *"o código na pasta é o código do cliente e não do caso, um cliente pode ter mais
+  de um caso […] ao pesquisar o código aparecem automaticamente todos os casos
+  daquele cliente"*.
+- *"dificilmente um cliente vai ter mais de um caso da mesma área de serviço e se
+  tiver separamos dentro da própria pasta do cliente naquela área"* → **regra: uma
+  pasta por cliente por área**; 2º caso na mesma área = subpasta.
+- ⚠️ Medido: hoje o **código do cliente** (`CT<n>`, coluna `Cód. do cliente` da
+  `TB_Jurídico`) só nasce no **cadastro jurídico**, pelo CPF (fórmula do
+  `O_Cadastro!N91`); as pastas existentes usam `C0000057`, que é o formato do
+  `Cód. do caso`. Decisão pendente: como o código do cliente nasce no 1º formulário.
+- Ficha: abas renomeadas com prefixo **`A.`** (arquivo de Atendimento) —
+  `A.Benefícios`, `A.Saúde`, `A.Aposentadoria`, `A.Ped.ant.`, `A.Comercial`
+  (histórico comercial), `A.Jurídico` (histórico jurídico, criado em 03/12) e
+  `A.Cadastro` (dados do caso). As abas `B.` antigas saíram.
