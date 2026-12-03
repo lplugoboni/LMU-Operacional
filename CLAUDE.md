@@ -69,6 +69,11 @@ Projeto irmão e fonte da doutrina: **`lplugoboni/SEFAZ523-VBA`** (o "projeto SF
 - O hook `auditar-vba.sh` roda o `_auditar_vba.py` em toda escrita de VBA e
   **bloqueia** se reprovar. Erro de sintaxe derruba o projeto inteiro.
 
+## 🚩 Uma informação, um lugar (auditor, 03/12/2026)
+Cada função tem **um** tipo de controle: fase e status vivem no Excel, nunca em
+nome de pasta ou de arquivo (a única marca no nome é `[CONCLUÍDO]`/`[ENCERRADO]`,
+para limpeza). Informação espalhada em dois lugares envelhece em um deles.
+
 ## 🚩 Dado de cliente (LGPD) — REGRA PERMANENTE
 A pasta `Modelos/` aceita planilha: só **modelos vazios** (ficha do cliente, checklist de documentação).
 **O repositório não recebe a base de clientes.** Planilha real não se commita; vai

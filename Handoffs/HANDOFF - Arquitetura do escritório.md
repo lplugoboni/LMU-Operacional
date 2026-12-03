@@ -278,3 +278,28 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
   `A.Benefícios`, `A.Saúde`, `A.Aposentadoria`, `A.Ped.ant.`, `A.Comercial`
   (histórico comercial), `A.Jurídico` (histórico jurídico, criado em 03/12) e
   `A.Cadastro` (dados do caso). As abas `B.` antigas saíram.
+
+### Correção do auditor sobre a pasta (03/12/2026, mesma tarde) — SUBSTITUI a seção anterior
+
+> *"na verdade acho que me equivoquei […] realmente é o código do caso que consta
+> nas pastas, esse código é usado também em grupos de whatsapp com clientes
+> atendidos em parceria no nome do grupo […] o código do cliente é gerado no
+> formulário 2 após o fechamento do contrato […] não é pra ter pastas com
+> numeração igual considerando que o mesmo cliente terá mais de uma pasta se tiver
+> outros casos […] para nós nesse projeto de nível operacional acredito que o
+> código do caso será mais relevante"*.
+
+- **Pasta = uma por CASO**, nome `<Cód. do caso> - Nome [SERVIÇO]` (`C0000057`).
+  A regra "uma pasta por cliente por área" está **revogada**.
+- O código do caso também nomeia **grupos de WhatsApp** de casos em parceria.
+- **Código do cliente** (`CT<n>`) continua nascendo no formulário Jurídico 1, pelo
+  CPF; serve aos controles tático, estratégico e financeiro e aos B.I.
+- ⚠️ `C0000167` em duas pastas (Ariomar e Bryan Lopes) contraria a regra: é dado a
+  corrigir, não exceção.
+
+> 🚩 **FILOSOFIA (auditor, 03/12/2026):** *"não fazemos distinções de fase em que
+> estão os casos via nomenclatura de pastas pra não gerar desatualizações ou
+> problemas de controle, todo controle de fase é feito pelos arquivos de excel,
+> com exceção da marcação de encerrado ou concluído que só serve pra sabermos o
+> que pode ser deletado […] concentramos cada função em um tipo único de controle
+> sem pulverizar"*.

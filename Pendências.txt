@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 03/12/2026.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 03/12/2026 (4ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -13,7 +13,9 @@ REGRAS FIXAS (valem para toda macro, não são tarefas)
 - Simples de manter: Power Query só por cliques; a complexidade fica no código (Diretriz 02/12)
 - Nomes de aba: B_ Base, QB_ consulta da Base, O_ trabalho, QO_ controles futuros (Diretriz 03/12)
 - Não ordenar as abas B_: o caso C<n> é a linha n do Comercial e do Jurídico (Medição 03/12)
-- Uma pasta por cliente por área: um 2º caso do mesmo cliente na mesma área vira subpasta dentro da pasta existente, nunca uma 2ª pasta (Fluxo 03/12)
+- Uma pasta por CASO: nome "<Cód. do caso> - Nome [SERVIÇO]"; o mesmo cliente com outro caso tem outra pasta (decidido 03/12)
+- Fase nunca no nome da pasta: todo controle de fase fica no Excel; o nome só ganha [CONCLUÍDO] ou [ENCERRADO], para saber o que pode ser apagado se faltar espaço na nuvem (decidido 03/12)
+- Uma função, um lugar de controle: não espalhar a mesma informação em pasta, nome de arquivo e planilha (decidido 03/12)
 - Prefixos da ficha: abas A. (arquivo de Atendimento) (Fluxo 03/12)
 - Ficha é cópia de leitura: o que a macro escreve nela vem da Base e pode ser refeito; só o histórico comercial é do usuário (Fluxo 03/12)
 
@@ -23,7 +25,7 @@ Preparação
 - 1.1 Repositório, histórico limpo: recriar o repositório sem as cópias com dado de cliente (FEITO 03/12)
 - 1.2 Power Query, novo endereço: consulta da Base apontada para o site Setor de controladoria (FEITO 03/12)
 - 1.3 O_Cadastro, listas quebradas: listas do formulário de Tarefas repontadas (FEITO 03/12)
-- 1.3b O_Cadastro, formulário de Histórico: retirar o formulário (V19 e V21 somem com ele), já que o histórico comercial vai na ficha e o jurídico pela O_Jurídico (decidido 03/12)
+- 1.3b O_Cadastro, formulário de Histórico: ocultado e mantido como esqueleto, sem uso (FEITO 03/12)
 - 1.4 Modelos no repositório: modelos vazios da ficha e do checklist em Modelos/ (FEITO 03/12)
 
 Manutenção (painel do administrador)
@@ -58,8 +60,7 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 
 Cadastro comercial (fluxo passo 2)
 - 1.31 Cadastro comercial na Base: formulário 1 grava na B_Comercial (Macro 1)
-- 1.32 Pasta do cliente: criar em Setor de acolhimento\<área>, nome "<código do cliente> - Nome [SERVIÇO]"; a área sai de Serviço + Parceria? + Parceiro, do formulário comercial (Fluxo 03/12)
-- 1.32b Código do cliente no cadastro comercial: definir como o código do cliente nasce já no 1º formulário (hoje só nasce no jurídico, pelo CPF) (03/12, decisão pendente)
+- 1.32 Pasta do caso: criar em Setor de acolhimento\<área>, nome "<Cód. do caso> - Nome [SERVIÇO]"; a área sai de Serviço + Parceria? + Parceiro, do formulário comercial (decidido 03/12)
 - 1.32c Tabela serviço -> área: na aba de configuração, qual pasta de área cada serviço/parceria usa (03/12)
 - 1.33 Ficha do cliente: criar a ficha a partir do modelo, já preenchida com os dados do cadastro (Fluxo 03/12, substitui a Macro 8)
 - 1.34 Abrir a pasta: abrir o Explorer na pasta do cliente ao terminar (Fluxo 03/12)
@@ -70,7 +71,9 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.37 Registrar andamentos: botão da O_Jurídico grava na B_Histórico e no histórico jurídico da ficha os casos com data de hoje na última atualização; avisa se não houver; lembrete acima do botão (Macro 9, Fluxo 03/12)
 - 1.38 Trânsito em julgado: formulário 3 grava na B_Jurídico e na ficha (Macro 1, Fluxo 03/12)
 - 1.45 Modelo da ficha, ajuste: abas renomeadas com prefixo A. e histórico jurídico criado (FEITO 03/12)
-- 1.46 Modelo da ficha no repositório: substituir Modelos/Ficha de atendimento.xlsx pela versão nova (03/12)
+- 1.46 Modelo da ficha no repositório: versão nova commitada (FEITO 03/12)
+- 1.47 Modelo da ficha, colunas repetidas: A.Jurídico e A.Comercial têm "Tipo do andamento" (C) e "Tipo de andamento" (H); deixar uma só (03/12)
+- 1.48 Modelo da ficha, abas B. ocultas: apagar B.Jurídico e B.Histórico do modelo (13 mil fórmulas com #REF! copiadas para cada ficha) (03/12)
 - 1.39 Refazer ficha: botão que reescreve as abas da ficha a partir da Base, se uma escrita falhar (Fluxo 03/12)
 
 Produtividade (fluxo passo 6, pronta agora e usada depois)
@@ -100,7 +103,7 @@ ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
 - 2.15 Desempenho do arquivo: reduzir fórmulas pesadas e as 10.000 linhas pré-criadas (Medição 03/12)
 - 2.16 Power Query, arquivo exato: apontar a consulta direto para a Base, para atualizar mais rápido (03/12)
 - 2.17 Diagnóstico: conferência de prontidão do arquivo e da máquina (Herança SF)
-- 2.19 Pasta do cliente, status: acrescentar [CONCLUÍDO]/[ENCERRADO] ao nome quando o caso termina (Fluxo 03/12)
+- 2.19 Pasta do caso, status: acrescentar [CONCLUÍDO]/[ENCERRADO] ao nome quando o caso termina (Fluxo 03/12)
 - 2.18 Barra de atalho do Excel: relembrar o que era e decidir se vale (item solto)
 
 ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO
