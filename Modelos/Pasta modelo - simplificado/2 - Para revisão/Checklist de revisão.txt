@@ -1,0 +1,13 @@
+O que revisar:
+
+Etapa 1 (conteúdo objetivo)
+- dados das partes
+- dados sensíveis (*nome do médico *CRM *datas *valores pecuniários, etc)
+- formatação (*quebras de página *letra *títulos *ID visual *espaçamentos/parágrafos *estilo dos destaques)
+
+
+Etapa 2 (conteúdo jurídico)
+- Endereçamento
+- Nome da peça
+- Dos fatos (coerência da narrativa)
+- Do direito: (*autenticidade das citações *tutela/liminar e mérito *Pedidos)
