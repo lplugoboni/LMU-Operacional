@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (12ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (13ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -39,7 +39,7 @@ Manutenção (painel do administrador)
 - 1.6b Primeira instalação no PC1 (FEITO 04/12)
 - 1.6c O_Painel, rótulos com vínculo externo trocados por texto fixo (FEITO 04/12)
 - 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
-- 1.8 Importar dados: FUNCIONANDO no PC1 nos dois arquivos - Base (grava, salva, atualiza consultas, backup) e Controle (acha a tabela pela chave; o reteste não achou a linha 'PC0' na TB_Computador: conferir a coluna Computador) (04/12)
+- 1.8 Importar dados: FUNCIONANDO no PC1 nos dois arquivos (FEITO 04/12)
 - 1.9 Configurar PC: FUNCIONANDO no PC1 - TB_Computador criada, apelido PC1 (FEITO 04/12)
 - 1.10 Atualizar módulos: pull, instalação, autoatualização, cópia dos modelos, esqueleto do Controle e da Base e envio do log FUNCIONANDO no PC1 (FEITO 04/12)
 - 1.11 Reinstalar M3: testado no PC1 (FEITO 04/12)
@@ -49,7 +49,7 @@ Manutenção (painel do administrador)
 Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 1 a 12)
 - 1.14 Preparar e restaurar ambiente: desligar tela, eventos e alertas no início e religar sempre no fim (M1 etapas 1 e 12)
 - 1.15 Tratamento de erro: erro não trava o arquivo; registra, restaura e encerra (M1 etapa 12, item On error)
-- 1.16 Log das execuções: data, hora, usuário, macro, caso, status e observação, no início e no fim (M1, Macro 11)
+- 1.16 Log das execuções: um arquivo por execução em Setor de controladoria\Arquivos de automações\Logs; o Atualizar módulos copia os novos para o repositório (decidido 04/12)
 - 1.17 Validar formulário: obrigatório = rótulo com *; "Selecione uma opção" = não preenchido; datas e números; duplicidade pelo telefone (ver 1.31b); fase NÃO é validada por ora (decidido 04/12)
 - 1.18 Confirmar antes de gravar: todos os campos preenchidos, resumidos, Sim/Não (decidido 04/12)
 - 1.19 Gravação segura, recibos: todo lançamento vira recibo; antes de gravar, recupera o que ficou para trás (substitui a M1 etapa 4)
@@ -67,7 +67,8 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 
 Cadastro comercial (fluxo passo 2)
 - 1.31 Cadastro comercial na Base: formulário 1 grava na B_Comercial (Macro 1)
-- 1.31b Duplicidade no comercial: mesmo telefone = aviso de confirmação; mesmo nome E mesmo serviço = aviso de CUIDADO (decidido 04/12)
+- 1.31b Duplicidade no comercial: (nome OU telefone) + mesmo serviço = aviso de CUIDADO; mesmo nome/telefone com outro serviço = confirmação simples; confere nas tabelas importadas do Controle (decidido 04/12)
+- 1.31d Serviço do caso novo: gravado na coluna Serviço da O_Comercial (não há coluna na Base) (decidido 04/12)
 - 1.31c Correspondência formulário -> Base: tabela na O_Admin., gerada pelo Importar dados (decidido 04/12)
 - 1.32 Pasta do caso: copiar a "Pasta modelo - completo" com o nome "<Cód. do caso> - Nome [SERVIÇO]"; sem parceria vai em Setor jurídico\<pasta da área>\Clientes; com parceria vai em Setor jurídico\Processos em parceria\<pasta do parceiro>\<área>; a pasta da área é achada pela coluna F da B_Legenda, por aproximação ("Saúde" acha "Direito da saúde") (decidido 03/12)
 - 1.32g Limite de caminho na pasta do caso: medido, a pasta-modelo dentro de um caso em parceria com nome longo chega a ~292 caracteres (limite do Windows: 260); a macro de cadastro tem de medir e encurtar o nome antes de criar (04/12)
