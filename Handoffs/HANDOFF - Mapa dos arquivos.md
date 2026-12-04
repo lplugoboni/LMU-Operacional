@@ -90,7 +90,10 @@ atualiza ao abrir (medido: `refreshOnLoad` ausente nas 5).
 Serviços medidos no print de 03/12: `S1.1`–`S1.15` → `Previdenciário`; `S2.1`–`S2.11`
 → `Saúde`. **Sem pasta:** `S0 Outro`, `S1.0 Prev.em.verif.`, `S2.0 Saúde.em.verif.`.
 
-## Aba `Admin` do Controle - Operacional (proposta de 04/12/2026)
+## Aba `O_Admin.` do Controle - Operacional (decidida em 04/12/2026)
+
+> Nomes reais criados pelo auditor: **`O_Painel`** (só os botões de manutenção) e
+> **`O_Admin.`** (configuração), as duas no fim do arquivo.
 
 Aba utilitária (cor **azul claro**), com o **painel do administrador** (botões de
 manutenção, no alto) e as tabelas de configuração das macros.
