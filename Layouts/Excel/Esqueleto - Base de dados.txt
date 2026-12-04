@@ -1,24 +1,24 @@
-﻿ESQUELETO DE Base de dados.xlsx - gerado em 04/12/2026 13:35:20 por PC0
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 04/12/2026 18:01:47 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
-### ABA: B_Legenda | visivel | usado A1:G1010 | protegida nao
-  TABELA TB_Legenda ref=A5:G1010 | 7 colunas | 1005 linhas
-    A Cód. de registro | preenchidas 1005 | formula: ="RL" & (LIN() - 5)
+### ABA: B_Legenda | visivel | usado A1:G1011 | protegida nao
+  TABELA TB_Legenda ref=A5:G1011 | 7 colunas | 1006 linhas
+    A Cód. de registro | preenchidas 1006 | formula: ="RL" & (LIN() - 5)
     B Cód. de legenda | preenchidas 566
     C Campo | preenchidas 567
-    D Siglas/Cor | preenchidas 577
+    D Siglas/Cor | preenchidas 578
     E Significado/pts. | preenchidas 513
     F Sigla de ação/Msg de saudação | preenchidas 77
     G Link de página | preenchidas 5
-### ABA: B_Comercial | visivel | usado A1:P10005 | protegida nao
-  TABELA TB_Comercial ref=A5:P10005 | 16 colunas | 10000 linhas
+### ABA: B_Comercial | visivel | usado A1:Q10005 | protegida nao
+  TABELA TB_Comercial ref=A5:Q10005 | 17 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000
     B Data do registro | preenchidas 639
     C Registrador(a) | preenchidas 639
     D Atendente inicial | preenchidas 639
-    E Cliente | preenchidas 638
+    E Cliente | preenchidas 639
     F Representante | preenchidas 132
-    G Já possui caso anterior? | preenchidas 0
+    G Já possui caso anterior? | preenchidas 1
     H Telefone | preenchidas 639
     I Data do 1º contato | preenchidas 639
     J Horário do 1º contato | preenchidas 549
@@ -28,6 +28,7 @@
     N Cód. de origem | preenchidas 10000
     O Cód. raíz do caso | preenchidas 10000
     P Cód. do caso | preenchidas 10000 | formula: =SE([@[Cód. raíz do caso]]="";"";"C"&TEXTO(VALOR(SUBSTITUIR([@[Cód. raíz do caso]];"C";""));"0000000"))
+    Q ID do lançamento | preenchidas 1
 ### ABA: B_Jurídico | visivel | usado A1:BA10005 | protegida nao
   TABELA TB_Jurídico ref=A5:BA10005 | 53 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000

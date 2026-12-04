@@ -1,0 +1,34 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 04/12/2026 18:01:28
+------------------------------------------------------------
+18:01:28  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+18:01:28  Repositorio: C:\Automações\LMU-Operacional
+18:01:35  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   8b531bb..55b7bad  main       -> origin/main
+Updating 8b531bb..55b7bad
+Fast-forward
+ ...12.04 - 18.05.00 - Desfazer teste C0000569.txt" |    8 +
+ "Importa\303\247\303\243o de dados/_FORMATO.md"    |    3 +-
+ Layouts/Excel/_validar_importacao.py               |   12 +-
+ "Pend\303\252ncias.txt"                            |    6 +-
+ .../ImportacaoDeDados - 04.12.2026 - 18.00.02.txt" | 1000 ++++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 17.55.23.txt"    | 1208 ++++++++++++++++++++
+ 6 files changed, 2231 insertions(+), 6 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.04 - 18.05.00 - Desfazer teste C0000569.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 18.00.02.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 17.55.23.txt"
+
+18:01:35  MODULOS NA PASTA: 6
+18:01:35    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 04.12.2026 - 18.00.02.txt
+18:01:35    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 04.12.2026 - 17.55.23.txt
+18:01:35  INSTALADOS: 2 | ja' atuais: 3 | erro: 0
+18:01:35  ATUALIZADOS:
+  ImportacaoDeDados [04.12.2026 - 18.00.02]
+  Lancamento [04.12.2026 - 17.55.23]
+
+18:01:36  MODELOS: ja' atualizados (eded069)
+18:01:47  ESQUELETO: Controle ok, Base ok
+18:01:58  FIM
