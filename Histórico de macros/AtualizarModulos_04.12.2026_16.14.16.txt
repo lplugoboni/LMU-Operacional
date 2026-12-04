@@ -1,0 +1,29 @@
+﻿MACRO: AtualizarModulos
+Computador: PC0 (PC0)
+Inicio: 04/12/2026 16:14:16
+------------------------------------------------------------
+16:14:16  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+16:14:16  Repositorio: C:\Automações\LMU-Operacional
+16:14:22  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Updating cd7514c..2c3d3c2
+Fast-forward
+ ...12.04 - 14.00.00 - Teste do Importar dados.txt" |   6 -
+ ....00 - Reteste do Importar dados (Controle).txt" |   4 +
+ "Pend\303\252ncias.txt"                            |   4 +-
+ .../ImportacaoDeDados - 04.12.2026 - 13.56.33.txt" | 764 +++++++++++++++++++++
+ 4 files changed, 770 insertions(+), 8 deletions(-)
+ delete mode 100644 "Importa\303\247\303\243o de dados/2026.12.04 - 14.00.00 - Teste do Importar dados.txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.04 - 14.10.00 - Reteste do Importar dados (Controle).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 13.56.33.txt"
+
+16:14:22  MODULOS NA PASTA: 5
+16:14:23    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 04.12.2026 - 13.56.33.txt
+16:14:23  INSTALADOS: 1 | ja' atuais: 3 | erro: 0
+16:14:23  ATUALIZADOS:
+  ImportacaoDeDados [04.12.2026 - 13.56.33]
+
+16:14:23  MODELOS: ja' atualizados (eded069)
+16:14:27  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+16:14:33  FIM
