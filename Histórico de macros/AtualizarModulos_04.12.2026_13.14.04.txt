@@ -1,0 +1,16 @@
+﻿MACRO: AtualizarModulos
+Computador: PC0 (PC0)
+Inicio: 04/12/2026 13:14:04
+------------------------------------------------------------
+13:14:04  Versao do AtualizarModulos: 04.12.2026 - 13.11.39
+13:14:04  Repositorio: C:\Automações\LMU-Operacional
+13:14:10  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:14:10  MODULOS NA PASTA: 4
+13:14:10  INSTALADOS: 0 | ja' atuais: 3 | erro: 0
+13:14:10  MODELOS: >> ERRO ao copiar os modelos: Caminho não localizado
+13:14:15  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:14:21  FIM
