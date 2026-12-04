@@ -1,0 +1,27 @@
+﻿MACRO: AtualizarModulos
+Computador: PC0 (PC0)
+Inicio: 04/12/2026 13:30:44
+------------------------------------------------------------
+13:30:44  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+13:30:44  Repositorio: C:\Automações\LMU-Operacional
+13:30:50  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   fb0ba35..0d8dd8f  main       -> origin/main
+Updating fb0ba35..0d8dd8f
+Fast-forward
+ Handoffs/HANDOFF - Mapa dos arquivos.md            |   5 +-
+ "Pend\303\252ncias.txt"                            |   8 +-
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.28.30.txt"  | 188 +++++++++++++++++++++
+ 3 files changed, 196 insertions(+), 5 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.28.30.txt"
+
+13:30:50  MODULOS NA PASTA: 4
+13:30:50    ConfigurarPC: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ConfigurarPC - 04.12.2026 - 13.28.30.txt
+13:30:50  INSTALADOS: 1 | ja' atuais: 2 | erro: 0
+13:30:50  ATUALIZADOS:
+  ConfigurarPC [04.12.2026 - 13.28.30]
+
+13:30:50  MODELOS: ja' atualizados (eded069)
+13:30:54  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:30:59  FIM
