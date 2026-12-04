@@ -1,0 +1,17 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 04/12/2026 18:38:42
+------------------------------------------------------------
+18:38:42  Versao: 04.12.2026 - 18.00.02
+18:38:49  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+18:38:49  PENDENTES: 1
+18:39:04  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+18:39:04  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.04 - 18.35.00 - Desfazer meia linha C0000640.txt
+18:39:09  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+18:39:15    L5: OK RESTAURAR TB_Comercial[Cód. do caso=C0000640] (linha 645, backup 2026.12.04 - 18.11.30 - Base de dados.xlsx) - 6 coluna(s) devolvida(s): Data do registro; Registrador(a); Atendente inicial; Cliente; Representante; Telefone; 
+18:39:40  CONSULTAS: 5 atualizada(s)
+18:39:45  RESULTADO: 1 ok | 0 pulada(s) | 0 falha(s)
