@@ -1,0 +1,8 @@
+﻿# Desfaz a meia linha que o cadastro de 18:11 (04/12/2026) deixou na Base REAL: o erro 1004 (data 11/11/1111)
+# parou a gravacao no meio e o caso C0000640 ficou com Cliente = Teste e sem ID do lancamento.
+# A linha volta ao backup anterior a 18:12 (o 2026.12.04 - 18.11.30, feito pelo proprio cadastro ANTES de gravar).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+RESTAURAR	Base	TB_Comercial[Cód. do caso=C0000640]	04/12/2026 18:12	Cliente=Teste	meia linha do teste das 18:11
+
+# ===== RESULTADO 04/12/2026 18:39:15 - PC1
+# L5: OK RESTAURAR TB_Comercial[Cód. do caso=C0000640] (linha 645, backup 2026.12.04 - 18.11.30 - Base de dados.xlsx) - 6 coluna(s) devolvida(s): Data do registro; Registrador(a); Atendente inicial; Cliente; Representante; Telefone; 
