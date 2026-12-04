@@ -1,0 +1,24 @@
+﻿MACRO: AtualizarModulos
+Computador: PC0 (PC0)
+Inicio: 04/12/2026 13:12:42
+------------------------------------------------------------
+13:12:42  Versao do AtualizarModulos: 04.12.2026 - 13.11.39
+13:12:42  Repositorio: C:\Automações\LMU-Operacional
+13:12:48  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:12:48  MODULOS NA PASTA: 4
+13:12:48    ConfigurarPC: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ConfigurarPC - 04.12.2026 - 13.11.39.txt
+13:12:48    ReinstalarM3: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ReinstalarM3 - 04.12.2026 - 12.45.29.txt
+13:12:48    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.11.39.txt
+13:12:48  INSTALADOS: 3 | ja' atuais: 0 | erro: 0
+13:12:48  ATUALIZADOS:
+  ConfigurarPC [04.12.2026 - 13.11.39]
+  ReinstalarM3 [04.12.2026 - 12.45.29]
+  Utils [04.12.2026 - 13.11.39]
+
+13:12:48  MODELOS: >> ERRO ao copiar os modelos: Caminho não localizado
+13:12:53  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:12:56  FIM
