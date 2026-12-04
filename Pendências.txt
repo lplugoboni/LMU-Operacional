@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (13ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (14ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -39,7 +39,7 @@ Manutenção (painel do administrador)
 - 1.6b Primeira instalação no PC1 (FEITO 04/12)
 - 1.6c O_Painel, rótulos com vínculo externo trocados por texto fixo (FEITO 04/12)
 - 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
-- 1.8 Importar dados: FUNCIONANDO no PC1 nos dois arquivos (FEITO 04/12)
+- 1.8 Importar dados: FUNCIONANDO no PC1 nos dois arquivos (FEITO 04/12); defeito: salvava a Base com a janela oculta (Base abrindo cinza) - corrigido na versão seguinte; reexibir a janela da Base uma vez à mão (04/12)
 - 1.9 Configurar PC: FUNCIONANDO no PC1 - TB_Computador criada, apelido PC1 (FEITO 04/12)
 - 1.10 Atualizar módulos: pull, instalação, autoatualização, cópia dos modelos, esqueleto do Controle e da Base e envio do log FUNCIONANDO no PC1 (FEITO 04/12)
 - 1.11 Reinstalar M3: testado no PC1 (FEITO 04/12)

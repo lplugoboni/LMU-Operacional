@@ -93,6 +93,7 @@ As armadilhas abaixo derrubaram o projeto SF inteiro pelo menos uma vez cada. O
 | 5.8 | Fórmula de planilha lê **célula a célula**, não faixa, quando a faixa é um conjunto de perguntas (mover coluna encolhe a faixa em silêncio) | HERDA |
 | 5.9 | **Coluna calculada pela planilha não é destino de escrita** da macro | HERDA |
 | 5.10 | Aba permanente nasce **à mão** no arquivo; a macro só preenche (`Worksheets.Add` em pasta grande sincronizada não retornou no SF) | HERDA |
+| 5.12 | 🚩 **Janela oculta é SALVA junto com o arquivo.** Abrir a Base com `Windows(1).Visible = False` e salvar faz ela abrir "cinza" para todos depois (04/12/2026, LMU). Antes de salvar um arquivo aberto escondido, devolver `Visible = True` (com `ScreenUpdating = False` não pisca). Conserto manual: Exibir → Reexibir → escolher o arquivo → salvar | NOVO (LMU) |
 | 5.11 | Nunca lançar **PowerShell** a partir do Excel — o Kaspersky corporativo bloqueia. Só `cmd`, `reg`, `curl`, `certutil` | HERDA |
 
 ## 6. Diagnóstico e logs
