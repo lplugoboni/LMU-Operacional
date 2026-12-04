@@ -1,0 +1,7 @@
+﻿# Reteste do Importar dados (04/12/2026): so a linha do Controle, que falhou no 1o teste
+# (tabela de uma linha so). Reescreve o apelido que ja e PC1 - nao muda nada.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+TEXTO	Controle	TB_Computador[Computador=PC0].Apelido	PC1	PC1	reteste no Controle
+
+# ===== RESULTADO 04/12/2026 16:14:56 - PC0
+# L4: FALHA TB_Computador[Computador=PC0].Apelido - nenhuma linha de TB_Computador com Computador = 'PC0' (para criar, use NOVA_LINHA antes)

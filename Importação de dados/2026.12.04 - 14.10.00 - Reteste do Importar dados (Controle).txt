@@ -1,4 +1,0 @@
-# Reteste do Importar dados (04/12/2026): so a linha do Controle, que falhou no 1o teste
-# (tabela de uma linha so). Reescreve o apelido que ja e PC1 - nao muda nada.
-ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
-TEXTO	Controle	TB_Computador[Computador=PC0].Apelido	PC1	PC1	reteste no Controle
