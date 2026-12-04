@@ -1,0 +1,14 @@
+﻿# Desfaz o 1o teste do cadastro comercial (04/12/2026), que gravou por cima do caso C0000569.
+# Base: a linha volta ao backup da Base anterior a 18:00 de hoje (o backup que o proprio cadastro fez ANTES de gravar).
+# So' restaura se a linha ainda estiver com Cliente = Teste; recusa backup que ja' tenha o Teste.
+# Controle: o Servico do caso volta a BPC (so' se ainda estiver Seg.defeso).
+# A PASTA do teste nao e' apagada por aqui: apague a mao.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+RESTAURAR	Base	TB_Comercial[Cód. do caso=C0000569]	04/12/2026 18:00	Cliente=Teste	lead real sobrescrito pelo teste
+TEXTO	Controle	TO_Comercial[Cód. do caso=C0000569].Serviço	BPC	Seg.defeso	servico original do lead
+
+# ===== RESULTADO 04/12/2026 18:02:37 - PC1
+# L7: OK RESTAURAR TB_Comercial[Cód. do caso=C0000569] (linha 574, backup 2026.12.04 - 17.50.46 - Base de dados.xlsx) - 14 coluna(s) devolvida(s): Data do registro; Registrador(a); Atendente inicial; Cliente; Representante; Já possui caso anterior?; Telefone; Data do 1º contato; Horário do
+1º contato; Data da 1ª resposta
+humana; Horário da 1ª resposta humana; Sigla de origem; Cód. de origem; ID do lançamento (limpa: o backup nao tem a coluna); 
+# L8: OK TEXTO TO_Comercial[Cód. do caso=C0000569].Serviço
