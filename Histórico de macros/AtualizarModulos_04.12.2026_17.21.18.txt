@@ -1,0 +1,38 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 04/12/2026 17:21:18
+------------------------------------------------------------
+17:21:18  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+17:21:18  Repositorio: C:\Automações\LMU-Operacional
+17:21:26  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   45fd0cf..c04cae6  main       -> origin/main
+Updating 45fd0cf..c04cae6
+Fast-forward
+ .../HANDOFF - Heran\303\247a do projeto SF.md"     |    1 +
+ ...DOFF - Regras do motor de lan\303\247amento.md" |   26 +-
+ ...04 - 17.00.00 - TB_Formularios (Comercial).txt" |   64 ++
+ "Importa\303\247\303\243o de dados/_FORMATO.md"    |    3 +-
+ Layouts/Excel/_validar_importacao.py               |   11 +-
+ "Pend\303\252ncias.txt"                            |   20 +-
+ .../ImportacaoDeDados - 04.12.2026 - 16.51.35.txt" |  769 +++++++++++++++
+ .../ImportacaoDeDados - 04.12.2026 - 16.55.55.txt" |  817 +++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 16.55.59.txt"    | 1036 ++++++++++++++++++++
+ 9 files changed, 2734 insertions(+), 13 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.04 - 17.00.00 - TB_Formularios (Comercial).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 16.51.35.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 16.55.55.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 16.55.59.txt"
+
+17:21:26  MODULOS NA PASTA: 6
+17:21:26    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 04.12.2026 - 16.55.55.txt
+17:21:26    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 04.12.2026 - 16.55.59.txt
+17:21:26  INSTALADOS: 2 | ja' atuais: 3 | erro: 0
+17:21:26  ATUALIZADOS:
+  ImportacaoDeDados [04.12.2026 - 16.55.55]
+  Lancamento [04.12.2026 - 16.55.59]
+
+17:21:26  MODELOS: ja' atualizados (eded069)
+17:21:32  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+17:21:37  FIM
