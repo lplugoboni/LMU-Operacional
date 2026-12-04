@@ -1,0 +1,18 @@
+﻿MACRO: ImportarDados
+Computador: PC0 (PC0)
+Usuario: PC Luiz
+Inicio: 04/12/2026 13:49:48
+------------------------------------------------------------
+13:49:48  Versao: 04.12.2026 - 13.55.00
+13:49:53  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:49:53  PENDENTES: 1
+13:50:06  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+13:50:06  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.04 - 14.00.00 - Teste do Importar dados.txt
+13:50:06    L5: FALHA TB_Computador[Computador=PC0].Apelido - ALVO ilegivel (Tipos incompatíveis)
+13:50:11  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+13:50:11    L6: OK TEXTO TB_Legenda[Cód. de legenda=PA1].Siglas/Cor
+13:50:37  CONSULTAS: 5 atualizada(s)
+13:50:42  RESULTADO: 1 ok | 0 pulada(s) | 1 falha(s)
