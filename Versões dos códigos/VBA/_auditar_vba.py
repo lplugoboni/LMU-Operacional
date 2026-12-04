@@ -78,8 +78,51 @@ RESERVADAS = {
     "static", "byval", "byref", "optional", "redim", "preserve", "type",
     "property", "get", "stop", "erase", "declare", "lib", "alias", "enum",
     "true", "false", "null", "empty", "rem",
+    # 04/12/2026 (projeto LMU): palavras que o VBA trata como COMANDO no parser
+    # (Print #, Open, Line Input...). "Dim sPC" virou "Spc" - a funcao do Print -
+    # e o modulo Utils inteiro deixou de compilar ("Erro de sintaxe") so' quando
+    # a rotina foi chamada pela 1a vez (compilacao sob demanda).
+    "spc", "tab", "print", "open", "close", "input", "line", "write", "put",
+    "seek", "lock", "unlock",
 }
 RE_NOME_DIM = re.compile(r'\b(?:Dim|Const|Static)\s+(\w+)', re.I)
+class _Nome:
+    def __init__(self, n): self._n = n
+    def group(self, i): return self._n
+
+
+def _nomes_declarados(ln):
+    """Todos os nomes de um Dim/Const/Static (separados por virgula), fora de
+    literal e de comentario. Devolve objetos com .group(1), como o finditer."""
+    out = []
+    for m in re.finditer(r'\b(?:Dim|Const|Static)\s+(.*)', ln, re.I):
+        resto, em_str, corte = m.group(1), False, None
+        for k, ch in enumerate(resto):
+            if ch == '"':
+                em_str = not em_str
+            elif not em_str and ch in "':":
+                corte = k
+                break
+        if corte is not None:
+            resto = resto[:corte]
+        prof, peca, pecas = 0, "", []
+        for ch in resto:
+            if ch == "(":
+                prof += 1
+            elif ch == ")":
+                prof -= 1
+            if ch == "," and prof == 0:
+                pecas.append(peca); peca = ""
+            else:
+                peca += ch
+        pecas.append(peca)
+        for p in pecas:
+            mn = re.match(r'\s*(\w+)', p)
+            if mn:
+                out.append(_Nome(mn.group(1)))
+    return out
+
+
 RE_NOME_FOR = re.compile(r'^\s*For\s+(?:Each\s+)?(\w+)\s', re.I)
 
 # ── Variavel USADA e nunca DECLARADA ────────────────────────────────────────
@@ -698,7 +741,10 @@ def auditar(caminho, globais=None):
         elif primeiro is not None and RE_DECL.match(ln):
             erros.append("L%d: declaracao orfa (fora de procedimento, depois do "
                          "1o Sub/Function): %s" % (i, ln.strip()[:56]))
-        for mr in RE_NOME_DIM.finditer(ln):
+        # 04/12/2026: TODOS os nomes do Dim, nao so' o primeiro. "Dim lo As
+        # ListObject, cPC As Long, i As Long, sPC As String" escondia o sPC
+        # (= Spc, palavra reservada) na 4a posicao, e o check so' via o "lo".
+        for mr in _nomes_declarados(ln):
             if mr.group(1).lower() in RESERVADAS:
                 erros.append("L%d: '%s' e' palavra reservada do VBA - nao pode ser "
                              "nome de variavel: %s"

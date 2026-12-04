@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (7ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (8ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -43,7 +43,7 @@ Manutenção (painel do administrador)
 - 1.10 Atualizar módulos: pull, instalação, autoatualização, cópia dos modelos (22 arquivos) e envio do log FUNCIONANDO no PC1 (04/12); esqueleto ainda não testado
 - 1.11 Reinstalar M3: código entregue, aguardando 1º teste (04/12)
 - 1.12 Corrigir botões: consertar botão que o SharePoint faz abrir um 2º Excel (Herança SF)
-- 1.13 Biblioteca comum (módulo Utils): instalada no PC1 (04/12)
+- 1.13 Biblioteca comum (módulo Utils): erro de sintaxe na 13.11.39 (variável sPC = palavra reservada Spc do VBA); corrigida na 13.32.44, e o auditor de sintaxe passou a conferir todos os nomes de cada Dim (04/12)
 
 Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 1 a 12)
 - 1.14 Preparar e restaurar ambiente: desligar tela, eventos e alertas no início e religar sempre no fim (M1 etapas 1 e 12)
