@@ -1,0 +1,764 @@
+'================================================================
+' ImportacaoDeDados (M4) - Controle - Operacional (prefixo IMP_)
+' Sub publica: ImportarDados  (nome diferente do modulo de proposito: em VBA
+' modulo e Sub homonimos deixam a chamada ambigua)
+' Versao: 04.12.2026 - 13.56.33
+'
+' Executa os arquivos de instrucao que o chat gera em
+' "<repositorio>\Importacao de dados\" - formato em _FORMATO.md naquela pasta.
+' Grava no Controle (este arquivo) e/ou na Base de dados (aberta, gravada,
+' salva e fechada); quando mexeu na Base, ATUALIZA as consultas do Power Query.
+'
+' Ordem: git pull -> backup (se pedido) -> cada arquivo pendente, linha a
+' linha -> salvar -> atualizar consultas -> registrar/mover -> log + commit.
+'
+' Regras herdadas do SF:
+'  - um arquivo executado nunca roda de novo (registro por maquina +
+'    pasta Processados);
+'  - ESPERADO e' pre-condicao: nao conferindo, a linha e' PULADA e nomeada;
+'  - texto que o Excel converteria sozinho vai com apostrofo;
+'  - coluna calculada recebe FORMULA, nunca o valor;
+'  - cada linha diz o que aconteceu (anexado ao proprio arquivo).
+'================================================================
+Option Explicit
+
+Private Const IMP_VERSAO As String = "04.12.2026 - 13.56.33"
+Private Const IMP_BLOCO As String = "Computador [M4]"
+Private Const IMP_LARANJA As Long = 26367   ' RGB(255, 102, 0)
+
+Private mLog As String
+Private mDestacar As Boolean
+Private mWbBase As Workbook
+Private mBaseMexida As Boolean
+Private mErroBase As String
+Private mOk As Long
+Private mPulo As Long
+Private mFalha As Long
+Private mAbasDesprotegidas As Collection
+Private mManter As Object   ' arquivos que ficam PENDENTES (a Base nao abriu)
+
+Public Sub ImportarDados()
+    Dim fso As Object, sRepo As String, sGit As String, q As String
+    Dim sPasta As String, sProc As String, aArq() As String, nArq As Long, i As Long
+    Dim sBackup As String, sMsg As String, sRes As String, sResumo As String
+    Dim sDiag As String, sAviso As String, nRc As Long, sAtual As String
+    q = Chr(34)
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set mAbasDesprotegidas = New Collection
+    Set mManter = CreateObject("Scripting.Dictionary")
+    mOk = 0: mPulo = 0: mFalha = 0
+    mBaseMexida = False: mErroBase = ""
+    Set mWbBase = Nothing
+
+    sRepo = U_Repo()
+    If sRepo = "" Then
+        MsgBox "Esta maquina nao tem o repositorio (" & U_REPO_PADRAO & ")." & vbCrLf & _
+            "O Importar dados roda so' nas maquinas do administrador.", vbExclamation, "Importar dados"
+        Exit Sub
+    End If
+    mLog = U_LogNovo("ImportarDados")
+    U_Log mLog, "Versao: " & IMP_VERSAO
+    U_CarimbarComputador
+
+    ' git pull: os arquivos de instrucao chegam por ele
+    sGit = U_GitExe()
+    If sGit <> "" Then
+        sRes = U_RodarCmd(sGit & " -C " & q & sRepo & q & " -c gc.auto=0 -c pull.rebase=false pull --no-edit origin main", nRc)
+        U_Log mLog, "GIT PULL (rc=" & nRc & "): " & Replace(sRes, vbCrLf, " | ")
+        If nRc <> 0 Then sAviso = sAviso & ">> git pull falhou: rodei o que ja' estava no disco." & vbCrLf
+    End If
+
+    sPasta = sRepo & "\Importa" & ChrW(231) & ChrW(227) & "o de dados"
+    sProc = sPasta & "\Processados"
+    If Not fso.FolderExists(sPasta) Then fso.CreateFolder sPasta
+    If Not fso.FolderExists(sProc) Then fso.CreateFolder sProc
+
+    nArq = IMP_ListarPendentes(fso, sPasta, aArq)
+    U_Log mLog, "PENDENTES: " & nArq
+    If nArq = 0 Then
+        U_Log mLog, "nada a importar"
+        U_AutoCommitLog mLog, sDiag
+        MsgBox "Nenhum arquivo pendente em" & vbCrLf & sPasta, vbInformation, "Importar dados " & IMP_VERSAO
+        Exit Sub
+    End If
+
+    mDestacar = (U_Norm(U_LerCampo(IMP_BLOCO, "Destacar texto p/ revisão?")) = "sim")
+
+    ' backup antes de qualquer escrita; backup pedido que falha ABORTA
+    If U_Norm(U_LerCampo(IMP_BLOCO, "Gerar backup?")) = "sim" Then
+        sBackup = IMP_Backup(fso, sRepo)
+        U_Log mLog, "BACKUP: " & sBackup
+        If Left(sBackup, 2) = ">>" Then
+            U_AutoCommitLog mLog, sDiag
+            MsgBox "Backup pedido e NAO feito - nada foi importado." & vbCrLf & vbCrLf & sBackup, vbCritical, "Importar dados"
+            Exit Sub
+        End If
+    Else
+        sBackup = "nao pedido"
+    End If
+
+    IMP_AppSeguro
+    For i = 1 To nArq
+        sAtual = fso.GetFileName(aArq(i))
+        If IMP_JaImportado(fso, sPasta, sProc, IMP_NomeBase(sAtual)) Then
+            U_Log mLog, "REPETIDO (nao roda de novo): " & sAtual
+            sResumo = sResumo & "  " & sAtual & ": REPETIDO, nao executado" & vbCrLf
+            fso.MoveFile aArq(i), sProc & "\" & Replace(sAtual, ".txt", "") & " - repetido " & Format(Now, "dd.mm.yyyy hh.nn.ss") & ".txt"
+        Else
+            sRes = IMP_ExecutarArquivo(aArq(i))
+            sResumo = sResumo & "  " & sAtual & ": " & sRes & vbCrLf
+        End If
+    Next i
+
+    ' fecha a Base (salvando) e atualiza as consultas
+    If Not mWbBase Is Nothing Then
+        On Error Resume Next
+        If mBaseMexida Then mWbBase.Save
+        If Err.Number <> 0 Then sAviso = sAviso & ">> ERRO ao salvar a Base: " & Err.Description & vbCrLf
+        Err.Clear
+        DoEvents
+        Application.Wait Now + TimeSerial(0, 0, 1)
+        mWbBase.Close SaveChanges:=False
+        On Error GoTo 0
+        Set mWbBase = Nothing
+    End If
+    IMP_ReprotegerAbas
+    IMP_AppRestaurar
+    If mBaseMexida Then
+        sRes = IMP_AtualizarConsultas()
+        U_Log mLog, "CONSULTAS: " & sRes
+    Else
+        sRes = "nao precisou (a Base nao foi mexida)"
+    End If
+
+    ' registrar e mover os executados. Arquivo cujas linhas da Base nao rodaram
+    ' porque a Base nao abriu FICA PENDENTE: roda de novo na proxima vez (o que
+    ' ja' foi feito no Controle se repete sem dano - NOVA_LINHA pula chave que
+    ' existe e TEXTO reescreve o mesmo valor).
+    For i = 1 To nArq
+        If mManter.Exists(aArq(i)) Then
+            U_Log mLog, "FICA PENDENTE (a Base nao abriu): " & aArq(i)
+        ElseIf fso.FileExists(aArq(i)) Then
+            IMP_RegistrarImportado fso, sPasta, IMP_NomeBase(fso.GetFileName(aArq(i)))
+            fso.MoveFile aArq(i), sProc & "\" & fso.GetFileName(aArq(i))
+        End If
+    Next i
+
+    If mDestacar Then
+        Dim cD As Range
+        Set cD = U_CampoPainel(IMP_BLOCO, "Destacar texto p/ revisão?")
+        If Not cD Is Nothing Then cD.Value = "Não"
+    End If
+
+    sAviso = sAviso & U_SalvarPlanilha()
+    U_Log mLog, "RESULTADO: " & mOk & " ok | " & mPulo & " pulada(s) | " & mFalha & " falha(s)"
+    If Not U_AutoCommitLog(mLog, sDiag) Then sAviso = sAviso & vbCrLf & ">> ATENCAO: commit/push do log NAO confirmou."
+    ' a pasta de importacao (registro + processados) tambem vai ao repositorio
+    ' "add -A" RESTRITO a esta pasta: a saida do arquivo da pasta de pendentes
+    ' (movido para Processados) e' exclusao feita por esta propria rotina - sem
+    ' registra-la, o arquivo continuava "pendente" no repositorio (medido em
+    ' 04/12/2026, 1o teste no PC1).
+    If sGit <> "" Then U_RodarCmd sGit & " -C " & q & sRepo & q & " add -A " & q & Mid(sPasta, Len(sRepo) + 2) & q & _
+        " && " & sGit & " -C " & q & sRepo & q & " -c gc.auto=0 commit -m " & q & "[importacao] registro " & Format(Now, "dd.mm.yyyy hh.nn.ss") & q & _
+        " && " & sGit & " -C " & q & sRepo & q & " push origin main", nRc
+
+    sMsg = IIf(sAviso <> "", sAviso & vbCrLf, "")
+    sMsg = sMsg & "Importar dados " & IMP_VERSAO & vbCrLf & vbCrLf
+    sMsg = sMsg & "Linhas: " & mOk & " ok | " & mPulo & " pulada(s) | " & mFalha & " falha(s)" & vbCrLf & vbCrLf
+    sMsg = sMsg & sResumo & vbCrLf
+    sMsg = sMsg & "Consultas: " & sRes & vbCrLf & "Backup: " & sBackup & vbCrLf
+    If mErroBase <> "" Then sMsg = sMsg & ">> Base: " & mErroBase & vbCrLf
+    sMsg = sMsg & vbCrLf & "Detalhe de cada linha: no proprio arquivo, em Processados, e no log."
+    MsgBox sMsg, IIf(mFalha > 0 Or mPulo > 0 Or sAviso <> "", vbExclamation, vbInformation), "Importar dados"
+End Sub
+
+'----------------------------------------------------------------
+' Um arquivo: executa linha a linha e anexa o resultado de cada uma ao fim.
+'----------------------------------------------------------------
+Private Function IMP_ExecutarArquivo(ByVal sArq As String) As String
+    Dim sTxt As String, v As Variant, nLin As Long, sRes As String, sAnexo As String
+    Dim nOk0 As Long, nPulo0 As Long, nFalha0 As Long, bTemBase As Boolean
+    nOk0 = mOk: nPulo0 = mPulo: nFalha0 = mFalha
+    sTxt = Replace(U_LerTexto(sArq), vbCrLf, vbLf)
+    If Left(sTxt, 1) = ChrW(65279) Then sTxt = Mid(sTxt, 2)
+    U_Log mLog, "ARQUIVO: " & sArq
+    For Each v In Split(sTxt, vbLf)
+        nLin = nLin + 1
+        If Trim(CStr(v)) <> "" And Left(Trim(CStr(v)), 1) <> "#" And U_Norm(Left(CStr(v), 4)) <> "acao" Then
+            If U_Norm(Split(CStr(v) & vbTab & vbTab, vbTab)(1)) = "base" Then bTemBase = True
+            sRes = IMP_Item(CStr(v))
+            U_Log mLog, "  L" & nLin & ": " & sRes
+            sAnexo = sAnexo & "# L" & nLin & ": " & sRes & vbLf
+        End If
+    Next v
+    U_GravarTexto sArq, sTxt & vbLf & "# ===== RESULTADO " & Format(Now, "dd/mm/yyyy hh:nn:ss") & " - " & U_Apelido() & vbLf & sAnexo
+    IMP_ExecutarArquivo = (mOk - nOk0) & " ok, " & (mPulo - nPulo0) & " pulada(s), " & (mFalha - nFalha0) & " falha(s)"
+    If bTemBase And mErroBase <> "" Then
+        mManter(sArq) = True
+        IMP_ExecutarArquivo = IMP_ExecutarArquivo & " - FICA PENDENTE: a Base nao abriu"
+    End If
+End Function
+
+'----------------------------------------------------------------
+' Uma linha: ACAO <TAB> ARQUIVO <TAB> ALVO <TAB> VALOR <TAB> ESPERADO <TAB> NOTA
+'----------------------------------------------------------------
+Private Function IMP_Item(ByVal sLinha As String) As String
+    On Error GoTo Falha
+    Dim a As Variant, sAcao As String, sArqAlvo As String, sAlvo As String, sValor As String, sEsp As String
+    Dim wb As Workbook, rng As Range, sErr As String, sMot As String, cel As Range, d As Date
+    a = Split(sLinha & vbTab & vbTab & vbTab & vbTab & vbTab, vbTab)
+    sAcao = UCase(Trim(CStr(a(0))))
+    sArqAlvo = U_Norm(CStr(a(1)))
+    sAlvo = Trim(CStr(a(2)))
+    sValor = CStr(a(3))
+    sEsp = Trim(CStr(a(4)))
+
+    ' qual arquivo
+    If sArqAlvo = "controle" Then
+        Set wb = ThisWorkbook
+    ElseIf sArqAlvo = "base" Then
+        Set wb = IMP_AbrirBase()
+        If wb Is Nothing Then
+            IMP_Item = IMP_Falha(sAlvo, "Base de dados indisponivel: " & mErroBase)
+            Exit Function
+        End If
+    Else
+        IMP_Item = IMP_Falha(sAlvo, "coluna ARQUIVO deve ser Controle ou Base (veio '" & a(1) & "')")
+        Exit Function
+    End If
+
+    ' consulta do Power Query: alvo e' o nome da consulta
+    If sAcao = "CONSULTA" Then
+        IMP_Item = IMP_Consulta(wb, sAlvo, sValor)
+        Exit Function
+    End If
+
+    ' linha nova numa tabela, identificada pela chave
+    If sAcao = "NOVA_LINHA" Then
+        IMP_Item = IMP_NovaLinha(wb, sAlvo)
+        Exit Function
+    End If
+
+    Set rng = IMP_Resolver(wb, sAlvo, sErr)
+    If rng Is Nothing Then
+        IMP_Item = IMP_Falha(sAlvo, sErr)
+        Exit Function
+    End If
+    If Not IMP_ConfereEsperado(rng, sEsp, sMot) Then
+        IMP_Item = IMP_Pulo(sAlvo, sMot)
+        Exit Function
+    End If
+    If Not IMP_Desproteger(rng.Worksheet, sErr) Then
+        IMP_Item = IMP_Falha(sAlvo, sErr)
+        Exit Function
+    End If
+
+    Select Case sAcao
+        Case "TEXTO"
+            For Each cel In rng.Cells
+                If IMP_ConverteSozinho(sValor) Then
+                    cel.Value = "'" & sValor
+                Else
+                    cel.Value = sValor
+                End If
+            Next cel
+            If CStr(rng.Cells(1, 1).Value) <> sValor Then
+                IMP_Item = IMP_Falha(sAlvo, "escrevi e a releitura deu '" & CStr(rng.Cells(1, 1).Value) & "'")
+                Exit Function
+            End If
+        Case "NUMERO"
+            rng.Value = CDbl(Val(Replace(Replace(sValor, ".", ""), ",", ".")))
+        Case "DATA"
+            If Not IMP_ParseData(sValor, d) Then
+                IMP_Item = IMP_Falha(sAlvo, "data ilegivel: '" & sValor & "' (use dd/mm/aaaa)")
+                Exit Function
+            End If
+            rng.Value = d
+        Case "FORMULA"
+            rng.Cells(1, 1).FormulaLocal = sValor
+            If rng.Cells.Count > 1 Then rng.FormulaR1C1 = rng.Cells(1, 1).FormulaR1C1
+            rng.Calculate
+            If Not rng.Cells(1, 1).HasFormula Then
+                IMP_Item = IMP_Falha(sAlvo, "a celula nao ficou com formula")
+                Exit Function
+            End If
+            If IsError(rng.Cells(1, 1).Value) Then
+                IMP_Item = IMP_Falha(sAlvo, "a formula foi gravada mas devolve ERRO (" & rng.Cells(1, 1).Text & ")")
+                Exit Function
+            End If
+        Case "FORMATO"
+            rng.NumberFormat = sValor
+        Case "LIMPAR"
+            rng.ClearContents
+        Case Else
+            IMP_Item = IMP_Falha(sAlvo, "acao desconhecida: '" & sAcao & "'")
+            Exit Function
+    End Select
+    If mDestacar And sAcao <> "LIMPAR" And sAcao <> "FORMATO" Then rng.Font.Color = IMP_LARANJA
+    If wb Is mWbBase Then mBaseMexida = True
+    mOk = mOk + 1
+    IMP_Item = "OK " & sAcao & " " & sAlvo
+    Exit Function
+Falha:
+    IMP_Item = IMP_Falha(sAlvo, "erro " & Err.Number & ": " & Err.Description)
+End Function
+
+Private Function IMP_Falha(ByVal sAlvo As String, ByVal sPorQue As String) As String
+    mFalha = mFalha + 1
+    IMP_Falha = "FALHA " & sAlvo & " - " & sPorQue
+End Function
+
+Private Function IMP_Pulo(ByVal sAlvo As String, ByVal sPorQue As String) As String
+    mPulo = mPulo + 1
+    IMP_Pulo = "PULADA " & sAlvo & " - " & sPorQue
+End Function
+
+'----------------------------------------------------------------
+' ALVO:
+'   Aba!B5  /  Aba!B5:C9                     endereco (aba sem tabela)
+'   Tabela[Coluna chave=valor].Coluna        a celula da linha cuja chave casa
+'   Tabela[*].Coluna                         a coluna inteira da tabela
+'----------------------------------------------------------------
+Private Function IMP_Resolver(ByVal wb As Workbook, ByVal sAlvo As String, ByRef sErr As String) As Range
+    On Error GoTo Falha
+    Dim p1 As Long, p2 As Long, sTab As String, sDentro As String, sCol As String
+    Dim lo As ListObject, nCol As Long, nRow As Long, ws As Worksheet
+    p1 = InStr(sAlvo, "[")
+    If p1 = 0 Then
+        p2 = InStr(sAlvo, "!")
+        If p2 = 0 Then
+            sErr = "ALVO sem tabela nem aba (use Tabela[chave=valor].Coluna ou Aba!B5)"
+            Exit Function
+        End If
+        Set ws = wb.Worksheets(Replace(Left(sAlvo, p2 - 1), "'", ""))
+        Set IMP_Resolver = ws.Range(Mid(sAlvo, p2 + 1))
+        Exit Function
+    End If
+    p2 = InStr(p1, sAlvo, "]")
+    If p2 = 0 Or Mid(sAlvo, p2 + 1, 1) <> "." Then
+        sErr = "ALVO de tabela precisa de .Coluna no fim (Tabela[chave=valor].Coluna)"
+        Exit Function
+    End If
+    sTab = Trim(Left(sAlvo, p1 - 1))
+    sDentro = Mid(sAlvo, p1 + 1, p2 - p1 - 1)
+    sCol = Trim(Mid(sAlvo, p2 + 2))
+    Set lo = U_Tabela(sTab, wb)
+    If lo Is Nothing Then
+        sErr = "tabela '" & sTab & "' nao existe em " & wb.Name
+        Exit Function
+    End If
+    nCol = U_Col(lo, sCol)
+    If nCol = 0 Then
+        sErr = "a tabela " & sTab & " nao tem a coluna '" & sCol & "'"
+        Exit Function
+    End If
+    If lo.DataBodyRange Is Nothing Then
+        sErr = "a tabela " & sTab & " esta' vazia"
+        Exit Function
+    End If
+    If Trim(sDentro) = "*" Then
+        Set IMP_Resolver = lo.ListColumns(nCol).DataBodyRange
+        Exit Function
+    End If
+    nRow = IMP_LinhaDaChave(lo, sDentro, sErr)
+    If nRow = 0 Then Exit Function
+    Set IMP_Resolver = lo.DataBodyRange.Cells(nRow, nCol)
+    Exit Function
+Falha:
+    sErr = "ALVO ilegivel (" & Err.Description & ")"
+End Function
+
+' "Coluna=valor" -> indice da linha de dados (0 se nao achou; sErr diz porque)
+Private Function IMP_LinhaDaChave(ByVal lo As ListObject, ByVal sChave As String, ByRef sErr As String) As Long
+    Dim p As Long, sColC As String, sVal As String, nC As Long, v As Variant, i As Long
+    p = InStr(sChave, "=")
+    If p = 0 Then
+        sErr = "chave sem '=' (use [Coluna=valor])"
+        Exit Function
+    End If
+    sColC = Trim(Left(sChave, p - 1))
+    sVal = U_Norm(Mid(sChave, p + 1))
+    nC = U_Col(lo, sColC)
+    If nC = 0 Then
+        sErr = "a tabela " & lo.Name & " nao tem a coluna-chave '" & sColC & "'"
+        Exit Function
+    End If
+    v = IMP_Coluna2D(lo.ListColumns(nC).DataBodyRange, False)
+    For i = 1 To UBound(v, 1)
+        If Not IsError(v(i, 1)) Then
+            If U_Norm(CStr(v(i, 1))) = sVal Then
+                IMP_LinhaDaChave = i
+                Exit Function
+            End If
+        End If
+    Next i
+    sErr = "nenhuma linha de " & lo.Name & " com " & sColC & " = '" & Mid(sChave, p + 1) & "' (para criar, use NOVA_LINHA antes)"
+End Function
+
+'----------------------------------------------------------------
+' NOVA_LINHA  Tabela[Coluna chave=valor]: escreve a chave na 1a linha de
+' dados em que a coluna-chave esta' vazia (as tabelas ja' tem linhas
+' pre-criadas). Chave que ja' existe: pulada (rodar de novo nao duplica).
+'----------------------------------------------------------------
+Private Function IMP_NovaLinha(ByVal wb As Workbook, ByVal sAlvo As String) As String
+    On Error GoTo Falha
+    Dim p1 As Long, p2 As Long, sTab As String, sChave As String, lo As ListObject, sErr As String
+    Dim nC As Long, v As Variant, i As Long, sVal As String, nAlvo As Long
+    p1 = InStr(sAlvo, "[")
+    p2 = InStr(sAlvo, "]")
+    If p1 = 0 Or p2 < p1 Then
+        IMP_NovaLinha = IMP_Falha(sAlvo, "NOVA_LINHA usa Tabela[Coluna chave=valor]")
+        Exit Function
+    End If
+    sTab = Trim(Left(sAlvo, p1 - 1))
+    sChave = Mid(sAlvo, p1 + 1, p2 - p1 - 1)
+    Set lo = U_Tabela(sTab, wb)
+    If lo Is Nothing Then
+        IMP_NovaLinha = IMP_Falha(sAlvo, "tabela '" & sTab & "' nao existe em " & wb.Name)
+        Exit Function
+    End If
+    If IMP_LinhaDaChave(lo, sChave, sErr) > 0 Then
+        IMP_NovaLinha = IMP_Pulo(sAlvo, "a chave ja' existe na tabela - nada criado")
+        Exit Function
+    End If
+    nC = U_Col(lo, Trim(Left(sChave, InStr(sChave, "=") - 1)))
+    If nC = 0 Then
+        IMP_NovaLinha = IMP_Falha(sAlvo, sErr)
+        Exit Function
+    End If
+    sVal = Trim(Mid(sChave, InStr(sChave, "=") + 1))
+    If Not IMP_Desproteger(lo.Range.Worksheet, sErr) Then
+        IMP_NovaLinha = IMP_Falha(sAlvo, sErr)
+        Exit Function
+    End If
+    If Not lo.DataBodyRange Is Nothing Then
+        v = IMP_Coluna2D(lo.ListColumns(nC).DataBodyRange, True)
+        For i = 1 To UBound(v, 1)
+            If Trim(CStr(v(i, 1))) = "" Then
+                nAlvo = i
+                Exit For
+            End If
+        Next i
+    End If
+    If nAlvo = 0 Then
+        lo.ListRows.Add
+        nAlvo = lo.ListRows.Count
+    End If
+    If IMP_ConverteSozinho(sVal) Then
+        lo.DataBodyRange.Cells(nAlvo, nC).Value = "'" & sVal
+    Else
+        lo.DataBodyRange.Cells(nAlvo, nC).Value = sVal
+    End If
+    If mDestacar Then lo.DataBodyRange.Cells(nAlvo, nC).Font.Color = IMP_LARANJA
+    If wb Is mWbBase Then mBaseMexida = True
+    mOk = mOk + 1
+    IMP_NovaLinha = "OK NOVA_LINHA " & sAlvo & " (linha " & lo.DataBodyRange.Cells(nAlvo, nC).Row & ")"
+    Exit Function
+Falha:
+    IMP_NovaLinha = IMP_Falha(sAlvo, "erro " & Err.Number & ": " & Err.Description)
+End Function
+
+'----------------------------------------------------------------
+' CONSULTA nome: cria (so' conexao) ou troca a formula M. No VALOR, "\n"
+' quer dizer quebra de linha.
+'----------------------------------------------------------------
+Private Function IMP_Consulta(ByVal wb As Workbook, ByVal sNome As String, ByVal sM As String) As String
+    On Error GoTo Falha
+    Dim qy As Object, bAchou As Boolean
+    sM = Replace(sM, "\n", vbLf)
+    For Each qy In wb.Queries
+        If U_Norm(qy.Name) = U_Norm(sNome) Then
+            qy.Formula = sM
+            bAchou = True
+            Exit For
+        End If
+    Next qy
+    If Not bAchou Then wb.Queries.Add sNome, sM
+    If wb Is ThisWorkbook Then mBaseMexida = True   ' forca o refresh no fim
+    mOk = mOk + 1
+    IMP_Consulta = "OK CONSULTA " & sNome & IIf(bAchou, " (formula trocada)", " (criada, so' conexao)")
+    Exit Function
+Falha:
+    IMP_Consulta = IMP_Falha(sNome, "erro na consulta: " & Err.Description)
+End Function
+
+'----------------------------------------------------------------
+' Base de dados: aberta uma vez por rodada, invisivel, para escrita.
+'----------------------------------------------------------------
+Private Function IMP_AbrirBase() As Workbook
+    On Error GoTo Falha
+    Dim sBib As String, sArq As String
+    If Not mWbBase Is Nothing Then
+        Set IMP_AbrirBase = mWbBase
+        Exit Function
+    End If
+    If mErroBase <> "" Then Exit Function
+    sBib = U_Biblioteca("Setor de controladoria - Documentos")
+    If sBib = "" Then
+        mErroBase = "biblioteca 'Setor de controladoria - Documentos' nao sincronizada"
+        Exit Function
+    End If
+    sArq = sBib & "\Base de dados.xlsx"
+    If Dir(sArq) = "" Then
+        mErroBase = "arquivo nao encontrado: " & sArq
+        Exit Function
+    End If
+    Set mWbBase = Workbooks.Open(sArq, UpdateLinks:=0, ReadOnly:=False)
+    If mWbBase.ReadOnly Then
+        mWbBase.Close SaveChanges:=False
+        Set mWbBase = Nothing
+        mErroBase = "a Base abriu SOMENTE LEITURA (aberta por outra pessoa?) - nada gravado nela"
+        Exit Function
+    End If
+    mWbBase.Windows(1).Visible = False
+    U_Log mLog, "BASE aberta: " & sArq
+    Set IMP_AbrirBase = mWbBase
+    Exit Function
+Falha:
+    mErroBase = "erro ao abrir: " & Err.Description
+End Function
+
+' Atualiza as consultas do Power Query deste arquivo, uma a uma, em primeiro
+' plano (sem isso o Excel atualiza "em segundo plano" e a macro termina antes).
+Private Function IMP_AtualizarConsultas() As String
+    On Error Resume Next
+    Dim cn As WorkbookConnection, n As Long, sErr As String
+    For Each cn In ThisWorkbook.Connections
+        Err.Clear
+        cn.OLEDBConnection.BackgroundQuery = False
+        cn.Refresh
+        If Err.Number <> 0 Then
+            sErr = sErr & cn.Name & " (" & Err.Description & "); "
+        Else
+            n = n + 1
+        End If
+    Next cn
+    On Error GoTo 0
+    IMP_AtualizarConsultas = n & " atualizada(s)" & IIf(sErr <> "", " | >> com erro: " & sErr, "")
+End Function
+
+'----------------------------------------------------------------
+' Pre-condicao: (vazio) / =formula / valor
+'----------------------------------------------------------------
+' Valores de uma coluna SEMPRE como matriz (linha, 1). Uma celula so'
+' devolveria um valor solto, e UBound(v, 1) daria "Tipos incompativeis" -
+' foi o que derrubou a TB_Computador (1 linha) no 1o teste, 04/12/2026.
+Private Function IMP_Coluna2D(ByVal rng As Range, ByVal bFormula As Boolean) As Variant
+    Dim v As Variant, a() As Variant
+    If bFormula Then
+        v = rng.Formula
+    Else
+        v = rng.Value
+    End If
+    If rng.Cells.Count = 1 Then
+        ReDim a(1 To 1, 1 To 1)
+        a(1, 1) = v
+        IMP_Coluna2D = a
+    Else
+        IMP_Coluna2D = v
+    End If
+End Function
+
+Private Function IMP_ConfereEsperado(ByVal rng As Range, ByVal sEsp As String, ByRef sMotivo As String) As Boolean
+    Dim cel As Range, sAtual As String
+    If sEsp = "" Then
+        IMP_ConfereEsperado = True
+        Exit Function
+    End If
+    For Each cel In rng.Cells
+        If LCase(sEsp) = "(vazio)" Then
+            If Trim(CStr(cel.Formula)) <> "" Then
+                sMotivo = cel.Address(False, False) & " NAO esta' vazia - nada escrito para nao sobrescrever"
+                Exit Function
+            End If
+        ElseIf Left(sEsp, 1) = "=" Then
+            sAtual = ""
+            If cel.HasFormula Then sAtual = CStr(cel.FormulaLocal)
+            If cel.Address = rng.Cells(1, 1).Address Then
+                If Replace(sAtual, " ", "") <> Replace(sEsp, " ", "") Then
+                    sMotivo = cel.Address(False, False) & " nao tem a formula esperada (tem '" & Left(sAtual, 60) & "')"
+                    Exit Function
+                End If
+            End If
+        Else
+            sAtual = Trim(CStr(cel.Value))
+            If U_Norm(sAtual) <> U_Norm(sEsp) Then
+                sMotivo = cel.Address(False, False) & " tem '" & Left(sAtual, 60) & "', esperado '" & sEsp & "'"
+                Exit Function
+            End If
+        End If
+    Next cel
+    IMP_ConfereEsperado = True
+End Function
+
+Private Function IMP_ConverteSozinho(ByVal s As String) As Boolean
+    Dim t As String
+    t = Trim(s)
+    If t = "" Then Exit Function
+    If IsNumeric(t) Or IsDate(t) Then
+        IMP_ConverteSozinho = True
+        Exit Function
+    End If
+    Select Case Left(t, 1)
+        Case "=", "+", "-", "@"
+            IMP_ConverteSozinho = True
+    End Select
+End Function
+
+Private Function IMP_ParseData(ByVal s As String, ByRef dOut As Date) As Boolean
+    On Error GoTo Fora
+    Dim aDH As Variant, aD As Variant, aT As Variant, d As Date
+    s = Trim(s)
+    If s = "" Then Exit Function
+    aDH = Split(s, " ")
+    aD = Split(aDH(0), "/")
+    If UBound(aD) <> 2 Then Exit Function
+    d = DateSerial(CInt(aD(2)), CInt(aD(1)), CInt(aD(0)))
+    If UBound(aDH) >= 1 Then
+        aT = Split(aDH(1) & ":0:0", ":")
+        d = d + TimeSerial(Val(aT(0)), Val(aT(1)), Val(aT(2)))
+    End If
+    dOut = d
+    IMP_ParseData = True
+    Exit Function
+Fora:
+    IMP_ParseData = False
+End Function
+
+'----------------------------------------------------------------
+' Abas protegidas: tenta desproteger (sem senha) e protege de novo no fim.
+'----------------------------------------------------------------
+Private Function IMP_Desproteger(ByVal ws As Worksheet, ByRef sErr As String) As Boolean
+    On Error GoTo Falha
+    If Not ws.ProtectContents Then
+        IMP_Desproteger = True
+        Exit Function
+    End If
+    ws.Unprotect
+    mAbasDesprotegidas.Add ws
+    IMP_Desproteger = True
+    Exit Function
+Falha:
+    sErr = "a aba '" & ws.Name & "' esta' protegida com senha - desproteja e rode de novo"
+End Function
+
+Private Sub IMP_ReprotegerAbas()
+    On Error Resume Next
+    Dim ws As Variant
+    For Each ws In mAbasDesprotegidas
+        ws.Protect
+    Next ws
+    On Error GoTo 0
+End Sub
+
+'----------------------------------------------------------------
+' Backup do Controle e da Base em <repo>\Backups (fora do git: o .gitignore
+' barra planilha). Ficam os 10 mais novos de cada.
+'----------------------------------------------------------------
+Private Function IMP_Backup(ByVal fso As Object, ByVal sRepo As String) As String
+    On Error GoTo Falha
+    Dim sPasta As String, sCarimbo As String, sBib As String
+    sPasta = sRepo & "\Backups"
+    If Not fso.FolderExists(sPasta) Then fso.CreateFolder sPasta
+    sCarimbo = Format(Now, "yyyy.mm.dd - hh.nn.ss")
+    ThisWorkbook.SaveCopyAs sPasta & "\" & sCarimbo & " - Controle - Operacional.xlsm"
+    sBib = U_Biblioteca("Setor de controladoria - Documentos")
+    If sBib <> "" Then
+        If fso.FileExists(sBib & "\Base de dados.xlsx") Then fso.CopyFile sBib & "\Base de dados.xlsx", sPasta & "\" & sCarimbo & " - Base de dados.xlsx", True
+    End If
+    IMP_PodarBackups fso, sPasta
+    IMP_Backup = "ok em " & sPasta
+    Exit Function
+Falha:
+    IMP_Backup = ">> ERRO no backup: " & Err.Description
+End Function
+
+Private Sub IMP_PodarBackups(ByVal fso As Object, ByVal sPasta As String)
+    On Error Resume Next
+    Dim v As Variant, k As Variant, oF As Object, aN() As String, n As Long, i As Long, j As Long, t As String
+    For Each v In Array("Controle", "Base")
+        n = 0
+        ReDim aN(1 To 500)
+        For Each oF In fso.GetFolder(sPasta).Files
+            If InStr(oF.Name, " - " & v) > 0 And n < 500 Then
+                n = n + 1
+                aN(n) = oF.Name
+            End If
+        Next oF
+        For i = 1 To n - 1
+            For j = i + 1 To n
+                If aN(j) > aN(i) Then
+                    t = aN(i): aN(i) = aN(j): aN(j) = t
+                End If
+            Next j
+        Next i
+        For k = 11 To n
+            fso.DeleteFile sPasta & "\" & aN(k), True
+        Next k
+    Next v
+    On Error GoTo 0
+End Sub
+
+'----------------------------------------------------------------
+' Pendentes, registro de executados (um arquivo POR MAQUINA)
+'----------------------------------------------------------------
+Private Function IMP_ListarPendentes(ByVal fso As Object, ByVal sPasta As String, ByRef aArq() As String) As Long
+    Dim oF As Object, n As Long, i As Long, j As Long, t As String
+    ReDim aArq(1 To 500)
+    For Each oF In fso.GetFolder(sPasta).Files
+        If LCase(fso.GetExtensionName(oF.Name)) = "txt" And Left(oF.Name, 1) <> "_" And n < 500 Then
+            n = n + 1
+            aArq(n) = oF.Path
+        End If
+    Next oF
+    For i = 1 To n - 1
+        For j = i + 1 To n
+            If aArq(j) < aArq(i) Then
+                t = aArq(i): aArq(i) = aArq(j): aArq(j) = t
+            End If
+        Next j
+    Next i
+    IMP_ListarPendentes = n
+End Function
+
+Private Function IMP_NomeBase(ByVal sNome As String) As String
+    IMP_NomeBase = LCase(Replace(sNome, ".txt", ""))
+End Function
+
+Private Function IMP_JaImportado(ByVal fso As Object, ByVal sPasta As String, ByVal sProc As String, ByVal sBase As String) As Boolean
+    Dim oF As Object, s As String
+    For Each oF In fso.GetFolder(sPasta).Files
+        If LCase(Left(oF.Name, 13)) = "_importados -" Then
+            s = vbLf & LCase(Replace(U_LerTexto(oF.Path), vbCrLf, vbLf)) & vbLf
+            If InStr(s, vbLf & sBase & vbLf) > 0 Then
+                IMP_JaImportado = True
+                Exit Function
+            End If
+        End If
+    Next oF
+    If fso.FileExists(sProc & "\" & sBase & ".txt") Then IMP_JaImportado = True
+End Function
+
+Private Sub IMP_RegistrarImportado(ByVal fso As Object, ByVal sPasta As String, ByVal sBase As String)
+    Dim sReg As String, sTxt As String
+    sReg = sPasta & "\_importados - " & Environ("COMPUTERNAME") & ".txt"
+    If fso.FileExists(sReg) Then sTxt = U_LerTexto(sReg)
+    U_GravarTexto sReg, sTxt & sBase & vbLf
+End Sub
+
+'----------------------------------------------------------------
+' Ambiente: sem tela, sem eventos, calculo manual - e de volta, sempre.
+'----------------------------------------------------------------
+Private Sub IMP_AppSeguro()
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.DisplayAlerts = False
+    Application.Calculation = xlCalculationManual
+End Sub
+
+Private Sub IMP_AppRestaurar()
+    Application.Calculation = xlCalculationAutomatic
+    Application.DisplayAlerts = True
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+End Sub
