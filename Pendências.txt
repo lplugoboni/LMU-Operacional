@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (8ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (9ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -27,7 +27,7 @@ ETAPA 1 - MVP
 Preparação
 - 1.1 Repositório, histórico limpo: recriar o repositório sem as cópias com dado de cliente (FEITO 03/12)
 - 1.2 Power Query, novo endereço: consulta da Base apontada para o site Setor de controladoria (FEITO 03/12)
-- 1.2b Power Query no PC1: login do SharePoint recusado; conferir endereço da consulta e refazer a credencial (04/12)
+- 1.2b Power Query no PC1: consulta aponta para Setordecontroladoria (conferido no esqueleto 04/12); confirmar se o login do SharePoint carrega a QB_Legenda
 - 1.3 O_Cadastro, listas quebradas: listas do formulário de Tarefas repontadas (FEITO 03/12)
 - 1.3b O_Cadastro, formulário de Histórico: ocultado e mantido como esqueleto, sem uso (FEITO 03/12)
 - 1.4 Modelos no repositório: modelos vazios da ficha e do checklist em Modelos/ (FEITO 03/12)
@@ -36,14 +36,15 @@ Manutenção (painel do administrador)
 - 1.5 Aba Admin: aba e tabela TB_Computador criadas (FEITO 04/12)
 - 1.5b PC1 preparado: clone do repositório e bibliotecas sincronizadas (FEITO 04/12)
 - 1.6 Painel do administrador: painel Manutenção com os blocos M1 a M5 (FEITO 04/12)
-- 1.6b Primeira instalação: colar o AtualizarModulos à mão no VBA uma vez e atribuir os botões; a 1ª tentativa parou porque a versão 12.45.29 não enxergava a pasta oculta .git - corrigido na 13.11.39 (04/12)
+- 1.6b Primeira instalação no PC1 (FEITO 04/12)
+- 1.6c O_Painel, rótulos com vínculo externo: B12, E12, H12 e K12 são fórmulas PROCX que buscam o "Computador [Mx]" no arquivo do projeto SF (Controle - Auditoria); trocar por texto fixo (04/12)
 - 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
 - 1.8 Importar dados, consultas do Power Query: criar ou corrigir consultas por arquivo, sem editar à mão (03/12)
-- 1.9 Configurar PC: cria a TB_Computador sozinho, SÓ na aba O_Admin. (nunca no O_Painel); a 13.23.45 procurava "Admin" e não reconheceu "O_Admin." - corrigido na versão seguinte (04/12)
-- 1.10 Atualizar módulos: pull, instalação, autoatualização, cópia dos modelos (22 arquivos) e envio do log FUNCIONANDO no PC1 (04/12); esqueleto ainda não testado
-- 1.11 Reinstalar M3: código entregue, aguardando 1º teste (04/12)
+- 1.9 Configurar PC: FUNCIONANDO no PC1 - criou a TB_Computador na O_Admin., Git/VBA/Bibliotecas Ok (FEITO 04/12); falta trocar o Apelido PC0 -> PC1 na tabela
+- 1.10 Atualizar módulos: pull, instalação, autoatualização, cópia dos modelos, esqueleto do Controle e da Base e envio do log FUNCIONANDO no PC1 (FEITO 04/12)
+- 1.11 Reinstalar M3: testado no PC1 (FEITO 04/12)
 - 1.12 Corrigir botões: consertar botão que o SharePoint faz abrir um 2º Excel (Herança SF)
-- 1.13 Biblioteca comum (módulo Utils): erro de sintaxe na 13.11.39 (variável sPC = palavra reservada Spc do VBA); corrigida na 13.32.44, e o auditor de sintaxe passou a conferir todos os nomes de cada Dim (04/12)
+- 1.13 Biblioteca comum (módulo Utils): instalada e funcionando, versão 13.32.44 (FEITO 04/12)
 
 Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 1 a 12)
 - 1.14 Preparar e restaurar ambiente: desligar tela, eventos e alertas no início e religar sempre no fim (M1 etapas 1 e 12)
