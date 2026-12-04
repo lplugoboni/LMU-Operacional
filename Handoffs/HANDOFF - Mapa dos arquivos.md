@@ -110,3 +110,22 @@ coluna **B** (a coluna A fica livre, como nas outras abas). Cabeçalhos, nesta o
 
 As máquinas da equipe só precisam do `Computador` e do `Apelido`: os caminhos das
 bibliotecas do SharePoint a macro descobre sozinha em cada máquina.
+
+## Painel "MANUTENÇÃO" (montado pelo auditor em 04/12/2026)
+
+Cada macro acha os seus campos pelo **rótulo do bloco** (`Computador [Mx]`) e, abaixo
+dele, na mesma coluna, pelo **rótulo do campo**; o valor é a célula à direita.
+
+| Bloco | Botão | Módulo / Sub | Campos |
+|---|---|---|---|
+| `Computador [M1]` | Configurar PC | `ConfigurarPC` / `ConfigurarPC` | `Modo` (Padrão grava, Teste só confere) |
+| `Computador [M2]` | Reinstalar M3 | `ReinstalarM3` / `ReinstalarM3` | — |
+| `Computador [M3]` | Atualizar módulos | `AtualizarModulos` / `AtualizarModulos` | `Fazer upload do excel?` |
+| `Computador [M4]` | Importar dados | (a fazer) | `Destacar texto p/ revisão?`, `Gerar backup?` |
+| `Computador [M5]` | Diagnóstico | (a fazer) | `Modo`, `Aba`, `Módulos`, `Quantidade` |
+
+A célula ao lado de cada `Computador [Mx]` recebe o **apelido** da máquina que rodou
+por último (carimbo, só informativo).
+
+Módulo `Utils` (prefixo `U_`): biblioteca comum. `AtualizarModulos` e `ReinstalarM3`
+**não** dependem dele (bootstrappers).

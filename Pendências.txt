@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (2ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -31,16 +31,17 @@ Preparação
 - 1.4 Modelos no repositório: modelos vazios da ficha e do checklist em Modelos/ (FEITO 03/12)
 
 Manutenção (painel do administrador)
-- 1.5 Aba Admin: criar a aba e a tabela TB_Computador (layout no HANDOFF - Mapa dos arquivos) (04/12)
-- 1.5b PC1 preparado: clone do repositório e bibliotecas sincronizadas (04/12)
-- 1.6 Painel do administrador: aba com os botões de manutenção (03/12)
-- 1.7 Importar dados, máquinas do SF: substituído - o Configurar PC cria a linha de cada máquina sozinho (proposta 04/12)
+- 1.5 Aba Admin: aba e tabela TB_Computador criadas (FEITO 04/12)
+- 1.5b PC1 preparado: clone do repositório e bibliotecas sincronizadas (FEITO 04/12)
+- 1.6 Painel do administrador: painel Manutenção com os blocos M1 a M5 (FEITO 04/12)
+- 1.6b Primeira instalação: colar o AtualizarModulos à mão no VBA uma vez e atribuir os botões (04/12)
+- 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
 - 1.8 Importar dados, consultas do Power Query: criar ou corrigir consultas por arquivo, sem editar à mão (03/12)
-- 1.9 Configurar PC: cadastrar a máquina e conferir o que ela precisa (Herança SF)
-- 1.10 Atualizar módulos, esqueleto: instalar o código novo e enviar a estrutura da planilha ao chat (Herança SF)
-- 1.11 Reinstalar M3: consertar o Atualizar módulos se ele quebrar (Herança SF)
+- 1.9 Configurar PC: código entregue, aguardando 1º teste (04/12)
+- 1.10 Atualizar módulos, esqueleto e cópia dos modelos: código entregue, aguardando 1º teste (04/12)
+- 1.11 Reinstalar M3: código entregue, aguardando 1º teste (04/12)
 - 1.12 Corrigir botões: consertar botão que o SharePoint faz abrir um 2º Excel (Herança SF)
-- 1.13 Biblioteca comum: funções compartilhadas por todas as macros (Herança SF)
+- 1.13 Biblioteca comum (módulo Utils): código entregue, aguardando 1º teste (04/12)
 
 Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 1 a 12)
 - 1.14 Preparar e restaurar ambiente: desligar tela, eventos e alertas no início e religar sempre no fim (M1 etapas 1 e 12)

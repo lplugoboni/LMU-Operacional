@@ -1,0 +1,96 @@
+'================================================================
+' ReinstalarM3 (M2) - Controle - Operacional (prefixo RM3_)
+' Versao: 04.12.2026 - 12.45.29
+'
+' Reinstala o AtualizarModulos a partir do arquivo mais novo da pasta
+' "Versoes dos codigos\VBA" do repositorio desta maquina, SEM git pull.
+' Usar quando o AtualizarModulos nao compila ou nao roda.
+'
+' Rodar com o Excel recem-aberto, nunca logo depois de um AtualizarModulos
+' (licao do projeto SF: reescrever o VBProject duas vezes seguidas derrubou o
+' Excel). Nao depende de nenhum outro modulo.
+'================================================================
+Option Explicit
+
+Private Const RM3_VERSAO As String = "04.12.2026 - 12.45.29"
+Private Const RM3_REPO_PADRAO As String = "C:\Automações\LMU-Operacional"
+
+Public Sub ReinstalarM3()
+    On Error GoTo Falha
+    Dim fso As Object, oF As Object, sPasta As String, sMelhor As String, dMelhor As Date, dt As Date
+    Dim sCod As String, vbc As Object, cm As Object, v As Variant, i As Long, sOut As String
+
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sPasta = RM3_REPO_PADRAO & "\Vers" & ChrW(245) & "es dos c" & ChrW(243) & "digos\VBA"
+    If Not fso.FolderExists(sPasta) Then
+        MsgBox "Pasta nao encontrada:" & vbCrLf & sPasta, vbExclamation, "Reinstalar M3"
+        Exit Sub
+    End If
+    For Each oF In fso.GetFolder(sPasta).Files
+        If LCase(Left(oF.Name, 19)) = "atualizarmodulos - " And LCase(Right(oF.Name, 4)) = ".txt" Then
+            dt = RM3_DataDoNome(oF.Name)
+            If dt > dMelhor Then
+                dMelhor = dt
+                sMelhor = oF.Path
+            End If
+        End If
+    Next oF
+    If sMelhor = "" Then
+        MsgBox "Nenhum arquivo 'AtualizarModulos - ...txt' em" & vbCrLf & sPasta, vbExclamation, "Reinstalar M3"
+        Exit Sub
+    End If
+
+    sCod = RM3_LerTexto(sMelhor)
+    sCod = Replace(sCod, vbCrLf, vbLf)
+    v = Split(sCod, vbLf)
+    For i = LBound(v) To UBound(v)
+        If Left(LTrim(v(i)), 10) <> "Attribute " Then sOut = sOut & v(i) & vbCrLf
+    Next i
+
+    Set vbc = Nothing
+    On Error Resume Next
+    Set vbc = ThisWorkbook.VBProject.VBComponents("AtualizarModulos")
+    On Error GoTo Falha
+    If vbc Is Nothing Then
+        Set vbc = ThisWorkbook.VBProject.VBComponents.Add(1)
+        vbc.Name = "AtualizarModulos"
+    End If
+    Set cm = vbc.CodeModule
+    If cm.CountOfLines > 0 Then cm.DeleteLines 1, cm.CountOfLines
+    cm.InsertLines 1, sOut
+    ThisWorkbook.Save
+    MsgBox "AtualizarModulos reinstalado." & vbCrLf & vbCrLf & "Arquivo: " & Mid(sMelhor, InStrRev(sMelhor, "\") + 1) & _
+        vbCrLf & "Pasta: " & sPasta & vbCrLf & vbCrLf & "(Reinstalar M3 " & RM3_VERSAO & ")", vbInformation, "Reinstalar M3"
+    Exit Sub
+Falha:
+    MsgBox "Erro " & Err.Number & ": " & Err.Description & vbCrLf & vbCrLf & _
+        "Se for erro de acesso: Central de Confiabilidade > 'Confiar no acesso ao modelo de objeto do projeto do VBA'.", _
+        vbCritical, "Reinstalar M3"
+End Sub
+
+Private Function RM3_DataDoNome(ByVal sNome As String) As Date
+    On Error GoTo Fora
+    Dim p As Long, sD As String, sH As String
+    p = InStr(sNome, " - ")
+    sD = Mid(sNome, p + 3, 10)
+    sH = Mid(sNome, p + 16, 8)
+    If Mid(sD, 3, 1) <> "." Or Mid(sD, 6, 1) <> "." Or Mid(sH, 3, 1) <> "." Then Exit Function
+    RM3_DataDoNome = DateSerial(CInt(Right(sD, 4)), CInt(Mid(sD, 4, 2)), CInt(Left(sD, 2))) + _
+        TimeSerial(CInt(Left(sH, 2)), CInt(Mid(sH, 4, 2)), CInt(Right(sH, 2)))
+    Exit Function
+Fora:
+    RM3_DataDoNome = 0
+End Function
+
+Private Function RM3_LerTexto(ByVal sCaminho As String) As String
+    On Error Resume Next
+    Dim oSt As Object
+    Set oSt = CreateObject("ADODB.Stream")
+    oSt.Open
+    oSt.Type = 2
+    oSt.Charset = "utf-8"
+    oSt.LoadFromFile sCaminho
+    RM3_LerTexto = oSt.ReadText
+    oSt.Close
+    On Error GoTo 0
+End Function
