@@ -1,0 +1,27 @@
+﻿MACRO: AtualizarModulos
+Computador: PC0 (PC0)
+Inicio: 04/12/2026 13:33:49
+------------------------------------------------------------
+13:33:49  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+13:33:49  Repositorio: C:\Automações\LMU-Operacional
+13:33:54  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   74d0c73..7c6ee40  main       -> origin/main
+Updating 74d0c73..7c6ee40
+Fast-forward
+ "Pend\303\252ncias.txt"                            |   4 +-
+ .../VBA/Utils - 04.12.2026 - 13.32.44.txt"         | 376 +++++++++++++++++++++
+ .../VBA/_auditar_vba.py"                           |  48 ++-
+ 3 files changed, 425 insertions(+), 3 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 04.12.2026 - 13.32.44.txt"
+
+13:33:54  MODULOS NA PASTA: 4
+13:33:54    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+13:33:54  INSTALADOS: 1 | ja' atuais: 2 | erro: 0
+13:33:54  ATUALIZADOS:
+  Utils [04.12.2026 - 13.32.44]
+
+13:33:55  MODELOS: ja' atualizados (eded069)
+13:33:59  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:34:04  FIM
