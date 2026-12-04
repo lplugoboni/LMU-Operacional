@@ -1,0 +1,31 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 04/12/2026 18:35:16
+------------------------------------------------------------
+18:35:16  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+18:35:16  Repositorio: C:\Automações\LMU-Operacional
+18:35:23  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   ab24f68..3ed053d  main       -> origin/main
+Updating ab24f68..3ed053d
+Fast-forward
+ ...\247\303\243o na Base (multiusu\303\241rio).md" |   10 +
+ ... - 18.35.00 - Desfazer meia linha C0000640.txt" |    5 +
+ "Pend\303\252ncias.txt"                            |    5 +-
+ .../VBA/Lancamento - 04.12.2026 - 18.33.04.txt"    | 1350 +++++++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.34.02.txt"    | 1359 ++++++++++++++++++++
+ 5 files changed, 2727 insertions(+), 2 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.04 - 18.35.00 - Desfazer meia linha C0000640.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.33.04.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.34.02.txt"
+
+18:35:23  MODULOS NA PASTA: 6
+18:35:24    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 04.12.2026 - 18.34.02.txt
+18:35:24  INSTALADOS: 1 | ja' atuais: 4 | erro: 0
+18:35:24  ATUALIZADOS:
+  Lancamento [04.12.2026 - 18.34.02]
+
+18:35:24  MODELOS: ja' atualizados (eded069)
+18:35:29  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+18:35:35  FIM
