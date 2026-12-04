@@ -57,3 +57,13 @@ OneDrive **não tem como** gerar conflito nele.
 - quantos dias de recibos conferir (proposta: 30) e quando arquivá-los;
 - se existe ID único hoje nas tabelas `B_` ou se ele nasce agora;
 - como tratar as linhas já existentes sem ID (proposta: ID gerado uma vez, na primeira rodada).
+
+
+## Modo teste (04/12/2026, decisões do auditor)
+
+- Campo **`Modo teste?*`** no bloco **Modo teste** da aba `O_Cadastro`. Vazio → a macro pede para preencher. Ao fim de TODA execução volta para **`Sim`** (padrão enquanto os testes não estabilizam; depois o padrão passa a `Não` — constante `LC_TESTE_PADRAO`).
+- Em `Sim`, o caminho é o mesmo inteiro, mas tudo vai para `Setor de controladoria\Arquivos de automações\Teste\`:
+  - `Teste\Base de dados - TESTE.xlsx` — cópia da Base, **comum a todas as macros** (um caso de teste criado no Comercial precisa ser achado pelo Jurídico/Corrigir). Nasce da Base real na 1ª vez; para recomeçar, apagar a pasta `Teste`.
+  - **Uma subpasta por módulo** (pedido do auditor): `Teste\Lancamento\` com `Recibos`, `Logs` e `Pastas` (mesma estrutura do Setor jurídico). Macro nova com modo teste ganha `Teste\<Módulo>\`.
+  - Controle não é alterado nem atualizado; backup não é feito.
+- A cópia de teste **não vai para o repositório** (tem dados de clientes).
