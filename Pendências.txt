@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (3ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (4ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -35,7 +35,7 @@ Manutenção (painel do administrador)
 - 1.5 Aba Admin: aba e tabela TB_Computador criadas (FEITO 04/12)
 - 1.5b PC1 preparado: clone do repositório e bibliotecas sincronizadas (FEITO 04/12)
 - 1.6 Painel do administrador: painel Manutenção com os blocos M1 a M5 (FEITO 04/12)
-- 1.6b Primeira instalação: colar o AtualizarModulos à mão no VBA uma vez e atribuir os botões (04/12)
+- 1.6b Primeira instalação: colar o AtualizarModulos à mão no VBA uma vez e atribuir os botões; a 1ª tentativa parou porque a versão 12.45.29 não enxergava a pasta oculta .git - corrigido na 13.11.39 (04/12)
 - 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
 - 1.8 Importar dados, consultas do Power Query: criar ou corrigir consultas por arquivo, sem editar à mão (03/12)
 - 1.9 Configurar PC: código entregue, aguardando 1º teste (04/12)
