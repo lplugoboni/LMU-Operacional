@@ -1,0 +1,15 @@
+﻿MACRO: ImportarDados
+Computador: PC0 (PC0)
+Usuario: PC Luiz
+Inicio: 04/12/2026 16:14:38
+------------------------------------------------------------
+16:14:38  Versao: 04.12.2026 - 13.56.33
+16:14:43  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+16:14:43  PENDENTES: 1
+16:14:56  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+16:14:56  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.04 - 14.10.00 - Reteste do Importar dados (Controle).txt
+16:14:56    L4: FALHA TB_Computador[Computador=PC0].Apelido - nenhuma linha de TB_Computador com Computador = 'PC0' (para criar, use NOVA_LINHA antes)
+16:15:01  RESULTADO: 0 ok | 0 pulada(s) | 1 falha(s)
