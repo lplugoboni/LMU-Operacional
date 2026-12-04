@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (23ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (24ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -90,6 +90,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.52 2º teste do cadastro (04/12): o lançamento ficou GUARDADO e não entrou na Base, e a caixa veio sem o motivo. Lancamento 18.14.06: a caixa passa a dizer o motivo; célula de fórmula com erro (#N/D) no formulário vale vazio; triângulo do 'Selecione uma opção' volta (ChrW); parceria Não exige N/A, parceria Sim exige nome. Falta: repetir o cadastro e mandar o print da caixa
 - 1.53 Modo teste do motor de lançamento: CÓDIGO ENTREGUE (Lancamento 04.12.2026 - 18.31.00; 18.26.57 não achava o rótulo 'Modo teste?*'). Campo 'Modo teste?' no bloco Modo teste da aba O_Cadastro (vazio = pede para preencher; volta para Sim ao fim de toda execução até os testes estabilizarem, depois trocar o padrão para Não). Em Sim: cópia 'Base de dados - TESTE.xlsx' em Arquivos de automações\Teste (criada da Base real na 1ª vez; apagar a pasta Teste para recomeçar), recibos em Teste\Recibos, pastas em Teste\Pastas, Controle intocado. Aguardando 1º teste | 18.34.02: dentro de Teste, uma subpasta por módulo (Teste\Lancamento com Recibos, Logs, Pastas); a cópia da Base fica em Teste, comum às macros
 - 1.54 Erro 1004 no cadastro (04/12): data 11/11/1111 (o Excel não grava data antes de 1900) parou a gravação no meio e deixou meia linha (C0000640) na Base real. Lancamento 18.33.04: datas só de 1990 a ano atual+5; gravação na Base tudo-ou-nada (falhou, desfaz a linha e diz a coluna). Desfazer: importação '2026.12.04 - 18.35.00 - Desfazer meia linha C0000640' + apagar a pasta Arquivos de automações\Teste
+- 1.55 Pasta do caso no modo teste falhou ('O arquivo não foi localizado'): o caminho na pasta Teste passa de 260 caracteres com o arquivo mais fundo do modelo (104). Lancamento 18.37.38: arquivo/pasta do modelo que passaria do limite é pulado e contado na mensagem (vale também na pasta real, ex.: parceria)
 - 1.45 Modelo da ficha, ajuste: abas renomeadas com prefixo A. e histórico jurídico criado (FEITO 03/12)
 - 1.46 Modelo da ficha no repositório: versão nova commitada (FEITO 03/12)
 - 1.46b Modelos no repositório, ajuste: planilhas e todas as pastas 0 a 10 subiram (FEITO 04/12)
