@@ -18,7 +18,7 @@ import unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
-ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA"}
+ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA"}
 
 
 def norm(s):
@@ -70,6 +70,15 @@ def conferir(arq, esq):
         e = esq.get(qual)
         if e is None:
             erros.append(f"L{n}: sem esqueleto do arquivo '{qual}' para conferir")
+            continue
+        if acao == "CRIAR_TABELA":
+            partes = c[3].split("|")
+            if "!" not in alvo or len(partes) < 2:
+                erros.append(f"L{n}: CRIAR_TABELA precisa de ALVO Aba!Celula e VALOR Nome|Cab1|Cab2...")
+            elif norm(alvo.split("!")[0].strip("'")) not in e["abas"]:
+                erros.append(f"L{n}: aba '{alvo.split('!')[0]}' não existe no {qual}")
+            else:
+                e["tabelas"][norm(partes[0])] = {norm(x) for x in partes[1:]}
             continue
         if acao == "CONSULTA":
             if qual != "controle":

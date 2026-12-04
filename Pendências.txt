@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (14ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (15ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -47,13 +47,13 @@ Manutenção (painel do administrador)
 - 1.13 Biblioteca comum (módulo Utils): instalada e funcionando, versão 13.32.44 (FEITO 04/12)
 
 Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 1 a 12)
-- 1.14 Preparar e restaurar ambiente: desligar tela, eventos e alertas no início e religar sempre no fim (M1 etapas 1 e 12)
+- 1.14 Preparar e restaurar ambiente: código entregue no módulo Lancamento, aguardando 1º teste (04/12)
 - 1.15 Tratamento de erro: erro não trava o arquivo; registra, restaura e encerra (M1 etapa 12, item On error)
 - 1.16 Log das execuções: um arquivo por execução em Setor de controladoria\Arquivos de automações\Logs; o Atualizar módulos copia os novos para o repositório (decidido 04/12)
 - 1.17 Validar formulário: obrigatório = rótulo com *; "Selecione uma opção" = não preenchido; datas e números; duplicidade pelo telefone (ver 1.31b); fase NÃO é validada por ora (decidido 04/12)
 - 1.18 Confirmar antes de gravar: todos os campos preenchidos, resumidos, Sim/Não (decidido 04/12)
-- 1.19 Gravação segura, recibos: todo lançamento vira recibo; antes de gravar, recupera o que ficou para trás (substitui a M1 etapa 4)
-- 1.20 Conflito do OneDrive, recuperação: reconhecer a cópia de conflito e puxar as linhas que faltam (03/12)
+- 1.19 Gravação segura, recibos: código entregue (recibo em Arquivos de automações\Recibos; aplicados vão para Recibos\Aplicados; coluna 'ID do lançamento' criada na Base na 1ª vez), aguardando 1º teste (04/12)
+- 1.20 Conflito do OneDrive: a cópia de conflito é movida para Backups e nomeada; os recibos garantem os lançamentos, então não há o que puxar dela (04/12)
 - 1.21 Backup da Base, 10 últimos: em Setor de controladoria\Arquivos de automações (decidido 04/12)
 - 1.22 Abrir a Base invisível: abrir, conferir que abriu e fechar sem salvar se algo falhar (M1 etapa 5)
 - 1.23 Validar a estrutura da Base: aba, tabela e colunas existem; caso duplicado; conflito de código (M1 etapa 6)
@@ -66,10 +66,10 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 - 1.30 Gravar na ficha do cliente: escrever na aba certa da ficha o que foi gravado na Base (Fluxo 03/12)
 
 Cadastro comercial (fluxo passo 2)
-- 1.31 Cadastro comercial na Base: formulário 1 grava na B_Comercial (Macro 1)
+- 1.31 Cadastro comercial: código entregue (CadastrarComercial), aguardando 1º teste (04/12)
 - 1.31b Duplicidade no comercial: (nome OU telefone) + mesmo serviço = aviso de CUIDADO; mesmo nome/telefone com outro serviço = confirmação simples; confere nas tabelas importadas do Controle (decidido 04/12)
 - 1.31d Serviço do caso novo: gravado na coluna Serviço da O_Comercial (não há coluna na Base) (decidido 04/12)
-- 1.31c Correspondência formulário -> Base: tabela na O_Admin., gerada pelo Importar dados (decidido 04/12)
+- 1.31c Correspondência formulário -> Base: TB_Formularios criada pelo Importar dados (arquivo na pasta, 04/12)
 - 1.32 Pasta do caso: copiar a "Pasta modelo - completo" com o nome "<Cód. do caso> - Nome [SERVIÇO]"; sem parceria vai em Setor jurídico\<pasta da área>\Clientes; com parceria vai em Setor jurídico\Processos em parceria\<pasta do parceiro>\<área>; a pasta da área é achada pela coluna F da B_Legenda, por aproximação ("Saúde" acha "Direito da saúde") (decidido 03/12)
 - 1.32g Limite de caminho na pasta do caso: medido, a pasta-modelo dentro de um caso em parceria com nome longo chega a ~292 caracteres (limite do Windows: 260); a macro de cadastro tem de medir e encurtar o nome antes de criar (04/12)
 - 1.32d Parceiro: achar a pasta do parceiro pelo 1º nome, ou pelos 2 primeiros se houver mais de uma, com normalização (decidido 03/12)
@@ -120,6 +120,7 @@ ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
 - 2.16 Power Query, arquivo exato: apontar a consulta direto para a Base, para atualizar mais rápido (03/12)
 - 2.20 Pastas antigas, padronizar: renomear as pastas de casos existentes para o padrão novo de colchetes (03/12)
 - 2.19 Pasta do caso, status: acrescentar [CONCLUÍDO]/[ENCERRADO] ao nome quando o caso termina (Fluxo 03/12)
+- 2.21 Logs da equipe no repositório: o Atualizar módulos copia os logs novos de Arquivos de automações\Logs para o repositório (04/12)
 - 2.18 Barra de atalho do Excel: relembrar o que era e decidir se vale (item solto)
 
 ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO

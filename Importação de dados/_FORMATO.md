@@ -19,7 +19,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 
 | Coluna | O que é |
 |---|---|
-| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA` |
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA` |
 | `ARQUIVO` | `Controle` (o Controle - Operacional) ou `Base` (a Base de dados) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
@@ -34,6 +34,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | coluna inteira da tabela | `TO_Comercial[*].Status Followup` | fórmula ou formato da coluna toda |
 | endereço | `O_Painel!C14` | aba sem tabela |
 | `NOVA_LINHA` | `TB_Legenda[Cód. de legenda=PA4]` | escreve a chave na 1ª linha vazia da tabela; chave que já existe é pulada |
+| `CRIAR_TABELA` | ALVO `O_Admin.!J5`, VALOR `TB_X|Cab1|Cab2` | cria a tabela com os cabeçalhos e 1 linha vazia; área tem de estar vazia; tabela que já existe é pulada |
 | `CONSULTA` | `QB_Comercial` (ARQUIVO = Controle) | troca a fórmula M; consulta inexistente é criada só como conexão. No VALOR, `\n` = quebra de linha |
 
 A coluna e a chave são achadas pelo **nome do cabeçalho** (sem acento e sem
