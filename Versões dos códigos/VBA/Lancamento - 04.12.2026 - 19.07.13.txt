@@ -1,0 +1,1980 @@
+'================================================================
+' Lancamento - motor de lancamento + Cadastro comercial (prefixo LC_)
+' Sub publica: CadastrarComercial  (botao "Cadastrar" do formulario Comercial,
+' aba O_Cadastro)
+' Versao: 04.12.2026 - 19.07.13
+'
+' Regras: Handoffs/HANDOFF - Regras do motor de lancamento.md (P1-P9 do
+' auditor, 04/12/2026) e HANDOFF - Gravacao na Base (multiusuario).md.
+'
+' O MOTOR (reaproveitado pelos outros formularios):
+'   1. le o formulario pela tabela TB_Formularios (aba O_Admin.): para cada
+'      rotulo, o DESTINO ("Base:TB_Comercial[Cliente]", "Controle:TO_Comercial[Servico]",
+'      "Pasta:Servico", "Ignorar"...);
+'   2. valida: rotulo com * e' obrigatorio; "Selecione uma opcao" = vazio;
+'      "Data..." tem de ser data, "Horario..." tem de ser hora;
+'   3. confirma com o usuario (todos os campos preenchidos);
+'   4. grava o RECIBO (um arquivo por lancamento) em
+'      Setor de controladoria\Arquivos de automacoes\Recibos - a partir dai o
+'      lancamento nao se perde;
+'   5. backup da Base (10 ultimos), abre a Base, e aplica TODOS os recibos
+'      pendentes em ordem (os desta maquina e os de outras) - o que ja' esta'
+'      na Base (pelo "ID do lancamento") so' e' arquivado;
+'   6. salva (com a janela VISIVEL - licao de 04/12) e fecha a Base;
+'      atualiza as consultas; faz o pos-processamento de cada recibo aplicado
+'      (Controle, pasta, ficha);
+'   7. log da execucao: um arquivo por execucao em ...\Arquivos de automacoes\Logs.
+'
+' MODO TESTE (04/12/2026, auditor): campo "Modo teste?" no bloco "Modo teste"
+' da aba O_Cadastro. Vazio -> a macro pede para preencher. "Sim" -> o MESMO
+' caminho inteiro, mas em ...\Arquivos de automacoes\Teste\:
+'   Teste\Base de dados - TESTE.xlsx   copia da Base, COMUM a todas as macros
+'                                       (criada da Base real na 1a vez; para
+'                                       recomecar, apague a pasta Teste)
+'   Teste\Lancamento\                  UMA SUBPASTA POR MODULO (pedido do
+'                                       auditor, 04/12): Recibos, Logs e Pastas
+'                                       (mesma estrutura do Setor juridico)
+' Controle NAO e' alterado
+' nem atualizado. Ao fim de TODA execucao o campo volta para LC_TESTE_PADRAO
+' ("Sim" enquanto os testes nao estabilizam; depois trocar para "Não").
+'
+' Sem lock, sem retry, sem timeout (especificacao do auditor): a protecao e'
+' o recibo + a conferencia por ID.
+'================================================================
+Option Explicit
+
+Private Const LC_VERSAO As String = "04.12.2026 - 19.07.13"
+Private Const LC_BIB_CONTROL As String = "Setor de controladoria - Documentos"
+Private Const LC_BIB_JURID As String = "Setor jurídico - Documentos"
+Private Const LC_BIB_GERAIS As String = "Arquivos gerais - Documentos"
+Private Const LC_PASTA_SIST As String = "Arquivos de automações"
+Private Const LC_MODELO As String = "Outros\Automações - arquivos auxiliares\Modelos\Pasta modelo - completo"
+Private Const LC_SELECIONE As String = "selecione uma opcao"
+Private Const LC_COL_ID As String = "ID do lançamento"
+Private Const LC_MAX_CAMINHO As Long = 250
+Private Const LC_TESTE_PADRAO As String = "Sim"
+Private Const LC_BASE_TESTE As String = "Base de dados - TESTE.xlsx"
+Private Const LC_TESTE_MODULO As String = "Lancamento"   ' subpasta deste modulo dentro de Teste
+
+Private mLog As String
+Private mResumo As String
+Private mTeste As Boolean
+Private mLongos As Long        ' arquivos do modelo nao copiados: caminho passaria de 259
+Private mLongoEx As String     ' um exemplo (para a mensagem)
+Private mCasoTeste As Object   ' ID do lancamento -> Cod. do caso (modo teste: o Controle nao enxerga a Base de teste)
+
+'================================================================
+' BOTAO: Cadastrar (formulario Comercial)
+'================================================================
+Public Sub CadastrarComercial()
+    LC_Lancar "Comercial"
+End Sub
+
+' BOTAO: Consultar (bloco Consultar da O_Cadastro) - carrega o caso nos formularios
+Public Sub ConsultarCaso()
+    LC_Lancar "Consultar", "consultar"
+End Sub
+
+' BOTAO: Limpar (bloco Consultar) - todos os formularios voltam ao padrao
+' inicial e a consulta anterior e' esquecida (pedido do auditor, 04/12/2026).
+' Os formularios sao os blocos cujo cabecalho esta' na MESMA linha do
+' "Comercial" (Consultar e Modo teste ficam de fora; o Registrador(a) fica,
+' como no fim do cadastro). Nao grava nada na Base.
+Public Sub LimparFormularios()
+    Dim ws As Worksheet, cH As Range, c As Range, sT As String, n As Long, cC As Range
+    Set ws = LC_Aba("O_Cadastro")
+    If ws Is Nothing Then Exit Sub
+    Set cH = LC_CabecalhoDoForm(ws, "Comercial")
+    If cH Is Nothing Then
+        MsgBox "Nao achei o formulario Comercial na aba O_Cadastro.", vbExclamation, "Limpar"
+        Exit Sub
+    End If
+    If MsgBox("Limpar TODOS os formularios e a consulta?" & vbCrLf & "(o que nao foi cadastrado sera' perdido)", _
+              vbYesNo + vbQuestion, "Limpar") <> vbYes Then Exit Sub
+    Application.ScreenUpdating = False
+    For Each c In ws.Range(ws.Cells(cH.Row, 1), ws.Cells(cH.Row, 60)).Cells
+        If c.Address = c.MergeArea.Cells(1, 1).Address Then
+            sT = Trim(Split(CStr(c.Value) & vbLf, vbLf)(0))
+            If sT <> "" And U_Norm(sT) <> "consultar" And U_Norm(sT) <> "modo teste" Then
+                LC_LimparFormulario sT
+                n = n + 1
+            End If
+        End If
+    Next c
+    Set cC = LC_CelulaConsultar()
+    If Not cC Is Nothing Then LC_LimparCampo cC
+    LC_GuardarConsultado ""
+    Application.ScreenUpdating = True
+    MsgBox n & " formulario(s) limpo(s) e consulta esquecida.", vbInformation, "Limpar"
+End Sub
+
+' BOTAO: Corrigir (formulario Comercial) - so' depois do Consultar
+Public Sub CorrigirComercial()
+    LC_Lancar "Comercial", "corrigir"
+End Sub
+
+'================================================================
+' MOTOR
+'================================================================
+Private Sub LC_Lancar(ByVal sForm As String, Optional ByVal sAcao As String = "cadastrar")
+    Dim cT As Range, sT As String
+    Set cT = LC_CelulaModoTeste()
+    If cT Is Nothing Then
+        MsgBox "Nao achei o campo 'Modo teste?' na aba O_Cadastro.", vbExclamation, "Cadastrar " & sForm
+        Exit Sub
+    End If
+    sT = U_Norm(CStr(cT.Value))
+    If sT <> "sim" And sT <> "nao" Then
+        MsgBox "Preencha o campo 'Modo teste?' (Sim ou Não) no bloco Modo teste da aba O_Cadastro antes de cadastrar." & vbCrLf & vbCrLf & _
+            "Sim = tudo vai para a pasta Teste (copia da Base); Não = Base real.", vbExclamation, "Cadastrar " & sForm
+        Exit Sub
+    End If
+    mTeste = (sT = "sim")
+    Set mCasoTeste = CreateObject("Scripting.Dictionary")
+    Select Case sAcao
+        Case "consultar": LC_Consultar
+        Case "corrigir": LC_ExecutarCorrecao sForm
+        Case Else: LC_Executar sForm
+    End Select
+    ' volta sempre para o padrao (pedido do auditor: nao esquecer ligado/desligado)
+    On Error Resume Next
+    cT.Value = LC_TESTE_PADRAO
+    On Error GoTo 0
+End Sub
+
+' celula do VALOR do "Modo teste?" (a direita do rotulo, pulando celulas mescladas)
+Private Function LC_CelulaModoTeste() As Range
+    Dim ws As Worksheet, cR As Range
+    Set ws = LC_Aba("O_Cadastro")
+    If ws Is Nothing Then Exit Function
+    ' o rotulo e' "Modo teste?*" (o * marca obrigatorio) - e no .Find o "?" e o "*"
+    ' sao CURINGAS, entao a busca e' por varredura, sem acento, sem * e sem espaco
+    Dim v As Variant, i As Long, j As Long
+    v = ws.UsedRange.Value
+    For i = 1 To UBound(v, 1)
+        For j = 1 To UBound(v, 2)
+            If Not IsError(v(i, j)) Then
+                If Replace(Replace(U_Norm(CStr(v(i, j))), "*", ""), " ", "") = "modoteste?" Then
+                    Set cR = ws.UsedRange.Cells(i, j)
+                    Exit For
+                End If
+            End If
+        Next j
+        If Not cR Is Nothing Then Exit For
+    Next i
+    If cR Is Nothing Then Exit Function
+    Set LC_CelulaModoTeste = cR.MergeArea.Cells(1, cR.MergeArea.Columns.Count).Offset(0, 1).MergeArea.Cells(1, 1)
+End Function
+
+Private Function LC_Titulo(ByVal sForm As String) As String
+    If Left(sForm, 9) = "Consultar" Or Left(sForm, 8) = "Corrigir" Then
+        LC_Titulo = sForm & IIf(mTeste, " [MODO TESTE]", "")
+    Else
+        LC_Titulo = "Cadastrar " & sForm & IIf(mTeste, " [MODO TESTE]", "")
+    End If
+End Function
+
+Private Sub LC_Executar(ByVal sForm As String)
+    Dim dCampos As Object, sErro As String, sAviso As String, sConf As String
+    Dim sRecibo As String, sSist As String, nAplic As Long, sRes As String
+    Dim calcAnt As Long
+
+    On Error GoTo Falha
+    mResumo = ""
+    sSist = LC_PastaSistema(True)
+    If sSist = "" Then
+        MsgBox "A biblioteca '" & LC_BIB_CONTROL & "' nao esta' sincronizada nesta maquina." & vbCrLf & _
+            "Sem ela nao ha' onde gravar. Sincronize pelo SharePoint e tente de novo.", vbCritical, "Cadastrar"
+        Exit Sub
+    End If
+    LC_LogNovo IIf(mTeste, LC_PastaTrabalho(sSist), sSist), LC_Titulo(sForm) & IIf(mTeste, " TESTE", "")
+    LC_Log "Versao: " & LC_VERSAO & " | Formulario: " & sForm & " | MODO TESTE: " & IIf(mTeste, "SIM (pasta Teste, copia da Base, Controle intocado)", "nao")
+
+    ' 1-2. ler e validar
+    Set dCampos = LC_LerFormulario(sForm, sErro)
+    If dCampos Is Nothing Then
+        LC_Log "PARADO: " & sErro
+        MsgBox sErro, vbExclamation, LC_Titulo(sForm)
+        Exit Sub
+    End If
+    sErro = LC_Validar(dCampos)
+    If sErro <> "" Then
+        LC_Log "VALIDACAO: " & Replace(sErro, vbCrLf, " | ")
+        MsgBox "Corrija antes de cadastrar:" & vbCrLf & vbCrLf & sErro, vbExclamation, LC_Titulo(sForm)
+        Exit Sub
+    End If
+
+    ' formulario com os dados de um caso CONSULTADO: cadastrar duplicaria o caso
+    ' (auditor, 04/12/2026) - bloqueia; o caminho e' o Corrigir
+    If LC_Consultado() <> "" Then
+        Dim cCons As Range
+        Set cCons = LC_CelulaConsultar()
+        If Not cCons Is Nothing Then
+            If LC_NormCaso(CStr(cCons.Value)) <> "" And LC_Consultado() Like LC_NormCaso(CStr(cCons.Value)) & "*" Then
+                LC_Log "BLOQUEADO: formulario com os dados do caso consultado " & LC_NormCaso(CStr(cCons.Value))
+                MsgBox "O formulario esta' com os dados do caso " & LC_NormCaso(CStr(cCons.Value)) & " (consultado)." & vbCrLf & vbCrLf & _
+                    "Para mudar esse caso use o botao Corrigir." & vbCrLf & _
+                    "Para um cadastro NOVO, apague o Cod. do caso do bloco Consultar e preencha o formulario de novo.", _
+                    vbExclamation, LC_Titulo(sForm)
+                Exit Sub
+            End If
+        End If
+    End If
+
+    ' duplicidade (so' Comercial)
+    If sForm = "Comercial" Then
+        If Not LC_ConferirDuplicidade(dCampos) Then
+            LC_Log "CANCELADO pelo usuario na conferencia de duplicidade"
+            Exit Sub
+        End If
+    End If
+
+    ' 3. confirmacao
+    sConf = LC_TextoConfirmacao(dCampos)
+    If MsgBox(IIf(mTeste, "MODO TESTE - nada vai para a Base real nem para o Setor juridico." & vbCrLf & vbCrLf, "") & _
+              "Confirme os dados abaixo antes de prosseguir." & vbCrLf & vbCrLf & sConf & vbCrLf & _
+              "Deseja lancar o cadastro?", vbYesNo + vbQuestion, LC_Titulo(sForm)) <> vbYes Then
+        LC_Log "CANCELADO pelo usuario na confirmacao"
+        Exit Sub
+    End If
+
+    ' 4. recibo
+    sRecibo = LC_GravarRecibo(LC_PastaTrabalho(sSist), sForm, dCampos)
+    LC_Log "RECIBO: " & sRecibo
+
+    ' 5-6. aplicar todos os pendentes
+    calcAnt = Application.Calculation
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    nAplic = LC_AplicarPendentes(sSist, sRes)
+    If mTeste Then mResumo = "MODO TESTE (pasta " & LC_PastaTrabalho(sSist) & ")" & vbCrLf & mResumo
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    If calcAnt <> xlCalculationAutomatic Then Application.Calculation = xlCalculationAutomatic
+
+    If Dir(sRecibo) <> "" Then
+        ' o recibo deste lancamento continua pendente: a Base nao recebeu
+        If sRes = "" Then sRes = mResumo
+        If sRes = "" Then sRes = "(motivo nao identificado - veja o log: " & mLog & ")"
+        LC_Log "PENDENTE: " & sRes
+        sAviso = U_SalvarPlanilha()
+        MsgBox "O lancamento foi GUARDADO, mas ainda nao entrou na Base:" & vbCrLf & vbCrLf & sRes & vbCrLf & vbCrLf & _
+            "Nada se perde: o proximo cadastro (de qualquer pessoa) grava este automaticamente." & _
+            IIf(sAviso <> "", vbCrLf & sAviso, ""), vbExclamation, LC_Titulo(sForm)
+        Exit Sub
+    End If
+
+    LC_LimparFormulario sForm
+    sAviso = U_SalvarPlanilha()
+    LC_Log "FIM: " & nAplic & " recibo(s) aplicado(s)"
+    MsgBox "Cadastro concluido." & vbCrLf & vbCrLf & mResumo & IIf(sAviso <> "", vbCrLf & sAviso, ""), _
+        IIf(InStr(mResumo, ">>") > 0, vbExclamation, vbInformation), LC_Titulo(sForm)
+    Exit Sub
+Falha:
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    LC_Log "ERRO " & Err.Number & ": " & Err.Description
+    MsgBox "Erro " & Err.Number & ": " & Err.Description & vbCrLf & vbCrLf & _
+        "Se o recibo ja' tinha sido gravado, o lancamento nao se perde: entra no proximo cadastro.", vbCritical, LC_Titulo(sForm)
+End Sub
+
+'----------------------------------------------------------------
+' Formulario: dicionario rotulo -> Array(valor, destino, obrigatorio, celula)
+' O formulario e' o bloco da aba O_Cadastro cujo cabecalho e' sForm; rotulos
+' 2 colunas a direita do cabecalho, valor na coluna seguinte; o bloco acaba no
+' proximo cabecalho da mesma coluna.
+'----------------------------------------------------------------
+Private Function LC_LerFormulario(ByVal sForm As String, ByRef sErro As String) As Object
+    Dim ws As Worksheet, cH As Range, r As Long, rFim As Long, cRot As Long
+    Dim sRot As String, sChave As String, d As Object, dMapa As Object, bObr As Boolean
+    Set ws = LC_Aba("O_Cadastro")
+    If ws Is Nothing Then
+        sErro = "Nao achei a aba O_Cadastro."
+        Exit Function
+    End If
+    Set dMapa = LC_Mapa(sForm, sErro)
+    If dMapa Is Nothing Then Exit Function
+    Set cH = LC_CabecalhoDoForm(ws, sForm)
+    If cH Is Nothing Then
+        sErro = "Nao achei o formulario '" & sForm & "' na aba O_Cadastro."
+        Exit Function
+    End If
+    cRot = cH.Column + 2
+    rFim = cH.Row + 120
+    For r = cH.Row + 1 To cH.Row + 120
+        If Trim(CStr(ws.Cells(r, cH.Column).Value)) <> "" Then
+            rFim = r - 1
+            Exit For
+        End If
+    Next r
+    Set d = CreateObject("Scripting.Dictionary")
+    For r = cH.Row + 1 To rFim
+        sRot = Trim(Replace(CStr(ws.Cells(r, cRot).Value), vbLf, " "))
+        If sRot <> "" And Left(U_Norm(sRot), 8) <> "atencao:" Then
+            bObr = (Right(sRot, 1) = "*")
+            sChave = U_Norm(Replace(sRot, "*", ""))
+            If dMapa.Exists(sChave) Then
+                d(sChave) = Array(LC_ValorCel(ws.Cells(r, cRot + 1)), dMapa(sChave), bObr, ws.Cells(r, cRot + 1).Address(False, False), Replace(sRot, "*", ""))
+            Else
+                LC_Log "AVISO: rotulo do formulario sem linha na TB_Formularios (ignorado): " & sRot
+            End If
+        End If
+    Next r
+    If d.Count = 0 Then
+        sErro = "O formulario '" & sForm & "' nao tem nenhum campo mapeado na TB_Formularios (aba O_Admin.)."
+        Exit Function
+    End If
+    Set LC_LerFormulario = d
+End Function
+
+Private Function LC_CabecalhoDoForm(ByVal ws As Worksheet, ByVal sForm As String) As Range
+    Dim c As Range
+    For Each c In ws.Range("A1:AZ10").Cells
+        If Not c.MergeCells Or c.Address = c.MergeArea.Cells(1, 1).Address Then
+            If U_Norm(Split(CStr(c.Value) & vbLf, vbLf)(0)) = U_Norm(sForm) Then
+                Set LC_CabecalhoDoForm = c
+                Exit Function
+            End If
+        End If
+    Next c
+End Function
+
+' TB_Formularios: Formulario | Rotulo | Destino  -> dicionario rotulo -> destino
+Private Function LC_Mapa(ByVal sForm As String, ByRef sErro As String) As Object
+    Dim lo As ListObject, cF As Long, cR As Long, cD As Long, i As Long, d As Object
+    Set lo = U_Tabela("TB_Formularios")
+    If lo Is Nothing Then
+        sErro = "Falta a tabela TB_Formularios (aba O_Admin.). Ela e' criada pelo Importar dados."
+        Exit Function
+    End If
+    cF = U_Col(lo, "Formulário")
+    cR = U_Col(lo, "Rótulo")
+    cD = U_Col(lo, "Destino")
+    If cF = 0 Or cR = 0 Or cD = 0 Then
+        sErro = "A TB_Formularios precisa das colunas Formulário, Rótulo e Destino."
+        Exit Function
+    End If
+    Set d = CreateObject("Scripting.Dictionary")
+    For i = 1 To lo.ListRows.Count
+        If U_Norm(CStr(lo.ListRows(i).Range.Cells(1, cF).Value)) = U_Norm(sForm) Then
+            d(U_Norm(Replace(CStr(lo.ListRows(i).Range.Cells(1, cR).Value), "*", ""))) = Trim(CStr(lo.ListRows(i).Range.Cells(1, cD).Value))
+        End If
+    Next i
+    If d.Count = 0 Then
+        sErro = "A TB_Formularios nao tem linhas do formulario '" & sForm & "'."
+        Exit Function
+    End If
+    Set LC_Mapa = d
+End Function
+
+Private Function LC_Vazio(ByVal v As Variant) As Boolean
+    If IsError(v) Then
+        LC_Vazio = True
+    Else
+        LC_Vazio = (Trim(CStr(v)) = "" Or Left(U_Norm(CStr(v)), Len(LC_SELECIONE)) = LC_SELECIONE)
+    End If
+End Function
+
+Private Function LC_Validar(ByVal d As Object) As String
+    ' Valida E PADRONIZA (pedido do auditor, 04/12/2026: "reduzir ao maximo
+    ' erros humanos silenciosos"). O valor padronizado substitui o digitado no
+    ' dicionario - e' ele que aparece na confirmacao e vai para o recibo.
+    ' "N/A" (nao se aplica) conta como RESPONDIDO.
+    Dim k As Variant, a As Variant, s As String, sR As String, sErr As String, v As Variant
+    For Each k In d.Keys
+        a = d(k)
+        sR = CStr(a(4))
+        If LC_Vazio(a(0)) Then
+            If a(2) Then s = s & "- " & sR & ": obrigatorio" & vbCrLf
+        ElseIf Not LC_EhNA(a(0)) Then
+            sErr = ""
+            v = LC_Padronizar(sR, a(0), sErr)
+            If sErr <> "" Then
+                s = s & "- " & sR & ": " & sErr & vbCrLf
+            Else
+                a(0) = v
+                d(k) = a
+            End If
+        End If
+    Next k
+    ' parceria (04/12/2026, auditor): "Sim" exige um NOME de parceiro (nem vazio
+    ' nem N/A); "Nao" exige N/A no parceiro (qualquer outra coisa e' contradicao
+    ' ou falta de resposta)
+    If d.Exists(U_Norm("O caso será realizado em parceria?")) And d.Exists(U_Norm("Nome do(a) parceiro(a)")) Then
+        v = d(U_Norm("Nome do(a) parceiro(a)"))(0)
+        Select Case U_Norm(CStr(d(U_Norm("O caso será realizado em parceria?"))(0)))
+            Case "sim"
+                If LC_Vazio(v) Or LC_EhNA(v) Then s = s & "- Nome do(a) parceiro(a): com parceria = Sim, escolha o NOME do parceiro (N/A nao serve)" & vbCrLf
+            Case "nao"
+                If Not LC_EhNA(v) Then s = s & "- Nome do(a) parceiro(a): com parceria = Nao, a resposta tem de ser N/A" & vbCrLf
+        End Select
+    End If
+    LC_Validar = s
+End Function
+
+' Valor de uma celula do formulario; celula com ERRO (ex.: #N/D de uma formula
+' cuja pergunta anterior nao foi respondida) vale VAZIO - senao o texto
+' "Error 2042" iria para a Base.
+Private Function LC_ValorCel(ByVal c As Range) As Variant
+    If IsError(c.Value) Then
+        LC_ValorCel = ""
+    Else
+        LC_ValorCel = c.Value
+    End If
+End Function
+
+Private Function LC_EhNA(ByVal v As Variant) As Boolean
+    If IsError(v) Then Exit Function
+    Select Case U_Norm(CStr(v))
+        Case "n/a", "na", "n/i", "nao se aplica"
+            LC_EhNA = True
+    End Select
+End Function
+
+'----------------------------------------------------------------
+' PADRONIZACAO pelo ROTULO do campo (medido na Base em 04/12/2026: telefone
+' 55+DDD+numero so' digitos; CPF 11 digitos; processo no formato CNJ; nomes
+' com iniciais maiusculas). sErr preenchido = o valor nao pode ser aceito.
+'----------------------------------------------------------------
+Private Function LC_Padronizar(ByVal sRot As String, ByVal v As Variant, ByRef sErr As String) As Variant
+    Dim r As String, s As String, dig As String
+    r = U_Norm(sRot)
+    LC_Padronizar = v
+    If IsError(v) Then Exit Function
+    s = Trim(Replace(Replace(CStr(v), ChrW(160), " "), vbLf, " "))
+    Do While InStr(s, "  ") > 0
+        s = Replace(s, "  ", " ")
+    Loop
+    dig = LC_Digitos(s)
+
+    If Left(r, 4) = "data" Then
+        If Not IsDate(v) Then
+            sErr = "nao e' uma data (" & s & ") - use dd/mm/aaaa"
+        ElseIf Year(CDate(v)) < 1990 Or Year(CDate(v)) > Year(Date) + 5 Then
+            ' o Excel nao grava data antes de 1900 (erro 1004 - 04/12/2026, teste
+            ' com 11/11/1111); e ano fora de 1990..ano atual+5 e' erro de digitacao
+            sErr = "data fora do periodo aceito (" & Format(CDate(v), "dd/mm/yyyy") & ") - de 1990 a " & (Year(Date) + 5)
+        Else
+            LC_Padronizar = CDate(DateValue(CDate(v)))
+        End If
+    ElseIf Left(r, 7) = "horario" Then
+        If IsNumeric(v) And VarType(v) <> vbString Then
+            LC_Padronizar = CDate(TimeValue(CDate(v)))
+        ElseIf IsDate(s) Then
+            LC_Padronizar = CDate(TimeValue(CDate(s)))
+        Else
+            sErr = "nao e' um horario (" & s & ") - use hh:mm"
+        End If
+    ElseIf InStr(r, "telefone") > 0 Or InStr(r, "celular") > 0 Or InStr(r, "whatsapp") > 0 Then
+        ' 55 + DDD + numero, so' digitos (12 ou 13). Sem DDD: recusa.
+        If Left(dig, 1) = "0" Then dig = Mid(dig, 2)
+        Select Case Len(dig)
+            Case 10, 11
+                LC_Padronizar = "55" & dig
+            Case 12, 13
+                If Left(dig, 2) = "55" Then
+                    LC_Padronizar = dig
+                Else
+                    sErr = "numero com " & Len(dig) & " digitos que nao comeca com 55 (" & s & ") - confira"
+                End If
+            Case 8, 9
+                sErr = "falta o DDD (" & s & ") - digite com DDD, ex.: 11 94751-4175"
+            Case Else
+                sErr = "telefone invalido (" & s & ") - use DDD + numero"
+        End Select
+    ElseIf Left(r, 3) = "cpf" And InStr(r, "normalizado") = 0 Then
+        If Len(dig) <> 11 Then
+            sErr = "CPF precisa de 11 digitos (" & s & ")"
+        ElseIf Not LC_CpfValido(dig) Then
+            sErr = "CPF invalido - os digitos verificadores nao conferem (" & s & ")"
+        Else
+            LC_Padronizar = dig
+        End If
+    ElseIf InStr(r, "proc") > 0 And Left(r, 1) = "n" Then   ' "Nº do proc./prot. ...", "Numero do processo..."
+        ' processo judicial: 20 digitos -> formato CNJ; outro tamanho (protocolo
+        ' administrativo) fica so' com os digitos
+        If Len(dig) = 20 Then
+            LC_Padronizar = Mid(dig, 1, 7) & "-" & Mid(dig, 8, 2) & "." & Mid(dig, 10, 4) & "." & Mid(dig, 14, 1) & "." & Mid(dig, 15, 2) & "." & Mid(dig, 17, 4)
+        ElseIf Len(dig) > 0 Then
+            LC_Padronizar = dig
+        End If
+    ElseIf InStr(r, "beneficio (nb)") > 0 Or r = "nb" Then
+        If Len(dig) = 0 Then
+            sErr = "numero do beneficio sem digitos (" & s & ")"
+        Else
+            LC_Padronizar = dig
+        End If
+    ElseIf InStr(r, "e-mail") > 0 Or InStr(r, "email") > 0 Then
+        s = LCase(Replace(s, " ", ""))
+        If InStr(s, "@") < 2 Or InStr(Mid(s, InStr(s, "@")), ".") = 0 Then
+            sErr = "e-mail invalido (" & s & ")"
+        Else
+            LC_Padronizar = s
+        End If
+    ElseIf InStr(r, "link") > 0 Then
+        s = Replace(s, " ", "")
+        If LCase(Left(s, 4)) <> "http" Then s = "https://" & s
+        LC_Padronizar = s
+    ElseIf InStr(r, "(r$)") > 0 Or Left(r, 5) = "valor" Or Left(r, 10) = "honorarios" Then
+        s = Replace(Replace(Replace(s, "R$", ""), " ", ""), ".", "")
+        If IsNumeric(Replace(s, ",", ".")) Then
+            LC_Padronizar = CDbl(Val(Replace(s, ",", ".")))
+        Else
+            sErr = "valor invalido (" & CStr(v) & ")"
+        End If
+    ElseIf InStr(r, "nome") > 0 Or r = "cliente" Or r = "representante" Then
+        LC_Padronizar = LC_NomeProprio(s)
+    Else
+        LC_Padronizar = s
+    End If
+End Function
+
+Private Function LC_CpfValido(ByVal d As String) As Boolean
+    Dim i As Long, soma As Long, dv1 As Long, dv2 As Long
+    If d = String(11, Left(d, 1)) Then Exit Function
+    For i = 1 To 9
+        soma = soma + CLng(Mid(d, i, 1)) * (11 - i)
+    Next i
+    dv1 = (soma * 10) Mod 11
+    If dv1 = 10 Then dv1 = 0
+    soma = 0
+    For i = 1 To 10
+        soma = soma + CLng(Mid(d, i, 1)) * (12 - i)
+    Next i
+    dv2 = (soma * 10) Mod 11
+    If dv2 = 10 Then dv2 = 0
+    LC_CpfValido = (dv1 = CLng(Mid(d, 10, 1)) And dv2 = CLng(Mid(d, 11, 1)))
+End Function
+
+' "MARIA DA silva" -> "Maria da Silva" (da, de, do, das, dos, e em minusculas)
+Private Function LC_NomeProprio(ByVal s As String) As String
+    Dim v As Variant, i As Long, w As String
+    v = Split(LCase(s), " ")
+    For i = LBound(v) To UBound(v)
+        w = CStr(v(i))
+        Select Case w
+            Case "da", "de", "do", "das", "dos", "e"
+                If i = LBound(v) Then w = UCase(Left(w, 1)) & Mid(w, 2)
+            Case Else
+                If Len(w) > 0 Then w = UCase(Left(w, 1)) & Mid(w, 2)
+        End Select
+        v(i) = w
+    Next i
+    LC_NomeProprio = Join(v, " ")
+End Function
+
+Private Function LC_TextoConfirmacao(ByVal d As Object) As String
+    Dim k As Variant, a As Variant, s As String
+    For Each k In d.Keys
+        a = d(k)
+        If Not LC_Vazio(a(0)) And U_Norm(CStr(a(1))) <> "ignorar" Then
+            s = s & a(4) & ": " & LC_Texto(a(0), CStr(a(4))) & vbCrLf
+        End If
+    Next k
+    LC_TextoConfirmacao = s
+End Function
+
+' valor como texto para recibo/mensagem: data dd/mm/aaaa, hora hh:mm
+Private Function LC_Texto(ByVal v As Variant, ByVal sRot As String) As String
+    If IsError(v) Then Exit Function
+    If Left(U_Norm(sRot), 7) = "horario" And IsNumeric(v) Then
+        LC_Texto = Format(CDate(v), "hh:nn")
+    ElseIf VarType(v) = vbDate Then
+        If Left(U_Norm(sRot), 7) = "horario" Then
+            LC_Texto = Format(v, "hh:nn")
+        Else
+            LC_Texto = Format(v, "dd/mm/yyyy")
+        End If
+    Else
+        LC_Texto = Trim(Replace(Replace(CStr(v), vbCr, " "), vbLf, " "))
+    End If
+End Function
+
+Private Function LC_Valor(ByVal d As Object, ByVal sRot As String) As String
+    If d.Exists(U_Norm(sRot)) Then
+        If Not LC_Vazio(d(U_Norm(sRot))(0)) Then LC_Valor = LC_Texto(d(U_Norm(sRot))(0), sRot)
+    End If
+End Function
+
+'----------------------------------------------------------------
+' Duplicidade (P7, auditor 04/12/2026) pelas tabelas importadas do Controle:
+' (nome OU telefone) + MESMO servico -> CUIDADO; mesmo nome/telefone com outro
+' servico -> confirmacao simples. Devolve False se o usuario cancelar.
+' Grava em d("ja possui caso anterior?") o Sim/Nao.
+'----------------------------------------------------------------
+Private Function LC_ConferirDuplicidade(ByVal d As Object) As Boolean
+    Dim loC As ListObject, loO As ListObject, loJ As ListObject, i As Long
+    Dim cNome As Long, cTel As Long, cCaso As Long, cServO As Long, cCasoO As Long, cServJ As Long, cCasoJ As Long
+    Dim sNome As String, sTel As String, sServ As String, sServCaso As String, sCaso As String
+    Dim sIgual As String, sOutro As String, vC As Variant, dServ As Object, sTelCaso As String
+    LC_ConferirDuplicidade = True
+    sNome = U_Norm(LC_Valor(d, "Nome do(a) cliente"))
+    sTel = LC_Digitos(LC_Valor(d, "Telefone"))
+    sServ = U_Norm(LC_Valor(d, "Serviço"))
+    Set loC = U_Tabela("TQB_Comercial")
+    Set loO = U_Tabela("TO_Comercial")
+    Set loJ = U_Tabela("TQB_Jurídico")
+    If loC Is Nothing Then Exit Function
+    cNome = U_Col(loC, "Cliente")
+    cTel = U_Col(loC, "Telefone")
+    cCaso = U_Col(loC, "Cód. do caso")
+    If cNome = 0 Or cTel = 0 Or cCaso = 0 Or loC.DataBodyRange Is Nothing Then Exit Function
+
+    ' servico de cada caso: B_Juridico manda; senao, a coluna Servico da O_Comercial
+    Set dServ = CreateObject("Scripting.Dictionary")
+    If Not loO Is Nothing Then
+        cServO = U_Col(loO, "Serviço")
+        cCasoO = U_Col(loO, "Cód. do caso")
+        If cServO > 0 And cCasoO > 0 And Not loO.DataBodyRange Is Nothing Then
+            vC = loO.DataBodyRange.Value
+            For i = 1 To UBound(vC, 1)
+                If Not IsError(vC(i, cCasoO)) And Not IsError(vC(i, cServO)) Then
+                    If Trim(CStr(vC(i, cServO))) <> "" Then dServ(CStr(vC(i, cCasoO))) = U_Norm(CStr(vC(i, cServO)))
+                End If
+            Next i
+        End If
+    End If
+    If Not loJ Is Nothing Then
+        cServJ = U_Col(loJ, "Serviço")
+        cCasoJ = U_Col(loJ, "Cód. do caso")
+        If cServJ > 0 And cCasoJ > 0 And Not loJ.DataBodyRange Is Nothing Then
+            vC = loJ.DataBodyRange.Value
+            For i = 1 To UBound(vC, 1)
+                If Not IsError(vC(i, cCasoJ)) And Not IsError(vC(i, cServJ)) Then
+                    If Trim(CStr(vC(i, cServJ))) <> "" Then dServ(CStr(vC(i, cCasoJ))) = U_Norm(CStr(vC(i, cServJ)))
+                End If
+            Next i
+        End If
+    End If
+
+    vC = loC.DataBodyRange.Value
+    For i = 1 To UBound(vC, 1)
+        If Not IsError(vC(i, cNome)) And Not IsError(vC(i, cTel)) And Not IsError(vC(i, cCaso)) Then
+            sTelCaso = LC_Digitos(CStr(vC(i, cTel)))
+            If (sNome <> "" And U_Norm(CStr(vC(i, cNome))) = sNome) Or (Len(sTel) >= 8 And sTelCaso = sTel) Then
+                sCaso = CStr(vC(i, cCaso))
+                sServCaso = ""
+                If dServ.Exists(sCaso) Then sServCaso = dServ(sCaso)
+                If sServCaso <> "" And sServCaso = sServ Then
+                    sIgual = sIgual & "  " & sCaso & " - " & CStr(vC(i, cNome)) & " - " & CStr(vC(i, cTel)) & vbCrLf
+                Else
+                    sOutro = sOutro & "  " & sCaso & " - " & CStr(vC(i, cNome)) & " (" & IIf(sServCaso = "", "servico nao informado", sServCaso) & ")" & vbCrLf
+                End If
+            End If
+        End If
+    Next i
+
+    If sIgual <> "" Then
+        LC_Log "DUPLICIDADE (mesmo servico): " & Replace(sIgual, vbCrLf, " | ")
+        If MsgBox("CUIDADO: POSSIVEL DUPLICIDADE." & vbCrLf & vbCrLf & _
+            "Ja' existe caso com o mesmo nome ou telefone E o mesmo servico:" & vbCrLf & sIgual & vbCrLf & _
+            "Cadastrar mesmo assim?", vbYesNo + vbExclamation + vbDefaultButton2, "Cadastrar Comercial") <> vbYes Then
+            LC_ConferirDuplicidade = False
+            Exit Function
+        End If
+    ElseIf sOutro <> "" Then
+        LC_Log "MESMO CLIENTE, outro servico: " & Replace(sOutro, vbCrLf, " | ")
+        If MsgBox("Ja' existe caso deste cliente (mesmo nome ou telefone), com outro servico:" & vbCrLf & sOutro & vbCrLf & _
+            "Deseja continuar?", vbYesNo + vbQuestion, "Cadastrar Comercial") <> vbYes Then
+            LC_ConferirDuplicidade = False
+            Exit Function
+        End If
+    End If
+    d("ja possui caso anterior?") = Array(IIf(sIgual & sOutro <> "", "Sim", "Não"), "Base:TB_Comercial[Já possui caso anterior?]", False, "", "Já possui caso anterior?")
+End Function
+
+Private Function LC_Digitos(ByVal s As String) As String
+    Dim i As Long, ch As String
+    For i = 1 To Len(s)
+        ch = Mid(s, i, 1)
+        If ch >= "0" And ch <= "9" Then LC_Digitos = LC_Digitos & ch
+    Next i
+End Function
+
+'----------------------------------------------------------------
+' RECIBO: um arquivo por lancamento, nome unico, escrito por uma pessoa so' -
+' o OneDrive nunca gera conflito nele.
+'   ID=..., FORM=..., USUARIO=..., MAQUINA=..., DATAHORA=...
+'   CAMPO=<destino>|<rotulo>|<valor>
+'----------------------------------------------------------------
+Private Function LC_GravarRecibo(ByVal sSist As String, ByVal sForm As String, ByVal d As Object) As String
+    Dim sPasta As String, sId As String, s As String, k As Variant, a As Variant
+    sPasta = sSist & "\Recibos"
+    LC_CriarPasta sPasta
+    Randomize
+    sId = Format(Now, "yyyymmdd-hhnnss") & "-" & Environ("COMPUTERNAME") & "-" & Format(Int(Rnd() * 10000), "0000")
+    s = "ID=" & sId & vbLf & "FORM=" & sForm & vbLf & "USUARIO=" & Environ("USERNAME") & vbLf & _
+        "MAQUINA=" & Environ("COMPUTERNAME") & vbLf & "DATAHORA=" & Format(Now, "dd/mm/yyyy hh:nn:ss") & vbLf
+    ' um rotulo pode ter MAIS DE UM destino, separados por ";" (o Servico vai
+    ' para a O_Comercial e tambem decide a pasta)
+    Dim vD As Variant
+    For Each k In d.Keys
+        a = d(k)
+        For Each vD In Split(CStr(a(1)), ";")
+            If Trim(CStr(vD)) <> "" And U_Norm(CStr(vD)) <> "ignorar" Then
+                s = s & "CAMPO=" & Trim(CStr(vD)) & "|" & a(4) & "|" & LC_Texto(a(0), CStr(a(4))) & vbLf
+            End If
+        Next vD
+    Next k
+    LC_GravarRecibo = sPasta & "\" & sId & ".txt"
+    U_GravarTexto LC_GravarRecibo, s
+End Function
+
+'----------------------------------------------------------------
+' Aplica todos os recibos pendentes, do mais antigo ao mais novo.
+' Devolve quantos aplicou; sRes explica o que impediu, se algo impediu.
+'----------------------------------------------------------------
+Private Function LC_AplicarPendentes(ByVal sSist As String, ByRef sRes As String) As Long
+    Dim fso As Object, aArq() As String, n As Long, i As Long, j As Long, t As String, oF As Object
+    Dim sBib As String, sBase As String, wb As Workbook, sBack As String
+    Dim aAplic() As String, nAplic As Long, sId As String, sTxt As String, sErr As String
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sBib = U_Biblioteca(LC_BIB_CONTROL)
+    sBase = sBib & "\Base de dados.xlsx"
+    If Not fso.FileExists(sBase) Then
+        sRes = "Base nao encontrada: " & sBase
+        Exit Function
+    End If
+    If mTeste Then
+        ' a copia de teste nasce da Base real na 1a vez (para recomecar, apague a pasta Teste)
+        LC_PastaTrabalho sSist   ' cria Teste e Teste\<modulo>
+        If Not fso.FileExists(sSist & "\Teste\" & LC_BASE_TESTE) Then
+            fso.CopyFile sBase, sSist & "\Teste\" & LC_BASE_TESTE, True
+            LC_Log "MODO TESTE: copia da Base criada em " & sSist & "\Teste"
+        End If
+        sBase = sSist & "\Teste\" & LC_BASE_TESTE
+        sSist = LC_PastaTrabalho(sSist)
+    End If
+
+    ' pendentes em ordem de nome (o nome comeca pela data e hora)
+    ReDim aArq(1 To 1000)
+    For Each oF In fso.GetFolder(sSist & "\Recibos").Files
+        If LCase(fso.GetExtensionName(oF.Name)) = "txt" And n < 1000 Then
+            n = n + 1
+            aArq(n) = oF.Path
+        End If
+    Next oF
+    For i = 1 To n - 1
+        For j = i + 1 To n
+            If aArq(j) < aArq(i) Then
+                t = aArq(i): aArq(i) = aArq(j): aArq(j) = t
+            End If
+        Next j
+    Next i
+    LC_Log "RECIBOS PENDENTES: " & n
+    If n = 0 Then Exit Function
+
+    ' copias de conflito do OneDrive: os recibos ja' cobrem os dados; a copia
+    ' vai para Backups e e' NOMEADA
+    If Not mTeste Then
+        LC_SepararConflitos fso, sBib, sSist
+
+        ' backup (10 ultimos) - no modo teste nao: a copia e' descartavel
+        LC_CriarPasta sSist & "\Backups"
+        sBack = sSist & "\Backups\" & Format(Now, "yyyy.mm.dd - hh.nn.ss") & " - Base de dados.xlsx"
+        fso.CopyFile sBase, sBack, True
+        LC_PodarBackups fso, sSist & "\Backups"
+    End If
+
+    Set wb = Workbooks.Open(sBase, UpdateLinks:=0, ReadOnly:=False)
+    If wb.ReadOnly Then
+        wb.Close SaveChanges:=False
+        sRes = "a Base abriu SOMENTE LEITURA (alguem esta' com ela aberta para edicao?)."
+        Exit Function
+    End If
+    wb.Windows(1).Visible = False
+
+    ReDim aAplic(1 To n)
+    For i = 1 To n
+        sTxt = U_LerTexto(aArq(i))
+        sId = LC_CampoRecibo(sTxt, "ID")
+        sErr = ""
+        If LC_AplicarRecibo(wb, sTxt, sId, sErr) Then
+            nAplic = nAplic + 1
+            aAplic(nAplic) = aArq(i)
+            LC_Log "  aplicado na Base: " & sId & " " & sErr
+        Else
+            LC_Log "  >> NAO aplicado: " & sId & " - " & sErr
+            mResumo = mResumo & ">> recibo " & sId & " nao aplicado: " & sErr & vbCrLf
+        End If
+    Next i
+
+    ' salvar com a janela VISIVEL (senao a Base passa a abrir cinza - 04/12)
+    wb.Windows(1).Visible = True
+    wb.Save
+    DoEvents
+    Application.Wait Now + TimeSerial(0, 0, 1)
+    wb.Close SaveChanges:=False
+
+    If mTeste Then
+        LC_Log "MODO TESTE: consultas do Controle NAO atualizadas (elas leem a Base real)"
+    Else
+        LC_AtualizarConsultas
+    End If
+    For i = 1 To nAplic
+        LC_PosProcessar U_LerTexto(aAplic(i))
+        LC_CriarPasta sSist & "\Recibos\Aplicados"
+        fso.MoveFile aAplic(i), sSist & "\Recibos\Aplicados\" & fso.GetFileName(aAplic(i))
+    Next i
+    LC_AplicarPendentes = nAplic
+End Function
+
+' recibo de CORRECAO (TIPO=CORRIGIR) ou de cadastro
+Private Function LC_AplicarRecibo(ByVal wb As Workbook, ByVal sTxt As String, ByVal sId As String, ByRef sErr As String) As Boolean
+    If LC_CampoRecibo(sTxt, "TIPO") = "CORRIGIR" Then
+        LC_AplicarRecibo = LC_CorrigirNaBase(wb, sTxt, sId, sErr)
+    Else
+        LC_AplicarRecibo = LC_AplicarNaBase(wb, sTxt, sId, sErr)
+    End If
+End Function
+
+Private Function LC_CampoRecibo(ByVal sTxt As String, ByVal sCampo As String) As String
+    Dim v As Variant
+    For Each v In Split(Replace(sTxt, vbCrLf, vbLf), vbLf)
+        If Left(CStr(v), Len(sCampo) + 1) = sCampo & "=" Then
+            LC_CampoRecibo = Mid(CStr(v), Len(sCampo) + 2)
+            Exit Function
+        End If
+    Next v
+End Function
+
+'----------------------------------------------------------------
+' Grava as linhas "CAMPO=Base:..." de um recibo na tabela da Base, na 1a linha
+' livre, com o ID do lancamento. Recibo cujo ID ja' esta' na tabela: nao grava
+' de novo (rodar de novo nao refaz). sErr volta com a linha/caso gravados.
+'----------------------------------------------------------------
+Private Function LC_AplicarNaBase(ByVal wb As Workbook, ByVal sTxt As String, ByVal sId As String, ByRef sErr As String) As Boolean
+    On Error GoTo Falha
+    Dim v As Variant, a As Variant, sDest As String, sTab As String, sCol As String, lo As ListObject
+    Dim cId As Long, nLin As Long, i As Long, vCol As Variant, c As Long, cCaso As Long
+    Dim vTab As Variant, nTot As Long, nUlt As Long, sColUlt As String
+    Dim colEscritas As Collection, celE As Variant, sColAtual As String
+    Set colEscritas = New Collection
+    Dim dVal As Object, k As Variant
+    Set dVal = CreateObject("Scripting.Dictionary")
+    For Each v In Split(Replace(sTxt, vbCrLf, vbLf), vbLf)
+        If Left(CStr(v), 6) = "CAMPO=" Then
+            a = Split(Mid(CStr(v), 7), "|")
+            If UBound(a) >= 2 Then
+                sDest = CStr(a(0))
+                If LCase(Left(sDest, 5)) = "base:" Then
+                    sTab = Mid(sDest, 6, InStr(sDest, "[") - 6)
+                    sCol = Mid(sDest, InStr(sDest, "[") + 1, InStr(sDest, "]") - InStr(sDest, "[") - 1)
+                    dVal(sCol) = CStr(a(2))
+                End If
+            End If
+        End If
+    Next v
+    If sTab = "" Then
+        sErr = "(nada para a Base)"
+        LC_AplicarNaBase = True
+        Exit Function
+    End If
+    Set lo = U_Tabela(sTab, wb)
+    If lo Is Nothing Then
+        sErr = "a Base nao tem a tabela " & sTab
+        Exit Function
+    End If
+
+    ' coluna do ID do lancamento: criada no fim da tabela na 1a vez
+    cId = U_Col(lo, LC_COL_ID)
+    If cId = 0 Then
+        lo.ListColumns.Add
+        lo.ListColumns(lo.ListColumns.Count).Name = LC_COL_ID
+        cId = lo.ListColumns.Count
+        LC_Log "  coluna '" & LC_COL_ID & "' criada em " & sTab
+    End If
+    vCol = lo.ListColumns(cId).DataBodyRange.Value
+    For i = 1 To UBound(vCol, 1)
+        If CStr(vCol(i, 1)) = sId Then
+            sErr = "(ja' estava na Base, linha " & lo.DataBodyRange.Cells(i, 1).Row & ")"
+            LC_AplicarNaBase = True
+            Exit Function
+        End If
+    Next i
+
+    ' LINHA LIVRE = a linha LOGO DEPOIS da ultima linha usada. Nunca preenche
+    ' buraco no meio da tabela (04/12/2026: o 1o teste gravou por cima do
+    ' C0000569, um lead real com o Cliente em branco mas o resto preenchido).
+    ' "Usada" = qualquer coluna NAO pre-preenchida com conteudo. Pre-preenchida
+    ' = coluna cuja ULTIMA linha da tabela ja' tem conteudo (codigos e formulas
+    ' que vem prontos nas 10000/30000 linhas). A coluna do ID nunca e'
+    ' pre-preenchida: ela e' desta macro.
+    vTab = lo.DataBodyRange.Formula
+    nTot = UBound(vTab, 1)
+    If Trim(CStr(vTab(nTot, cId))) <> "" Then
+        sErr = "a tabela " & sTab & " nao tem linha livre (a ultima linha ja' esta' usada)"
+        Exit Function
+    End If
+    nUlt = 0
+    For c = 1 To UBound(vTab, 2)
+        If c = cId Or Trim(CStr(vTab(nTot, c))) = "" Then
+            For i = nTot To 1 Step -1
+                If Trim(CStr(vTab(i, c))) <> "" Then
+                    If i > nUlt Then nUlt = i: sColUlt = CStr(lo.ListColumns(c).Name)
+                    Exit For
+                End If
+            Next i
+        End If
+    Next c
+    nLin = nUlt + 1
+    If nLin > nTot Then
+        sErr = "a tabela " & sTab & " nao tem linha livre"
+        Exit Function
+    End If
+    LC_Log "  linha livre de " & sTab & ": " & lo.DataBodyRange.Cells(nLin, 1).Row & _
+        " (ultima usada: " & IIf(nUlt = 0, "nenhuma", lo.DataBodyRange.Cells(IIf(nUlt = 0, 1, nUlt), 1).Row & ", coluna '" & sColUlt & "'") & ")"
+
+    For Each k In dVal.Keys
+        c = U_Col(lo, CStr(k))
+        If c = 0 Then
+            LC_Log "  >> coluna '" & k & "' nao existe em " & sTab & " - valor nao gravado"
+            mResumo = mResumo & ">> coluna '" & k & "' nao existe em " & sTab & vbCrLf
+        ElseIf lo.DataBodyRange.Cells(nLin, c).HasFormula Then
+            LC_Log "  >> coluna '" & k & "' e' formula - nao sobrescrevo"
+        Else
+            sColAtual = CStr(k)
+            LC_EscreverCelula lo.DataBodyRange.Cells(nLin, c), CStr(dVal(k)), CStr(k)
+            colEscritas.Add lo.DataBodyRange.Cells(nLin, c)
+        End If
+    Next k
+    sColAtual = LC_COL_ID
+    lo.DataBodyRange.Cells(nLin, cId).Value = sId
+    wb.Application.Calculate
+    cCaso = U_Col(lo, "Cód. do caso")
+    If cCaso > 0 Then
+        If Not mCasoTeste Is Nothing Then mCasoTeste(sId) = CStr(lo.DataBodyRange.Cells(nLin, cCaso).Value)
+        sErr = "linha " & lo.DataBodyRange.Cells(nLin, 1).Row & ", caso " & CStr(lo.DataBodyRange.Cells(nLin, cCaso).Value)
+    Else
+        sErr = "linha " & lo.DataBodyRange.Cells(nLin, 1).Row
+    End If
+    LC_AplicarNaBase = True
+    Exit Function
+Falha:
+    sErr = "erro " & Err.Number & ": " & Err.Description & IIf(sColAtual <> "", " (coluna '" & sColAtual & "')", "")
+    ' TUDO OU NADA: o que ja' foi escrito nesta linha e' desfeito, senao a Base
+    ' fica com meia linha sem ID (04/12/2026: a 1a falha deixou o C0000640 assim)
+    On Error Resume Next
+    If Not colEscritas Is Nothing Then
+        For Each celE In colEscritas
+            celE.ClearContents
+        Next celE
+        If colEscritas.Count > 0 Then sErr = sErr & " - " & colEscritas.Count & " celula(s) ja' escritas foram desfeitas"
+    End If
+End Function
+
+' Escreve conforme o tipo: data e hora viram data; numero vira numero; texto
+' que o Excel converteria (telefone, codigo com zero) vai com apostrofo.
+Private Sub LC_EscreverCelula(ByVal cel As Range, ByVal s As String, ByVal sCol As String)
+    Dim n As String
+    n = U_Norm(sCol)
+    If s = "" Then
+        cel.ClearContents
+    ElseIf (Left(n, 4) = "data" Or Left(n, 7) = "horario") And IsDate(s) Then
+        cel.Value = CDate(s)
+    ElseIf IsNumeric(s) Or IsDate(s) Or Left(s, 1) = "=" Or Left(s, 1) = "+" Or Left(s, 1) = "-" Then
+        cel.Value = "'" & s
+    Else
+        cel.Value = s
+    End If
+End Sub
+
+'----------------------------------------------------------------
+' Depois da Base salva e das consultas atualizadas: Controle e pasta.
+'----------------------------------------------------------------
+Private Sub LC_PosProcessar(ByVal sTxt As String)
+    On Error GoTo Falha
+    Dim sId As String, sCaso As String, v As Variant, a As Variant, sDest As String
+    Dim sServ As String, sParc As String, sParceiro As String, sNome As String
+    Dim dCtl As Object, k As Variant, sPasta As String
+    sId = LC_CampoRecibo(sTxt, "ID")
+    If LC_CampoRecibo(sTxt, "TIPO") = "CORRIGIR" Then
+        ' correcao: so' o Controle (fora do modo teste); pasta e ficha nao mudam
+        sCaso = LC_CampoRecibo(sTxt, "CASO")
+        For Each v In Split(Replace(sTxt, vbCrLf, vbLf), vbLf)
+            If Left(CStr(v), 15) = "CAMPO=Controle:" Then
+                a = Split(Mid(CStr(v), 7), "|")
+                If UBound(a) >= 2 Then
+                    If mTeste Then
+                        LC_Log "  MODO TESTE: Controle nao alterado (" & Mid(CStr(a(0)), 10) & " do caso " & sCaso & ")"
+                    Else
+                        LC_GravarControle Mid(CStr(a(0)), 10), sCaso, CStr(a(2))
+                    End If
+                End If
+            End If
+        Next v
+        mResumo = mResumo & "Caso " & sCaso & " corrigido (a pasta e a ficha nao foram alteradas)" & vbCrLf
+        Exit Sub
+    End If
+    If mTeste Then
+        If mCasoTeste.Exists(sId) Then sCaso = mCasoTeste(sId)
+    Else
+        sCaso = LC_CasoDoId(sId)
+    End If
+    If sCaso = "" Then
+        mResumo = mResumo & ">> " & sId & ": gravado na Base, mas o codigo do caso nao apareceu nas consultas - confira a O_Comercial" & vbCrLf
+        Exit Sub
+    End If
+    Set dCtl = CreateObject("Scripting.Dictionary")
+    For Each v In Split(Replace(sTxt, vbCrLf, vbLf), vbLf)
+        If Left(CStr(v), 6) = "CAMPO=" Then
+            a = Split(Mid(CStr(v), 7), "|")
+            If UBound(a) >= 2 Then
+                sDest = CStr(a(0))
+                Select Case U_Norm(sDest)
+                    Case "pasta:servico": sServ = CStr(a(2))
+                    Case "pasta:parceria": sParc = CStr(a(2))
+                    Case "pasta:parceiro": sParceiro = CStr(a(2))
+                End Select
+                If LCase(Left(sDest, 9)) = "controle:" Then dCtl(Mid(sDest, 10)) = CStr(a(2))
+                If U_Norm(sDest) = "base:tb_comercial[cliente]" Then sNome = CStr(a(2))
+            End If
+        End If
+    Next v
+    For Each k In dCtl.Keys
+        If mTeste Then
+            LC_Log "  MODO TESTE: Controle nao alterado (" & CStr(k) & " do caso " & sCaso & ")"
+        Else
+            LC_GravarControle CStr(k), sCaso, CStr(dCtl(k))
+        End If
+    Next k
+    mResumo = mResumo & "Caso " & sCaso & " - " & sNome & vbCrLf
+    If sServ <> "" Then
+        sPasta = LC_CriarPastaDoCaso(sCaso, sNome, sServ, sParc, sParceiro, sTxt)
+        If sPasta <> "" Then Shell "explorer.exe """ & sPasta & """", vbNormalFocus
+    End If
+    Exit Sub
+Falha:
+    mResumo = mResumo & ">> erro no pos-processamento: " & Err.Description & vbCrLf
+End Sub
+
+' codigo do caso pela coluna "ID do lancamento" da TQB_Comercial (ja' atualizada)
+Private Function LC_CasoDoId(ByVal sId As String) As String
+    Dim lo As ListObject, cId As Long, cCaso As Long, v As Variant, i As Long
+    Set lo = U_Tabela("TQB_Comercial")
+    If lo Is Nothing Then Exit Function
+    cId = U_Col(lo, LC_COL_ID)
+    cCaso = U_Col(lo, "Cód. do caso")
+    If cId = 0 Or cCaso = 0 Then Exit Function
+    v = lo.DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        If Not IsError(v(i, cId)) Then
+            If CStr(v(i, cId)) = sId Then
+                LC_CasoDoId = CStr(v(i, cCaso))
+                Exit Function
+            End If
+        End If
+    Next i
+End Function
+
+' "TO_Comercial[Serviço]" -> grava na linha cujo Cód. do caso = sCaso
+Private Sub LC_GravarControle(ByVal sDest As String, ByVal sCaso As String, ByVal sValor As String)
+    Dim sTab As String, sCol As String, lo As ListObject, cC As Long, cX As Long, v As Variant, i As Long
+    sTab = Left(sDest, InStr(sDest, "[") - 1)
+    sCol = Mid(sDest, InStr(sDest, "[") + 1, InStr(sDest, "]") - InStr(sDest, "[") - 1)
+    Set lo = U_Tabela(sTab)
+    If lo Is Nothing Then Exit Sub
+    cC = U_Col(lo, "Cód. do caso")
+    cX = U_Col(lo, sCol)
+    If cC = 0 Or cX = 0 Then
+        mResumo = mResumo & ">> nao achei a coluna '" & sCol & "' em " & sTab & vbCrLf
+        Exit Sub
+    End If
+    v = lo.ListColumns(cC).DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        If Not IsError(v(i, 1)) Then
+            If CStr(v(i, 1)) = sCaso Then
+                lo.DataBodyRange.Cells(i, cX).Value = sValor
+                LC_Log "  " & sTab & "[" & sCol & "] do caso " & sCaso & " = " & sValor
+                Exit Sub
+            End If
+        End If
+    Next i
+    mResumo = mResumo & ">> caso " & sCaso & " nao encontrado em " & sTab & " para gravar " & sCol & vbCrLf
+End Sub
+
+'----------------------------------------------------------------
+' PASTA DO CASO (decisoes do auditor de 03/12/2026):
+'   sem parceria: Setor juridico\<pasta da area>\Clientes\<caso>
+'   com parceria: Setor juridico\Processos em parceria\<parceiro>\<area>\<caso>
+'   <caso> = "<Cod. do caso> - Nome [SIGLA]"
+' A pasta da area vem da coluna F da B_Legenda (TQB_Legenda) na linha do
+' servico, achada por aproximacao e exigindo UMA so' candidata.
+'----------------------------------------------------------------
+Private Function LC_CriarPastaDoCaso(ByVal sCaso As String, ByVal sNome As String, ByVal sServ As String, _
+                                     ByVal sParc As String, ByVal sParceiro As String, ByVal sTxt As String) As String
+    On Error GoTo Falha
+    Dim fso As Object, sJur As String, sArea As String, sBaseArea As String, sMod As String, sDest As String
+    Dim sNomeCaso As String, sErr As String, nMaior As Long, sNomeCurto As String
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sJur = U_Biblioteca(LC_BIB_JURID)
+    If sJur = "" Then
+        mResumo = mResumo & ">> pasta NAO criada: '" & LC_BIB_JURID & "' nao sincronizada" & vbCrLf
+        Exit Function
+    End If
+    sArea = LC_AreaDoServico(sServ)
+    If sArea = "" Then
+        mResumo = mResumo & ">> pasta NAO criada: o servico '" & sServ & "' nao tem pasta na B_Legenda (coluna F)" & vbCrLf
+        Exit Function
+    End If
+    If U_Norm(sParc) = "sim" Then
+        sBaseArea = LC_SubpastaPorNome(sJur & "\Processos em parceria", sParceiro, True, sErr)
+        If sBaseArea <> "" Then sBaseArea = LC_SubpastaPorNome(sBaseArea, sArea, False, sErr)
+    Else
+        sBaseArea = LC_SubpastaPorNome(sJur, sArea, False, sErr)
+        If sBaseArea <> "" Then
+            If fso.FolderExists(sBaseArea & "\Clientes") Then
+                sBaseArea = sBaseArea & "\Clientes"
+            Else
+                sErr = "a pasta '" & sBaseArea & "' nao tem a subpasta Clientes"
+                sBaseArea = ""
+            End If
+        End If
+    End If
+    If sBaseArea = "" Then
+        mResumo = mResumo & ">> pasta NAO criada: " & sErr & vbCrLf
+        Exit Function
+    End If
+    If mTeste Then
+        ' mesma estrutura do Setor juridico, dentro de Teste\<modulo>\Pastas
+        ' (ANTES da conta do limite de caminho, que tem de ser feita no caminho real de gravacao)
+        sBaseArea = LC_PastaTrabalho(LC_PastaSistema(False)) & "\Pastas" & Mid(sBaseArea, Len(sJur) + 1)
+        LC_CriarArvoreDePastas fso, sBaseArea
+    End If
+    sMod = U_Biblioteca(LC_BIB_GERAIS) & "\" & LC_MODELO
+    If Not fso.FolderExists(sMod) Then
+        mResumo = mResumo & ">> pasta NAO criada: modelo nao encontrado em " & sMod & " (rode o Atualizar modulos na maquina do administrador)" & vbCrLf
+        Exit Function
+    End If
+
+    ' nome, com o limite de caminho do Windows medido contra o modelo
+    nMaior = LC_MaiorCaminho(fso.GetFolder(sMod), Len(sMod))
+    sNomeCurto = LC_SemProibidos(sNome)
+    sNomeCaso = sCaso & " - " & sNomeCurto & " [" & UCase(LC_SemProibidos(sServ)) & "]"
+    Do While Len(sBaseArea) + 1 + Len(sNomeCaso) + nMaior + 45 > LC_MAX_CAMINHO And Len(sNomeCurto) > 10
+        sNomeCurto = Trim(Left(sNomeCurto, Len(sNomeCurto) - 1))
+        sNomeCaso = sCaso & " - " & sNomeCurto & " [" & UCase(LC_SemProibidos(sServ)) & "]"
+    Loop
+    sDest = sBaseArea & "\" & sNomeCaso
+    If fso.FolderExists(sDest) Then
+        mResumo = mResumo & ">> a pasta ja' existia (nao mexi): " & sDest & vbCrLf
+        LC_CriarPastaDoCaso = sDest
+        Exit Function
+    End If
+    mLongos = 0: mLongoEx = ""
+    LC_CopiarArvore fso, fso.GetFolder(sMod), sDest, sCaso & " - " & sNomeCurto
+    If mLongos > 0 Then mResumo = mResumo & ">> " & mLongos & " arquivo(s) do modelo NAO copiado(s): o caminho passaria do limite do Windows (ex.: " & mLongoEx & ")" & vbCrLf
+    LC_PreencherFicha sDest, sCaso & " - " & sNomeCurto, sCaso, sTxt
+    mResumo = mResumo & "Pasta: " & sDest & vbCrLf
+    If sNomeCurto <> LC_SemProibidos(sNome) Then mResumo = mResumo & ">> nome encurtado na pasta (limite de caminho do Windows)" & vbCrLf
+    LC_Log "  pasta criada: " & sDest
+    LC_CriarPastaDoCaso = sDest
+    Exit Function
+Falha:
+    mResumo = mResumo & ">> erro ao criar a pasta: " & Err.Description & vbCrLf
+End Function
+
+' pasta da area (coluna "Sigla de acao/Msg de saudacao" = F) do servico na TQB_Legenda
+Private Function LC_AreaDoServico(ByVal sServ As String) As String
+    Dim lo As ListObject, cCampo As Long, cSig As Long, cF As Long, v As Variant, i As Long
+    Set lo = U_Tabela("TQB_Legenda")
+    If lo Is Nothing Then Exit Function
+    cCampo = U_Col(lo, "Campo")
+    cSig = U_Col(lo, "Siglas/Cor")
+    cF = U_Col(lo, "Sigla de ação/Msg de saudação")
+    If cCampo = 0 Or cSig = 0 Or cF = 0 Then Exit Function
+    v = lo.DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        If Not IsError(v(i, cCampo)) And Not IsError(v(i, cSig)) Then
+            If U_Norm(CStr(v(i, cCampo))) = "servico" And U_Norm(CStr(v(i, cSig))) = U_Norm(sServ) Then
+                If Not IsError(v(i, cF)) Then LC_AreaDoServico = Trim(CStr(v(i, cF)))
+                Exit Function
+            End If
+        End If
+    Next i
+End Function
+
+' Subpasta de sPai cujo nome CONTEM sTexto (sem acento/maiusculas). Com
+' bPrimeiroNome, tenta o 1o nome e, havendo mais de uma, os 2 primeiros.
+' Exige UMA candidata; senao sErr nomeia o que viu.
+Private Function LC_SubpastaPorNome(ByVal sPai As String, ByVal sTexto As String, ByVal bPrimeiroNome As Boolean, ByRef sErr As String) As String
+    Dim fso As Object, oSub As Object, aP As Variant, sAlvo As String, n As Long, sAchou As String, sVistas As String, k As Long
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    If Not fso.FolderExists(sPai) Then
+        sErr = "pasta nao encontrada: " & sPai
+        Exit Function
+    End If
+    aP = Split(U_Norm(sTexto), " ")
+    For k = 1 To IIf(bPrimeiroNome, 2, 1)
+        If bPrimeiroNome Then
+            If k > UBound(aP) + 1 Then Exit For
+            sAlvo = aP(0)
+            If k = 2 Then sAlvo = aP(0) & " " & aP(1)
+        Else
+            sAlvo = U_Norm(sTexto)
+        End If
+        n = 0: sAchou = "": sVistas = ""
+        For Each oSub In fso.GetFolder(sPai).SubFolders
+            If InStr(U_Norm(oSub.Name), sAlvo) > 0 Then
+                n = n + 1
+                sAchou = oSub.Path
+                sVistas = sVistas & oSub.Name & "; "
+            End If
+        Next oSub
+        If n = 1 Then
+            LC_SubpastaPorNome = sAchou
+            Exit Function
+        End If
+    Next k
+    If n = 0 Then
+        sErr = "nenhuma pasta com '" & sTexto & "' em " & sPai
+    Else
+        sErr = "mais de uma pasta com '" & sTexto & "' em " & sPai & ": " & sVistas
+    End If
+End Function
+
+Private Function LC_MaiorCaminho(ByVal oPasta As Object, ByVal nBase As Long) As Long
+    Dim oF As Object, oSub As Object, n As Long
+    For Each oF In oPasta.Files
+        n = Len(oF.Path) - nBase
+        If n > LC_MaiorCaminho Then LC_MaiorCaminho = n
+    Next oF
+    For Each oSub In oPasta.SubFolders
+        n = LC_MaiorCaminho(oSub, nBase)
+        If n > LC_MaiorCaminho Then LC_MaiorCaminho = n
+    Next oSub
+End Function
+
+Private Function LC_SemProibidos(ByVal s As String) As String
+    Dim v As Variant
+    For Each v In Array("\", "/", ":", "*", "?", """", "<", ">", "|")
+        s = Replace(s, CStr(v), "-")
+    Next v
+    LC_SemProibidos = Trim(s)
+End Function
+
+' Copia o modelo; a ficha e o checklist ganham o sufixo " - <caso> - <nome>"
+' Caminho que passaria do limite do Windows (259 no arquivo, 247 na pasta) NAO
+' e' copiado: e' contado em mLongos e dito na mensagem - antes o 1o arquivo
+' longo derrubava a copia inteira com "O arquivo nao foi localizado" (04/12/2026,
+' modo teste: a pasta Teste fica ~55 caracteres mais funda que o Setor juridico).
+Private Sub LC_CopiarArvore(ByVal fso As Object, ByVal oOrig As Object, ByVal sDest As String, ByVal sSufixo As String)
+    Dim oF As Object, oSub As Object, sNome As String
+    If Len(sDest) > 247 Then
+        mLongos = mLongos + LC_ContarArquivos(oOrig)
+        If mLongoEx = "" Then mLongoEx = Mid(sDest, InStrRev(sDest, "\") + 1)
+        Exit Sub
+    End If
+    If Not fso.FolderExists(sDest) Then fso.CreateFolder sDest
+    For Each oF In oOrig.Files
+        sNome = oF.Name
+        If LCase(sNome) <> ".gitkeep" Then
+            If LCase(Left(sNome, 20)) = "ficha de atendimento" Or LCase(Left(sNome, 9)) = "checklist" Then
+                sNome = fso.GetBaseName(sNome) & " - " & sSufixo & "." & fso.GetExtensionName(sNome)
+            End If
+            If Len(sDest & "\" & sNome) > 259 Then
+                mLongos = mLongos + 1
+                If mLongoEx = "" Then mLongoEx = sNome
+                LC_Log "  >> nao copiado (caminho longo): " & sDest & "\" & sNome
+            Else
+                oF.Copy sDest & "\" & sNome, True
+            End If
+        End If
+    Next oF
+    For Each oSub In oOrig.SubFolders
+        LC_CopiarArvore fso, oSub, sDest & "\" & oSub.Name, sSufixo
+    Next oSub
+End Sub
+
+Private Function LC_ContarArquivos(ByVal oPasta As Object) As Long
+    Dim oSub As Object
+    LC_ContarArquivos = oPasta.Files.Count
+    For Each oSub In oPasta.SubFolders
+        LC_ContarArquivos = LC_ContarArquivos + LC_ContarArquivos(oSub)
+    Next oSub
+End Function
+
+' Aba A.Cadastro da ficha: rotulo na coluna A, valor na B
+Private Sub LC_PreencherFicha(ByVal sPasta As String, ByVal sSufixo As String, ByVal sCaso As String, ByVal sTxt As String)
+    On Error GoTo Falha
+    Dim sArq As String, wb As Workbook, ws As Worksheet, r As Long, v As Variant, a As Variant, d As Object, sRot As String
+    sArq = sPasta & "\Ficha de atendimento - " & sSufixo & ".xlsx"
+    If Dir(sArq) = "" Then Exit Sub
+    Set d = CreateObject("Scripting.Dictionary")
+    d("cod. do caso") = sCaso
+    For Each v In Split(Replace(sTxt, vbCrLf, vbLf), vbLf)
+        If Left(CStr(v), 6) = "CAMPO=" Then
+            a = Split(Mid(CStr(v), 7), "|")
+            If UBound(a) >= 2 Then
+                If InStr(CStr(a(0)), "[") > 0 Then
+                    d(U_Norm(Mid(CStr(a(0)), InStr(CStr(a(0)), "[") + 1, InStr(CStr(a(0)), "]") - InStr(CStr(a(0)), "[") - 1))) = CStr(a(2))
+                End If
+            End If
+        End If
+    Next v
+    Set wb = Workbooks.Open(sArq, UpdateLinks:=0)
+    wb.Windows(1).Visible = False
+    Set ws = wb.Worksheets("A.Cadastro")
+    For r = 1 To 60
+        sRot = U_Norm(CStr(ws.Cells(r, 1).Value))
+        If sRot <> "" And d.Exists(sRot) Then
+            If Trim(CStr(ws.Cells(r, 2).Value)) = "" Then ws.Cells(r, 2).Value = d(sRot)
+        End If
+    Next r
+    wb.Windows(1).Visible = True
+    wb.Close SaveChanges:=True
+    Exit Sub
+Falha:
+    mResumo = mResumo & ">> ficha nao preenchida: " & Err.Description & vbCrLf
+    On Error Resume Next
+    If Not wb Is Nothing Then
+        wb.Windows(1).Visible = True
+        wb.Close SaveChanges:=False
+    End If
+End Sub
+
+'----------------------------------------------------------------
+' Formulario: limpa tudo menos Registrador(a) e as formulas; lista volta a
+' "Selecione uma opcao" (P9, auditor 04/12/2026).
+'----------------------------------------------------------------
+Private Sub LC_LimparFormulario(ByVal sForm As String)
+    On Error Resume Next
+    Dim ws As Worksheet, cH As Range, r As Long, cRot As Long, c As Range, rFim As Long, bProt As Boolean, nTipo As Long
+    Set ws = LC_Aba("O_Cadastro")
+    Set cH = LC_CabecalhoDoForm(ws, sForm)
+    If cH Is Nothing Then Exit Sub
+    bProt = ws.ProtectContents
+    If bProt Then ws.Unprotect
+    cRot = cH.Column + 2
+    rFim = cH.Row + 120
+    For r = cH.Row + 1 To cH.Row + 120
+        If Trim(CStr(ws.Cells(r, cH.Column).Value)) <> "" Then
+            rFim = r - 1
+            Exit For
+        End If
+    Next r
+    For r = cH.Row + 1 To rFim
+        If Trim(CStr(ws.Cells(r, cRot).Value)) <> "" And Left(U_Norm(CStr(ws.Cells(r, cRot).Value)), 12) <> "registrador(" Then
+            Set c = ws.Cells(r, cRot + 1)
+            If Not c.HasFormula And Not c.Locked Then
+                nTipo = -1
+                Err.Clear
+                nTipo = c.Validation.Type
+                If Err.Number = 0 And nTipo = 3 Then
+                    c.Value = "Selecione uma op" & ChrW(231) & ChrW(227) & "o " & ChrW(9660)   ' ChrW: o VBE nao guarda o triangulo (virava "?")
+                Else
+                    c.ClearContents
+                End If
+            End If
+        End If
+    Next r
+    If bProt Then ws.Protect
+    On Error GoTo 0
+End Sub
+
+'================================================================
+' CONSULTAR E CORRIGIR (opcao (a) aprovada pelo auditor em 04/12/2026)
+' Protecoes: o Cod. do caso nunca muda; a confirmacao mostra SO' o que mudou
+' (antes -> depois); o Corrigir so' roda depois do Consultar DAQUELE caso; o
+' recibo guarda o antes e o depois. Data do registro e Registrador(a) sao do
+' cadastro original e nao entram na correcao; parceria e parceiro so' decidem a
+' PASTA (nao sao guardados na Base) e tambem ficam de fora.
+' O Corrigir nao renomeia nem move a pasta do caso.
+'================================================================
+Private Sub LC_Consultar()
+    Dim cC As Range, sCaso As String, wb As Workbook, bFechar As Boolean, sErr As String
+    Dim vF As Variant, sForm As String, d As Object, k As Variant, a As Variant, nForm As Long, sForms As String
+    Dim nPreench As Long, sSemBase As String, dRec As Object, sNomeCaso As String, bTem As Boolean
+    On Error GoTo Falha
+    Set cC = LC_CelulaConsultar()
+    If cC Is Nothing Then
+        MsgBox "Nao achei o campo 'Cod. do caso' do bloco Consultar na aba O_Cadastro.", vbExclamation, LC_Titulo("Consultar")
+        Exit Sub
+    End If
+    sCaso = LC_NormCaso(CStr(cC.Value))
+    If sCaso = "" Then
+        MsgBox IIf(Trim(CStr(cC.Value)) = "", "Digite o Cod. do caso no bloco Consultar.", _
+            "Cod. do caso fora do formato: '" & Trim(CStr(cC.Value)) & "'.") & vbCrLf & vbCrLf & _
+            "O formato e' a letra C + 7 digitos, ex.: C0000640." & vbCrLf & _
+            "Copie o codigo da coluna Cod. do caso (O_Comercial) em vez de digitar - numero pela metade nao e' completado.", _
+            vbExclamation, LC_Titulo("Consultar")
+        Exit Sub
+    End If
+    Set wb = LC_AbrirBaseLeitura(bFechar, sErr)
+    If wb Is Nothing Then
+        MsgBox sErr, vbExclamation, LC_Titulo("Consultar")
+        Exit Sub
+    End If
+    If Not LC_CasoExiste(wb, sCaso) Then
+        If bFechar Then wb.Close SaveChanges:=False
+        MsgBox "O caso " & sCaso & " nao tem cadastro na Base" & IIf(mTeste, " de TESTE", "") & ".", vbExclamation, LC_Titulo("Consultar")
+        Exit Sub
+    End If
+    ' o que nao fica na Base nem no Controle (parceria, parceiro; o Servico no modo
+    ' teste) vem do RECIBO do cadastro do caso, pelo ID do lancamento
+    Set dRec = LC_CamposDoReciboDoCaso(wb, sCaso)
+    ' o nome vai na mensagem: e' a conferencia de que o codigo era o caso certo
+    sNomeCaso = LC_Texto(LC_ValorDoCaso(wb, "TB_Comercial[Cliente]", sCaso, bTem), "Cliente")
+    Application.ScreenUpdating = False
+    For Each vF In LC_FormsComCaso()
+        sForm = CStr(vF)
+        Set d = LC_LerFormulario(sForm, sErr)
+        If Not d Is Nothing Then
+            nForm = nForm + 1
+            sForms = sForms & sForm & ", "
+            For Each k In d.Keys
+                a = d(k)
+                LC_PreencherCampoConsulta sForm, a, wb, sCaso, nPreench, sSemBase, dRec
+            Next k
+        End If
+    Next vF
+    If bFechar Then wb.Close SaveChanges:=False
+    Application.ScreenUpdating = True
+    cC.Value = sCaso
+    LC_GuardarConsultado sCaso
+    If Len(sForms) > 2 Then sForms = " no(s) formulario(s): " & Left(sForms, Len(sForms) - 2)
+    MsgBox "Caso " & sCaso & " - " & sNomeCaso & vbCrLf & "carregado" & sForms & _
+        " (" & nPreench & " campo(s))." & vbCrLf & vbCrLf & _
+        "Altere o que precisa e clique em Corrigir do formulario." & vbCrLf & _
+        "Nao entram na correcao: Data do registro, Registrador(a), parceria e parceiro." & _
+        IIf(sSemBase <> "", vbCrLf & vbCrLf & ">> sem valor guardado para: " & sSemBase, ""), vbInformation, LC_Titulo("Consultar")
+    Exit Sub
+Falha:
+    Application.ScreenUpdating = True
+    MsgBox "Erro " & Err.Number & ": " & Err.Description, vbCritical, LC_Titulo("Consultar")
+    On Error Resume Next
+    If bFechar Then wb.Close SaveChanges:=False
+End Sub
+
+' escreve num campo do formulario o valor do caso (Base ou Controle)
+Private Sub LC_PreencherCampoConsulta(ByVal sForm As String, ByVal a As Variant, ByVal wb As Workbook, ByVal sCaso As String, _
+                                      ByRef nPreench As Long, ByRef sSemBase As String, ByVal dRec As Object)
+    On Error GoTo Fora
+    Dim ws As Worksheet, cel As Range, vD As Variant, sDest As String, v As Variant, bAchou As Boolean
+    Set ws = LC_Aba("O_Cadastro")
+    Set cel = ws.Range(CStr(a(3)))
+    If cel.HasFormula Or cel.Locked Then Exit Sub
+    For Each vD In Split(CStr(a(1)), ";")
+        sDest = Trim(CStr(vD))
+        If LCase(Left(sDest, 5)) = "base:" Then
+            v = LC_ValorDoCaso(wb, Mid(sDest, 6), sCaso, bAchou)
+            Exit For
+        ElseIf LCase(Left(sDest, 9)) = "controle:" And Not mTeste Then
+            v = LC_ValorDoCaso(ThisWorkbook, Mid(sDest, 10), sCaso, bAchou)
+            Exit For
+        End If
+    Next vD
+    If Not bAchou Then
+        If dRec.Exists(U_Norm(CStr(a(4)))) Then
+            v = dRec(U_Norm(CStr(a(4))))
+            bAchou = True
+        End If
+    End If
+    If Not bAchou Then
+        sSemBase = sSemBase & CStr(a(4)) & "; "
+        LC_LimparCampo cel
+        Exit Sub
+    End If
+    If IsError(v) Or IsEmpty(v) Or Trim(CStr(v)) = "" Then
+        LC_LimparCampo cel
+    ElseIf VarType(v) = vbDate Then
+        cel.Value = v
+    ElseIf IsNumeric(v) And VarType(v) = vbString Then
+        cel.Value = "'" & v
+    Else
+        cel.Value = v
+    End If
+    nPreench = nPreench + 1
+    Exit Sub
+Fora:
+End Sub
+
+' rotulo -> valor do recibo de CADASTRO do caso (Recibos\Aplicados\<ID>.txt);
+' vazio se o caso e' anterior a automacao ou o recibo nao esta' la'
+Private Function LC_CamposDoReciboDoCaso(ByVal wb As Workbook, ByVal sCaso As String) As Object
+    On Error Resume Next
+    Dim lo As ListObject, n As Long, c As Long, sId As String, sArq As String, v As Variant, a As Variant, d As Object
+    Set d = CreateObject("Scripting.Dictionary")
+    Set LC_CamposDoReciboDoCaso = d
+    Set lo = U_Tabela("TB_Comercial", wb)
+    If lo Is Nothing Then Exit Function
+    n = LC_LinhaDoCaso(lo, sCaso)
+    c = U_Col(lo, LC_COL_ID)
+    If n = 0 Or c = 0 Then Exit Function
+    sId = Trim(CStr(lo.DataBodyRange.Cells(n, c).Value))
+    If sId = "" Then Exit Function
+    sArq = LC_PastaTrabalho(LC_PastaSistema(False)) & "\Recibos\Aplicados\" & sId & ".txt"
+    If Dir(sArq) = "" Then Exit Function
+    For Each v In Split(Replace(U_LerTexto(sArq), vbCrLf, vbLf), vbLf)
+        If Left(CStr(v), 6) = "CAMPO=" Then
+            a = Split(Mid(CStr(v), 7), "|")
+            If UBound(a) >= 2 Then
+                If Not d.Exists(U_Norm(CStr(a(1)))) Then d(U_Norm(CStr(a(1)))) = CStr(a(2))
+            End If
+        End If
+    Next v
+End Function
+
+Private Sub LC_LimparCampo(ByVal cel As Range)
+    Dim nTipo As Long
+    On Error Resume Next
+    nTipo = -1
+    nTipo = cel.Validation.Type
+    If nTipo = 3 Then
+        cel.Value = "Selecione uma op" & ChrW(231) & ChrW(227) & "o " & ChrW(9660)
+    Else
+        cel.ClearContents
+    End If
+    On Error GoTo 0
+End Sub
+
+' "TB_Comercial[Cliente]" -> valor na linha do caso (bAchou = tabela, coluna e caso existem)
+Private Function LC_ValorDoCaso(ByVal wb As Workbook, ByVal sTabCol As String, ByVal sCaso As String, ByRef bAchou As Boolean) As Variant
+    Dim lo As ListObject, sTab As String, sCol As String, c As Long, n As Long
+    bAchou = False
+    If InStr(sTabCol, "[") = 0 Then Exit Function
+    sTab = Left(sTabCol, InStr(sTabCol, "[") - 1)
+    sCol = Mid(sTabCol, InStr(sTabCol, "[") + 1, InStr(sTabCol, "]") - InStr(sTabCol, "[") - 1)
+    Set lo = U_Tabela(sTab, wb)
+    If lo Is Nothing Then Exit Function
+    c = U_Col(lo, sCol)
+    n = LC_LinhaDoCaso(lo, sCaso)
+    If c = 0 Or n = 0 Then Exit Function
+    LC_ValorDoCaso = lo.DataBodyRange.Cells(n, c).Value
+    bAchou = True
+End Function
+
+Private Function LC_LinhaDoCaso(ByVal lo As ListObject, ByVal sCaso As String) As Long
+    Dim c As Long, v As Variant, i As Long
+    c = U_Col(lo, "Cód. do caso")
+    If c = 0 Or lo.DataBodyRange Is Nothing Then Exit Function
+    v = lo.ListColumns(c).DataBodyRange.Value
+    If Not IsArray(v) Then Exit Function
+    For i = 1 To UBound(v, 1)
+        If Not IsError(v(i, 1)) Then
+            If UCase(CStr(v(i, 1))) = sCaso Then
+                LC_LinhaDoCaso = i
+                Exit Function
+            End If
+        End If
+    Next i
+End Function
+
+' caso cadastrado = linha da TB_Comercial com Cliente ou Data do registro
+Private Function LC_CasoExiste(ByVal wb As Workbook, ByVal sCaso As String) As Boolean
+    Dim lo As ListObject, n As Long, c As Long
+    Set lo = U_Tabela("TB_Comercial", wb)
+    If lo Is Nothing Then Exit Function
+    n = LC_LinhaDoCaso(lo, sCaso)
+    If n = 0 Then Exit Function
+    c = U_Col(lo, "Cliente")
+    If c > 0 Then
+        If Trim(CStr(lo.DataBodyRange.Cells(n, c).Value)) <> "" Then LC_CasoExiste = True
+    End If
+End Function
+
+' formularios da TB_Formularios cujos destinos usam tabela com Cod. do caso (hoje: Comercial)
+Private Function LC_FormsComCaso() As Collection
+    Dim lo As ListObject, cF As Long, cD As Long, i As Long, d As Object, s As String
+    Set LC_FormsComCaso = New Collection
+    Set lo = U_Tabela("TB_Formularios")
+    If lo Is Nothing Then Exit Function
+    cF = U_Col(lo, "Formulário")
+    cD = U_Col(lo, "Destino")
+    Set d = CreateObject("Scripting.Dictionary")
+    For i = 1 To lo.ListRows.Count
+        s = Trim(CStr(lo.ListRows(i).Range.Cells(1, cF).Value))
+        If s <> "" And Not d.Exists(U_Norm(s)) And U_Norm(s) <> "tarefas" Then
+            If InStr(1, CStr(lo.ListRows(i).Range.Cells(1, cD).Value), "TB_Comercial", vbTextCompare) > 0 Or _
+               InStr(1, CStr(lo.ListRows(i).Range.Cells(1, cD).Value), "TB_Jur", vbTextCompare) > 0 Then
+                d(U_Norm(s)) = True
+                LC_FormsComCaso.Add s
+            End If
+        End If
+    Next i
+End Function
+
+' celula do VALOR do "Cod. do caso" DENTRO do bloco Consultar (o Juridico 1 tem um rotulo igual)
+Private Function LC_CelulaConsultar() As Range
+    Dim ws As Worksheet, cH As Range, r As Long, c As Long, cR As Range
+    Set ws = LC_Aba("O_Cadastro")
+    If ws Is Nothing Then Exit Function
+    Set cH = LC_CabecalhoDoForm(ws, "Consultar")
+    If cH Is Nothing Then Exit Function
+    For r = cH.Row + 1 To cH.Row + 15
+        For c = cH.Column To cH.Column + 10
+            If Replace(U_Norm(CStr(ws.Cells(r, c).Value)), "*", "") = "cod. do caso" Then
+                Set cR = ws.Cells(r, c)
+                Set LC_CelulaConsultar = cR.MergeArea.Cells(1, cR.MergeArea.Columns.Count).Offset(0, 1).MergeArea.Cells(1, 1)
+                Exit Function
+            End If
+        Next c
+    Next r
+End Function
+
+' Cod. do caso: SO' o formato completo "C" + 7 digitos (auditor, 04/12/2026).
+' Normaliza o que nao muda o significado (espacos, minuscula: " c0000640 ");
+' BLOQUEIA o resto - "640" pode ser 640 ou 6400 digitado pela metade, e
+' completar com zeros esconderia o erro. "" = fora do formato.
+Private Function LC_NormCaso(ByVal s As String) As String
+    s = UCase(Replace(Replace(Trim(s), " ", ""), ChrW(160), ""))
+    If Len(s) = 8 And Left(s, 1) = "C" And LC_SoDigitos(Mid(s, 2)) Then LC_NormCaso = s
+End Function
+
+Private Function LC_SoDigitos(ByVal s As String) As Boolean
+    Dim i As Long
+    For i = 1 To Len(s)
+        If Mid(s, i, 1) < "0" Or Mid(s, i, 1) > "9" Then Exit Function
+    Next i
+    LC_SoDigitos = (Len(s) > 0)
+End Function
+
+' Base (real ou de teste) aberta SO' PARA LEITURA; bFechar=False se ja' estava aberta
+Private Function LC_AbrirBaseLeitura(ByRef bFechar As Boolean, ByRef sErr As String) As Workbook
+    On Error GoTo Falha
+    Dim sArq As String, wb As Workbook
+    If mTeste Then
+        sArq = LC_PastaSistema(False) & "\Teste\" & LC_BASE_TESTE
+    Else
+        sArq = U_Biblioteca(LC_BIB_CONTROL) & "\Base de dados.xlsx"
+    End If
+    If Dir(sArq) = "" Then
+        sErr = "Base" & IIf(mTeste, " de TESTE", "") & " nao encontrada: " & sArq & _
+            IIf(mTeste, vbCrLf & "(ela nasce no 1o cadastro em modo teste)", "")
+        Exit Function
+    End If
+    For Each wb In Application.Workbooks
+        If LCase(wb.FullName) = LCase(sArq) Then
+            Set LC_AbrirBaseLeitura = wb
+            bFechar = False
+            Exit Function
+        End If
+    Next wb
+    Set LC_AbrirBaseLeitura = Workbooks.Open(sArq, UpdateLinks:=0, ReadOnly:=True)
+    bFechar = True
+    Exit Function
+Falha:
+    sErr = "Nao consegui abrir a Base: " & Err.Description
+End Function
+
+Private Sub LC_GuardarConsultado(ByVal sCaso As String)
+    On Error Resume Next
+    ThisWorkbook.Names("LC_CONSULTADO").Delete
+    ThisWorkbook.Names.Add Name:="LC_CONSULTADO", RefersTo:="=""" & sCaso & IIf(mTeste, "|T", "") & """", Visible:=False
+    On Error GoTo 0
+End Sub
+
+Private Function LC_Consultado() As String
+    On Error Resume Next
+    LC_Consultado = Replace(Replace(Mid(ThisWorkbook.Names("LC_CONSULTADO").RefersTo, 2), """", ""), "=", "")
+    On Error GoTo 0
+End Function
+
+'----------------------------------------------------------------
+' CORRIGIR: so' o que mudou, com antes e depois, pelo mesmo recibo
+'----------------------------------------------------------------
+Private Sub LC_ExecutarCorrecao(ByVal sForm As String)
+    Dim dCampos As Object, sErro As String, sSist As String, sCaso As String, sCons As String, cC As Range
+    Dim wb As Workbook, bFechar As Boolean, k As Variant, a As Variant, vD As Variant, sDest As String
+    Dim dMud As Object, sAntes As String, sDepois As String, sConf As String, bAchou As Boolean, v As Variant
+    Dim sRecibo As String, nAplic As Long, sRes As String, sAviso As String, sTxt As String
+    On Error GoTo Falha
+    mResumo = ""
+    sSist = LC_PastaSistema(True)
+    If sSist = "" Then
+        MsgBox "A biblioteca '" & LC_BIB_CONTROL & "' nao esta' sincronizada nesta maquina.", vbCritical, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+    LC_LogNovo IIf(mTeste, LC_PastaTrabalho(sSist), sSist), LC_Titulo("Corrigir " & sForm)
+    LC_Log "Versao: " & LC_VERSAO & " | CORRIGIR " & sForm & " | MODO TESTE: " & IIf(mTeste, "SIM", "nao")
+
+    ' protecao: so' depois do Consultar DESTE caso (e no mesmo modo)
+    sCons = LC_Consultado()
+    Set cC = LC_CelulaConsultar()
+    If cC Is Nothing Then
+        MsgBox "Nao achei o bloco Consultar na aba O_Cadastro.", vbExclamation, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+    sCaso = LC_NormCaso(CStr(cC.Value))
+    If sCaso = "" Or sCons <> sCaso & IIf(mTeste, "|T", "") Then
+        LC_Log "PARADO: sem Consultar do caso (consultado: '" & sCons & "', no campo: '" & sCaso & "')"
+        MsgBox "Primeiro consulte o caso: digite o Cod. do caso no bloco Consultar e clique em Consultar." & vbCrLf & vbCrLf & _
+            "O Corrigir so' vale para o caso consultado por ultimo" & IIf(mTeste, " (em modo teste)", " (fora do modo teste)") & ".", _
+            vbExclamation, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+
+    Set dCampos = LC_LerFormulario(sForm, sErro)
+    If dCampos Is Nothing Then
+        MsgBox sErro, vbExclamation, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+    ' fora da correcao: metadados do cadastro original e o que so' decide a pasta
+    For Each k In dCampos.Keys
+        a = dCampos(k)
+        If k = U_Norm("Data do registro") Or k = U_Norm("Registrador(a)") Or Not LC_TemDestinoGuardado(CStr(a(1))) Then dCampos.Remove k
+    Next k
+    sErro = LC_Validar(dCampos)
+    If sErro <> "" Then
+        LC_Log "VALIDACAO: " & Replace(sErro, vbCrLf, " | ")
+        MsgBox "Corrija antes de gravar:" & vbCrLf & vbCrLf & sErro, vbExclamation, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+
+    ' antes x depois
+    Set wb = LC_AbrirBaseLeitura(bFechar, sErro)
+    If wb Is Nothing Then
+        MsgBox sErro, vbExclamation, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+    Set dMud = CreateObject("Scripting.Dictionary")
+    For Each k In dCampos.Keys
+        a = dCampos(k)
+        sDepois = IIf(LC_Vazio(a(0)), "", LC_Texto(a(0), CStr(a(4))))
+        For Each vD In Split(CStr(a(1)), ";")
+            sDest = Trim(CStr(vD))
+            bAchou = False
+            If LCase(Left(sDest, 5)) = "base:" Then
+                v = LC_ValorDoCaso(wb, Mid(sDest, 6), sCaso, bAchou)
+            ElseIf LCase(Left(sDest, 9)) = "controle:" And Not mTeste Then
+                v = LC_ValorDoCaso(ThisWorkbook, Mid(sDest, 10), sCaso, bAchou)
+            End If
+            If bAchou Then
+                sAntes = LC_Texto(v, CStr(a(4)))
+                If U_Norm(sAntes) <> U_Norm(sDepois) Then dMud(sDest) = Array(CStr(a(4)), sAntes, sDepois)
+            End If
+        Next vD
+    Next k
+    If bFechar Then wb.Close SaveChanges:=False
+    If dMud.Count = 0 Then
+        LC_Log "NADA MUDOU no caso " & sCaso
+        MsgBox "Nada mudou no caso " & sCaso & ": os campos estao iguais ao que esta' gravado.", vbInformation, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+    For Each k In dMud.Keys
+        sConf = sConf & dMud(k)(0) & ": " & IIf(dMud(k)(1) = "", "(vazio)", dMud(k)(1)) & "  ->  " & IIf(dMud(k)(2) = "", "(vazio)", dMud(k)(2)) & vbCrLf
+    Next k
+    If MsgBox(IIf(mTeste, "MODO TESTE - nada vai para a Base real." & vbCrLf & vbCrLf, "") & _
+              "Corrigir o caso " & sCaso & " (so' o que mudou):" & vbCrLf & vbCrLf & sConf & vbCrLf & _
+              "Deseja gravar a correcao?", vbYesNo + vbQuestion, LC_Titulo("Corrigir " & sForm)) <> vbYes Then
+        LC_Log "CANCELADO pelo usuario na confirmacao"
+        Exit Sub
+    End If
+
+    ' recibo de correcao
+    sTxt = "TIPO=CORRIGIR" & vbLf & "CASO=" & sCaso & vbLf
+    For Each k In dMud.Keys
+        sTxt = sTxt & "CAMPO=" & k & "|" & dMud(k)(0) & "|" & dMud(k)(2) & vbLf & _
+                      "ANTES=" & k & "|" & dMud(k)(0) & "|" & dMud(k)(1) & vbLf
+    Next k
+    sRecibo = LC_GravarReciboTexto(LC_PastaTrabalho(sSist), sForm, sTxt)
+    LC_Log "RECIBO DE CORRECAO: " & sRecibo & " (" & dMud.Count & " campo(s))"
+
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    nAplic = LC_AplicarPendentes(sSist, sRes)
+    If mTeste Then mResumo = "MODO TESTE (pasta " & LC_PastaTrabalho(sSist) & ")" & vbCrLf & mResumo
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+
+    If Dir(sRecibo) <> "" Then
+        If sRes = "" Then sRes = mResumo
+        If sRes = "" Then sRes = "(motivo nao identificado - veja o log: " & mLog & ")"
+        LC_Log "PENDENTE: " & sRes
+        sAviso = U_SalvarPlanilha()
+        MsgBox "A correcao foi GUARDADA, mas ainda nao entrou na Base:" & vbCrLf & vbCrLf & sRes & vbCrLf & vbCrLf & _
+            "Nada se perde: o proximo cadastro ou correcao grava esta automaticamente." & _
+            IIf(sAviso <> "", vbCrLf & sAviso, ""), vbExclamation, LC_Titulo("Corrigir " & sForm)
+        Exit Sub
+    End If
+    LC_LimparFormulario sForm
+    LC_LimparCampo cC
+    LC_GuardarConsultado ""
+    sAviso = U_SalvarPlanilha()
+    LC_Log "FIM: correcao aplicada"
+    ' decisao 4(a) do auditor: o Corrigir nao renomeia a pasta, mas AVISA
+    For Each k In dMud.Keys
+        If InStr(1, CStr(k), "[Serviço]", vbTextCompare) > 0 Then
+            mResumo = mResumo & ">> O Servico mudou (" & dMud(k)(1) & " -> " & dMud(k)(2) & "): renomeie tambem a sigla entre [ ] no nome da pasta do caso" & vbCrLf
+        End If
+    Next k
+    MsgBox "Correcao concluida." & vbCrLf & vbCrLf & mResumo & IIf(sAviso <> "", vbCrLf & sAviso, ""), _
+        IIf(InStr(mResumo, ">>") > 0, vbExclamation, vbInformation), LC_Titulo("Corrigir " & sForm)
+    Exit Sub
+Falha:
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    LC_Log "ERRO " & Err.Number & ": " & Err.Description
+    MsgBox "Erro " & Err.Number & ": " & Err.Description, vbCritical, LC_Titulo("Corrigir " & sForm)
+End Sub
+
+' o rotulo tem algum destino guardado (Base ou Controle)? Pasta:/Ignorar nao contam
+Private Function LC_TemDestinoGuardado(ByVal sDest As String) As Boolean
+    Dim vD As Variant
+    For Each vD In Split(sDest, ";")
+        If LCase(Left(Trim(CStr(vD)), 5)) = "base:" Or LCase(Left(Trim(CStr(vD)), 9)) = "controle:" Then LC_TemDestinoGuardado = True
+    Next vD
+End Function
+
+' recibo com corpo pronto (mesmo nome/ID do cadastro)
+Private Function LC_GravarReciboTexto(ByVal sSist As String, ByVal sForm As String, ByVal sCorpo As String) As String
+    Dim sId As String
+    LC_CriarPasta sSist & "\Recibos"
+    Randomize
+    sId = Format(Now, "yyyymmdd-hhnnss") & "-" & Environ("COMPUTERNAME") & "-" & Format(Int(Rnd() * 10000), "0000")
+    LC_GravarReciboTexto = sSist & "\Recibos\" & sId & ".txt"
+    U_GravarTexto LC_GravarReciboTexto, "ID=" & sId & vbLf & "FORM=" & sForm & vbLf & "USUARIO=" & Environ("USERNAME") & vbLf & _
+        "MAQUINA=" & Environ("COMPUTERNAME") & vbLf & "DATAHORA=" & Format(Now, "dd/mm/yyyy hh:nn:ss") & vbLf & sCorpo
+End Function
+
+' aplica um recibo de CORRECAO: escreve os CAMPO=Base:... na linha do caso; tudo ou nada
+Private Function LC_CorrigirNaBase(ByVal wb As Workbook, ByVal sTxt As String, ByVal sId As String, ByRef sErr As String) As Boolean
+    On Error GoTo Falha
+    Dim v As Variant, a As Variant, sDest As String, sTab As String, sCol As String, lo As ListObject
+    Dim sCaso As String, n As Long, c As Long, colEsc As Collection, colAnt As Collection, i As Long, nOk As Long
+    Set colEsc = New Collection
+    Set colAnt = New Collection
+    sCaso = LC_CampoRecibo(sTxt, "CASO")
+    For Each v In Split(Replace(sTxt, vbCrLf, vbLf), vbLf)
+        If Left(CStr(v), 6) = "CAMPO=" Then
+            a = Split(Mid(CStr(v), 7), "|")
+            sDest = CStr(a(0))
+            If UBound(a) >= 2 And LCase(Left(sDest, 5)) = "base:" Then
+                sTab = Mid(sDest, 6, InStr(sDest, "[") - 6)
+                sCol = Mid(sDest, InStr(sDest, "[") + 1, InStr(sDest, "]") - InStr(sDest, "[") - 1)
+                Set lo = U_Tabela(sTab, wb)
+                If lo Is Nothing Then Err.Raise 1001, , "a Base nao tem a tabela " & sTab
+                n = LC_LinhaDoCaso(lo, sCaso)
+                If n = 0 Then Err.Raise 1002, , "o caso " & sCaso & " nao esta' em " & sTab
+                c = U_Col(lo, sCol)
+                If c = 0 Then Err.Raise 1003, , "a coluna '" & sCol & "' nao existe em " & sTab
+                If Not lo.DataBodyRange.Cells(n, c).HasFormula Then
+                    colAnt.Add lo.DataBodyRange.Cells(n, c).Formula
+                    colEsc.Add lo.DataBodyRange.Cells(n, c)
+                    LC_EscreverCelula lo.DataBodyRange.Cells(n, c), CStr(a(2)), sCol
+                    nOk = nOk + 1
+                End If
+            End If
+        End If
+    Next v
+    wb.Application.Calculate
+    If Not mCasoTeste Is Nothing Then mCasoTeste(sId) = sCaso
+    sErr = "correcao do caso " & sCaso & ": " & nOk & " coluna(s) na Base"
+    LC_CorrigirNaBase = True
+    Exit Function
+Falha:
+    sErr = "erro " & Err.Number & ": " & Err.Description
+    On Error Resume Next
+    For i = 1 To colEsc.Count
+        colEsc(i).Formula = colAnt(i)
+    Next i
+    If colEsc.Count > 0 Then sErr = sErr & " - " & colEsc.Count & " celula(s) ja' escritas foram desfeitas"
+End Function
+
+'----------------------------------------------------------------
+' Utilitarios
+'----------------------------------------------------------------
+Private Function LC_Aba(ByVal sNome As String) As Worksheet
+    Dim ws As Worksheet
+    For Each ws In ThisWorkbook.Worksheets
+        If U_Norm(ws.Name) = U_Norm(sNome) Then
+            Set LC_Aba = ws
+            Exit Function
+        End If
+    Next ws
+End Function
+
+' pasta onde ficam recibos e Base de teste: a do sistema, ou a subpasta Teste
+Private Function LC_PastaTrabalho(ByVal sSist As String) As String
+    LC_PastaTrabalho = sSist & IIf(mTeste, "\Teste\" & LC_TESTE_MODULO, "")
+    If mTeste Then
+        LC_CriarPasta sSist & "\Teste"
+        LC_CriarPasta LC_PastaTrabalho
+    End If
+End Function
+
+Private Function LC_PastaSistema(ByVal bCriar As Boolean) As String
+    Dim sBib As String
+    sBib = U_Biblioteca(LC_BIB_CONTROL)
+    If sBib = "" Then Exit Function
+    LC_PastaSistema = sBib & "\" & LC_PASTA_SIST
+    If bCriar Then
+        LC_CriarPasta LC_PastaSistema
+        LC_CriarPasta LC_PastaSistema & "\Recibos"
+        LC_CriarPasta LC_PastaSistema & "\Logs"
+        LC_CriarPasta LC_PastaSistema & "\Backups"
+    End If
+End Function
+
+' cria a pasta e todas as que faltarem acima dela
+Private Sub LC_CriarArvoreDePastas(ByVal fso As Object, ByVal s As String)
+    If s = "" Or fso.FolderExists(s) Then Exit Sub
+    LC_CriarArvoreDePastas fso, fso.GetParentFolderName(s)
+    fso.CreateFolder s
+End Sub
+
+Private Sub LC_CriarPasta(ByVal s As String)
+    Dim fso As Object
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    If Not fso.FolderExists(s) Then fso.CreateFolder s
+End Sub
+
+Private Sub LC_SepararConflitos(ByVal fso As Object, ByVal sBib As String, ByVal sSist As String)
+    Dim oF As Object
+    For Each oF In fso.GetFolder(sBib).Files
+        If LCase(Left(oF.Name, 15)) = "base de dados-" Or (LCase(Left(oF.Name, 14)) = "base de dados " And LCase(oF.Name) <> "base de dados.xlsx" And LCase(fso.GetExtensionName(oF.Name)) = "xlsx") Then
+            LC_CriarPasta sSist & "\Backups"
+            fso.MoveFile oF.Path, sSist & "\Backups\CONFLITO " & Format(Now, "yyyy.mm.dd hh.nn.ss") & " - " & oF.Name
+            LC_Log "  >> copia de conflito do OneDrive separada: " & oF.Name
+            mResumo = mResumo & ">> copia de conflito do OneDrive (" & oF.Name & ") movida para Backups; os recibos garantem os lancamentos" & vbCrLf
+        End If
+    Next oF
+End Sub
+
+Private Sub LC_PodarBackups(ByVal fso As Object, ByVal sPasta As String)
+    On Error Resume Next
+    Dim oF As Object, aN() As String, n As Long, i As Long, j As Long, t As String
+    ReDim aN(1 To 500)
+    For Each oF In fso.GetFolder(sPasta).Files
+        If InStr(oF.Name, " - Base de dados.xlsx") > 0 And Left(oF.Name, 8) <> "CONFLITO" And n < 500 Then
+            n = n + 1
+            aN(n) = oF.Name
+        End If
+    Next oF
+    For i = 1 To n - 1
+        For j = i + 1 To n
+            If aN(j) > aN(i) Then
+                t = aN(i): aN(i) = aN(j): aN(j) = t
+            End If
+        Next j
+    Next i
+    For i = 11 To n
+        fso.DeleteFile sPasta & "\" & aN(i), True
+    Next i
+    On Error GoTo 0
+End Sub
+
+Private Sub LC_AtualizarConsultas()
+    On Error Resume Next
+    Dim cn As WorkbookConnection
+    For Each cn In ThisWorkbook.Connections
+        cn.OLEDBConnection.BackgroundQuery = False
+        cn.Refresh
+        If Err.Number <> 0 Then LC_Log "  >> consulta " & cn.Name & ": " & Err.Description
+        Err.Clear
+    Next cn
+    On Error GoTo 0
+End Sub
+
+Private Sub LC_LogNovo(ByVal sSist As String, ByVal sMacro As String)
+    LC_CriarPasta sSist & "\Logs"
+    mLog = sSist & "\Logs\" & Format(Now, "yyyy.mm.dd - hh.nn.ss") & " - " & Replace(sMacro, " ", "") & " - " & Environ("COMPUTERNAME") & ".txt"
+    U_GravarTexto mLog, "MACRO: " & sMacro & vbCrLf & "Computador: " & U_Apelido() & " (" & Environ("COMPUTERNAME") & ")" & vbCrLf & _
+        "Usuario: " & Environ("USERNAME") & vbCrLf & "Inicio: " & Format(Now, "dd/mm/yyyy hh:nn:ss") & vbCrLf & String(60, "-") & vbCrLf
+End Sub
+
+Private Sub LC_Log(ByVal s As String)
+    On Error Resume Next
+    If mLog <> "" Then U_Log mLog, s
+    On Error GoTo 0
+End Sub
