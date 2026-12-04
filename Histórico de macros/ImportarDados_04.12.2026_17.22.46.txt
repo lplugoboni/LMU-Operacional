@@ -1,0 +1,75 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 04/12/2026 17:22:46
+------------------------------------------------------------
+17:22:46  Versao: 04.12.2026 - 16.55.55
+17:22:52  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+17:22:52  PENDENTES: 1
+17:23:07  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+17:23:07  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.04 - 17.00.00 - TB_Formularios (Comercial).txt
+17:23:07    L4: OK CRIAR_TABELA TB_Formularios em O_Admin.!J5:M6
+17:23:07    L5: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Data do registro] (linha 6)
+17:23:07    L6: OK TEXTO TB_Formularios[Chave=Comercial|Data do registro].Formulário
+17:23:07    L7: OK TEXTO TB_Formularios[Chave=Comercial|Data do registro].Rótulo
+17:23:07    L8: OK TEXTO TB_Formularios[Chave=Comercial|Data do registro].Destino
+17:23:07    L9: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Registrador(a)] (linha 7)
+17:23:07    L10: OK TEXTO TB_Formularios[Chave=Comercial|Registrador(a)].Formulário
+17:23:07    L11: OK TEXTO TB_Formularios[Chave=Comercial|Registrador(a)].Rótulo
+17:23:07    L12: OK TEXTO TB_Formularios[Chave=Comercial|Registrador(a)].Destino
+17:23:08    L13: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Atendente inicial] (linha 8)
+17:23:08    L14: OK TEXTO TB_Formularios[Chave=Comercial|Atendente inicial].Formulário
+17:23:08    L15: OK TEXTO TB_Formularios[Chave=Comercial|Atendente inicial].Rótulo
+17:23:08    L16: OK TEXTO TB_Formularios[Chave=Comercial|Atendente inicial].Destino
+17:23:08    L17: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Nome do(a) cliente] (linha 9)
+17:23:08    L18: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) cliente].Formulário
+17:23:08    L19: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) cliente].Rótulo
+17:23:08    L20: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) cliente].Destino
+17:23:08    L21: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Nome do(a) representante] (linha 10)
+17:23:08    L22: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) representante].Formulário
+17:23:08    L23: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) representante].Rótulo
+17:23:08    L24: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) representante].Destino
+17:23:08    L25: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Telefone] (linha 11)
+17:23:08    L26: OK TEXTO TB_Formularios[Chave=Comercial|Telefone].Formulário
+17:23:08    L27: OK TEXTO TB_Formularios[Chave=Comercial|Telefone].Rótulo
+17:23:08    L28: OK TEXTO TB_Formularios[Chave=Comercial|Telefone].Destino
+17:23:08    L29: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Data do 1º contato] (linha 12)
+17:23:08    L30: OK TEXTO TB_Formularios[Chave=Comercial|Data do 1º contato].Formulário
+17:23:08    L31: OK TEXTO TB_Formularios[Chave=Comercial|Data do 1º contato].Rótulo
+17:23:08    L32: OK TEXTO TB_Formularios[Chave=Comercial|Data do 1º contato].Destino
+17:23:08    L33: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Horário do 1º contato] (linha 13)
+17:23:08    L34: OK TEXTO TB_Formularios[Chave=Comercial|Horário do 1º contato].Formulário
+17:23:08    L35: OK TEXTO TB_Formularios[Chave=Comercial|Horário do 1º contato].Rótulo
+17:23:08    L36: OK TEXTO TB_Formularios[Chave=Comercial|Horário do 1º contato].Destino
+17:23:09    L37: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Data da 1ª resposta humana] (linha 14)
+17:23:09    L38: OK TEXTO TB_Formularios[Chave=Comercial|Data da 1ª resposta humana].Formulário
+17:23:09    L39: OK TEXTO TB_Formularios[Chave=Comercial|Data da 1ª resposta humana].Rótulo
+17:23:09    L40: OK TEXTO TB_Formularios[Chave=Comercial|Data da 1ª resposta humana].Destino
+17:23:09    L41: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Horário da 1ª resposta humana] (linha 15)
+17:23:09    L42: OK TEXTO TB_Formularios[Chave=Comercial|Horário da 1ª resposta humana].Formulário
+17:23:09    L43: OK TEXTO TB_Formularios[Chave=Comercial|Horário da 1ª resposta humana].Rótulo
+17:23:09    L44: OK TEXTO TB_Formularios[Chave=Comercial|Horário da 1ª resposta humana].Destino
+17:23:09    L45: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Sigla de origem] (linha 16)
+17:23:09    L46: OK TEXTO TB_Formularios[Chave=Comercial|Sigla de origem].Formulário
+17:23:09    L47: OK TEXTO TB_Formularios[Chave=Comercial|Sigla de origem].Rótulo
+17:23:09    L48: OK TEXTO TB_Formularios[Chave=Comercial|Sigla de origem].Destino
+17:23:09    L49: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Cód. de origem] (linha 17)
+17:23:09    L50: OK TEXTO TB_Formularios[Chave=Comercial|Cód. de origem].Formulário
+17:23:09    L51: OK TEXTO TB_Formularios[Chave=Comercial|Cód. de origem].Rótulo
+17:23:09    L52: OK TEXTO TB_Formularios[Chave=Comercial|Cód. de origem].Destino
+17:23:09    L53: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Serviço] (linha 18)
+17:23:09    L54: OK TEXTO TB_Formularios[Chave=Comercial|Serviço].Formulário
+17:23:09    L55: OK TEXTO TB_Formularios[Chave=Comercial|Serviço].Rótulo
+17:23:09    L56: OK TEXTO TB_Formularios[Chave=Comercial|Serviço].Destino
+17:23:10    L57: OK NOVA_LINHA TB_Formularios[Chave=Comercial|O caso será realizado em parceria?] (linha 19)
+17:23:10    L58: OK TEXTO TB_Formularios[Chave=Comercial|O caso será realizado em parceria?].Formulário
+17:23:10    L59: OK TEXTO TB_Formularios[Chave=Comercial|O caso será realizado em parceria?].Rótulo
+17:23:10    L60: OK TEXTO TB_Formularios[Chave=Comercial|O caso será realizado em parceria?].Destino
+17:23:10    L61: OK NOVA_LINHA TB_Formularios[Chave=Comercial|Nome do(a) parceiro(a)] (linha 20)
+17:23:10    L62: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) parceiro(a)].Formulário
+17:23:10    L63: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) parceiro(a)].Rótulo
+17:23:10    L64: OK TEXTO TB_Formularios[Chave=Comercial|Nome do(a) parceiro(a)].Destino
+17:23:15  RESULTADO: 61 ok | 0 pulada(s) | 0 falha(s)
