@@ -21,6 +21,7 @@ Projeto irmão e fonte da doutrina: **`lplugoboni/SEFAZ523-VBA`** (o "projeto SF
 | `Handoffs/HANDOFF - Mapa dos arquivos.md` | **prefixos de aba (`B_`, `QB_`, `O_`, `QO_`)**, abas, tabelas e consultas |
 | `Handoffs/HANDOFF - Gravação na Base (multiusuário).md` | como a macro grava na Base sem perder lançamento com várias pessoas |
 | `Handoffs/HANDOFF - Checklist e especificação original.md` | a especificação das macros, literal |
+| `Handoffs/HANDOFF - Regras do motor de lançamento.md` | decisões do auditor sobre os cadastros (P1–P9) |
 | **`Pendências.txt`** (raiz) | o checklist do projeto, espelho do Trello |
 | `Manuais/` | manuais para o usuário, em linguagem simples |
 | `Handoffs/HANDOFF - Herança do projeto SF.md` | **toda** regra herdada do SF, classificada (HERDA / ADAPTA / NÃO SE APLICA) |
