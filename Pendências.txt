@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (5ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (6ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -18,6 +18,7 @@ REGRAS FIXAS (valem para toda macro, não são tarefas)
 - Uma função, um lugar de controle: não espalhar a mesma informação em pasta, nome de arquivo e planilha (decidido 03/12)
 - Tudo o que está na pasta-modelo vai para cada caso; para mudar, altera-se a pasta-modelo (decidido 04/12)
 - Modelos moram no repositório (pasta Modelos): o gestor define a pasta-modelo do caso; o usuário não monta pasta (decidido 03/12)
+- Configuração técnica da ferramenta (máquinas) fica no Controle, aba Admin; vocabulário do negócio (siglas, códigos, parceiros) fica na B_Legenda da Base (proposta 04/12)
 - Prefixos da ficha: abas A. (arquivo de Atendimento) (Fluxo 03/12)
 - Ficha é cópia de leitura: o que a macro escreve nela vem da Base e pode ser refeito; só o histórico comercial é do usuário (Fluxo 03/12)
 
@@ -38,7 +39,7 @@ Manutenção (painel do administrador)
 - 1.6b Primeira instalação: colar o AtualizarModulos à mão no VBA uma vez e atribuir os botões; a 1ª tentativa parou porque a versão 12.45.29 não enxergava a pasta oculta .git - corrigido na 13.11.39 (04/12)
 - 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
 - 1.8 Importar dados, consultas do Power Query: criar ou corrigir consultas por arquivo, sem editar à mão (03/12)
-- 1.9 Configurar PC: 1ª rodada não achou a TB_Computador; na 13.18.04 ele cria a tabela sozinho na aba Admin se ela não existir (04/12)
+- 1.9 Configurar PC: cria a TB_Computador sozinho, SÓ na aba Admin (nunca no painel); a aba Admin é criada à mão uma vez, no fim do arquivo (13.23.45, 04/12)
 - 1.10 Atualizar módulos: pull, instalação e envio do log FUNCIONANDO no PC1 (04/12); cópia dos modelos corrigida na 13.18.04 (só as pastas "Pasta modelo...", arquivo a arquivo, pulando e nomeando caminho > 250); esqueleto ainda não testado (04/12)
 - 1.11 Reinstalar M3: código entregue, aguardando 1º teste (04/12)
 - 1.12 Corrigir botões: consertar botão que o SharePoint faz abrir um 2º Excel (Herança SF)
