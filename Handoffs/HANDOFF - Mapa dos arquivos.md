@@ -89,3 +89,24 @@ atualiza ao abrir (medido: `refreshOnLoad` ausente nas 5).
 
 Serviços medidos no print de 03/12: `S1.1`–`S1.15` → `Previdenciário`; `S2.1`–`S2.11`
 → `Saúde`. **Sem pasta:** `S0 Outro`, `S1.0 Prev.em.verif.`, `S2.0 Saúde.em.verif.`.
+
+## Aba `Admin` do Controle - Operacional (proposta de 04/12/2026)
+
+Aba utilitária (cor **azul claro**), com o **painel do administrador** (botões de
+manutenção, no alto) e as tabelas de configuração das macros.
+
+**Tabela `TB_Computador`** — Inserir → Tabela, cabeçalho na **linha 5**, a partir da
+coluna **B** (a coluna A fica livre, como nas outras abas). Cabeçalhos, nesta ordem:
+
+| Coluna | Cabeçalho | Quem preenche | O que é |
+|---|---|---|---|
+| B | `Computador` | Configurar PC | nome do Windows (`%COMPUTERNAME%`) — é o que identifica a máquina |
+| C | `Apelido` | o auditor (uma vez) | nome humano (`G15`, `PC1`, `SF`…) |
+| D | `Repositório` | Configurar PC | `C:\Automações\LMU-Operacional` nas máquinas do administrador; vazio nas da equipe |
+| E | `Git` | Configurar PC | `Ok` / o que falta |
+| F | `Acesso ao VBA` | Configurar PC | `Ok` / o que falta |
+| G | `Bibliotecas` | Configurar PC | `Ok` / qual biblioteca do SharePoint não está sincronizada |
+| H | `Última conferência` | Configurar PC | data e hora |
+
+As máquinas da equipe só precisam do `Computador` e do `Apelido`: os caminhos das
+bibliotecas do SharePoint a macro descobre sozinha em cada máquina.
