@@ -1,0 +1,6 @@
+# Teste do Importar dados (04/12/2026): reescreve dois valores que JA estao la - nao muda nada,
+# mas exercita o caminho inteiro: achar celula por chave no Controle e na Base, abrir/salvar a Base
+# e atualizar as consultas.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+TEXTO	Controle	TB_Computador[Computador=PC0].Apelido	PC1	PC1	teste no Controle (o apelido ja e PC1)
+TEXTO	Base	TB_Legenda[Cód. de legenda=PA1].Siglas/Cor	Miriam Dantas	Miriam Dantas	teste na Base (valor ja existente)

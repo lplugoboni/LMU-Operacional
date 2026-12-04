@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Confere os arquivos pendentes de "Importação de dados/" contra os esqueletos
+atuais (Esqueleto - Controle Operacional.txt / Esqueleto - Base de dados.txt).
+
+Uso:  python3 -I _validar_importacao.py [arquivo ...]
+Sem argumento, confere todos os pendentes. Sai com 1 se achar problema.
+
+Confere: ACAO conhecida, ARQUIVO Controle/Base, tabela e colunas existentes no
+arquivo certo (pelo nome do cabeçalho, sem acento e sem maiúsculas), aba do
+endereço existente, e NOVA_LINHA/CONSULTA bem formados. Não confere se a CHAVE
+existe na tabela - o esqueleto não leva valores (LGPD); isso a macro diz.
+"""
+import os
+import re
+import sys
+import unicodedata
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+PASTA = os.path.join(RAIZ, "Importação de dados")
+ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA"}
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s or "")
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def ler_esqueleto(nome):
+    caminho = os.path.join(AQUI, nome)
+    abas, tabelas, consultas = set(), {}, set()
+    if not os.path.exists(caminho):
+        return None
+    atual = None
+    for ln in open(caminho, encoding="utf-8-sig"):
+        m = re.match(r"### ABA: (.+?) \|", ln)
+        if m:
+            abas.add(norm(m.group(1)))
+            continue
+        m = re.match(r"\s+TABELA (\S+) ref=", ln)
+        if m:
+            atual = norm(m.group(1))
+            tabelas[atual] = set()
+            continue
+        m = re.match(r"\s{4}[A-Z]{1,3} (.+?) \| preenchidas", ln)
+        if m and atual:
+            tabelas[atual].add(norm(m.group(1)))
+            continue
+        m = re.match(r"\s+CONSULTA (.+)$", ln)
+        if m:
+            consultas.add(norm(m.group(1)))
+    return {"abas": abas, "tabelas": tabelas, "consultas": consultas}
+
+
+def conferir(arq, esq):
+    erros = []
+    for n, ln in enumerate(open(arq, encoding="utf-8-sig"), 1):
+        ln = ln.rstrip("\r\n")
+        if not ln.strip() or ln.lstrip().startswith("#") or norm(ln[:4]) == "acao":
+            continue
+        c = (ln.split("\t") + [""] * 6)[:6]
+        acao, qual, alvo = c[0].strip().upper(), norm(c[1]), c[2].strip()
+        if acao not in ACOES:
+            erros.append(f"L{n}: ACAO desconhecida '{c[0]}'")
+            continue
+        if qual not in ("controle", "base"):
+            erros.append(f"L{n}: ARQUIVO deve ser Controle ou Base (veio '{c[1]}')")
+            continue
+        e = esq.get(qual)
+        if e is None:
+            erros.append(f"L{n}: sem esqueleto do arquivo '{qual}' para conferir")
+            continue
+        if acao == "CONSULTA":
+            if qual != "controle":
+                erros.append(f"L{n}: CONSULTA só no Controle")
+            continue
+        m = re.match(r"^(.+?)\[(.+?)\](?:\.(.+))?$", alvo)
+        if not m:
+            if "!" not in alvo:
+                erros.append(f"L{n}: ALVO ilegível '{alvo}'")
+            elif norm(alvo.split("!")[0].strip("'")) not in e["abas"]:
+                erros.append(f"L{n}: aba '{alvo.split('!')[0]}' não existe no {qual}")
+            continue
+        tab, dentro, col = norm(m.group(1)), m.group(2), m.group(3)
+        if tab not in e["tabelas"]:
+            erros.append(f"L{n}: tabela '{m.group(1)}' não existe no {qual}")
+            continue
+        cols = e["tabelas"][tab]
+        if dentro.strip() != "*":
+            if "=" not in dentro:
+                erros.append(f"L{n}: chave sem '=' em '{alvo}'")
+            elif norm(dentro.split("=")[0]) not in cols:
+                erros.append(f"L{n}: coluna-chave '{dentro.split('=')[0]}' não existe em {m.group(1)}")
+        if acao == "NOVA_LINHA":
+            if col:
+                erros.append(f"L{n}: NOVA_LINHA não leva .Coluna")
+        else:
+            if not col:
+                erros.append(f"L{n}: falta .Coluna no ALVO")
+            elif norm(col) not in cols:
+                erros.append(f"L{n}: coluna '{col}' não existe em {m.group(1)}")
+    return erros
+
+
+def main():
+    esq = {"controle": ler_esqueleto("Esqueleto - Controle Operacional.txt"),
+           "base": ler_esqueleto("Esqueleto - Base de dados.txt")}
+    arqs = sys.argv[1:] or sorted(
+        os.path.join(PASTA, f) for f in os.listdir(PASTA)
+        if f.endswith(".txt") and not f.startswith("_"))
+    total = 0
+    for a in arqs:
+        erros = conferir(a, esq)
+        total += len(erros)
+        print(("OK   " if not erros else "RUIM ") + os.path.basename(a))
+        for e in erros:
+            print("     " + e)
+    print(f"\n{total} problema(s) em {len(arqs)} arquivo(s)")
+    sys.exit(1 if total else 0)
+
+
+if __name__ == "__main__":
+    main()

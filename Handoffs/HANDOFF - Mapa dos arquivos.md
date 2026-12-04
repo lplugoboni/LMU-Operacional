@@ -124,8 +124,8 @@ dele, na mesma coluna, pelo **rótulo do campo**; o valor é a célula à direit
 | `Computador [M1]` | Configurar PC | `ConfigurarPC` / `ConfigurarPC` | `Modo` (Padrão grava, Teste só confere) |
 | `Computador [M2]` | Reinstalar M3 | `ReinstalarM3` / `ReinstalarM3` | — |
 | `Computador [M3]` | Atualizar módulos | `AtualizarModulos` / `AtualizarModulos` | `Fazer upload do excel?` |
-| `Computador [M4]` | Importar dados | (a fazer) | `Destacar texto p/ revisão?`, `Gerar backup?` |
-| `Computador [M5]` | Diagnóstico | (a fazer) | `Modo`, `Aba`, `Módulos`, `Quantidade` |
+| `Computador [M4]` | Importar dados | `ImportacaoDeDados` / `ImportarDados` | `Destacar texto p/ revisão?`, `Gerar backup?` |
+| `Computador [M5]` | Diagnóstico | (fora deste projeto por ora - decidido 04/12) | `Modo`, `Aba`, `Módulos`, `Quantidade` |
 
 A célula ao lado de cada `Computador [Mx]` recebe o **apelido** da máquina que rodou
 por último (carimbo, só informativo).

@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (9ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (10ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -37,10 +37,10 @@ Manutenção (painel do administrador)
 - 1.5b PC1 preparado: clone do repositório e bibliotecas sincronizadas (FEITO 04/12)
 - 1.6 Painel do administrador: painel Manutenção com os blocos M1 a M5 (FEITO 04/12)
 - 1.6b Primeira instalação no PC1 (FEITO 04/12)
-- 1.6c O_Painel, rótulos com vínculo externo: B12, E12, H12 e K12 são fórmulas PROCX que buscam o "Computador [Mx]" no arquivo do projeto SF (Controle - Auditoria); trocar por texto fixo (04/12)
+- 1.6c O_Painel, rótulos com vínculo externo trocados por texto fixo (FEITO 04/12)
 - 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
-- 1.8 Importar dados, consultas do Power Query: criar ou corrigir consultas por arquivo, sem editar à mão (03/12)
-- 1.9 Configurar PC: FUNCIONANDO no PC1 - criou a TB_Computador na O_Admin., Git/VBA/Bibliotecas Ok (FEITO 04/12); falta trocar o Apelido PC0 -> PC1 na tabela
+- 1.8 Importar dados: código entregue (ImportacaoDeDados 13.55.00) - grava no Controle e na Base por tabela+chave+coluna, cria linha nova, troca consulta do Power Query, atualiza as consultas depois da Base; arquivo de teste na pasta, aguardando 1º teste (04/12)
+- 1.9 Configurar PC: FUNCIONANDO no PC1 - TB_Computador criada, apelido PC1 (FEITO 04/12)
 - 1.10 Atualizar módulos: pull, instalação, autoatualização, cópia dos modelos, esqueleto do Controle e da Base e envio do log FUNCIONANDO no PC1 (FEITO 04/12)
 - 1.11 Reinstalar M3: testado no PC1 (FEITO 04/12)
 - 1.12 Corrigir botões: consertar botão que o SharePoint faz abrir um 2º Excel (Herança SF)
@@ -115,7 +115,6 @@ ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
 - 2.14 Painel de erros: ligar o botão Ligar/Desligar da O_Erros (Medição 03/12)
 - 2.15 Desempenho do arquivo: reduzir fórmulas pesadas e as 10.000 linhas pré-criadas (Medição 03/12)
 - 2.16 Power Query, arquivo exato: apontar a consulta direto para a Base, para atualizar mais rápido (03/12)
-- 2.17 Diagnóstico: conferência de prontidão do arquivo e da máquina (Herança SF)
 - 2.20 Pastas antigas, padronizar: renomear as pastas de casos existentes para o padrão novo de colchetes (03/12)
 - 2.19 Pasta do caso, status: acrescentar [CONCLUÍDO]/[ENCERRADO] ao nome quando o caso termina (Fluxo 03/12)
 - 2.18 Barra de atalho do Excel: relembrar o que era e decidir se vale (item solto)
@@ -127,6 +126,7 @@ ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO
 - 3.4 Caso por código, não por linha: desacoplar Jurídico e Comercial da posição da linha (Medição 03/12)
 - 3.5 Controles tático, estratégico e B.I.: arquivos que puxam do Operacional, abas QO_ (Estrutura macro)
 - 3.6 Python: só se surgir tarefa de site ou PDF que o VBA não faça (02/12)
+- 3.9 Diagnóstico: só se um dia for necessário (decidido 04/12)
 - 3.7 Consulta de Macros: trazer a B_Macros ao Controle (Medição 03/12)
 - 3.8 Histórico comercial na Base: só se um relatório precisar dele; hoje fica só na ficha (decidido 03/12)
 

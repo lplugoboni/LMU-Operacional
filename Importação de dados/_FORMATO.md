@@ -1,0 +1,78 @@
+# Importação de dados — formato dos arquivos (v1, 04/12/2026)
+
+Arquivos que o chat gera para a macro **Importar dados** (painel `O_Painel`, bloco
+`Computador [M4]`, módulo `ImportacaoDeDados`). Cada item "Importação" da tabela de
+pendências do chat vira um arquivo aqui. A macro faz `git pull`, executa, anexa o
+resultado de cada linha ao fim do próprio arquivo e o move para `Processados/`.
+
+- Só roda `*.txt` que **não** comece com `_`.
+- Ordem de execução = ordem do nome; o nome começa por `aaaa.mm.dd - hh.mm.ss`.
+- UTF-8, uma instrução por linha, campos separados por **TAB**, `#` = comentário.
+- Antes de entregar, o chat confere o arquivo com `Layouts/Excel/_validar_importacao.py`
+  contra os esqueletos atuais (`Esqueleto - Controle Operacional.txt` e `Esqueleto - Base de dados.txt`).
+
+## Colunas
+
+```
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+```
+
+| Coluna | O que é |
+|---|---|
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA` |
+| `ARQUIVO` | `Controle` (o Controle - Operacional) ou `Base` (a Base de dados) |
+| `ALVO` | ver abaixo |
+| `VALOR` | o que escrever |
+| `ESPERADO` | pré-condição: não conferindo, a linha é **pulada** e nomeada |
+| `NOTA` | texto livre |
+
+## ALVO
+
+| Forma | Exemplo | Quando |
+|---|---|---|
+| **tabela + chave + coluna** (preferido) | `TB_Legenda[Cód. de legenda=PA4].Siglas/Cor` | a célula da linha cuja chave casa |
+| coluna inteira da tabela | `TO_Comercial[*].Status Followup` | fórmula ou formato da coluna toda |
+| endereço | `O_Painel!C14` | aba sem tabela |
+| `NOVA_LINHA` | `TB_Legenda[Cód. de legenda=PA4]` | escreve a chave na 1ª linha vazia da tabela; chave que já existe é pulada |
+| `CONSULTA` | `QB_Comercial` (ARQUIVO = Controle) | troca a fórmula M; consulta inexistente é criada só como conexão. No VALOR, `\n` = quebra de linha |
+
+A coluna e a chave são achadas pelo **nome do cabeçalho** (sem acento e sem
+maiúsculas), nunca pela letra — mover coluna não quebra o arquivo.
+
+## ACAO
+
+| Ação | Faz |
+|---|---|
+| `TEXTO` | escreve texto; o que o Excel converteria sozinho (número, data, código com zero) vai com apóstrofo; relê e confere |
+| `NUMERO` | `2054,10` (vírgula decimal) |
+| `DATA` | `dd/mm/aaaa` ou `dd/mm/aaaa hh:mm` |
+| `FORMULA` | `FormulaLocal` em português, na 1ª célula; numa faixa as referências relativas se ajustam; fórmula que devolve erro é falha nomeada |
+| `FORMATO` | só o formato de exibição (código em inglês: `dd/mm/yyyy`) |
+| `LIMPAR` | apaga o conteúdo |
+
+🚩 **Coluna calculada recebe FÓRMULA, nunca o valor.**
+
+## ESPERADO
+
+| Valor | Exige |
+|---|---|
+| (em branco) | nada |
+| `(vazio)` | a célula está vazia |
+| `=...` | a fórmula atual é esta |
+| outro texto | o valor atual é este (sem acento e sem maiúsculas) |
+
+## Um arquivo nunca roda duas vezes
+
+O nome entra em `_importados - <COMPUTERNAME>.txt` (um por máquina) e o arquivo vai
+para `Processados/`. Arquivo repetido não roda e é nomeado. **Exceção:** se a Base
+não abriu (aberta por outra pessoa, biblioteca não sincronizada), o arquivo que tem
+linhas da Base **fica pendente** e roda de novo na próxima vez.
+
+## Campos do bloco M4
+
+| Campo | Efeito |
+|---|---|
+| `Destacar texto p/ revisão?` | `Sim` pinta de laranja a fonte do que foi escrito; volta para `Não` no fim |
+| `Gerar backup?` | `Sim` copia o Controle e a Base para `<repositório>\Backups` antes (ficam os 10 mais novos; fora do git). Backup que falha **aborta** |
+
+Depois de mexer na Base, a macro salva, fecha e **atualiza as consultas do Power Query**.
