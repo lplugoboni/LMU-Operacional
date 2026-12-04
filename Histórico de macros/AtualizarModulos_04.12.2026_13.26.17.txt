@@ -1,0 +1,30 @@
+﻿MACRO: AtualizarModulos
+Computador: PC0 (PC0)
+Inicio: 04/12/2026 13:26:17
+------------------------------------------------------------
+13:26:17  Versao do AtualizarModulos: 04.12.2026 - 13.11.39
+13:26:17  Repositorio: C:\Automações\LMU-Operacional
+13:26:23  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   6ce8e51..2a26c10  main       -> origin/main
+Updating 6ce8e51..2a26c10
+Fast-forward
+ "Pend\303\252ncias.txt"                            |  10 +-
+ .../AtualizarModulos - 04.12.2026 - 13.18.04.txt"  | 646 +++++++++++++++++++++
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.18.04.txt"  | 183 ++++++
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.23.45.txt"  | 178 ++++++
+ 4 files changed, 1013 insertions(+), 4 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 04.12.2026 - 13.18.04.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.18.04.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.23.45.txt"
+
+13:26:23  MODULOS NA PASTA: 4
+13:26:23    ConfigurarPC: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ConfigurarPC - 04.12.2026 - 13.23.45.txt
+13:26:23  INSTALADOS: 1 | ja' atuais: 2 | erro: 0
+13:26:23  ATUALIZADOS:
+  ConfigurarPC [04.12.2026 - 13.23.45]
+
+13:26:24  MODELOS: >> ERRO ao copiar os modelos: Caminho não localizado
+13:26:28  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:26:33  FIM
