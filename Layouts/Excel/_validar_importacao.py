@@ -18,7 +18,7 @@ import unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
-ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA"}
+ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR"}
 
 
 def norm(s):
@@ -101,9 +101,15 @@ def conferir(arq, esq):
                 erros.append(f"L{n}: chave sem '=' em '{alvo}'")
             elif norm(dentro.split("=")[0]) not in cols:
                 erros.append(f"L{n}: coluna-chave '{dentro.split('=')[0]}' não existe em {m.group(1)}")
-        if acao == "NOVA_LINHA":
+        if acao in ("NOVA_LINHA", "RESTAURAR"):
             if col:
-                erros.append(f"L{n}: NOVA_LINHA não leva .Coluna")
+                erros.append(f"L{n}: {acao} não leva .Coluna")
+            if acao == "RESTAURAR":
+                if qual != "base":
+                    erros.append(f"L{n}: RESTAURAR só na Base")
+                esp = c[4].strip()
+                if esp and ("=" not in esp or norm(esp.split("=")[0]) not in cols):
+                    erros.append(f"L{n}: ESPERADO do RESTAURAR é Coluna=valor, com coluna da tabela")
         else:
             if not col:
                 erros.append(f"L{n}: falta .Coluna no ALVO")

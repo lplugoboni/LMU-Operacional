@@ -19,7 +19,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 
 | Coluna | O que é |
 |---|---|
-| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA` |
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR` |
 | `ARQUIVO` | `Controle` (o Controle - Operacional) ou `Base` (a Base de dados) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
@@ -35,6 +35,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | endereço | `O_Painel!C14` | aba sem tabela |
 | `NOVA_LINHA` | `TB_Legenda[Cód. de legenda=PA4]` | escreve a chave na 1ª linha vazia da tabela; chave que já existe é pulada |
 | `CRIAR_TABELA` | ALVO `O_Admin.!J5`, VALOR `TB_X|Cab1|Cab2` | cria a tabela com os cabeçalhos e 1 linha vazia; área tem de estar vazia; tabela que já existe é pulada |
+| `RESTAURAR` | ALVO `TB_Comercial[Cód. do caso=C0000569]` (só Base), VALOR `dd/mm/aaaa hh:mm` ou vazio, ESPERADO `Coluna=valor` | devolve a linha ao estado do backup da Base (`Setor de controladoria\Arquivos de automações\Backups`) mais recente ANTERIOR ao VALOR: todas as colunas não calculadas; coluna que o backup não tem (ex.: `ID do lançamento`) é limpa. ESPERADO = como a linha tem de estar AGORA (senão pula); backup que já tem esse valor é recusado. Log só com nomes de coluna, nunca valores |
 | `CONSULTA` | `QB_Comercial` (ARQUIVO = Controle) | troca a fórmula M; consulta inexistente é criada só como conexão. No VALOR, `\n` = quebra de linha |
 
 A coluna e a chave são achadas pelo **nome do cabeçalho** (sem acento e sem
