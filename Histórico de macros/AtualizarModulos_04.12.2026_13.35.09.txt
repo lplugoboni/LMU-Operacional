@@ -1,0 +1,16 @@
+﻿MACRO: AtualizarModulos
+Computador: PC0 (PC0)
+Inicio: 04/12/2026 13:35:09
+------------------------------------------------------------
+13:35:09  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+13:35:09  Repositorio: C:\Automações\LMU-Operacional
+13:35:15  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:35:15  MODULOS NA PASTA: 4
+13:35:15  INSTALADOS: 0 | ja' atuais: 3 | erro: 0
+13:35:15  MODELOS: ja' atualizados (eded069)
+13:35:21  ESQUELETO: Controle ok, Base ok
+13:35:30  FIM

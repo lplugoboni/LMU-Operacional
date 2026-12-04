@@ -1,0 +1,461 @@
+﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 04/12/2026 13:35:19 por PC0
+(so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
+
+### ABA: QB_Legenda | OCULTA | usado A5:G1010 | protegida nao
+  TABELA TQB_Legenda ref=A5:G1010 | 7 colunas | 1005 linhas
+    A Cód. de registro | preenchidas 1005
+    B Cód. de legenda | preenchidas 566
+    C Campo | preenchidas 567
+    D Siglas/Cor | preenchidas 577
+    E Significado/pts. | preenchidas 513
+    F Sigla de ação/Msg de saudação | preenchidas 77
+    G Link de página | preenchidas 5
+### ABA: QB_Comercial | OCULTA | usado A5:P10005 | protegida nao
+  TABELA TQB_Comercial ref=A5:P10005 | 16 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000
+    B Data do registro | preenchidas 639
+    C Registrador(a) | preenchidas 639
+    D Atendente inicial | preenchidas 639
+    E Cliente | preenchidas 638
+    F Representante | preenchidas 132
+    G Já possui caso anterior? | preenchidas 0
+    H Telefone | preenchidas 639
+    I Data do 1º contato | preenchidas 639
+    J Horário do 1º contato | preenchidas 549
+    K Data da 1ª resposta humana | preenchidas 549
+    L Horário da 1ª resposta humana | preenchidas 548
+    M Sigla de origem | preenchidas 10000
+    N Cód. de origem | preenchidas 10000
+    O Cód. raíz do caso | preenchidas 10000
+    P Cód. do caso | preenchidas 10000
+### ABA: QB_Jurídico | OCULTA | usado A5:BA10005 | protegida nao
+  TABELA TQB_Jurídico ref=A5:BA10005 | 53 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000
+    B Cód. do caso | preenchidas 10000
+    C Cliente | preenchidas 10000
+    D Representante | preenchidas 10000
+    E Telefone | preenchidas 10000
+    F Data do registro | preenchidas 627
+    G Registrador(a) | preenchidas 627
+    H Cód. do caso 2 | preenchidas 0
+    I Tipo | preenchidas 0
+    J Serviço | preenchidas 608
+    K Subtema | preenchidas 0
+    L Público | preenchidas 95
+    M Data do fechamento | preenchidas 10
+    N Responsável pelo fechamento | preenchidas 0
+    O Data do protocolo | preenchidas 1
+    P Link do proc./prot. atual | preenchidas 18
+    Q CPF do(a) requerente | preenchidas 19
+    R CPF do(a) requerente normalizado | preenchidas 10000
+    S Senha gov.br | preenchidas 20
+    T Nº do proc./prot. atual | preenchidas 21
+    U Nº do proc/prot. originário | preenchidas 19
+    V Nº do benefício (NB) | preenchidas 16
+    W Advogado(a) responsável | preenchidas 0
+    X Advogado(a) parceiro(a) 1 | preenchidas 0
+    Y Advogado(a) parceiro(a) 2 | preenchidas 0
+    Z Parte contrária | preenchidas 0
+    AA Órgão | preenchidas 1
+    AB Tribunal | preenchidas 0
+    AC Comarca | preenchidas 0
+    AD Vara/agência | preenchidas 0
+    AE Valor da causa (R$) | preenchidas 0
+    AF Honorários contratuais (R$) | preenchidas 0
+    AG Qtde de parcelas (hon. contratuais) | preenchidas 0
+    AH Honorários de benefícios atrasados (R$) | preenchidas 0
+    AI Percentual do escritório (%) | preenchidas 0
+    AJ Plano/SUS | preenchidas 0
+    AK Tratamento completo? | preenchidas 0
+    AL Cidade | preenchidas 0
+    AM Estado | preenchidas 0
+    AN Profissão | preenchidas 0
+    AO E-mail | preenchidas 0
+    AP Data de nascimento | preenchidas 0
+    AQ Idade | preenchidas 0
+    AR Data de venc. Cád. Único | preenchidas 0
+    AS Data de venc. Relatório médico | preenchidas 0
+    AT Cód. do cliente | preenchidas 10000
+    AU Cód. do caso 3 | preenchidas 0
+    AV Data do trânsito em julgado | preenchidas 0
+    AW Data do arquivamento | preenchidas 0
+    AX Resultado do processo | preenchidas 0
+    AY Dano moral | preenchidas 0
+    AZ Honorários sucumbenciais | preenchidas 0
+    BA Percentual dos honorários sucumbenciais (%) | preenchidas 0
+### ABA: O_Cadastro | visivel | usado A1:AF115 | protegida nao
+    C5 : Comercial
+    K5 : Jurídico 1 (Req./pet. protocolada)
+    S5 : Histórico
+    Z5 : Tarefas
+    F7 = =HOJE()
+    N7 = =HOJE()
+    V7 = =AGORA()
+    AC7 = =HOJE()
+    E27 : Atenção: Em caso de dúvida para responder o campo seguinte, utilize a aba "Legenda" para identificar o significado das opções de siglas.
+    N31 = =SE(N29="";"";TEXTO(VALOR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(N29;".";"");"-";"");" ";"");"/";""));"00000000000"))
+    F33 = =PROCX(F29;O_Legenda!D520:D556;O_Legenda!B520:B556)
+    M59 : Atenção: Para responder o campo seguinte,  em casos previdenciários, considere apenas a qtde. de benefícios a receber, excetuando-se os retroativos.
+    M63 : Atenção: Para responder o campo seguinte, utilize para o cálculo apenas 30% sobre o valor de 6 benefícios. Se não for caso de benefícios, deixe em branco.
+    N83 = =SE(N81="";"";DATADIF(N81;HOJE();"Y"))
+    N89 = =SE(N31="";"";SE(CONT.SES(TQB_Jurídico[CPF do(a) requerente normalizado];N31)>0;"Sim";"Não"))
+    N91 = =SE(N31="";"";SE(N89="Sim";ÍNDICE(TQB_Jurídico[Cód. do cliente];CORRESP(N31;TQB_Jurídico[CPF do(a) requerente normalizado];0));"CT"&MÁXIMO(SEERRO(--SUBSTITUIR(TQB_Jurídico[Cód. do cliente];"CT";"");0))+1))
+### ABA: QB_Tarefas | OCULTA | usado A5:I30005 | protegida nao
+  TABELA TQB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
+    A Cód. de registro | preenchidas 30000
+    B Pontuação da tarefa | preenchidas 30000
+    C Pontuação total | preenchidas 30000
+    D Data do registro | preenchidas 0
+    E Registrador(a) | preenchidas 0
+    F Data da realização | preenchidas 0
+    G Tarefa | preenchidas 0
+    H Quantidade | preenchidas 0
+    I Detalhamento | preenchidas 0
+### ABA: O_Fluxo | visivel | usado A1:E24 | protegida nao
+  TABELA TO_Fluxo ref=A5:E99 | 5 colunas | 94 linhas
+    A Ordem | preenchidas 19
+    B Tipo | preenchidas 19
+    C Setor | preenchidas 19
+    D Atividade | preenchidas 19
+    E Observação | preenchidas 1
+### ABA: O_Legenda | visivel | usado A1:G1005 | protegida nao
+  TABELA TO_Legenda ref=A5:G1005 | 7 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000 | formula: =TQB_Legenda[@[Cód. de registro]]
+    B Cód. de legenda | preenchidas 1000 | formula: =TQB_Legenda[@[Cód. de legenda]]
+    C Campo | preenchidas 1000 | formula: =TQB_Legenda[@Campo]
+    D Siglas/Cor | preenchidas 1000 | formula: =TQB_Legenda[@[Siglas/Cor]]
+    E Significado/pts. | preenchidas 1000 | formula: =TQB_Legenda[@[Significado/pts.]]
+    F Sigla de ação / Msg. de saudação | preenchidas 1000 | formula: =TQB_Legenda[@[Sigla de ação/Msg de saudação]]
+    G Link da página | preenchidas 1000 | formula: =TQB_Legenda[@[Link de página]]
+### ABA: O_Comercial | visivel | usado A1:AI10005 | protegida nao
+  TABELA TO_Comercial ref=A5:AI10005 | 35 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. de registro]]
+    B Cliente | preenchidas 10000 | formula: =TQB_Comercial[@Cliente]
+    C Representante | preenchidas 10000 | formula: =TQB_Comercial[@Representante]
+    D Telefone | preenchidas 10000 | formula: =TQB_Comercial[@Telefone]
+    E Cód. do caso | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. do caso]]
+    F CPF | preenchidas 10000 | formula: =QB_Jurídico!$Q6
+    G Senha Gov.br | preenchidas 10000 | formula: =QB_Jurídico!$S6
+    H Atendente inicial | preenchidas 10000 | formula: =TQB_Comercial[@[Atendente inicial]]
+    I Cód. do cliente | preenchidas 10000 | formula: =QB_Jurídico!$AT6
+    J Cód. de registro2 | preenchidas 10000
+    K Cód. de fase | preenchidas 10000 | formula: =SE([@Fase]="";"";SE([@Fase]="Encerrado";"F14";PROCX([@Fase];TQB_Legenda[Siglas/Cor];TQB_Legenda[Cód. de legenda];"")))
+    L Status Followup | preenchidas 10000 | formula: =SE([@[Próximo contato ]]="";"";SE([@[Próximo contato ]]="Encerrado";"Encerrado";SE(OU([@Fase]="Encerrado";[@Fase]="Concluído");[@Fase];SE([@[Qtd. de contatos]]="Contato ativo";"Contato ativo";SE([@[Último contato ou data agendada]]="";"";SE([@[Próximo contato ]]<HOJE();SE([@[Data agendada?]]="Sim";"Agend. vencido";"Vencido");SE([@[Data agendada?]]="Sim";"Agend. no prazo";"No prazo")))))))
+    M Próximo contato (término em dia últil ou não) | preenchidas 10000 | formula: =SE([@Fase]="Encerrado";"Encerrado";SE([@[Qtd. de contatos]]="Concluído";"Concluído";SE([@[Qtd. de contatos]]=6;"Encerrado";SE([@[Último contato ou data agendada]]="";"";SE([@[Qtd. de contatos]]="";"";SE([@[Qtd. de contatos]]="Contato ativo";[@[Último contato ou data agendada]];[@[Último contato ou data agendada]]+ESCOLHER([@[Qtd. de contatos]];0;1;7;14;28;56)))))))
+    N Próximo contato  | preenchidas 10000 | formula: =SE([@Fase]="";"";SE([@Fase]="Encerrado";"Encerrado";SE([@[Qtd. de contatos]]="Contato ativo";"Contato ativo";SE(E([@[Data agendada?]]="Sim";[@[Qtd. de contatos]]<>6);[@[Último contato ou data agendada]];SE(ÉTEXTO([@[Próximo contato (término em dia últil ou não)]]);[@[Próximo contato (término em dia últil ou não)]];SE(ÉNÚM([@[Próximo contato (término em dia últil ou não)]]);DIATRABALHO([@[Próximo contato (término em dia últil ou não)]];1);""))))))
+    O Score de Prioridade | preenchidas 10000 | formula: =SE(OU([@Fase]="";NÃO(ÉNÚM(CORRESP([@Fase];{"Agd. início";"Triagem 1";"Triagem 2";"Prop. enviada";"Ct. enviado";"Assinado"};0))));"";PROCX([@Fase];{"Agd. início";"Triagem 1";"Triagem 2";"Prop. enviada";"Ct. enviado";"Assinado"};{10;20;30;40;50;70})+SE([@[Qtd. de contatos]]="Contato ativo";30;SE([@[Qtd. de contatos]]="";30;SE([@[Qtd. de contatos]]=0;25;SE([@[Qtd. de contatos]]=1;20;SE([@[Qtd. de contatos]]=2;15;SE([@[Qtd. de contatos]]=3;10;SE([@[Qtd. de contatos]]=4;5;SE([@[Qtd. de contatos]]=5;2;0)))))))))
+    P Origem (sigla) | preenchidas 10000 | formula: =TQB_Comercial[@[Sigla de origem]]
+    Q Atendente atual | preenchidas 268
+    R Fase | preenchidas 636
+    S Pendência | preenchidas 45
+    T Objeção | preenchidas 1
+    U Detalhamento da objeção | preenchidas 0
+    V Último contato ou data agendada | preenchidas 449
+    W Data agendada? | preenchidas 443
+    X Qtd. de contatos | preenchidas 619
+    Y Total de contatos | preenchidas 424
+    Z Histórico de ligações (datas) | preenchidas 0
+    AA Classe | preenchidas 21
+    AB Serviço | preenchidas 611
+    AC Detalhamento do serviço | preenchidas 21
+    AD Subtema | preenchidas 2
+    AE Público | preenchidas 98
+    AF Qualificado? | preenchidas 239
+    AG Detalhamento da qualificação | preenchidas 5
+    AH Motivo do  encerramento | preenchidas 251
+    AI Detalhamento | preenchidas 99
+### ABA: O_Jurídico | visivel | usado A1:AT10005 | protegida nao
+  TABELA TO_Jurídico ref=A5:AT10005 | 46 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000 | formula: =TQB_Jurídico[@[Cód. de registro]]
+    B Cliente | preenchidas 10000 | formula: =TQB_Comercial[@Cliente]
+    C Representante | preenchidas 10000 | formula: =TQB_Comercial[@Representante]
+    D Cód. do caso | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. do caso]]
+    E Cód. do cliente | preenchidas 10000 | formula: =TQB_Jurídico[@[Cód. do cliente]]
+    F Cód. da pendência | preenchidas 10000 | formula: =SEERRO(PROCX([@Pendência];TQB_Legenda[Siglas/Cor];TQB_Legenda[Cód. de legenda]);"N/A")
+    G Cód. de origem | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. de origem]]
+    H Cód. da fase | preenchidas 10000 | formula: =TO_Comercial[@[Cód. de fase]]
+    I Sigla de origem | preenchidas 10000 | formula: =TO_Comercial[@[Origem
+(sigla)]]
+    J Data de vec. do cad. Único | preenchidas 10000 | formula: =TQB_Jurídico[@[Data de venc. Cád. Único]]
+    K Data de venc. do rel. méd. | preenchidas 10000 | formula: =TQB_Jurídico[@[Data de venc. Relatório médico]]
+    L Telefone | preenchidas 10000 | formula: =TQB_Comercial[@Telefone]
+    M CPF | preenchidas 10000 | formula: =TQB_Jurídico[@[CPF do(a) requerente normalizado]]
+    N Senha Gov.br | preenchidas 10000 | formula: =TQB_Jurídico[@[Senha gov.br]]
+    O Nº do proc./prot. atual | preenchidas 9999 | formula: =TQB_Jurídico[@[Nº do proc./prot. atual]]
+    P Link do proc./prot. atual | preenchidas 10000 | formula: =TQB_Jurídico[@[Link do proc./prot. atual]]
+    Q Link resumido do proc./prot. atual | preenchidas 10000 | formula: =SE(OU([@[Link do proc./prot. atual]]=0;[@[Link do proc./prot. atual]]="");0;HIPERLINK([@[Link do proc./prot. atual]];"Clique aqui"))
+    R Serviço | preenchidas 10000 | formula: =TQB_Jurídico[@Serviço]
+    S Público | preenchidas 10000 | formula: =TQB_Jurídico[@Público]
+    T Fase | preenchidas 10000 | formula: =SE(TO_Comercial[@Fase]="";"";HIPERLINK("#'O_Comercial'!R"&LIN();TO_Comercial[@Fase]))
+    U Pendência | preenchidas 10000 | formula: =SE(TO_Comercial[@Pendência]="";"";HIPERLINK("#'O_Comercial'!S"&LIN();TO_Comercial[@Pendência]))
+    V Documentos vencidos | preenchidas 10000 | formula: =SE(E([@[Data de vec. do cad. Único]]<=0;[@[Data de venc. do rel. méd.]]<=0);"";SE(E([@[Data de vec. do cad. Único]]>0;[@[Data de vec. do cad. Único]]<HOJE();[@[Data de venc. do rel. méd.]]>0;[@[Data de venc. do rel. méd.]]<HOJE());"Cád.único e rel.méd.";SE(E([@[Data de vec. do cad. Único]]>0;[@[Data de vec. do cad. Único]]<HOJE());"Cád.único";SE(E([@[Data de venc. do rel. méd.]]>0;[@[Data de venc. do rel. méd.]]<HOJE());"Rel.méd.";""))))
+    W Cadastro 1 | preenchidas 10000 | formula: =SE([@[Cód. da fase]]="";"";SE([@[Cód. da fase]]="F14";"Caso encerrado";SE(ÉNÚM(CORRESP([@[Cód. da fase]];{"F5";"F6";"F7";"F8";"F9";"F10";"F11"};0));SE(CONT.VALORES(QB_Jurídico!$G6:$AP6)>=24;"Dados completos";"Dados incompletos");"N/A")))
+    X Cadastro 2 | preenchidas 10000 | formula: =SE([@[Cód. da fase]]="";"";SE([@[Cód. da fase]]="F14";"Caso encerrado";SE(ÉNÚM(CORRESP([@[Cód. da fase]];{"F12";"F13"};0));SE(CONT.VALORES(QB_Jurídico!$AU6:$BA6)>=6;"Dados completos";"Dados incompletos");"N/A")))
+    Y Vinculação da procuração | preenchidas 0
+    Z Status | preenchidas 10000 | formula: =SE(OU([@[Dias faltantes]]="";[@[Data do próx. andam.]]="");"";SE([@[Dias faltantes]]>=16;"15+";SE(E([@[Dias faltantes]]>=8;[@[Dias faltantes]]<=15);"7+";SE(E([@[Dias faltantes]]>=4;[@[Dias faltantes]]<=7);"3+";SE([@[Dias faltantes]]=3;"2";SE([@[Dias faltantes]]=2;"1";SE([@[Dias faltantes]]=1;"Prazo ideal";SE([@[Dias faltantes]]=0;"Vence hoje";SE([@[Dias faltantes]]<0;"Prazo decorrido";"")))))))))
+    AA Dias faltantes | preenchidas 10000 | formula: =SE([@[Data do próx. andam.]]="";"";[@[Data do próx. andam.]]-HOJE())
+    AB Prioridade | preenchidas 10000 | formula: =SE(E($AH6<>"";$AI6="Sim");5;SE(OU($AH6="Processual";$AH6="Peça inicial";$AH6="Cobrança");5;SE($AH6="Pericial";4;SE($AH6="Documental";3;SE(OU($AH6="Impuls.";$AH6="Controle");2;SE($AH6="Interno";1;""))))))
+    AC Última atualização | preenchidas 53
+    AD Controller | preenchidas 52
+    AE Responsável | preenchidas 52
+    AF Data do próx. andam. | preenchidas 51
+    AG Data fatal | preenchidas 0
+    AH Tipo | preenchidas 30
+    AI Cobrança frequente? | preenchidas 1
+    AJ Último impuls. | preenchidas 0
+    AK Próximo impuls. | preenchidas 0
+    AL Perícia médica | preenchidas 7
+    AM Status  perícia méd. | preenchidas 7
+    AN Av. social | preenchidas 7
+    AO Status  Av. social | preenchidas 6
+    AP Atribuir tarefa (Trello) | preenchidas 10000 | formula: =SE([@Pendência]="";"";PROCX([@Pendência];TQB_Legenda[Siglas/Cor];TQB_Legenda[Sigla de ação/Msg de saudação];"N/A"))
+    AQ Status da atribuição | preenchidas 10000 | formula: =SE([@[Atribuir tarefa (Trello)]]="N/A";"N/A";SE([@[Atribuir tarefa (Trello)]]<>[@[Última tarefa atribuída (Trello)]];"Pendente";"Ok"))
+    AR Última tarefa atribuída (Trello) | preenchidas 0
+    AS Próximo andamento | preenchidas 45
+    AT Coluna1 | preenchidas 1
+### ABA: O_Pós_vendas | visivel | usado A1:P10005 | protegida nao
+  TABELA TO_Pós_vendas ref=A5:P10005 | 16 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000
+    B Cód. do caso | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. do caso]]
+    C Fase | preenchidas 10000 | formula: =TO_Comercial[@Fase]
+    D Pendência | preenchidas 10000 | formula: =TO_Comercial[@Pendência]
+    E Serviço | preenchidas 10000 | formula: =TQB_Jurídico[@Serviço]
+    F Subtema | preenchidas 10000 | formula: =TQB_Jurídico[@Subtema]
+    G Público | preenchidas 10000 | formula: =TQB_Jurídico[@Público]
+    H Cliente | preenchidas 10000 | formula: =TQB_Comercial[@Cliente]
+    I Representante | preenchidas 10000 | formula: =TQB_Comercial[@Representante]
+    J Atendente atual | preenchidas 10000 | formula: =TO_Comercial[@[Atendente atual]]
+    K Data de nascimento | preenchidas 10000 | formula: =TQB_Jurídico[@[Data de nascimento]]
+    L Data de aniversário | preenchidas 10000 | formula: =SE([@[Data de nascimento]]<=0;"";DATA(ANO($A$1);MÊS([@[Data de nascimento]]);DIA([@[Data de nascimento]])))
+    M Aniversário hoje? | preenchidas 10000 | formula: =SE([@[Data de aniversário]]="";"";SE([@[Data de aniversário]]=$A$1;"Sim";"Não"))
+    N Último parabéns enviado | preenchidas 0
+    O Avaliação solicitada? | preenchidas 0
+    P Indicação solicitada? | preenchidas 0
+### ABA: O_Parcerias | visivel | usado A1:O1005 | protegida nao
+  TABELA TO_Parcerias ref=A5:O1005 | 15 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000
+    B Status | preenchidas 4
+    C Nome | preenchidas 4
+    D Empresa | preenchidas 4
+    E Contato | preenchidas 4
+    F Estado | preenchidas 1
+    G Cidade | preenchidas 1
+    H Cód. De origem | preenchidas 4
+    I Tipo | preenchidas 4
+    J Detalhamento da parceria | preenchidas 4
+    K Permuta? | preenchidas 4
+    L Valor | preenchidas 2
+    M Frequência | preenchidas 3
+    N Participação do parceiro | preenchidas 3
+    O Detalhamento da participação | preenchidas 0
+### ABA: O_Clínicas | visivel | usado A1:P1005 | protegida nao
+  TABELA TO_Clínicas ref=A5:P1005 | 16 colunas | 1000 linhas
+    A Cod. de registro | preenchidas 1000
+    B Estado | preenchidas 0
+    C Cidade  | preenchidas 0
+    D Potencial | preenchidas 0
+    E Alvo | preenchidas 0
+    F Público | preenchidas 0
+    G Serviço | preenchidas 0
+    H Nome | preenchidas 0
+    I Ponte | preenchidas 0
+    J Contato | preenchidas 0
+    K Responsável | preenchidas 0
+    L Contato2 | preenchidas 0
+    M Proprietário Majoritário | preenchidas 0
+    N Proprietário minoritário | preenchidas 0
+    O Contato3 | preenchidas 0
+    P Endereço | preenchidas 0
+### ABA: O_Movts | visivel | usado A1:CE126 | protegida nao
+  TABELA TO_Movts ref=A5:CE126 | 83 colunas | 121 linhas
+    A Cód. de registro | preenchidas 95
+    B Código do caso  | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Cód. do caso];""))
+    C Telefone | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Telefone];""))
+    D Cliente | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Cliente];""))
+    E Representante | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Representante];""))
+    F CPF do cliente | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[CPF do(a) requerente normalizado];""))
+    G Senha Gov.br | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Senha gov.br];""))
+    H Advogado(a) responsável | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Advogado(a) responsável];""))
+    I Link do proc./prot. atual  | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Link do proc./prot. atual];""))
+    J Link | preenchidas 121 | formula: =SE(OU([@[Link do proc./prot. atual ]]="";[@[Link do proc./prot. atual ]]=0);"";HIPERLINK([@[Link do proc./prot. atual ]];"Clique aqui"))
+    K Tipo | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Tipo];""))
+    L Fim do prazo | preenchidas 121 | formula: =SE(OU([@[Data de publicação]]="";[@[Sigla de jurisdição]]="";[@[Prazo (dias)]]="");"";ESCOLHER(CORRESP(ARRUMAR(MAIÚSCULA([@[Sigla de jurisdição]]));{"JC";"JF";"JT";"TST";"STJ";"STF";"ADM";"INT"};0);[@JC];[@JF];[@JT];[@TST];[@STJ];[@STF];[@ADM];[@INT]))
+    M Dias restantes | preenchidas 121 | formula: =SE([@[Fim do prazo]]="";"";MÁXIMO(0;[@[Fim do prazo]]-HOJE()))
+    N Nº do proc. /pedido normalizado | preenchidas 121 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";SUBSTITUIR(SUBSTITUIR([@[Nº do proc. /prot. atual ]];".";"");"-";""))
+    O JC | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$I$6:$I$100)))
+    P JF | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$J$6:$J$100)))
+    Q JT | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$K$6:$K$100)))
+    R TST | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$L$6:$L$100)))
+    S STJ | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$M$6:$M$100)))
+    T STF | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$N$6:$N$100)))
+    U ADM | preenchidas 121 | formula: =SE([@[Data de publicação]]="";"";DIATRABALHO(DIATRABALHO([@[Data de publicação]];1;O_Calculadora!$O$6:$O$100)+[@[Prazo (dias)]]-1;0;O_Calculadora!$O$6:$O$100))
+    V INT | preenchidas 121 | formula: =SE([@[Data de publicação]]="";"";DIATRABALHO(DIATRABALHO([@[Data de publicação]];1;O_Calculadora!$P$6:$P$100)+[@[Prazo (dias)]]-1;0;O_Calculadora!$P$6:$P$100))
+    W Nº do proc. /prot. atual  | preenchidas 121
+    X Entidade | preenchidas 121
+    Y Polo ativo | preenchidas 114
+    Z Polo passivo | preenchidas 101
+    AA Data de disponibilização | preenchidas 121
+    AB Data de publicação | preenchidas 121
+    AC Sigla de jurisdição | preenchidas 121
+    AD Prazo (dias) | preenchidas 50
+    AE Teor da publicação | preenchidas 113
+    AF Coluna1 | preenchidas 20
+    AG Coluna2 | preenchidas 18
+    AH Coluna3 | preenchidas 17
+    AI Coluna4 | preenchidas 20
+    AJ Coluna5 | preenchidas 20
+    AK Coluna6 | preenchidas 20
+    AL Coluna7 | preenchidas 6
+    AM Coluna8 | preenchidas 20
+    AN Coluna9 | preenchidas 0
+    AO Coluna10 | preenchidas 0
+    AP Coluna11 | preenchidas 0
+    AQ Coluna12 | preenchidas 0
+    AR Coluna13 | preenchidas 0
+    AS Coluna14 | preenchidas 0
+    AT Coluna15 | preenchidas 0
+    AU Coluna16 | preenchidas 0
+    AV Coluna17 | preenchidas 0
+    AW Coluna18 | preenchidas 0
+    AX Coluna19 | preenchidas 0
+    AY Coluna20 | preenchidas 0
+    AZ Coluna21 | preenchidas 0
+    BA Coluna22 | preenchidas 0
+    BB Coluna23 | preenchidas 0
+    BC Coluna24 | preenchidas 0
+    BD Coluna25 | preenchidas 0
+    BE Coluna26 | preenchidas 0
+    BF Coluna27 | preenchidas 0
+    BG Coluna28 | preenchidas 0
+    BH Coluna29 | preenchidas 0
+    BI Coluna30 | preenchidas 0
+    BJ Coluna31 | preenchidas 0
+    BK Coluna32 | preenchidas 0
+    BL Coluna33 | preenchidas 0
+    BM Coluna34 | preenchidas 0
+    BN Coluna35 | preenchidas 0
+    BO Coluna36 | preenchidas 0
+    BP Coluna37 | preenchidas 0
+    BQ Coluna38 | preenchidas 0
+    BR Coluna39 | preenchidas 0
+    BS Coluna40 | preenchidas 0
+    BT Coluna41 | preenchidas 0
+    BU Coluna42 | preenchidas 0
+    BV Coluna43 | preenchidas 0
+    BW Coluna44 | preenchidas 0
+    BX Coluna45 | preenchidas 0
+    BY Coluna46 | preenchidas 0
+    BZ Coluna47 | preenchidas 0
+    CA Coluna48 | preenchidas 0
+    CB Coluna49 | preenchidas 0
+    CC Coluna50 | preenchidas 0
+    CD Coluna51 | preenchidas 0
+    CE Coluna52 | preenchidas 0
+### ABA: O_Calculadora | visivel | usado A1:Y248 | protegida nao
+  TABELA TO_Calculadora ref=A5:X6 | 24 colunas | 1 linhas
+    A Disponibilização (remessa/fechamento) | preenchidas 1
+    B Prazo (dias) | preenchidas 1
+    C Jurisdição | preenchidas 1
+    D Publicação / ciência | preenchidas 1 | formula: =SE(A6="";("");SE(OU(C6="ADM";(C6="INT"));A6;DIATRABALHO(A6;1;(I6:O$247))))
+    E Fim do prazo | preenchidas 1 | formula: =SE(C6="JC";Q6;SE(C6="JF";R6;SE(C6="JT";S6;SE(C6="TST";T6;SE(C6="STJ";U6;SE(C6="STF";V6;SE(C6="ADM";W6;SE(C6="INT";X6;""))))))))
+    F Dias restantes | preenchidas 1 | formula: =SE(E6="";"";E6-HOJE())
+    G Coluna1 | preenchidas 0
+    H Coluna2 | preenchidas 0
+    I Feriados JC (TJSP) | preenchidas 1
+    J Feriados JF (TRF3) | preenchidas 1
+    K Feriados JT (TRT15) | preenchidas 1
+    L Feriados TST | preenchidas 1
+    M Feriados STJ | preenchidas 1
+    N Feriados STF | preenchidas 1
+    O Feriados ADM  (Gov.br) | preenchidas 1
+    P Feriados INT (Pref. de Suzano) | preenchidas 0
+    Q Prazo JC | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(I$6:I$247)))
+    R Prazo JF | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(J$6:J$247)))
+    S Prazo JT | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(K$6:K$247)))
+    T Prazo TST | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(L$6:L$247)))
+    U Prazo STJ | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(M$6:M$247)))
+    V Prazo STF | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(N$6:N$247)))
+    W Prazo ADM | preenchidas 1 | formula: =SE(D6="";"";DIATRABALHO(DIATRABALHO(D6;1;O$6:O$247)+B6-1;0;O$6:O$247))
+    X Prazo INT | preenchidas 1 | formula: =SE(D6="";"";DIATRABALHO(DIATRABALHO(D6;1;P$6:P$247)+B6-1;0;P$6:P$247))
+### ABA: O_Agenda | visivel | usado A1:M1005 | protegida nao
+  TABELA TO_Agenda ref=A5:M1005 | 13 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000
+    B Data | preenchidas 0
+    C Cliente | preenchidas 0
+    D Representante | preenchidas 0
+    E Prestador(a) de serviço | preenchidas 0
+    F Evento | preenchidas 0
+    G Detalhamento | preenchidas 0
+    H Advogado(a) responsável | preenchidas 0
+    I Advogado(a) parceiro(a) | preenchidas 0
+    J Produto | preenchidas 0
+    K Detalhamento2 | preenchidas 0
+    L Assunto | preenchidas 0
+    M Observações | preenchidas 0
+### ABA: O_Erros | visivel | usado A1:U185 | protegida nao
+  TABELA TO_Erros ref=B5:H20 | 7 colunas | 15 linhas
+    B Tabela | preenchidas 15
+    C Colunas c/ erros de cálculo | preenchidas 15 | formula: =SE($G$3="OFF";"";SE(SOMARPRODUTO(--ÉERRO(INDIRETO(I6)))=0;"Ok";SOMARPRODUTO(--ÉERRO(INDIRETO(I6)))))
+    D Colunas c/ #REF! na fórmula | preenchidas 15 | formula: =SE($G$3="OFF";"";SE(SOMARPRODUTO(--ÉNÚM(PROCURAR("#REF";SEERRO(FÓRMULATEXTO(INDIRETO(I6));""))))=0;"Ok";SOMARPRODUTO(--ÉNÚM(PROCURAR("#REF";SEERRO(FÓRMULATEXTO(INDIRETO(I6));""))))))
+    E Colunas c/ fórmulas pesadas | preenchidas 15 | formula: =SE($G$3="OFF";"";SE(SOMARPRODUTO(--ÉNÚM(PROCURAR("PROCV";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("PROCX";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("ÍNDICE";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("CORRESP";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("INDIRETO";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("DESLOC";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("HOJE";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("AGORA";FÓRMULATEXTO(INDIRETO(I6)))))=0;"Ok";SOMARPRODUTO(--ÉNÚM(PROCURAR("PROCV";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("PROCX";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("ÍNDICE";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("CORRESP";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("INDIRETO";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("DESLOC";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("HOJE";FÓRMULATEXTO(INDIRETO(I6))))+--ÉNÚM(PROCURAR("AGORA";FÓRMULATEXTO(INDIRETO(I6)))))))
+    F Divergência de linhas esperadas e atuais | preenchidas 15 | formula: =SE($G$3="OFF";"";SE([@[Linhas atuais]]=[@[Linhas esperadas]];"Ok";[@[Linhas atuais]]-[@[Linhas esperadas]]))
+    G Linhas esperadas | preenchidas 15 | formula: =SE($G$3="OFF";"";1000)
+    H Linhas atuais | preenchidas 15 | formula: =SE($G$3="OFF";"";CONT.VALORES(TQB_Legenda[Cód. de registro]))
+### ABA: O_Painel | visivel | usado A1:AE51 | protegida nao
+    A1 : MANUTENÇÃO
+    B12 = =PROCX(B10;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$B106:$B119;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$C106:$C119;"";0;1)
+    C12 : PC0
+    E12 = =PROCX(E10;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$B106:$B119;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$C106:$C119;"";0;1)
+    F12 : PC0
+    H12 = =PROCX(H10;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$B106:$B119;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$C106:$C119;"";0;1)
+    I12 : PC0
+    K12 = =PROCX(K10;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$B106:$B119;'https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria/Documentos Compartilhados/[Controle - Auditoria.xlsm]Geral'!$C106:$C119;"";0;1)
+    L12 : PC0
+    C14 : Padrão
+    I14 : Sim
+    L14 : Não
+    L16 : Sim
+### ABA: O_Admin. | visivel | usado B5:H6 | protegida nao
+  TABELA TB_Computador ref=B5:H6 | 7 colunas | 1 linhas
+    B Computador | preenchidas 1
+    C Apelido | preenchidas 1
+    D Repositório | preenchidas 1
+    E Git | preenchidas 1
+    F Acesso ao VBA | preenchidas 1
+    G Bibliotecas | preenchidas 1
+    H Última conferência | preenchidas 1
+
+### CONSULTAS DO POWER QUERY
+  CONSULTA QB_Comercial
+    let
+        Fonte = QB_Base_de_dados,
+        TB_Comercial_Table = Fonte{[Item="TB_Comercial",Kind="Table"]}[Data]
+    in
+        TB_Comercial_Table
+  CONSULTA QB_Jurídico
+    let
+        Fonte = QB_Base_de_dados,
+        TB_Jurídico_Table = Fonte{[Item="TB_Jurídico",Kind="Table"]}[Data]
+    in
+        TB_Jurídico_Table
+  CONSULTA QB_Tarefas
+    let
+        Fonte = QB_Base_de_dados,
+        TB_Tarefas_Table = Fonte{[Item="TB_Tarefas",Kind="Table"]}[Data]
+    in
+        TB_Tarefas_Table
+  CONSULTA QB_Legenda
+    let
+        Fonte = QB_Base_de_dados,
+        TB_Legenda_Table = Fonte{[Item="TB_Legenda",Kind="Table"]}[Data]
+    in
+        TB_Legenda_Table
+  CONSULTA QB_Base_de_dados
+    let
+        Fonte = SharePoint.Files("https://lmuadvogados.sharepoint.com/sites/Setordecontroladoria", [ApiVersion = 15]),
+        Arquivo = Table.SelectRows(Fonte, each [Name] = "Base de dados.xlsx"),
+        ArquivoBuffer = Table.Buffer(Arquivo),
+        Conteudo = ArquivoBuffer{0}[Content],
+        Excel = Excel.Workbook(Conteudo, null, true)
+    in
+        Excel

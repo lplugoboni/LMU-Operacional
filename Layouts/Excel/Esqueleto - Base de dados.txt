@@ -1,0 +1,126 @@
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 04/12/2026 13:35:20 por PC0
+(so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
+
+### ABA: B_Legenda | visivel | usado A1:G1010 | protegida nao
+  TABELA TB_Legenda ref=A5:G1010 | 7 colunas | 1005 linhas
+    A Cód. de registro | preenchidas 1005 | formula: ="RL" & (LIN() - 5)
+    B Cód. de legenda | preenchidas 566
+    C Campo | preenchidas 567
+    D Siglas/Cor | preenchidas 577
+    E Significado/pts. | preenchidas 513
+    F Sigla de ação/Msg de saudação | preenchidas 77
+    G Link de página | preenchidas 5
+### ABA: B_Comercial | visivel | usado A1:P10005 | protegida nao
+  TABELA TB_Comercial ref=A5:P10005 | 16 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000
+    B Data do registro | preenchidas 639
+    C Registrador(a) | preenchidas 639
+    D Atendente inicial | preenchidas 639
+    E Cliente | preenchidas 638
+    F Representante | preenchidas 132
+    G Já possui caso anterior? | preenchidas 0
+    H Telefone | preenchidas 639
+    I Data do 1º contato | preenchidas 639
+    J Horário do 1º contato | preenchidas 549
+    K Data da 1ª resposta humana | preenchidas 549
+    L Horário da 1ª resposta humana | preenchidas 548
+    M Sigla de origem | preenchidas 10000
+    N Cód. de origem | preenchidas 10000
+    O Cód. raíz do caso | preenchidas 10000
+    P Cód. do caso | preenchidas 10000 | formula: =SE([@[Cód. raíz do caso]]="";"";"C"&TEXTO(VALOR(SUBSTITUIR([@[Cód. raíz do caso]];"C";""));"0000000"))
+### ABA: B_Jurídico | visivel | usado A1:BA10005 | protegida nao
+  TABELA TB_Jurídico ref=A5:BA10005 | 53 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000
+    B Cód. do caso | preenchidas 10000 | formula: =TB_Comercial[@[Cód. do caso]]
+    C Cliente | preenchidas 10000 | formula: =TB_Comercial[@Cliente]
+    D Representante | preenchidas 10000 | formula: =TB_Comercial[@Representante]
+    E Telefone | preenchidas 10000 | formula: =TB_Comercial[@Telefone]
+    F Data do registro | preenchidas 627
+    G Registrador(a) | preenchidas 627
+    H Cód. do caso 2 | preenchidas 0
+    I Tipo | preenchidas 0
+    J Serviço | preenchidas 608
+    K Subtema | preenchidas 0
+    L Público | preenchidas 95
+    M Data do fechamento | preenchidas 10
+    N Responsável pelo fechamento | preenchidas 0
+    O Data do protocolo | preenchidas 1
+    P Link do proc./prot. atual | preenchidas 18
+    Q CPF do(a) requerente | preenchidas 19
+    R CPF do(a) requerente normalizado | preenchidas 10000 | formula: =SE(Q6="";"";TEXTO(VALOR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(Q6;".";"");"-";"");" ";"");"/";""));"00000000000"))
+    S Senha gov.br | preenchidas 20
+    T Nº do proc./prot. atual | preenchidas 21
+    U Nº do proc/prot. originário | preenchidas 19
+    V Nº do benefício (NB) | preenchidas 16
+    W Advogado(a) responsável | preenchidas 0
+    X Advogado(a) parceiro(a) 1 | preenchidas 0
+    Y Advogado(a) parceiro(a) 2 | preenchidas 0
+    Z Parte contrária | preenchidas 0
+    AA Órgão | preenchidas 1
+    AB Tribunal | preenchidas 0
+    AC Comarca | preenchidas 0
+    AD Vara/agência | preenchidas 0
+    AE Valor da causa (R$) | preenchidas 0
+    AF Honorários contratuais (R$) | preenchidas 0
+    AG Qtde de parcelas (hon. contratuais) | preenchidas 0
+    AH Honorários de benefícios atrasados (R$) | preenchidas 0
+    AI Percentual do escritório (%) | preenchidas 0
+    AJ Plano/SUS | preenchidas 0
+    AK Tratamento completo? | preenchidas 0
+    AL Cidade | preenchidas 0
+    AM Estado | preenchidas 0
+    AN Profissão | preenchidas 0
+    AO E-mail | preenchidas 0
+    AP Data de nascimento | preenchidas 0
+    AQ Idade | preenchidas 0
+    AR Data de venc. Cád. Único | preenchidas 0
+    AS Data de venc. Relatório médico | preenchidas 0
+    AT Cód. do cliente | preenchidas 10000
+    AU Cód. do caso 3 | preenchidas 0
+    AV Data do trânsito em julgado | preenchidas 0
+    AW Data do arquivamento | preenchidas 0
+    AX Resultado do processo | preenchidas 0
+    AY Dano moral | preenchidas 0
+    AZ Honorários sucumbenciais | preenchidas 0
+    BA Percentual dos honorários sucumbenciais (%) | preenchidas 0
+### ABA: B_Histórico | visivel | usado A1:O30005 | protegida nao
+  TABELA TB_Histórico ref=A5:O30005 | 15 colunas | 30000 linhas
+    A Cód. de registro | preenchidas 30000
+    B Data de registro2 | preenchidas 0
+    C Registrador(a) | preenchidas 0
+    D Código do caso | preenchidas 42
+    E Código do registro | preenchidas 29998
+    F Código final | preenchidas 29998
+    G Data do andamento | preenchidas 0
+    H Tipo do andamento | preenchidas 0
+    I Tipo de pedido/processo | preenchidas 0
+    J Fase | preenchidas 42
+    K Andamento | preenchidas 0
+    L Próximo andamento | preenchidas 42
+    M Data para o próximo andamento | preenchidas 42
+    N Responsável pelo próximo andamento | preenchidas 42
+    O Observações | preenchidas 0
+### ABA: B_Tarefas | visivel | usado A1:I30005 | protegida nao
+  TABELA TB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
+    A Cód. de registro | preenchidas 30000
+    B Pontuação da tarefa | preenchidas 30000 | formula: =SE($G6=""; ""; PROCX($G6;#REF!;#REF!; "Valor não encontrado"))
+    C Pontuação total | preenchidas 30000 | formula: =SE([@[Pontuação da tarefa]]="";"";[@[Pontuação da tarefa]]*[@Quantidade])
+    D Data do registro | preenchidas 0
+    E Registrador(a) | preenchidas 0
+    F Data da realização | preenchidas 0
+    G Tarefa | preenchidas 0
+    H Quantidade | preenchidas 0
+    I Detalhamento | preenchidas 0
+### ABA: B_Macros | visivel | usado A1:I10005 | protegida nao
+  TABELA TB_Macros ref=A5:I10005 | 9 colunas | 10000 linhas
+    A Cód. de registro | preenchidas 10000
+    B Versão atual2 | preenchidas 6
+    C Data da atualização | preenchidas 6
+    D Registrado por | preenchidas 6
+    E Código da macro | preenchidas 6
+    F Arquivo | preenchidas 6
+    G Aba | preenchidas 6
+    H Regra | preenchidas 0
+    I Descrição da ultima alteração (se houver) | preenchidas 0
+
+### CONSULTAS DO POWER QUERY
