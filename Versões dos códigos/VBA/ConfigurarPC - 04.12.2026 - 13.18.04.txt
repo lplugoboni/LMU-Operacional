@@ -1,0 +1,183 @@
+'================================================================
+' ConfigurarPC (M1) - Controle - Operacional (prefixo CP_)
+' Versao: 04.12.2026 - 13.18.04
+'
+' Cadastra ESTA maquina na tabela TB_Computador (aba Admin) e confere o que
+' ela precisa. Cria a linha sozinho (por isso a macro de importar as maquinas
+' do projeto SF foi dispensada). O Apelido o auditor digita uma vez.
+'
+'   Modo = Padrao : grava na tabela
+'   Modo = Teste  : so' confere e mostra, sem gravar nada
+'
+' Colunas (achadas pelo NOME do cabecalho, nunca pela letra):
+'   Computador | Apelido | Repositorio | Git | Acesso ao VBA | Bibliotecas |
+'   Ultima conferencia
+'================================================================
+Option Explicit
+
+Private Const CP_VERSAO As String = "04.12.2026 - 13.18.04"
+Private Const CP_BLOCO As String = "Computador [M1]"
+
+Public Sub ConfigurarPC()
+    Dim lo As ListObject, r As Long, bGravar As Boolean, sModo As String
+    Dim sRepo As String, sGit As String, sGitVer As String, nRc As Long
+    Dim sVBA As String, sBib As String, sFalta As String, v As Variant
+    Dim sLog As String, sMsg As String, sDiag As String, sAviso As String
+    Dim sIdent As String, q As String, sDiagTab As String
+    q = Chr(34)
+
+    sModo = U_Norm(U_LerCampo(CP_BLOCO, "Modo"))
+    bGravar = (sModo = "padrao")
+
+    Set lo = U_Tabela(U_TB_COMPUTADOR)
+    If lo Is Nothing Then Set lo = CP_CriarTabela(sDiagTab)
+    If lo Is Nothing Then
+        MsgBox "Nao achei nem consegui criar a tabela TB_Computador." & vbCrLf & vbCrLf & sDiagTab, _
+            vbExclamation, "Configurar PC"
+        Exit Sub
+    End If
+
+    ' Repositorio
+    sRepo = U_REPO_PADRAO
+    If Not CreateObject("Scripting.FileSystemObject").FolderExists(sRepo & "\.git") Then sRepo = ""
+
+    ' Git (so' importa nas maquinas do administrador, que tem o repositorio)
+    sGit = U_GitExe()
+    If sGit <> "" Then sGitVer = Trim(U_RodarCmd(sGit & " --version", nRc))
+
+    ' Identidade do git no repositorio (sem ela o commit do log falha calado)
+    If sRepo <> "" And sGit <> "" Then
+        sIdent = Trim(U_RodarCmd(sGit & " -C " & q & sRepo & q & " config user.email", nRc))
+        If sIdent = "" And bGravar Then
+            U_RodarCmd sGit & " -C " & q & sRepo & q & " config user.name " & q & "Automacao LMU" & q, nRc
+            U_RodarCmd sGit & " -C " & q & sRepo & q & " config user.email " & q & "automacao@lmu.local" & q, nRc
+            sIdent = "configurada agora (Automacao LMU)"
+        End If
+    End If
+
+    ' Acesso ao VBA
+    sVBA = "Ok"
+    On Error Resume Next
+    Dim nComp As Long
+    nComp = ThisWorkbook.VBProject.VBComponents.Count
+    If Err.Number <> 0 Then sVBA = "Falta: Central de Confiabilidade > 'Confiar no acesso ao modelo de objeto do projeto do VBA'"
+    Err.Clear
+    On Error GoTo 0
+
+    ' Bibliotecas do SharePoint
+    For Each v In Array("Setor de controladoria - Documentos", "Setor jurídico - Documentos", "Arquivos gerais - Documentos")
+        If U_Biblioteca(CStr(v)) = "" Then sFalta = sFalta & CStr(v) & "; "
+    Next v
+    If sFalta = "" Then
+        sBib = "Ok"
+    Else
+        sBib = "Não sincronizada(s): " & Left(sFalta, Len(sFalta) - 2)
+    End If
+
+    ' Gravar
+    If bGravar Then
+        r = U_LinhaComputador(True)
+        CP_Set lo, r, "Apelido", "", False
+        CP_Set lo, r, "Repositório", sRepo, True
+        If sRepo <> "" Then
+            CP_Set lo, r, "Git", IIf(sGit <> "", "Ok", "Falta git"), True
+        Else
+            CP_Set lo, r, "Git", "Não precisa (máquina da equipe)", True
+        End If
+        CP_Set lo, r, "Acesso ao VBA", sVBA, True
+        CP_Set lo, r, "Bibliotecas", sBib, True
+        CP_Set lo, r, "Última conferência", Format(Now, "dd/mm/yyyy hh:nn"), True
+        U_CarimbarComputador
+    End If
+
+    ' Log e commit (so' onde ha' repositorio)
+    sLog = U_LogNovo("ConfigurarPC")
+    U_Log sLog, "Versao: " & CP_VERSAO & " | Modo: " & IIf(bGravar, "Padrao", "Teste")
+    U_Log sLog, "Computador: " & Environ("COMPUTERNAME") & " | Apelido: " & U_Apelido()
+    U_Log sLog, "Repositorio: " & IIf(sRepo = "", "(nenhum - maquina da equipe)", sRepo)
+    U_Log sLog, "Git: " & IIf(sGit = "", "nao encontrado", sGit & " - " & sGitVer)
+    U_Log sLog, "Identidade do git: " & IIf(sIdent = "", "-", sIdent)
+    U_Log sLog, "Acesso ao VBA: " & sVBA
+    U_Log sLog, "Bibliotecas: " & sBib
+    For Each v In Array("Setor de controladoria - Documentos", "Setor jurídico - Documentos", "Arquivos gerais - Documentos")
+        U_Log sLog, "   " & CStr(v) & " -> " & U_Biblioteca(CStr(v))
+    Next v
+
+    sAviso = U_SalvarPlanilha()
+    If Not U_AutoCommitLog(sLog, sDiag) Then sAviso = sAviso & vbCrLf & ">> ATENCAO: commit/push do log NAO confirmou."
+
+    sMsg = IIf(sAviso <> "", sAviso & vbCrLf & vbCrLf, "")
+    sMsg = sMsg & "Configurar PC " & CP_VERSAO & " - modo " & IIf(bGravar, "Padrão (gravado)", "Teste (nada gravado)") & vbCrLf & vbCrLf
+    sMsg = sMsg & "Computador: " & Environ("COMPUTERNAME") & "  |  Apelido: " & U_Apelido() & vbCrLf
+    sMsg = sMsg & "Repositório: " & IIf(sRepo = "", "nenhum (máquina da equipe)", sRepo) & vbCrLf
+    sMsg = sMsg & "Git: " & IIf(sGit = "", "não encontrado", "Ok") & vbCrLf
+    sMsg = sMsg & "Acesso ao VBA: " & sVBA & vbCrLf
+    sMsg = sMsg & "Bibliotecas: " & sBib & vbCrLf
+    If sDiagTab <> "" Then sMsg = sMsg & vbCrLf & sDiagTab & vbCrLf
+    If U_ValorComputador("Apelido") = Environ("COMPUTERNAME") Then
+        sMsg = sMsg & vbCrLf & ">> Digite o APELIDO desta máquina na TB_Computador (aba Admin)."
+    End If
+    MsgBox sMsg, IIf(sBib <> "Ok" Or sVBA <> "Ok", vbExclamation, vbInformation), "Configurar PC"
+End Sub
+
+' Escreve na coluna sCab da linha r. bSobrescrever=False so' escreve se vazio
+' (o Apelido nasce igual ao nome do Windows e nunca e' sobrescrito depois).
+Private Sub CP_Set(ByVal lo As ListObject, ByVal r As Long, ByVal sCab As String, _
+                   ByVal sValor As String, ByVal bSobrescrever As Boolean)
+    Dim c As Long
+    If r = 0 Then Exit Sub
+    c = U_Col(lo, sCab)
+    If c = 0 Then Exit Sub
+    If sCab = "Apelido" Then sValor = Environ("COMPUTERNAME")
+    If bSobrescrever Or Trim(CStr(lo.ListRows(r).Range.Cells(1, c).Value)) = "" Then
+        lo.ListRows(r).Range.Cells(1, c).Value = sValor
+    End If
+End Sub
+
+'----------------------------------------------------------------
+' Cria a TB_Computador quando ela nao existe (o chat nao manda o usuario
+' preparar a planilha: se a macro precisa, ela cria). Lugar: aba "Admin";
+' sem ela, a aba onde esta' o painel ("Computador [M1]"). A tabela nasce
+' em B5:H6; se B5 ja' tiver o cabecalho "Computador", converte o que existe.
+'----------------------------------------------------------------
+Private Function CP_CriarTabela(ByRef sDiag As String) As ListObject
+    On Error GoTo Falha
+    Dim ws As Worksheet, wsX As Worksheet, c As Range, v As Variant, i As Long, lo As ListObject
+    For Each wsX In ThisWorkbook.Worksheets
+        If U_Norm(wsX.Name) = "admin" Then Set ws = wsX
+    Next wsX
+    If ws Is Nothing Then
+        For Each wsX In ThisWorkbook.Worksheets
+            Set c = wsX.UsedRange.Find(What:=CP_BLOCO, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+            If Not c Is Nothing Then
+                Set ws = wsX
+                Exit For
+            End If
+        Next wsX
+    End If
+    If ws Is Nothing Then
+        sDiag = "Nao ha' aba 'Admin' nem o painel 'Computador [M1]'."
+        Exit Function
+    End If
+    If ws.ProtectContents Then
+        sDiag = "A aba '" & ws.Name & "' esta' protegida - desproteja para eu criar a tabela."
+        Exit Function
+    End If
+    v = Array("Computador", "Apelido", "Repositório", "Git", "Acesso ao VBA", "Bibliotecas", "Última conferência")
+    If U_Norm(CStr(ws.Range("B5").Value)) <> "computador" Then
+        If Application.WorksheetFunction.CountA(ws.Range("B5:H6")) > 0 Then
+            sDiag = "Queria criar a TB_Computador em B5:H6 da aba '" & ws.Name & "', mas ha' conteudo ali."
+            Exit Function
+        End If
+        For i = 0 To 6
+            ws.Cells(5, 2 + i).Value = v(i)
+        Next i
+    End If
+    Set lo = ws.ListObjects.Add(1, ws.Range("B5:H6"), , 1)
+    lo.Name = U_TB_COMPUTADOR
+    sDiag = ">> A tabela TB_Computador nao existia: criei em '" & ws.Name & "'!B5:H6."
+    Set CP_CriarTabela = lo
+    Exit Function
+Falha:
+    sDiag = "Erro ao criar a TB_Computador: " & Err.Description
+End Function

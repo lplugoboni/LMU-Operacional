@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (4ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (5ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -38,11 +38,11 @@ Manutenção (painel do administrador)
 - 1.6b Primeira instalação: colar o AtualizarModulos à mão no VBA uma vez e atribuir os botões; a 1ª tentativa parou porque a versão 12.45.29 não enxergava a pasta oculta .git - corrigido na 13.11.39 (04/12)
 - 1.7 Importar dados (M4): importar configuração por arquivo; o que nasce na B_Legenda é gravado na Base e depois a consulta do Controle é atualizada (decidido 04/12); máquinas do SF dispensadas, o Configurar PC cria a linha sozinho (04/12)
 - 1.8 Importar dados, consultas do Power Query: criar ou corrigir consultas por arquivo, sem editar à mão (03/12)
-- 1.9 Configurar PC: código entregue, aguardando 1º teste (04/12)
-- 1.10 Atualizar módulos, esqueleto e cópia dos modelos: código entregue, aguardando 1º teste (04/12)
+- 1.9 Configurar PC: 1ª rodada não achou a TB_Computador; na 13.18.04 ele cria a tabela sozinho na aba Admin se ela não existir (04/12)
+- 1.10 Atualizar módulos: pull, instalação e envio do log FUNCIONANDO no PC1 (04/12); cópia dos modelos corrigida na 13.18.04 (só as pastas "Pasta modelo...", arquivo a arquivo, pulando e nomeando caminho > 250); esqueleto ainda não testado (04/12)
 - 1.11 Reinstalar M3: código entregue, aguardando 1º teste (04/12)
 - 1.12 Corrigir botões: consertar botão que o SharePoint faz abrir um 2º Excel (Herança SF)
-- 1.13 Biblioteca comum (módulo Utils): código entregue, aguardando 1º teste (04/12)
+- 1.13 Biblioteca comum (módulo Utils): instalada no PC1 (04/12)
 
 Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 1 a 12)
 - 1.14 Preparar e restaurar ambiente: desligar tela, eventos e alertas no início e religar sempre no fim (M1 etapas 1 e 12)
@@ -66,6 +66,7 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 Cadastro comercial (fluxo passo 2)
 - 1.31 Cadastro comercial na Base: formulário 1 grava na B_Comercial (Macro 1)
 - 1.32 Pasta do caso: copiar a "Pasta modelo - completo" com o nome "<Cód. do caso> - Nome [SERVIÇO]"; sem parceria vai em Setor jurídico\<pasta da área>\Clientes; com parceria vai em Setor jurídico\Processos em parceria\<pasta do parceiro>\<área>; a pasta da área é achada pela coluna F da B_Legenda, por aproximação ("Saúde" acha "Direito da saúde") (decidido 03/12)
+- 1.32g Limite de caminho na pasta do caso: medido, a pasta-modelo dentro de um caso em parceria com nome longo chega a ~292 caracteres (limite do Windows: 260); a macro de cadastro tem de medir e encurtar o nome antes de criar (04/12)
 - 1.32d Parceiro: achar a pasta do parceiro pelo 1º nome, ou pelos 2 primeiros se houver mais de uma, com normalização (decidido 03/12)
 - 1.32e Texto entre colchetes: coluna Siglas/Cor da B_Legenda em maiúsculas, ex. [BPC] (decidido 03/12)
 - 1.32f Serviços sem pasta: S1.0 e S2.0 preenchidos; S0 "Outro" deixou de ser serviço (FEITO 04/12)
