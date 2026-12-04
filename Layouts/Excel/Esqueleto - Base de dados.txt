@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Base de dados.xlsx - gerado em 04/12/2026 18:01:47 por PC0
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 04/12/2026 19:10:02 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: B_Legenda | visivel | usado A1:G1011 | protegida nao
@@ -16,9 +16,9 @@
     B Data do registro | preenchidas 639
     C Registrador(a) | preenchidas 639
     D Atendente inicial | preenchidas 639
-    E Cliente | preenchidas 639
+    E Cliente | preenchidas 638
     F Representante | preenchidas 132
-    G Já possui caso anterior? | preenchidas 1
+    G Já possui caso anterior? | preenchidas 0
     H Telefone | preenchidas 639
     I Data do 1º contato | preenchidas 639
     J Horário do 1º contato | preenchidas 549
@@ -28,7 +28,7 @@
     N Cód. de origem | preenchidas 10000
     O Cód. raíz do caso | preenchidas 10000
     P Cód. do caso | preenchidas 10000 | formula: =SE([@[Cód. raíz do caso]]="";"";"C"&TEXTO(VALOR(SUBSTITUIR([@[Cód. raíz do caso]];"C";""));"0000000"))
-    Q ID do lançamento | preenchidas 1
+    Q ID do lançamento | preenchidas 0
 ### ABA: B_Jurídico | visivel | usado A1:BA10005 | protegida nao
   TABELA TB_Jurídico ref=A5:BA10005 | 53 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000

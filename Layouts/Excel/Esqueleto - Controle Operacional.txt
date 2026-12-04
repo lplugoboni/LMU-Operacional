@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 04/12/2026 18:01:41 por PC0
+﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 04/12/2026 19:09:53 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: QB_Legenda | OCULTA | usado A5:G1011 | protegida nao
@@ -16,9 +16,9 @@
     B Data do registro | preenchidas 639
     C Registrador(a) | preenchidas 639
     D Atendente inicial | preenchidas 639
-    E Cliente | preenchidas 639
+    E Cliente | preenchidas 638
     F Representante | preenchidas 132
-    G Já possui caso anterior? | preenchidas 1
+    G Já possui caso anterior? | preenchidas 0
     H Telefone | preenchidas 639
     I Data do 1º contato | preenchidas 639
     J Horário do 1º contato | preenchidas 549
@@ -28,7 +28,7 @@
     N Cód. de origem | preenchidas 10000
     O Cód. raíz do caso | preenchidas 10000
     P Cód. do caso | preenchidas 10000
-    Q ID do lançamento | preenchidas 1
+    Q ID do lançamento | preenchidas 0
 ### ABA: QB_Jurídico | OCULTA | usado A5:BA10005 | protegida nao
   TABELA TQB_Jurídico ref=A5:BA10005 | 53 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000
@@ -94,6 +94,7 @@
     N9 = =HOJE()
     V9 = =AGORA()
     AC9 = =HOJE()
+    AH17 : Modo teste
     E29 : Atenção: Em caso de dúvida para responder o campo seguinte, utilize a aba "Legenda" para identificar o significado das opções de siglas.
     N33 = =SE(N31="";"";TEXTO(VALOR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(N31;".";"");"-";"");" ";"");"/";""));"00000000000"))
     F35 = =PROCX(F31;O_Legenda!D520:D556;O_Legenda!B520:B556)
@@ -102,6 +103,88 @@
     N85 = =SE(N83="";"";DATADIF(N83;HOJE();"Y"))
     N91 = =SE(N33="";"";SE(CONT.SES(TQB_Jurídico[CPF do(a) requerente normalizado];N33)>0;"Sim";"Não"))
     N93 = =SE(N33="";"";SE(N91="Sim";ÍNDICE(TQB_Jurídico[Cód. do cliente];CORRESP(N33;TQB_Jurídico[CPF do(a) requerente normalizado];0));"CT"&MÁXIMO(SEERRO(--SUBSTITUIR(TQB_Jurídico[Cód. do cliente];"CT";"");0))+1))
+    E9 rotulo: Data do registro
+    E11 rotulo: Registrador(a)*
+    E13 rotulo: Atendente inicial*
+    E15 rotulo: Nome do(a) cliente*
+    E17 rotulo: Nome do(a) representante
+    E19 rotulo: Telefone*
+    E21 rotulo: Data do 1º contato*
+    E23 rotulo: Horário do 1º contato*
+    E25 rotulo: Data da 1ª resposta humana*
+    E27 rotulo: Horário da 1ª resposta humana*
+    E31 rotulo: Sigla de origem
+    E35 rotulo: Cód. de origem
+    E37 rotulo: Serviço
+    E39 rotulo: O caso será realizado em parceria?*
+    E41 rotulo: Nome do(a) parceiro(a)*
+    M9 rotulo: Data do registro
+    M11 rotulo: Registrador(a)*
+    M13 rotulo: Cód. do caso*
+    M15 rotulo: Tipo*
+    M17 rotulo: Serviço*
+    M19 rotulo: Subtema*
+    M21 rotulo: Público*
+    M23 rotulo: Data do fechamento*
+    M25 rotulo: Responsável pelo fechamento*
+    M27 rotulo: Data do protocolo*
+    M29 rotulo: Link do processo*
+    M31 rotulo: CPF do(a)  requerente*
+    M33 rotulo: CPF do(a)  requerente normalizado
+    M35 rotulo: Senha "gov.br"
+    M37 rotulo: Nº do proc./prot. do req. Atual*
+    M39 rotulo: Nº do processo/prot. do req. originário*
+    M41 rotulo: Número do benefício (NB)
+    M43 rotulo: Advogado(a) responsável*
+    M45 rotulo: Advogado(a) Parceiro(a) 1
+    M47 rotulo: Advogado(a) Parceiro(a) 2
+    M49 rotulo: Parte contrária*
+    M51 rotulo: Órgão*
+    M53 rotulo: Tribunal
+    M55 rotulo: Comarca
+    M57 rotulo: Vara/agência
+    M59 rotulo: Valor da causa (R$)*
+    M63 rotulo: Honorários contratuais (R$)*
+    M67 rotulo: Honorário méd.  de benefícios atrasados (R$)*
+    M69 rotulo: Percentual  do escritório (%)*
+    M71 rotulo: Cliente com plano de saúde ou SUS?
+    M73 rotulo: Cliente recebe tratamento completo?
+    M75 rotulo: Cidade*
+    M77 rotulo: Estado*
+    M79 rotulo: Profissão*
+    M81 rotulo: E-mail
+    M83 rotulo: Data de nascimento*
+    M85 rotulo: Idade
+    M87 rotulo: Vencimento do Cad. Único
+    M89 rotulo: Vencimento do relatório médico
+    M91 rotulo: Cliente já possui caso anterior no escritório?*
+    M93 rotulo: Código do(a) cliente*
+    M100 rotulo: Código do caso*
+    M102 rotulo: Data do trânsito em julgado*
+    M104 rotulo: Data do  arquivamento
+    M106 rotulo: Resultado do processo*
+    M108 rotulo: Dano moral (R$)*
+    M110 rotulo: Honorários sucumbenciais (R$)*
+    M112 rotulo: Percentual de honorários sucumbenciais (%)*
+    U9 rotulo: Data do registro
+    U11 rotulo: Registrador(a)*
+    U13 rotulo: Código do caso*
+    U15 rotulo: Data do andamento*
+    U17 rotulo: Tipo do andamento*
+    U19 rotulo: Tipo de pedido/processo*
+    U21 rotulo: Fase*
+    U25 rotulo: Andamento*
+    U27 rotulo: Próximo andamento
+    U29 rotulo: Data para o próximo andamento
+    U31 rotulo: Responsável pelo próximo andamento
+    U33 rotulo: Observações
+    AB9 rotulo: Data do registro
+    AB11 rotulo: Registrador(a)*
+    AB13 rotulo: Data da realização da tarefa*
+    AB15 rotulo: Descrição da tarefa*
+    AB17 rotulo: Quantidade*
+    AB19 rotulo: Detalhamento
+    AJ19 rotulo: Sim
 ### ABA: QB_Tarefas | OCULTA | usado A5:I30005 | protegida nao
   TABELA TQB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
@@ -413,6 +496,9 @@
     I12 : Sim
     L12 : Não
     L14 : Sim
+    H12 rotulo: Fazer upload do excel?
+    K12 rotulo: Destacar texto p/ revisão?
+    K14 rotulo: Gerar backup?
 ### ABA: O_Admin. | visivel | usado B5:M20 | protegida nao
   TABELA TB_Computador ref=B5:H6 | 7 colunas | 1 linhas
     B Computador | preenchidas 1
