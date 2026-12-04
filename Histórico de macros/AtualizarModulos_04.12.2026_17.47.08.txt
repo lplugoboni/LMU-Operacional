@@ -1,0 +1,27 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 04/12/2026 17:47:08
+------------------------------------------------------------
+17:47:08  Versao do AtualizarModulos: 04.12.2026 - 13.18.04
+17:47:08  Repositorio: C:\Automações\LMU-Operacional
+17:47:15  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   d28155e..fce3319  main       -> origin/main
+Updating d28155e..fce3319
+Fast-forward
+ ...DOFF - Regras do motor de lan\303\247amento.md" |   22 +
+ "Pend\303\252ncias.txt"                            |    7 +-
+ .../VBA/Lancamento - 04.12.2026 - 17.33.00.txt"    | 1190 ++++++++++++++++++++
+ 3 files changed, 1216 insertions(+), 3 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 17.33.00.txt"
+
+17:47:15  MODULOS NA PASTA: 6
+17:47:15    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 04.12.2026 - 17.33.00.txt
+17:47:15  INSTALADOS: 1 | ja' atuais: 4 | erro: 0
+17:47:15  ATUALIZADOS:
+  Lancamento [04.12.2026 - 17.33.00]
+
+17:47:16  MODELOS: ja' atualizados (eded069)
+17:47:21  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+17:47:26  FIM
