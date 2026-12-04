@@ -37,3 +37,25 @@ O serviço de cada caso existente vem da `B_Jurídico` quando houver; senão, da
 | Serviço | `O_Comercial` (Controle), coluna `Serviço`, na linha do caso novo |
 | O caso será realizado em parceria?, Nome do(a) parceiro(a) | só a PASTA (não se grava) |
 | — | `Já possui caso anterior?` da `B_Comercial`: a macro preenche `Sim`/`Não` pela conferência de duplicidade |
+
+## Padronização dos dados (pedido do auditor, 04/12/2026)
+
+> *"a filosofia é reduzir ao máximo erros humanos silenciosos"* — a macro padroniza
+> sozinha e só pede ajuda quando não dá para decidir.
+
+Regras pelo **rótulo do campo**, alinhadas ao que a Base já tem (medido em 04/12):
+
+| Campo | Padrão gravado | Recusa quando |
+|---|---|---|
+| Telefone | `55` + DDD + número, só dígitos (12 ou 13) | sem DDD (8–9 dígitos) ou tamanho estranho |
+| CPF | 11 dígitos | dígito verificador não confere |
+| Nº do processo | 20 dígitos → `NNNNNNN-DD.AAAA.J.TR.OOOO`; protocolo administrativo fica só com dígitos | — |
+| Nº do benefício (NB) | só dígitos | sem dígito nenhum |
+| Nomes | iniciais maiúsculas; `da/de/do/das/dos/e` minúsculas | — |
+| E-mail | minúsculo | sem `@` ou sem domínio |
+| Link | com `https://` | — |
+| Valores (R$) | número | não numérico |
+| Data / Horário | data / hora reais | ilegível |
+
+- **`N/A` conta como respondido** (auditor, 04/12).
+- **Parceria = Sim exige o nome do parceiro** (que não pode ser N/A).

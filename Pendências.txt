@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (15ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (16ª rodada).
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -57,7 +57,7 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 - 1.21 Backup da Base, 10 últimos: em Setor de controladoria\Arquivos de automações (decidido 04/12)
 - 1.22 Abrir a Base invisível: abrir, conferir que abriu e fechar sem salvar se algo falhar (M1 etapa 5)
 - 1.23 Validar a estrutura da Base: aba, tabela e colunas existem; caso duplicado; conflito de código (M1 etapa 6)
-- 1.24 Padronizar os dados: espaços, maiúsculas, datas, números, links com https://, vazios (M1 etapa 7)
+- 1.24 Padronizar os dados: código entregue - telefone 55+DDD+número (sem DDD recusa), CPF 11 dígitos com dígito verificador, processo de 20 dígitos no formato CNJ, NB só dígitos, nomes com iniciais maiúsculas, e-mail minúsculo, link com https://, valores em número, datas e horários reais; N/A conta como respondido; parceria Sim exige parceiro (04/12)
 - 1.25 Gravar na 1ª linha vazia: preencher a 1ª linha livre da tabela e reler para confirmar (substitui o ListRows.Add)
 - 1.26 Alinhamento caso x linha: conferir que o caso está na linha certa do Comercial e do Jurídico (Medição 03/12)
 - 1.27 Salvar e fechar a Base: salvar, esperar meio segundo e fechar (M1 etapa 9)
@@ -84,6 +84,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.36 Cadastro jurídico: formulário 2 grava na B_Jurídico e na aba C.Jurídico da ficha (Macro 1, Fluxo 03/12)
 - 1.37 Registrar andamentos: botão da O_Jurídico grava na B_Histórico e no histórico jurídico da ficha os casos com data de hoje na última atualização; avisa se não houver; lembrete acima do botão (Macro 9, Fluxo 03/12)
 - 1.38 Trânsito em julgado: formulário 3 grava na B_Jurídico e na ficha (Macro 1, Fluxo 03/12)
+- 1.49 Consultar e Corrigir: formulário Consultar (Cód. do caso) puxa os dados para os formulários; botão Corrigir regrava a mesma linha por recibo, guardando o antes e o depois (proposta 04/12, aguardando decisão)
 - 1.45 Modelo da ficha, ajuste: abas renomeadas com prefixo A. e histórico jurídico criado (FEITO 03/12)
 - 1.46 Modelo da ficha no repositório: versão nova commitada (FEITO 03/12)
 - 1.46b Modelos no repositório, ajuste: planilhas e todas as pastas 0 a 10 subiram (FEITO 04/12)
@@ -106,7 +107,7 @@ ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
 - 2.2 Ocultar QB_Tarefas: esconder a única aba QB_ visível (Medição 03/12)
 - 2.3 Modo view, estagiários: modo de exibição pessoal na aba comercial, por botão (item solto)
 - 2.4 Filtros, menu lateral: até 3 filtros por aba; nunca em coluna com fórmula ou formatação condicional (item solto)
-- 2.5 Pesquisa por código: busca o caso e preenche o formulário, sem abrir a Base (Macro 7)
+- 2.5 Pesquisa por código: subiu para a Etapa 1 junto com o Corrigir (ver 1.49), se aprovado (04/12)
 - 2.6 Atualizar relatórios: botão separado para tabelas dinâmicas e painéis (Macro 10 parte 2)
 - 2.7 Desbloqueio do gestor: senha, desprotege, mostra abas técnicas, registra no log (Macro 2)
 - 2.8 Bloqueio manual: protege, oculta abas técnicas, registra no log (Macro 3)
