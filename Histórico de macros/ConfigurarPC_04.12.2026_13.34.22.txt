@@ -1,0 +1,17 @@
+﻿MACRO: ConfigurarPC
+Computador: PC0 (PC0)
+Usuario: PC Luiz
+Inicio: 04/12/2026 13:34:22
+------------------------------------------------------------
+13:34:22  Versao: 04.12.2026 - 13.28.30 | Modo: Padrao
+13:34:22  Computador: PC0 | Apelido: PC0
+13:34:22  Repositorio: C:\Automações\LMU-Operacional
+13:34:22  Git: git - git version 2.55.0.windows.5
+
+13:34:22  Identidade do git: lp.lugoboni@hotmail.com
+
+13:34:22  Acesso ao VBA: Ok
+13:34:22  Bibliotecas: Ok
+13:34:22     Setor de controladoria - Documentos -> C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos
+13:34:22     Setor jurídico - Documentos -> C:\Users\PC Luiz\LMU Advogados\Setor jurídico - Documentos
+13:34:22     Arquivos gerais - Documentos -> C:\Users\PC Luiz\LMU Advogados\Arquivos gerais - Documentos
