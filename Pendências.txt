@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (35ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (36ª rodada).
 ESTAMOS NO ITEM 1.36 (Cadastro jurídico - formulário Jurídico 1).
 
 PARA O AUDITOR AO RETOMAR (05/12) - responder com as letras, ex.: "J1 a, J2 a..."
@@ -66,6 +66,7 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 - 1.18 Confirmar antes de gravar: todos os campos preenchidos, resumidos, Sim/Não (decidido 04/12) (FEITO 04/12)
 - 1.19 Gravação segura, recibos: código entregue (recibo em Arquivos de automações\Recibos; aplicados vão para Recibos\Aplicados; coluna 'ID do lançamento' criada na Base na 1ª vez), aguardando 1º teste (04/12) (FEITO 04/12: recibos, Aplicados e coluna ID do lançamento funcionando)
 - 1.20 Conflito do OneDrive: a cópia de conflito é movida para Backups e nomeada; os recibos garantem os lançamentos, então não há o que puxar dela (04/12)
+- 1.20b Cópia local da Base atrasada (05/12): Lancamento 05.12.2026 12.31.45 compara a última linha com cliente da cópia local com a da nuvem (Power Query do Controle); se a nuvem está à frente, NÃO grava, o recibo fica guardado e a caixa diz como destravar o OneDrive. Aguardando teste
 - 1.21 Backup da Base, 10 últimos: em Setor de controladoria\Arquivos de automações (decidido 04/12) (FEITO 04/12)
 - 1.22 Abrir a Base invisível: abrir, conferir que abriu e fechar sem salvar se algo falhar (M1 etapa 5) (FEITO 04/12)
 - 1.23 Validar a estrutura da Base: aba, tabela e colunas existem; caso duplicado; conflito de código (M1 etapa 6)
