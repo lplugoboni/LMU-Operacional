@@ -1,17 +1,15 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (36ª rodada).
-ESTAMOS NO ITEM 1.36 (Cadastro jurídico - formulário Jurídico 1).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (37ª rodada).
+ESTAMOS NO ITEM 1.36 (Jurídico 1) e 1.38 (Jurídico 2): código entregue em 05/12 (Lancamento 05.12.2026 14.14.16 + importação do mapa), aguardando 1º teste.
 
-PARA O AUDITOR AO RETOMAR (05/12) - responder com as letras, ex.: "J1 a, J2 a..."
-- R1 Rodar: Atualizar módulos (instala Lancamento 19.12.05 e AtualizarModulos 19.12.05) e testar o Limpar: agora o Registrador(a) também é apagado
-- R2 G15: o OneDrive não baixa o Controle - Operacional nem a Base (presos em 03/12). Não cadastrar no G15 até sincronizar (gravaria numa Base velha e geraria cópia de conflito). Passos 1 a 3 não resolveram; reset do OneDrive pelo caminho de Arquivos de Programas e, se preciso, parar e refazer a sincronização da biblioteca (chat de 05/12)
-- J1 Linha do Jurídico 1: grava na linha do Cód. do caso digitado na B_Jurídico (mesma linha do comercial); caso sem cadastro comercial é bloqueado. (a) sim - recomendado; (b) outra regra
-- J2 Uma vez por caso: se a linha jurídica do caso já tem Data do registro, o Cadastrar bloqueia e manda usar o Corrigir. (a) sim - recomendado; (b) permitir regravar
-- J3 Código do(a) cliente (CT): hoje sai da fórmula N93 do formulário ('maior CT + 1' lido do Controle); duas pessoas cadastrando juntas recebem o mesmo CT. (a) a macro calcula na hora de gravar, lendo a própria Base: CPF que já tem CT reaproveita, CPF novo recebe o maior + 1 - recomendado; (b) manter a fórmula do formulário
-- J4 Serviço do Jurídico 1 diferente do comercial: (a) grava na B_Jurídico e avisa para renomear a sigla [ ] da pasta - recomendado; (b) bloquear
-- J5 Ficha: os dados do Jurídico 1 entram (a) na mesma aba A.Cadastro, abaixo do comercial (rótulo/valor) - recomendado; (b) numa aba própria
-- J6 Campos calculados não são gravados (CPF normalizado M33, Idade M85, 'Cliente já possui caso anterior' M91; o Código do cliente M93 segue o J3): (a) sim - recomendado; (b) gravar também
-- J7 O bloco das linhas 100 a 112 da O_Cadastro (Código do caso, Data do trânsito em julgado, arquivamento, resultado, dano moral, sucumbenciais) está na coluna do Jurídico 1 SEM cabeçalho próprio, então a macro o leria como parte do Jurídico 1. (a) é o formulário Jurídico 2 (trânsito, item 1.38): pôr o cabeçalho 'Jurídico 2' na coluna K acima da linha 100, com botões próprios - recomendado; (b) é parte do Jurídico 1
+PARA O AUDITOR (05/12)
+- R2 G15: Base sincronizou (FEITO 05/12)
+- R3 Importar dados: arquivo '2026.12.05 - 14.20.00 - TB_Formularios (Jurídico 1 e 2)' (mapa rótulo -> coluna dos dois formulários)
+- R4 Botões: Jurídico 1 -> CadastrarJuridico1 / CorrigirJuridico1; Jurídico 2 -> CadastrarJuridico2 / CorrigirJuridico2
+- R5 Testar em modo teste no caso C0000640: Jurídico 1 (grava na linha do caso, CT calculado, ficha atualizada sem financeiros/senha), repetir o Jurídico 1 (deve bloquear), Jurídico 2, Consultar (deve trazer os 3 formulários) e Corrigir de um campo jurídico
+- J5b Decisão pendente (sugestão aplicada): a ficha recebe os dados jurídicos SEM honorários, valores, percentuais, dano moral e senha gov.br (ficam só na Base e no controle jurídico). (a) manter assim - recomendado; (b) levar tudo
+Decididas em 05/12: J1 (a) código digitado, caso inválido bloqueia; J2 duplicidade pelas colunas que o formulário grava (J1 e J2 separados); J3 (a) CT calculado na gravação pela Base; J4 (a) grava e avisa renomear a sigla da pasta; J5 (a) A.Cadastro; J6 grava só o que tem coluna; J7 (a) Jurídico 2 é outro formulário (cabeçalho K98)
+
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
@@ -94,9 +92,9 @@ Cadastro comercial (fluxo passo 2)
 - 1.35 Checklist de documentação: copiar o modelo para a pasta do cliente, um por cliente (Fluxo 03/12, confirmado) (FEITO 04/12)
 
 Jurídico (fluxo passos 3, 4 e 5)
-- 1.36 Cadastro jurídico (formulário Jurídico 1): grava na linha do caso na B_Jurídico (pelo Cód. do caso digitado) e na aba A.Jurídico da ficha (Macro 1, Fluxo 03/12) <- ESTAMOS AQUI (04/12): perguntas J1 a J6 enviadas ao auditor; o Atualizar módulos 19.05.07 passa a pôr os rótulos dos formulários no esqueleto
+- 1.36 Cadastro jurídico (formulário Jurídico 1): grava na linha do caso na B_Jurídico pelo Cód. do caso digitado; CT calculado na gravação; ficha A.Cadastro sem financeiros/senha - código entregue 05/12 (Lancamento 14.14.16), aguardando teste <- ESTAMOS AQUI
 - 1.37 Registrar andamentos: botão da O_Jurídico grava na B_Histórico e no histórico jurídico da ficha os casos com data de hoje na última atualização; avisa se não houver; lembrete acima do botão (Macro 9, Fluxo 03/12)
-- 1.38 Trânsito em julgado: formulário 3 grava na B_Jurídico e na ficha (Macro 1, Fluxo 03/12)
+- 1.38 Trânsito em julgado (formulário Jurídico 2, cabeçalho K98): grava na linha do caso na B_Jurídico; duplicidade pelas colunas dele - código entregue 05/12 (Lancamento 14.14.16), aguardando teste
 - 1.49 Consultar e Corrigir: 1º teste OK em 04/12 (C0000640, Atendente corrigido em modo teste). Lancamento 18.54.48: Consultar passa a trazer também Serviço/parceria/parceiro (do recibo do cadastro do caso); Cadastrar BLOQUEIA quando o formulário está com os dados do caso consultado (usar Corrigir ou apagar o Cód. do caso do Consultar); Corrigir não mexe na pasta mas AVISA para renomear a sigla quando o Serviço muda (decisão 4(a) 04/12). Reteste OK em 04/12 (Consultar completo, Cadastrar bloqueado). Lancamento 18.59.42: Cód. do caso só no formato C + 7 dígitos (espaço e minúscula normalizados; '640' bloqueado com aviso); a caixa do Consultar mostra o nome do cliente para conferência (FEITO 04/12: Consultar e Corrigir testados (formato C+7 dígitos, nome do cliente na conferência, bloqueio do Cadastrar com caso consultado))
 - 1.49b Botão Limpar (bloco Consultar): limpa todos os formulários e esquece a consulta - testado OK em 04/12; Lancamento 19.12.05 passa a limpar também o Registrador(a) (pedido do auditor)
 - 1.50 DEFEITO do 1º teste do cadastro comercial (04/12): gravou por cima do caso C0000569 (lead real com Cliente em branco). Corrigido no Lancamento 17.55.23 (linha livre = logo depois da última usada, nunca buraco). Desfazer: arquivo de importação '2026.12.04 - 18.05.00 - Desfazer teste C0000569' (Base + Controle) + apagar a pasta do teste à mão; depois repetir o cadastro (FEITO 04/12)
