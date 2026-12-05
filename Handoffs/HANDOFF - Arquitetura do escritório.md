@@ -347,3 +347,8 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 - Modelo em uso: `Modelos/Pasta modelo - completo` — `Ficha de atendimento.xlsx`,
   `Checklist inicial de documentos.xlsx`, `7 - Peças/Modelo - peças.docx` e
   `1 - Documentos pessoais/OAB - Dra. Marcella.pdf`.
+
+
+## Observação de sincronização (05/12/2026)
+
+No G15 o OneDrive deixou de baixar o `Controle - Operacional.xlsm` e a `Base de dados.xlsx` (presos nas versões de 03/12). O reset do OneDrive não resolveu (o OneDrive dessa máquina fica em `C:\Program Files\Microsoft OneDrive\`, não em `%localappdata%`). O Controle voltou a sincronizar depois que o auditor **ajustou o fuso horário de todos os sites do SharePoint** (configurações regionais). Fica registrado como primeira coisa a conferir quando um arquivo do SharePoint parar de sincronizar numa máquina.
