@@ -1,0 +1,20 @@
+﻿MACRO: AtualizarModulos
+Computador: LPL-G15 (LPL-G15)
+Inicio: 05/12/2026 12:41:38
+------------------------------------------------------------
+12:41:38  Versao do AtualizarModulos: 04.12.2026 - 19.12.05
+12:41:38  Repositorio: C:\Automações\LMU-Operacional
+12:41:41  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+12:41:41  MODULOS NA PASTA: 6
+12:41:41    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 05.12.2026 - 12.31.45.txt
+12:41:41  INSTALADOS: 1 | ja' atuais: 4 | erro: 0
+12:41:41  ATUALIZADOS:
+  Lancamento [05.12.2026 - 12.31.45]
+
+12:41:42  MODELOS: ja' atualizados (eded069)
+12:41:44  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+12:41:46  FIM
