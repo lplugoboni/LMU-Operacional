@@ -1,0 +1,26 @@
+# Acrescenta na TB_Formularios (aba O_Admin.) o mapa do formulario Tarefas (05/12/2026): grava na 1a linha livre da B_Tarefas, sem caso.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Data do registro]			
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Data do registro].Formulário	Tarefas		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Data do registro].Rótulo	Data do registro		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Data do registro].Destino	Base:TB_Tarefas[Data do registro]		
+NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Registrador(a)]			
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Registrador(a)].Formulário	Tarefas		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Registrador(a)].Rótulo	Registrador(a)		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Registrador(a)].Destino	Base:TB_Tarefas[Registrador(a)]		
+NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Data da realização da tarefa]			
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Formulário	Tarefas		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Rótulo	Data da realização da tarefa		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Destino	Base:TB_Tarefas[Data da realização]		
+NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Descrição da tarefa]			
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Descrição da tarefa].Formulário	Tarefas		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Descrição da tarefa].Rótulo	Descrição da tarefa		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Descrição da tarefa].Destino	Base:TB_Tarefas[Tarefa]		
+NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Quantidade]			
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Quantidade].Formulário	Tarefas		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Quantidade].Rótulo	Quantidade		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Quantidade].Destino	Base:TB_Tarefas[Quantidade]		
+NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Detalhamento]			
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Detalhamento].Formulário	Tarefas		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Detalhamento].Rótulo	Detalhamento		
+TEXTO	Controle	TB_Formularios[Chave=Tarefas|Detalhamento].Destino	Base:TB_Tarefas[Detalhamento]		

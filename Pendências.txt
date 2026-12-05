@@ -1,14 +1,14 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (37ª rodada).
-ESTAMOS NO ITEM 1.36 (Jurídico 1) e 1.38 (Jurídico 2): código entregue em 05/12 (Lancamento 05.12.2026 14.14.16 + importação do mapa), aguardando 1º teste.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (38ª rodada).
+ESTAMOS NO ITEM 1.40 (Tarefas): código entregue 05/12 (Lancamento 05.12.2026 14.34.22 + importação do mapa). Jurídico 1, Jurídico 2 e Tarefas serão testados juntos (decidido 05/12).
 
 PARA O AUDITOR (05/12)
-- R2 G15: Base sincronizou (FEITO 05/12)
-- R3 Importar dados: arquivo '2026.12.05 - 14.20.00 - TB_Formularios (Jurídico 1 e 2)' (mapa rótulo -> coluna dos dois formulários)
-- R4 Botões: Jurídico 1 -> CadastrarJuridico1 / CorrigirJuridico1; Jurídico 2 -> CadastrarJuridico2 / CorrigirJuridico2
-- R5 Testar em modo teste no caso C0000640: Jurídico 1 (grava na linha do caso, CT calculado, ficha atualizada sem financeiros/senha), repetir o Jurídico 1 (deve bloquear), Jurídico 2, Consultar (deve trazer os 3 formulários) e Corrigir de um campo jurídico
-- J5b Decisão pendente (sugestão aplicada): a ficha recebe os dados jurídicos SEM honorários, valores, percentuais, dano moral e senha gov.br (ficam só na Base e no controle jurídico). (a) manter assim - recomendado; (b) levar tudo
-Decididas em 05/12: J1 (a) código digitado, caso inválido bloqueia; J2 duplicidade pelas colunas que o formulário grava (J1 e J2 separados); J3 (a) CT calculado na gravação pela Base; J4 (a) grava e avisa renomear a sigla da pasta; J5 (a) A.Cadastro; J6 grava só o que tem coluna; J7 (a) Jurídico 2 é outro formulário (cabeçalho K98)
+- R3 Importar dados do mapa do Jurídico 1 e 2 (FEITO 05/12: 192 ok) e botões dos jurídicos (FEITO 05/12)
+- R6 Importar dados: arquivo '2026.12.05 - 14.40.00 - TB_Formularios (Tarefas)'; botão Cadastrar do Tarefas -> CadastrarTarefas
+- R7 Testar juntos, em modo teste (C0000640): Jurídico 1, repetir o Jurídico 1 (deve bloquear), Jurídico 2, Consultar (3 formulários), Corrigir de um campo jurídico, e um lançamento de Tarefas
+- T1 Decisão: a coluna 'Pontuação da tarefa' da B_Tarefas está com a fórmula quebrada (#REF!: a tabela de pontos foi apagada). Os pontos estão na B_Legenda (Significado/pts.)? Diga qual é o 'Campo' das tarefas na B_Legenda, que eu gero a fórmula nova por importação
+- T2 Decisão: Corrigir de Tarefas - (a) não ter por ora (tarefa errada se corrige por arquivo de importação) - recomendado; (b) Consultar aceitar o Cód. de registro da tarefa e o Corrigir regravar a linha
+Decididas em 05/12: J1 (a), J2 duplicidade pelas colunas de cada formulário, J3 (a), J4 (a), J5 (a), J5b TODOS os campos vão para a ficha por ora (separar acessos quando a equipe crescer), J6 só o que tem coluna, J7 (a)
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
@@ -92,7 +92,7 @@ Cadastro comercial (fluxo passo 2)
 - 1.35 Checklist de documentação: copiar o modelo para a pasta do cliente, um por cliente (Fluxo 03/12, confirmado) (FEITO 04/12)
 
 Jurídico (fluxo passos 3, 4 e 5)
-- 1.36 Cadastro jurídico (formulário Jurídico 1): grava na linha do caso na B_Jurídico pelo Cód. do caso digitado; CT calculado na gravação; ficha A.Cadastro sem financeiros/senha - código entregue 05/12 (Lancamento 14.14.16), aguardando teste <- ESTAMOS AQUI
+- 1.36 Cadastro jurídico (formulário Jurídico 1): grava na linha do caso na B_Jurídico pelo Cód. do caso digitado; CT calculado na gravação; ficha A.Cadastro sem financeiros/senha - código entregue 05/12 (Lancamento 14.14.16), aguardando teste
 - 1.37 Registrar andamentos: botão da O_Jurídico grava na B_Histórico e no histórico jurídico da ficha os casos com data de hoje na última atualização; avisa se não houver; lembrete acima do botão (Macro 9, Fluxo 03/12)
 - 1.38 Trânsito em julgado (formulário Jurídico 2, cabeçalho K98): grava na linha do caso na B_Jurídico; duplicidade pelas colunas dele - código entregue 05/12 (Lancamento 14.14.16), aguardando teste
 - 1.49 Consultar e Corrigir: 1º teste OK em 04/12 (C0000640, Atendente corrigido em modo teste). Lancamento 18.54.48: Consultar passa a trazer também Serviço/parceria/parceiro (do recibo do cadastro do caso); Cadastrar BLOQUEIA quando o formulário está com os dados do caso consultado (usar Corrigir ou apagar o Cód. do caso do Consultar); Corrigir não mexe na pasta mas AVISA para renomear a sigla quando o Serviço muda (decisão 4(a) 04/12). Reteste OK em 04/12 (Consultar completo, Cadastrar bloqueado). Lancamento 18.59.42: Cód. do caso só no formato C + 7 dígitos (espaço e minúscula normalizados; '640' bloqueado com aviso); a caixa do Consultar mostra o nome do cliente para conferência (FEITO 04/12: Consultar e Corrigir testados (formato C+7 dígitos, nome do cliente na conferência, bloqueio do Cadastrar com caso consultado))
@@ -112,7 +112,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.39 Refazer ficha: botão que reescreve as abas da ficha a partir da Base, se uma escrita falhar (Fluxo 03/12)
 
 Produtividade (fluxo passo 6, pronta agora e usada depois)
-- 1.40 Cadastro de tarefas: formulário 4 grava na B_Tarefas (Macro 1, Fluxo 03/12)
+- 1.40 Cadastro de tarefas: formulário 4 grava na 1ª linha livre da B_Tarefas, sem caso, pasta ou ficha - código entregue 05/12 (Lancamento 14.34.22), aguardando teste junto com os jurídicos <- ESTAMOS AQUI
 
 Abrir, fechar, atualizar e salvar
 - 1.41 Atualizar consultas, painel: escolher quais consultas atualizar, todas marcadas por padrão, inclui as abas dos estagiários (Macro 10 parte 1)
