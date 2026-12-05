@@ -1,0 +1,38 @@
+﻿MACRO: ImportarDados
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 05/12/2026 14:52:23
+------------------------------------------------------------
+14:52:23  Versao: 04.12.2026 - 18.00.02
+14:52:27  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+14:52:27  PENDENTES: 1
+14:52:42  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+14:52:42  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.05 - 14.40.00 - TB_Formularios (Tarefas).txt
+14:52:42    L3: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Data do registro] (linha 69)
+14:52:42    L4: OK TEXTO TB_Formularios[Chave=Tarefas|Data do registro].Formulário
+14:52:42    L5: OK TEXTO TB_Formularios[Chave=Tarefas|Data do registro].Rótulo
+14:52:42    L6: OK TEXTO TB_Formularios[Chave=Tarefas|Data do registro].Destino
+14:52:42    L7: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Registrador(a)] (linha 70)
+14:52:42    L8: OK TEXTO TB_Formularios[Chave=Tarefas|Registrador(a)].Formulário
+14:52:42    L9: OK TEXTO TB_Formularios[Chave=Tarefas|Registrador(a)].Rótulo
+14:52:42    L10: OK TEXTO TB_Formularios[Chave=Tarefas|Registrador(a)].Destino
+14:52:42    L11: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Data da realização da tarefa] (linha 71)
+14:52:42    L12: OK TEXTO TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Formulário
+14:52:42    L13: OK TEXTO TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Rótulo
+14:52:43    L14: OK TEXTO TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Destino
+14:52:43    L15: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Descrição da tarefa] (linha 72)
+14:52:43    L16: OK TEXTO TB_Formularios[Chave=Tarefas|Descrição da tarefa].Formulário
+14:52:43    L17: OK TEXTO TB_Formularios[Chave=Tarefas|Descrição da tarefa].Rótulo
+14:52:43    L18: OK TEXTO TB_Formularios[Chave=Tarefas|Descrição da tarefa].Destino
+14:52:43    L19: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Quantidade] (linha 73)
+14:52:43    L20: OK TEXTO TB_Formularios[Chave=Tarefas|Quantidade].Formulário
+14:52:43    L21: OK TEXTO TB_Formularios[Chave=Tarefas|Quantidade].Rótulo
+14:52:43    L22: OK TEXTO TB_Formularios[Chave=Tarefas|Quantidade].Destino
+14:52:43    L23: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Detalhamento] (linha 74)
+14:52:43    L24: OK TEXTO TB_Formularios[Chave=Tarefas|Detalhamento].Formulário
+14:52:43    L25: OK TEXTO TB_Formularios[Chave=Tarefas|Detalhamento].Rótulo
+14:52:43    L26: OK TEXTO TB_Formularios[Chave=Tarefas|Detalhamento].Destino
+14:52:49  RESULTADO: 24 ok | 0 pulada(s) | 0 falha(s)
