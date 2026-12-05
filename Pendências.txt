@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (37ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (37ª rodada).
 ESTAMOS NO ITEM 1.36 (Jurídico 1) e 1.38 (Jurídico 2): código entregue em 05/12 (Lancamento 05.12.2026 14.14.16 + importação do mapa), aguardando 1º teste.
 
 PARA O AUDITOR (05/12)
