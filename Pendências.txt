@@ -1,11 +1,11 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (39ª rodada).
-ESTAMOS NO ITEM 1.40 (Tarefas) - Jurídico 1, Jurídico 2 e Tarefas com código entregue (Lancamento 05.12.2026 15.02.40); próximo passo: teste conjunto (R7).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (40ª rodada).
+ESTAMOS NO ITEM 1.40 (Tarefas) - Jurídico 1, Jurídico 2, Tarefas e Desfazer tarefa com código entregue (Lancamento 05.12.2026 15.13.06); próximo passo: teste conjunto (R7).
 
 PARA O AUDITOR (05/12)
-- R7 Atualizar módulos e testar juntos, em modo teste (C0000640): Jurídico 1 direto (sem Consultar), repetir o Jurídico 1 (deve bloquear), Consultar + Jurídico 2 (deve deixar cadastrar), Consultar (3 formulários), Corrigir de um campo jurídico, uma Tarefa
-- N1 Decisão: nome do botão do Comercial - (a) voltar para 'Cadastrar' - recomendado (os 4 formulários com o mesmo verbo; sem Serviço não há pasta); (b) manter 'Criar pasta' (a macro CriarPasta já existe, igual à CadastrarComercial)
-Decididas em 05/12: J1 (a), J2 duplicidade pelas colunas de cada formulário, J3 (a), J4 (a), J5 (a), J5b TODOS os campos na ficha, J6 só o que tem coluna, J7 (a); T1 fórmula da pontuação consertada pelo auditor; T2 (a) Tarefas sem Corrigir (erro corrigido pelo gestor); Consultar não é trava para o Jurídico 1/2 (ajuda a trazer dados)
+- R8 Botão Desfazer do Tarefas -> DesfazerTarefa
+- R7 Atualizar módulos e testar juntos, em modo teste (C0000640): Jurídico 1 direto, repetir o Jurídico 1 (deve bloquear), Consultar + Jurídico 2, Consultar (3 formulários), Corrigir de um campo jurídico, uma Tarefa e o Desfazer dela
+Decididas em 05/12: J1 (a), J2 duplicidade pelas colunas de cada formulário, J3 (a), J4 (a), J5 (a), J5b TODOS os campos na ficha, J6 só o que tem coluna, J7 (a); T1 pontuação consertada pelo auditor (conferida no esqueleto 15:12: busca em B_Legenda!D230:E499); T2 (a) Tarefas sem Corrigir; Consultar não trava o Jurídico 1/2; N1 botão do Comercial voltou a 'Cadastrar'; Desfazer tarefa: 1 clique, só o último lançamento do PRÓPRIO registrador, rastro no recibo (sem tabela de deleções por ora)
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
@@ -110,6 +110,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 
 Produtividade (fluxo passo 6, pronta agora e usada depois)
 - 1.40 Cadastro de tarefas: formulário 4 grava na 1ª linha livre da B_Tarefas, sem caso, pasta ou ficha - código entregue 05/12 (Lancamento 14.34.22), aguardando teste junto com os jurídicos <- ESTAMOS AQUI
+- 1.40b Desfazer tarefa: botão do formulário Tarefas puxa o último lançamento do Registrador(a), mostra e pergunta; Sim apaga (recibo TIPO=DESFAZER com tudo o que foi apagado = rastro); Não limpa o formulário - código entregue 05/12 (Lancamento 15.13.06), aguardando teste
 
 Abrir, fechar, atualizar e salvar
 - 1.41 Atualizar consultas, painel: escolher quais consultas atualizar, todas marcadas por padrão, inclui as abas dos estagiários (Macro 10 parte 1)
