@@ -1,9 +1,10 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (30ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 04/12/2026 (31ª rodada).
 ESTAMOS NO ITEM 1.36 (Cadastro jurídico - formulário Jurídico 1).
 
 PARA O AUDITOR AO RETOMAR (05/12) - responder com as letras, ex.: "J1 a, J2 a..."
 - R1 Rodar: Atualizar módulos (instala Lancamento 19.12.05 e AtualizarModulos 19.12.05) e testar o Limpar: agora o Registrador(a) também é apagado
+- R2 G15: o OneDrive não baixa o Controle - Operacional nem a Base (presos em 03/12). Não cadastrar no G15 até sincronizar (gravaria numa Base velha e geraria cópia de conflito). Passos no chat de 05/12
 - J1 Linha do Jurídico 1: grava na linha do Cód. do caso digitado na B_Jurídico (mesma linha do comercial); caso sem cadastro comercial é bloqueado. (a) sim - recomendado; (b) outra regra
 - J2 Uma vez por caso: se a linha jurídica do caso já tem Data do registro, o Cadastrar bloqueia e manda usar o Corrigir. (a) sim - recomendado; (b) permitir regravar
 - J3 Código do(a) cliente (CT): hoje sai da fórmula N93 do formulário ('maior CT + 1' lido do Controle); duas pessoas cadastrando juntas recebem o mesmo CT. (a) a macro calcula na hora de gravar, lendo a própria Base: CPF que já tem CT reaproveita, CPF novo recebe o maior + 1 - recomendado; (b) manter a fórmula do formulário
