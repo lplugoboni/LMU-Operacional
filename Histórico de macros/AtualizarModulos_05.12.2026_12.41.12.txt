@@ -1,0 +1,197 @@
+﻿MACRO: AtualizarModulos
+Computador: LPL-G15 (LPL-G15)
+Inicio: 05/12/2026 12:41:12
+------------------------------------------------------------
+12:41:12  Versao do AtualizarModulos: 04.12.2026 - 19.05.07
+12:41:12  Repositorio: C:\Automações\LMU-Operacional
+12:41:16  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Updating cab4f4c..75251c9
+Fast-forward
+ CLAUDE.md                                          |    1 +
+ .../HANDOFF - Arquitetura do escrit\303\263rio.md" |    5 +
+ ...\247\303\243o na Base (multiusu\303\241rio).md" |   10 +
+ .../HANDOFF - Heran\303\247a do projeto SF.md"     |    1 +
+ Handoffs/HANDOFF - Mapa dos arquivos.md            |   43 +
+ ...DOFF - Regras do motor de lan\303\247amento.md" |   61 +
+ .../AtualizarModulos_04.12.2026_13.12.42.txt"      |   24 +
+ .../AtualizarModulos_04.12.2026_13.14.04.txt"      |   16 +
+ .../AtualizarModulos_04.12.2026_13.26.17.txt"      |   31 +
+ .../AtualizarModulos_04.12.2026_13.26.45.txt"      |   16 +
+ .../AtualizarModulos_04.12.2026_13.30.44.txt"      |   27 +
+ .../AtualizarModulos_04.12.2026_13.33.49.txt"      |   27 +
+ .../AtualizarModulos_04.12.2026_13.35.09.txt"      |   16 +
+ .../AtualizarModulos_04.12.2026_13.42.31.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_13.49.02.txt"      |   35 +
+ .../AtualizarModulos_04.12.2026_16.14.16.txt"      |   29 +
+ .../AtualizarModulos_04.12.2026_16.43.08.txt"      |   23 +
+ .../AtualizarModulos_04.12.2026_17.21.18.txt"      |   38 +
+ .../AtualizarModulos_04.12.2026_17.21.47.txt"      |   20 +
+ .../AtualizarModulos_04.12.2026_17.47.08.txt"      |   27 +
+ .../AtualizarModulos_04.12.2026_18.01.28.txt"      |   34 +
+ .../AtualizarModulos_04.12.2026_18.17.59.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_18.27.46.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_18.29.25.txt"      |   20 +
+ .../AtualizarModulos_04.12.2026_18.31.11.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_18.35.16.txt"      |   31 +
+ .../AtualizarModulos_04.12.2026_18.38.09.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_18.48.15.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_18.56.29.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_19.01.55.txt"      |   26 +
+ .../AtualizarModulos_04.12.2026_19.08.05.txt"      |   29 +
+ .../AtualizarModulos_04.12.2026_19.09.42.txt"      |   20 +
+ .../AtualizarModulos_04.12.2026_19.10.19.txt"      |   20 +
+ .../ConfigurarPC_04.12.2026_13.34.22.txt"          |   17 +
+ .../ImportarDados_04.12.2026_13.49.48.txt"         |   18 +
+ .../ImportarDados_04.12.2026_16.14.38.txt"         |   15 +
+ .../ImportarDados_04.12.2026_16.17.57.txt"         |   12 +
+ .../ImportarDados_04.12.2026_16.43.32.txt"         |   12 +
+ .../ImportarDados_04.12.2026_17.22.46.txt"         |   75 +
+ .../ImportarDados_04.12.2026_17.48.00.txt"         |   12 +
+ .../ImportarDados_04.12.2026_17.48.39.txt"         |   12 +
+ .../ImportarDados_04.12.2026_18.02.05.txt"         |   20 +
+ .../ImportarDados_04.12.2026_18.38.42.txt"         |   17 +
+ .../Processados/.gitkeep"                          |    0
+ ...12.04 - 14.00.00 - Teste do Importar dados.txt" |   10 +
+ ....00 - Reteste do Importar dados (Controle).txt" |    7 +
+ ...04 - 17.00.00 - TB_Formularios (Comercial).txt" |  127 ++
+ ...12.04 - 18.05.00 - Desfazer teste C0000569.txt" |   14 +
+ ... - 18.35.00 - Desfazer meia linha C0000640.txt" |    8 +
+ "Importa\303\247\303\243o de dados/_FORMATO.md"    |   80 +
+ .../_importados - PC0.txt"                         |    5 +
+ Layouts/Excel/Esqueleto - Base de dados.txt        |  127 ++
+ Layouts/Excel/Esqueleto - Controle Operacional.txt |  550 ++++++
+ Layouts/Excel/_validar_importacao.py               |  139 ++
+ "Pend\303\252ncias.txt"                            |  102 +-
+ .../AtualizarModulos - 04.12.2026 - 12.45.29.txt"  |  613 ++++++
+ .../AtualizarModulos - 04.12.2026 - 13.11.39.txt"  |  613 ++++++
+ .../AtualizarModulos - 04.12.2026 - 13.18.04.txt"  |  646 +++++++
+ .../AtualizarModulos - 04.12.2026 - 19.05.07.txt"  |  665 +++++++
+ .../AtualizarModulos - 04.12.2026 - 19.12.05.txt"  |  667 +++++++
+ .../VBA/ConfigurarPC - 04.12.2026 - 12.45.29.txt"  |  135 ++
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.11.39.txt"  |  135 ++
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.18.04.txt"  |  183 ++
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.23.45.txt"  |  178 ++
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.28.30.txt"  |  188 ++
+ .../VBA/ConfigurarPC - 04.12.2026 - 13.36.45.txt"  |  190 ++
+ .../ImportacaoDeDados - 04.12.2026 - 13.55.00.txt" |  741 +++++++
+ .../ImportacaoDeDados - 04.12.2026 - 13.56.33.txt" |  764 ++++++++
+ .../ImportacaoDeDados - 04.12.2026 - 16.51.35.txt" |  769 ++++++++
+ .../ImportacaoDeDados - 04.12.2026 - 16.55.55.txt" |  817 ++++++++
+ .../ImportacaoDeDados - 04.12.2026 - 18.00.02.txt" | 1000 ++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 16.55.59.txt"    | 1036 ++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 17.33.00.txt"    | 1190 ++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 17.55.23.txt"    | 1208 ++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.14.06.txt"    | 1224 ++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.26.57.txt"    | 1318 +++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.31.00.txt"    | 1332 +++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.33.04.txt"    | 1350 +++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.34.02.txt"    | 1359 +++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.37.38.txt"    | 1386 ++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.46.08.txt"    | 1879 ++++++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.54.48.txt"    | 1941 +++++++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 18.59.42.txt"    | 1947 +++++++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 19.07.13.txt"    | 1980 +++++++++++++++++++
+ .../VBA/Lancamento - 04.12.2026 - 19.12.05.txt"    | 1980 +++++++++++++++++++
+ .../VBA/Lancamento - 05.12.2026 - 12.31.45.txt"    | 2019 ++++++++++++++++++++
+ .../VBA/ReinstalarM3 - 04.12.2026 - 12.45.29.txt"  |   96 +
+ .../VBA/Utils - 04.12.2026 - 12.45.29.txt"         |  376 ++++
+ .../VBA/Utils - 04.12.2026 - 13.11.39.txt"         |  376 ++++
+ .../VBA/Utils - 04.12.2026 - 13.32.44.txt"         |  376 ++++
+ .../VBA/_auditar_vba.py"                           |   48 +-
+ 91 files changed, 34880 insertions(+), 36 deletions(-)
+ create mode 100644 "Handoffs/HANDOFF - Regras do motor de lan\303\247amento.md"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.12.42.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.14.04.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.26.17.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.26.45.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.30.44.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.33.49.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.35.09.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.42.31.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_13.49.02.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_16.14.16.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_16.43.08.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_17.21.18.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_17.21.47.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_17.47.08.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.01.28.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.17.59.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.27.46.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.29.25.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.31.11.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.35.16.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.38.09.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.48.15.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_18.56.29.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_19.01.55.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_19.08.05.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_19.09.42.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_04.12.2026_19.10.19.txt"
+ create mode 100644 "Hist\303\263rico de macros/ConfigurarPC_04.12.2026_13.34.22.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_13.49.48.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_16.14.38.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_16.17.57.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_16.43.32.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_17.22.46.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_17.48.00.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_17.48.39.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_18.02.05.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_04.12.2026_18.38.42.txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/.gitkeep"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.04 - 14.00.00 - Teste do Importar dados.txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.04 - 14.10.00 - Reteste do Importar dados (Controle).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.04 - 17.00.00 - TB_Formularios (Comercial).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.04 - 18.05.00 - Desfazer teste C0000569.txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.04 - 18.35.00 - Desfazer meia linha C0000640.txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/_FORMATO.md"
+ create mode 100644 "Importa\303\247\303\243o de dados/_importados - PC0.txt"
+ create mode 100644 Layouts/Excel/Esqueleto - Base de dados.txt
+ create mode 100644 Layouts/Excel/Esqueleto - Controle Operacional.txt
+ create mode 100644 Layouts/Excel/_validar_importacao.py
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 04.12.2026 - 12.45.29.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 04.12.2026 - 13.11.39.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 04.12.2026 - 13.18.04.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 04.12.2026 - 19.05.07.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 04.12.2026 - 19.12.05.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 12.45.29.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.11.39.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.18.04.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.23.45.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.28.30.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ConfigurarPC - 04.12.2026 - 13.36.45.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 13.55.00.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 13.56.33.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 16.51.35.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 16.55.55.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 04.12.2026 - 18.00.02.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 16.55.59.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 17.33.00.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 17.55.23.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.14.06.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.26.57.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.31.00.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.33.04.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.34.02.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.37.38.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.46.08.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.54.48.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 18.59.42.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 19.07.13.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 19.12.05.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 05.12.2026 - 12.31.45.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ReinstalarM3 - 04.12.2026 - 12.45.29.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 04.12.2026 - 12.45.29.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 04.12.2026 - 13.11.39.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 04.12.2026 - 13.32.44.txt"
+
+12:41:16  MODULOS NA PASTA: 6
+12:41:16    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 05.12.2026 - 12.31.45.txt
+12:41:16  INSTALADOS: 1 | ja' atuais: 4 | erro: 0
+12:41:16  ATUALIZADOS:
+  Lancamento [05.12.2026 - 12.31.45]
+
+12:41:16  MODELOS: ja' atualizados (eded069)
+12:41:18  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+12:41:24  FIM
