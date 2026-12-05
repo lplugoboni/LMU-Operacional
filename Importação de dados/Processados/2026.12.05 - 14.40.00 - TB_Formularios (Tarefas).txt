@@ -1,4 +1,4 @@
-# Acrescenta na TB_Formularios (aba O_Admin.) o mapa do formulario Tarefas (05/12/2026): grava na 1a linha livre da B_Tarefas, sem caso.
+﻿# Acrescenta na TB_Formularios (aba O_Admin.) o mapa do formulario Tarefas (05/12/2026): grava na 1a linha livre da B_Tarefas, sem caso.
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Data do registro]			
 TEXTO	Controle	TB_Formularios[Chave=Tarefas|Data do registro].Formulário	Tarefas		
@@ -24,3 +24,29 @@ NOVA_LINHA	Controle	TB_Formularios[Chave=Tarefas|Detalhamento]
 TEXTO	Controle	TB_Formularios[Chave=Tarefas|Detalhamento].Formulário	Tarefas		
 TEXTO	Controle	TB_Formularios[Chave=Tarefas|Detalhamento].Rótulo	Detalhamento		
 TEXTO	Controle	TB_Formularios[Chave=Tarefas|Detalhamento].Destino	Base:TB_Tarefas[Detalhamento]		
+
+# ===== RESULTADO 05/12/2026 14:52:43 - LPL-G15
+# L3: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Data do registro] (linha 69)
+# L4: OK TEXTO TB_Formularios[Chave=Tarefas|Data do registro].Formulário
+# L5: OK TEXTO TB_Formularios[Chave=Tarefas|Data do registro].Rótulo
+# L6: OK TEXTO TB_Formularios[Chave=Tarefas|Data do registro].Destino
+# L7: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Registrador(a)] (linha 70)
+# L8: OK TEXTO TB_Formularios[Chave=Tarefas|Registrador(a)].Formulário
+# L9: OK TEXTO TB_Formularios[Chave=Tarefas|Registrador(a)].Rótulo
+# L10: OK TEXTO TB_Formularios[Chave=Tarefas|Registrador(a)].Destino
+# L11: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Data da realização da tarefa] (linha 71)
+# L12: OK TEXTO TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Formulário
+# L13: OK TEXTO TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Rótulo
+# L14: OK TEXTO TB_Formularios[Chave=Tarefas|Data da realização da tarefa].Destino
+# L15: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Descrição da tarefa] (linha 72)
+# L16: OK TEXTO TB_Formularios[Chave=Tarefas|Descrição da tarefa].Formulário
+# L17: OK TEXTO TB_Formularios[Chave=Tarefas|Descrição da tarefa].Rótulo
+# L18: OK TEXTO TB_Formularios[Chave=Tarefas|Descrição da tarefa].Destino
+# L19: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Quantidade] (linha 73)
+# L20: OK TEXTO TB_Formularios[Chave=Tarefas|Quantidade].Formulário
+# L21: OK TEXTO TB_Formularios[Chave=Tarefas|Quantidade].Rótulo
+# L22: OK TEXTO TB_Formularios[Chave=Tarefas|Quantidade].Destino
+# L23: OK NOVA_LINHA TB_Formularios[Chave=Tarefas|Detalhamento] (linha 74)
+# L24: OK TEXTO TB_Formularios[Chave=Tarefas|Detalhamento].Formulário
+# L25: OK TEXTO TB_Formularios[Chave=Tarefas|Detalhamento].Rótulo
+# L26: OK TEXTO TB_Formularios[Chave=Tarefas|Detalhamento].Destino
