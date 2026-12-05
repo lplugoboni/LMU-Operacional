@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Base de dados.xlsx - gerado em 04/12/2026 19:10:36 por PC0
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 05/12/2026 15:12:11 por LPL-G15
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: B_Legenda | visivel | usado A1:G1011 | protegida nao
@@ -104,7 +104,7 @@
 ### ABA: B_Tarefas | visivel | usado A1:I30005 | protegida nao
   TABELA TB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
-    B Pontuação da tarefa | preenchidas 30000 | formula: =SE($G6=""; ""; PROCX($G6;#REF!;#REF!; "Valor não encontrado"))
+    B Pontuação da tarefa | preenchidas 30000 | formula: =SE($G6=""; ""; PROCX($G6;B_Legenda!$D$230:$D$499;B_Legenda!$E$230:$E$499; "Valor não encontrado"))
     C Pontuação total | preenchidas 30000 | formula: =SE([@[Pontuação da tarefa]]="";"";[@[Pontuação da tarefa]]*[@Quantidade])
     D Data do registro | preenchidas 0
     E Registrador(a) | preenchidas 0

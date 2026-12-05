@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 04/12/2026 19:10:31 por PC0
+﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 05/12/2026 15:12:08 por LPL-G15
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: QB_Legenda | OCULTA | usado A5:G1011 | protegida nao
@@ -184,7 +184,6 @@
     AB15 rotulo: Descrição da tarefa*
     AB17 rotulo: Quantidade*
     AB19 rotulo: Detalhamento
-    AJ19 rotulo: Sim
 ### ABA: QB_Tarefas | OCULTA | usado A5:I30005 | protegida nao
   TABELA TQB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
@@ -488,10 +487,10 @@
     H Linhas atuais | preenchidas 15 | formula: =SE($G$3="OFF";"";CONT.VALORES(TQB_Legenda[Cód. de registro]))
 ### ABA: O_Painel | visivel | usado A1:AE49 | protegida nao
     A1 : MANUTENÇÃO
-    C10 : PC1
-    F10 : PC1
-    I10 : PC1
-    L10 : PC1
+    C10 : LPL-G15
+    F10 : LPL-G15
+    I10 : LPL-G15
+    L10 : LPL-G15
     C12 : Padrão
     I12 : Sim
     L12 : Não
@@ -499,7 +498,7 @@
     H12 rotulo: Fazer upload do excel?
     K12 rotulo: Destacar texto p/ revisão?
     K14 rotulo: Gerar backup?
-### ABA: O_Admin. | visivel | usado B5:M20 | protegida nao
+### ABA: O_Admin. | visivel | usado B5:M74 | protegida nao
   TABELA TB_Computador ref=B5:H6 | 7 colunas | 1 linhas
     B Computador | preenchidas 1
     C Apelido | preenchidas 1
@@ -508,11 +507,11 @@
     F Acesso ao VBA | preenchidas 1
     G Bibliotecas | preenchidas 1
     H Última conferência | preenchidas 1
-  TABELA TB_Formularios ref=J5:M20 | 4 colunas | 15 linhas
-    J Chave | preenchidas 15
-    K Formulário | preenchidas 15
-    L Rótulo | preenchidas 15
-    M Destino | preenchidas 15
+  TABELA TB_Formularios ref=J5:M74 | 4 colunas | 69 linhas
+    J Chave | preenchidas 69
+    K Formulário | preenchidas 69
+    L Rótulo | preenchidas 69
+    M Destino | preenchidas 69
 
 ### CONSULTAS DO POWER QUERY
   CONSULTA QB_Comercial
