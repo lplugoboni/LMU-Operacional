@@ -1,14 +1,11 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (38ª rodada).
-ESTAMOS NO ITEM 1.40 (Tarefas): código entregue 05/12 (Lancamento 05.12.2026 14.34.22 + importação do mapa). Jurídico 1, Jurídico 2 e Tarefas serão testados juntos (decidido 05/12).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (39ª rodada).
+ESTAMOS NO ITEM 1.40 (Tarefas) - Jurídico 1, Jurídico 2 e Tarefas com código entregue (Lancamento 05.12.2026 15.02.40); próximo passo: teste conjunto (R7).
 
 PARA O AUDITOR (05/12)
-- R3 Importar dados do mapa do Jurídico 1 e 2 (FEITO 05/12: 192 ok) e botões dos jurídicos (FEITO 05/12)
-- R6 Importar dados: arquivo '2026.12.05 - 14.40.00 - TB_Formularios (Tarefas)'; botão Cadastrar do Tarefas -> CadastrarTarefas
-- R7 Testar juntos, em modo teste (C0000640): Jurídico 1, repetir o Jurídico 1 (deve bloquear), Jurídico 2, Consultar (3 formulários), Corrigir de um campo jurídico, e um lançamento de Tarefas
-- T1 Decisão: a coluna 'Pontuação da tarefa' da B_Tarefas está com a fórmula quebrada (#REF!: a tabela de pontos foi apagada). Os pontos estão na B_Legenda (Significado/pts.)? Diga qual é o 'Campo' das tarefas na B_Legenda, que eu gero a fórmula nova por importação
-- T2 Decisão: Corrigir de Tarefas - (a) não ter por ora (tarefa errada se corrige por arquivo de importação) - recomendado; (b) Consultar aceitar o Cód. de registro da tarefa e o Corrigir regravar a linha
-Decididas em 05/12: J1 (a), J2 duplicidade pelas colunas de cada formulário, J3 (a), J4 (a), J5 (a), J5b TODOS os campos vão para a ficha por ora (separar acessos quando a equipe crescer), J6 só o que tem coluna, J7 (a)
+- R7 Atualizar módulos e testar juntos, em modo teste (C0000640): Jurídico 1 direto (sem Consultar), repetir o Jurídico 1 (deve bloquear), Consultar + Jurídico 2 (deve deixar cadastrar), Consultar (3 formulários), Corrigir de um campo jurídico, uma Tarefa
+- N1 Decisão: nome do botão do Comercial - (a) voltar para 'Cadastrar' - recomendado (os 4 formulários com o mesmo verbo; sem Serviço não há pasta); (b) manter 'Criar pasta' (a macro CriarPasta já existe, igual à CadastrarComercial)
+Decididas em 05/12: J1 (a), J2 duplicidade pelas colunas de cada formulário, J3 (a), J4 (a), J5 (a), J5b TODOS os campos na ficha, J6 só o que tem coluna, J7 (a); T1 fórmula da pontuação consertada pelo auditor; T2 (a) Tarefas sem Corrigir (erro corrigido pelo gestor); Consultar não é trava para o Jurídico 1/2 (ajuda a trazer dados)
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
