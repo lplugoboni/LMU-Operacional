@@ -1,0 +1,17 @@
+﻿MACRO: ImportarDados
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 17:58:12
+------------------------------------------------------------
+17:58:12  Versao: 04.12.2026 - 18.00.02
+17:58:16  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+17:58:16  PENDENTES: 1
+17:58:23  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+17:58:23  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.07 - 17.50.00 - TB_Filtros Atendente atual (O_Comercial).txt
+17:58:23    L5: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Atendente].Tipo
+17:58:23    L6: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Atendente].Rótulo
+17:58:23    L7: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Atendente].Chave
+17:58:26  RESULTADO: 3 ok | 0 pulada(s) | 0 falha(s)
