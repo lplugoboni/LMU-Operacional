@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (51ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (52ª rodada).
 ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial: código entregue 07/12 (módulo Filtros 07.12.2026 16.41.06, AtualizarModulos 16.34.11, importação da TB_Filtros); aguardando montagem e 1º teste.
 
 PARA O AUDITOR (07/12)
@@ -7,7 +7,7 @@ PARA O AUDITOR (07/12)
 - R13 Botões da O_Comercial: lupa -> PesquisarAba; Painel de Opções -> PainelDeFiltros; Atualizar Planilha -> AtualizarPlanilha (o botão Modo view pode ser apagado: a lupa e o painel ativam sozinhos)
 - R14 Atualizar módulos 2 vezes (a 2ª monta a janela de filtros) e Importar dados (arquivo '2026.12.07 - 16.40.00 - TB_Filtros (O_Comercial)', 13 campos)
 - R15 Testar: clicar na barra, digitar e clicar a lupa (nome, telefone com espaços, CPF com pontos); Painel de Opções abre/fecha; Meus casos; Followups pendentes; Followups vencendo; combinar campos; Limpar; tentar ordenar (bloqueia); digitar numa coluna de anotação (deixa); ver se aparece o aviso do modo de exibição
-Decididas em 07/12: G1-G4; barra de pesquisa = a figura; modo view automático na lupa e no painel (botão separado dispensado); campo 'Data' removido (era o Próximo contato); Atualizar planilha fica (traz os lançamentos feitos em OUTRAS máquinas)
+Decididas em 07/12: G1-G4; barra de pesquisa = a figura (controles de formulário não servem: a caixa de edição só funciona em folha de diálogo antiga, por isso aparece cinza; os outros não aceitam digitação); modo view automático na lupa e no painel (botão separado dispensado); campo 'Data' removido (era o Próximo contato); Atualizar planilha fica (traz os lançamentos feitos em OUTRAS máquinas)
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
