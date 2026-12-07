@@ -1,0 +1,8 @@
+﻿MACRO: PainelDePesquisa
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 17:18:38
+------------------------------------------------------------
+17:18:38  0,00s  abrir painel (PP_Painel_07122026171525)
+17:18:38  0,01s  montar campos: inicio
+17:18:38  0,04s    campo 1: Atendente
