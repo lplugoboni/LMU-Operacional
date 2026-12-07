@@ -1,5 +1,5 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (58ª rodada).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (59ª rodada).
 ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial: código entregue 07/12 (módulo PainelDePesquisa 07.12.2026 17.15.25 - era 'Filtros' -, AtualizarModulos 16.58.07, importação da TB_Filtros); aguardando montagem e 1º teste.
 
 PARA O AUDITOR (07/12)
@@ -103,6 +103,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.54 Erro 1004 no cadastro (04/12): data 11/11/1111 (o Excel não grava data antes de 1900) parou a gravação no meio e deixou meia linha (C0000640) na Base real. Lancamento 18.33.04: datas só de 1990 a ano atual+5; gravação na Base tudo-ou-nada (falhou, desfaz a linha e diz a coluna). Desfazer: importação '2026.12.04 - 18.35.00 - Desfazer meia linha C0000640' + apagar a pasta Arquivos de automações\Teste (FEITO 04/12)
 - 1.55 Pasta do caso no modo teste falhou ('O arquivo não foi localizado'): o caminho na pasta Teste passa de 260 caracteres com o arquivo mais fundo do modelo (104). Lancamento 18.37.38: arquivo/pasta do modelo que passaria do limite é pulado e contado na mensagem (vale também na pasta real, ex.: parceria) (FEITO 04/12)
 - 1.56 Pesquisa e filtros para as atendentes: célula de pesquisa (sem ActiveX, que o Microsoft 365 desativou por padrão), Segmentação de dados para os filtros fixos, botão 'Meus casos', Modo de exibição de planilha para cada pessoa ter o seu filtro - proposta 07/12, aguardando P1 a P4
+- 1.57 Atualizar módulos reinstala Lancamento, PainelDePesquisa e Utils em TODA rodada mesmo sem mudança (a conferência 'já atual' não reconhece esses três) - investigar depois; não causa erro, só demora
 - 1.45 Modelo da ficha, ajuste: abas renomeadas com prefixo A. e histórico jurídico criado (FEITO 03/12)
 - 1.46 Modelo da ficha no repositório: versão nova commitada (FEITO 03/12)
 - 1.46b Modelos no repositório, ajuste: planilhas e todas as pastas 0 a 10 subiram (FEITO 04/12)
