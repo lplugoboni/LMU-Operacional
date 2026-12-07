@@ -1,0 +1,7 @@
+﻿MACRO: Cadastrar Jurídico 1 [MODO TESTE] TESTE
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 12:07:55
+------------------------------------------------------------
+12:07:55  Versao: 07.12.2026 - 11.50.40 | Formulario: Jurídico 1 | MODO TESTE: SIM (pasta Teste, copia da Base, Controle intocado)
+12:07:58  BLOQUEADO: o caso C0000640 ja' tem Jurídico 1 (Data do registro; Registrador(a); Tipo; Serviço; Subtema; Público; Data do fechamento; Responsável pelo fechamento; Data do protocolo; Link do proc./prot. atual; CPF do(a) requerente; Senha gov.br; Nº do proc./prot. atual; Nº do proc/prot. originário; Nº do benefício (NB); Advogado(a) responsável; Parte contrária; Órgão; Tribunal; Comarca; Vara/agência; Valor da causa (R$); Honorários contratuais (R$); Honorários de benefícios atrasados (R$); Percentual do escritório (%); Plano/SUS; Tratamento completo?; Cidade; Estado; Profissão; Data de nascimento; Idade; Data de venc. Cád. Único; Data de venc. Relatório médico; )

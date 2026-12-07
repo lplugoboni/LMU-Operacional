@@ -1,0 +1,6 @@
+﻿MACRO: Cadastrar Jurídico 1 [MODO TESTE] TESTE
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 12:09:25
+------------------------------------------------------------
+12:09:25  Versao: 07.12.2026 - 11.50.40 | Formulario: Jurídico 1 | MODO TESTE: SIM (pasta Teste, copia da Base, Controle intocado)
