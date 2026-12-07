@@ -1,0 +1,64 @@
+﻿MACRO: AtualizarModulos
+Computador: LPL-G15 (LPL-G15)
+Inicio: 07/12/2026 19:01:38
+------------------------------------------------------------
+19:01:38  Versao do AtualizarModulos: 07.12.2026 - 16.58.07
+19:01:38  Repositorio: C:\Automações\LMU-Operacional
+19:01:42  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   44b509c..683c660  main       -> origin/main
+Updating 44b509c..683c660
+Fast-forward
+ "Pend\303\252ncias.txt"                            |  13 +-
+ .../AtualizarModulos - 07.12.2026 - 18.53.17.txt"  | 776 +++++++++++++++++
+ .../MenuDePesquisa - 07.12.2026 - 18.52.59.txt"    | 386 ++++-----
+ .../PainelDePesquisa - 07.12.2026 - 16.57.50.txt"  | 697 ---------------
+ .../PainelDePesquisa - 07.12.2026 - 17.05.00.txt"  | 701 ---------------
+ .../PainelDePesquisa - 07.12.2026 - 17.11.09.txt"  | 728 ----------------
+ .../PainelDePesquisa - 07.12.2026 - 17.15.25.txt"  | 767 -----------------
+ .../PainelDePesquisa - 07.12.2026 - 17.19.31.txt"  | 770 -----------------
+ .../PainelDePesquisa - 07.12.2026 - 17.25.16.txt"  | 782 -----------------
+ .../PainelDePesquisa - 07.12.2026 - 17.29.17.txt"  | 787 -----------------
+ .../PainelDePesquisa - 07.12.2026 - 17.33.04.txt"  | 834 ------------------
+ .../PainelDePesquisa - 07.12.2026 - 17.37.59.txt"  | 846 ------------------
+ .../PainelDePesquisa - 07.12.2026 - 17.48.01.txt"  | 886 -------------------
+ .../PainelDePesquisa - 07.12.2026 - 17.52.56.txt"  | 899 --------------------
+ .../PainelDePesquisa - 07.12.2026 - 18.04.08.txt"  | 907 --------------------
+ .../PainelDePesquisa - 07.12.2026 - 18.09.34.txt"  | 917 --------------------
+ .../PainelDePesquisa - 07.12.2026 - 18.13.54.txt"  | 928 --------------------
+ .../PainelDePesquisa - 07.12.2026 - 18.20.15.txt"  | 945 ---------------------
+ 18 files changed, 971 insertions(+), 12598 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 07.12.2026 - 18.53.17.txt"
+ rename "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 18.23.31.txt" => "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 07.12.2026 - 18.52.59.txt" (76%)
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 16.57.50.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.05.00.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.11.09.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.15.25.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.19.31.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.25.16.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.29.17.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.33.04.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.37.59.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.48.01.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.52.56.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 18.04.08.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 18.09.34.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 18.13.54.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 18.20.15.txt"
+
+19:01:42  MODULOS NA PASTA: 7
+19:01:42    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 07.12.2026 - 12.25.56.txt
+19:01:42    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 07.12.2026 - 18.52.59.txt
+19:01:42    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+19:01:42  INSTALADOS: 3 | ja' atuais: 3 | erro: 0
+19:01:42  ATUALIZADOS:
+  Lancamento [07.12.2026 - 12.25.56]
+  MenuDePesquisa [07.12.2026 - 18.52.59]
+  Utils [04.12.2026 - 13.32.44]
+
+19:01:42  PAINEL DE FILTROS: ok
+19:01:42  MODELOS: ja' atualizados (eded069)
+19:01:43  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+19:01:45  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+19:01:48  FIM
