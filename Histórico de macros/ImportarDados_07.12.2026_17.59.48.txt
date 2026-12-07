@@ -1,0 +1,12 @@
+﻿MACRO: ImportarDados
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 17:59:48
+------------------------------------------------------------
+17:59:48  Versao: 04.12.2026 - 18.00.02
+17:59:51  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+17:59:51  PENDENTES: 0
+17:59:51  nada a importar
