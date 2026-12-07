@@ -1,14 +1,13 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (50ª rodada).
-ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial: código entregue 07/12 (módulo Filtros 07.12.2026 16.33.34, AtualizarModulos 16.34.11, importação da TB_Filtros); aguardando montagem e 1º teste.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (51ª rodada).
+ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial: código entregue 07/12 (módulo Filtros 07.12.2026 16.41.06, AtualizarModulos 16.34.11, importação da TB_Filtros); aguardando montagem e 1º teste.
 
 PARA O AUDITOR (07/12)
-- R12 Planilha O_Comercial: trocar a barra branca (forma) por uma CÉLULA mesclada no mesmo lugar (branca, com borda, logo à esquerda da lupa ou passando por baixo dela)
-- R13 Botões da O_Comercial: lupa -> PesquisarAba; Painel de Opções -> PainelDeFiltros; Modo view -> ModoView; Atualizar Planilha -> AtualizarPlanilha
-- R14 Atualizar módulos (2 vezes: a 1ª instala, a 2ª monta a janela de filtros) e Importar dados (arquivo '2026.12.07 - 16.40.00 - TB_Filtros (O_Comercial)')
-- R15 Testar: pesquisa por parte do nome, telefone com/sem DDD e espaços, CPF com pontos; Painel de Opções abre/fecha; Meus casos (escolher o Atendente); Followups pendentes; Followups vencendo; combinar campos; Limpar; tentar ordenar (deve bloquear); digitar numa coluna de anotação (deve deixar); Modo view
-- G4b Dúvida: o campo 'Data' do painel ficou ligado à coluna 'Último contato ou data agendada' (V). Se for outra, é só trocar na TB_Filtros
-Decididas em 07/12: G1 (a) janela flutuante; G2 (a) listas sozinhas; G3 (a) setas escondidas e ordenar bloqueado; G4 'Followups pendentes' = próximo contato vencido ou hoje, 'Followups vencendo' = próximos 7 dias (configurável), 'Meus casos' = tudo do atendente; o campo Próximo contato do painel filtra a data exata
+- R12 Barra de pesquisa: fica a própria FIGURA (não precisa mais de célula). Só dar o nome 'Pesquisa' a ela: selecionar a figura e digitar Pesquisa na Caixa de nome (à esquerda da barra de fórmulas) + Enter. Sem o nome a macro procura a figura à esquerda da lupa
+- R13 Botões da O_Comercial: lupa -> PesquisarAba; Painel de Opções -> PainelDeFiltros; Atualizar Planilha -> AtualizarPlanilha (o botão Modo view pode ser apagado: a lupa e o painel ativam sozinhos)
+- R14 Atualizar módulos 2 vezes (a 2ª monta a janela de filtros) e Importar dados (arquivo '2026.12.07 - 16.40.00 - TB_Filtros (O_Comercial)', 13 campos)
+- R15 Testar: clicar na barra, digitar e clicar a lupa (nome, telefone com espaços, CPF com pontos); Painel de Opções abre/fecha; Meus casos; Followups pendentes; Followups vencendo; combinar campos; Limpar; tentar ordenar (bloqueia); digitar numa coluna de anotação (deixa); ver se aparece o aviso do modo de exibição
+Decididas em 07/12: G1-G4; barra de pesquisa = a figura; modo view automático na lupa e no painel (botão separado dispensado); campo 'Data' removido (era o Próximo contato); Atualizar planilha fica (traz os lançamentos feitos em OUTRAS máquinas)
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
