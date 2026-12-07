@@ -1,0 +1,593 @@
+'================================================================
+' Filtros - pesquisa, painel de filtros e protecao das abas de trabalho
+' (O_Comercial, O_Juridico, O_Pos-vendas, O_Parcerias, O_Clinicas) - prefixo FL_
+' Versao: 07.12.2026 - 16.33.34
+'
+' Decisoes do auditor (07/12/2026):
+'  - PESQUISA: celula branca + lupa (botao). Procura so' nas colunas do tipo
+'    "Pesquisa" da TB_Filtros (Comercial: cliente, representante, telefone,
+'    CPF, codigo do caso), sem acento, maiuscula, espaco, ponto e traco; varias
+'    palavras = todas na mesma linha; traz a linha inteira.
+'  - PAINEL: janela flutuante (abre e fecha no "Painel de Opcoes"), com atalhos
+'    (Meus casos, Followups pendentes, Followups vencendo) e os campos do tipo
+'    "Campo" da TB_Filtros; listas montadas com os valores da propria coluna;
+'    campos combinados (todos tem de bater); Filtrar e Limpar.
+'  - Setas de filtro do Excel ESCONDIDAS (filtro so' pelo painel/lupa) e
+'    ORDENAR BLOQUEADO pela protecao da aba (ordenar desalinha as anotacoes dos
+'    casos das colunas que vem da consulta). Colunas com formula na 1a linha
+'    ficam travadas; as de anotacao ficam livres.
+'  - Linhas vazias (as 10000 pre-criadas sem caso) nunca aparecem.
+' Como filtra: a macro escolhe as linhas e filtra a 1a coluna da tabela pelos
+' valores delas (um filtro so', imune a acento e a qualquer combinacao).
+' TB_Filtros (aba O_Admin.): Aba | Tipo | Rotulo | Coluna
+'   Tipo: Pesquisa | Campo | Prazo (coluna do proximo contato) | Dias (Coluna = numero de dias do "vencendo")
+' A janela FL_Painel e' montada por FL_GarantirPainel (precisa de acesso ao
+' VBA: o Atualizar modulos chama na maquina do administrador; fica salva no
+' arquivo para a equipe).
+'================================================================
+Option Explicit
+
+Private Const FL_VERSAO As String = "07.12.2026 - 16.33.34"
+Private Const FL_FORM As String = "FL_Painel"
+Private mCrit As Object      ' aba -> dicionario rotulo -> valor (o que o painel aplicou)
+Private mModo As Object      ' aba -> "", "pendentes" ou "vencendo"
+
+'================================================================
+' BOTOES
+'================================================================
+' lupa: o botao fica sobre/ao lado da celula de pesquisa
+Public Sub PesquisarAba()
+    Dim ws As Worksheet, c As Range
+    Set ws = ActiveSheet
+    Set c = FL_CelulaPesquisa(ws)
+    If c Is Nothing Then
+        MsgBox "Nao achei a celula de pesquisa: ela tem de estar logo a esquerda da lupa (ou embaixo dela).", vbExclamation, "Pesquisar"
+        Exit Sub
+    End If
+    FL_Aplicar ws, CStr(c.Value)
+End Sub
+
+' "Painel de Opcoes": abre a janela de filtros; se ja' aberta, fecha
+Public Sub PainelDeFiltros()
+    Dim f As Object
+    For Each f In VBA.UserForms
+        If f.Name = FL_FORM Then
+            Unload f
+            Exit Sub
+        End If
+    Next f
+    If Not FL_PainelExiste() Then
+        If Not FL_GarantirPainel() Then
+            MsgBox "A janela de filtros ainda nao foi montada neste arquivo." & vbCrLf & _
+                "Peca ao administrador para rodar o Atualizar modulos.", vbExclamation, "Filtros"
+            Exit Sub
+        End If
+    End If
+    VBA.UserForms.Add(FL_FORM).Show 0
+End Sub
+
+' "Atualizar planilha": atualiza as consultas do Power Query
+Public Sub AtualizarPlanilha()
+    Dim cn As WorkbookConnection, n As Long, sErr As String
+    Application.ScreenUpdating = False
+    On Error Resume Next
+    For Each cn In ThisWorkbook.Connections
+        Err.Clear
+        If cn.Type = xlConnectionTypeOLEDB Then cn.OLEDBConnection.BackgroundQuery = False
+        cn.Refresh
+        If Err.Number = 0 Then n = n + 1 Else sErr = sErr & cn.Name & ": " & Err.Description & vbCrLf
+    Next cn
+    On Error GoTo 0
+    Application.ScreenUpdating = True
+    MsgBox n & " consulta(s) atualizada(s)." & IIf(sErr <> "", vbCrLf & vbCrLf & ">> com erro:" & vbCrLf & sErr, ""), _
+        IIf(sErr <> "", vbExclamation, vbInformation), "Atualizar planilha"
+End Sub
+
+' "Modo view": cada pessoa tem o seu Modo de exibicao de planilha (o filtro
+' dela nao aparece para os colegas). Cria na 1a vez e ativa.
+Public Sub ModoView()
+    Dim ws As Object, v As Object, sNome As String
+    Set ws = ActiveSheet
+    sNome = Environ("USERNAME")
+    On Error Resume Next
+    Set v = ws.NamedSheetViews(sNome)
+    If v Is Nothing Then Set v = ws.NamedSheetViews.Add(sNome)
+    If Not v Is Nothing Then v.Activate
+    If Err.Number <> 0 Or v Is Nothing Then
+        On Error GoTo 0
+        MsgBox "Este Excel nao deixou a macro criar o modo de exibicao." & vbCrLf & _
+            "Faca uma vez a mao: Exibir > Modo de exibicao de planilha > Novo, e de o seu nome.", vbExclamation, "Modo view"
+        Exit Sub
+    End If
+    On Error GoTo 0
+    MsgBox "Modo de exibicao '" & sNome & "' ativo: os seus filtros nao mexem na tela dos colegas.", vbInformation, "Modo view"
+End Sub
+
+'================================================================
+' Chamadas pela janela (Public: o codigo da janela as chama)
+'================================================================
+Public Sub FL_MontarCampos(ByVal frm As Object)
+    Dim ws As Worksheet, cfg As Collection, it As Variant, lo As ListObject, i As Long, t As Single
+    Dim lb As Object, cb As Object, v As Variant, c As Long, d As Object, k As Variant, a() As String, n As Long
+    Dim colsReal As Collection
+    Set ws = ActiveSheet
+    frm.Tag = ws.Name
+    frm.Caption = "Filtros - " & ws.Name
+    Set lo = FL_Tabela(ws)
+    Set cfg = FL_Config(ws.Name, "campo")
+    t = 78
+    If lo Is Nothing Or cfg.Count = 0 Then
+        Set lb = frm.Controls.Add("Forms.Label.1", "lbAviso")
+        lb.Caption = "Esta aba nao tem campos na TB_Filtros (aba O_Admin.)."
+        lb.Left = 8: lb.Top = t: lb.Width = 220: lb.Height = 30
+        t = t + 34
+    Else
+        v = lo.DataBodyRange.Value
+        Set colsReal = FL_ColsReal(ws.Name, lo)
+        For Each it In cfg
+            i = i + 1
+            c = U_Col(lo, CStr(it(1)))
+            Set lb = frm.Controls.Add("Forms.Label.1", "lb" & i)
+            lb.Caption = CStr(it(0))
+            lb.Left = 8: lb.Top = t + 3: lb.Width = 92: lb.Height = 14
+            Set cb = frm.Controls.Add("Forms.ComboBox.1", "cb" & i)
+            cb.Left = 102: cb.Top = t: cb.Width = 140: cb.Height = 18
+            cb.Tag = CStr(it(0))
+            cb.MatchRequired = False
+            If c > 0 Then
+                Set d = CreateObject("Scripting.Dictionary")
+                For n = 1 To UBound(v, 1)
+                    If Not IsError(v(n, c)) Then
+                        If FL_LinhaReal(v, n, colsReal) Then
+                            If Trim(CStr(v(n, c))) <> "" Then
+                                If VarType(v(n, c)) = vbDate Then
+                                    d(Format(v(n, c), "dd/mm/yyyy")) = True
+                                Else
+                                    d(Trim(CStr(v(n, c)))) = True
+                                End If
+                            End If
+                        End If
+                    End If
+                    If d.Count >= 300 Then Exit For
+                Next n
+                If d.Count > 0 Then
+                    ReDim a(0 To d.Count - 1)
+                    n = 0
+                    For Each k In d.Keys
+                        a(n) = CStr(k)
+                        n = n + 1
+                    Next k
+                    FL_Ordenar a
+                    cb.List = a
+                End If
+            End If
+            If Not mCrit Is Nothing Then
+                If mCrit.Exists(ws.Name) Then
+                    If mCrit(ws.Name).Exists(CStr(it(0))) Then cb.Value = mCrit(ws.Name)(CStr(it(0)))
+                End If
+            End If
+            t = t + 22
+        Next it
+    End If
+    ' botoes de baixo depois dos campos
+    frm.Controls("btFiltrar").Top = t + 6
+    frm.Controls("btLimpar").Top = t + 6
+    frm.Height = t + 70
+End Sub
+
+' atalhos: "meus", "pendentes", "vencendo"
+Public Sub FL_Rapido(ByVal frm As Object, ByVal sQual As String)
+    Dim cb As Object
+    If sQual = "meus" Then
+        Set cb = FL_Combo(frm, "Atendente")
+        If cb Is Nothing Then Set cb = FL_Combo(frm, "Advogado(a)")
+        If cb Is Nothing Then
+            MsgBox "Esta aba nao tem o campo Atendente no painel.", vbExclamation, "Filtros"
+            Exit Sub
+        End If
+        If Trim(CStr(cb.Value)) = "" Then
+            MsgBox "Escolha o seu nome no campo '" & cb.Tag & "' e clique de novo em Meus casos.", vbInformation, "Filtros"
+            cb.SetFocus
+            Exit Sub
+        End If
+        FL_GuardarModo frm.Tag, ""
+    Else
+        FL_GuardarModo frm.Tag, sQual
+    End If
+    FL_Filtrar frm
+End Sub
+
+Public Sub FL_Filtrar(ByVal frm As Object)
+    Dim ws As Worksheet, ctl As Object, d As Object
+    Set ws = ThisWorkbook.Worksheets(CStr(frm.Tag))
+    Set d = CreateObject("Scripting.Dictionary")
+    For Each ctl In frm.Controls
+        If Left(ctl.Name, 2) = "cb" Then
+            If Trim(CStr(ctl.Value)) <> "" Then d(CStr(ctl.Tag)) = Trim(CStr(ctl.Value))
+        End If
+    Next ctl
+    If mCrit Is Nothing Then Set mCrit = CreateObject("Scripting.Dictionary")
+    Set mCrit(ws.Name) = d
+    FL_Aplicar ws, FL_TextoPesquisa(ws)
+End Sub
+
+Public Sub FL_Limpar(ByVal frm As Object)
+    Dim ws As Worksheet, ctl As Object, c As Range
+    Set ws = ThisWorkbook.Worksheets(CStr(frm.Tag))
+    For Each ctl In frm.Controls
+        If Left(ctl.Name, 2) = "cb" Then ctl.Value = ""
+    Next ctl
+    If Not mCrit Is Nothing Then
+        If mCrit.Exists(ws.Name) Then mCrit.Remove ws.Name
+    End If
+    FL_GuardarModo ws.Name, ""
+    Set c = FL_CelulaPesquisaGuardada(ws)
+    If Not c Is Nothing Then
+        FL_Desproteger ws
+        c.Value = ""
+    End If
+    FL_Aplicar ws, ""
+End Sub
+
+'================================================================
+' MOTOR
+'================================================================
+' escolhe as linhas (pesquisa + campos do painel + atalho) e filtra a 1a coluna
+Private Sub FL_Aplicar(ByVal ws As Worksheet, ByVal sPesq As String)
+    On Error GoTo Falha
+    Dim lo As ListObject, v As Variant, i As Long, j As Long, cols As Collection, it As Variant
+    Dim palavras As Variant, sLinha As String, ok As Boolean, d As Object, k As Variant, c As Long
+    Dim vals() As String, n As Long, nTot As Long, sModo As String, nPrazo As Long, nDias As Long, dt As Date
+    Dim cfgP As Collection, colsReal As Collection, dCol As Object
+    Set lo = FL_Tabela(ws)
+    If lo Is Nothing Then
+        MsgBox "Esta aba nao tem tabela.", vbExclamation, "Filtros"
+        Exit Sub
+    End If
+    Application.ScreenUpdating = False
+    FL_Desproteger ws
+    v = lo.DataBodyRange.Value
+    ' colunas da pesquisa
+    Set cols = New Collection
+    For Each it In FL_Config(ws.Name, "pesquisa")
+        c = U_Col(lo, CStr(it(1)))
+        If c > 0 Then cols.Add c
+    Next it
+    palavras = Split(Trim(FL_NormBusca(sPesq, True)), " ")
+    ' campos do painel
+    Set d = Nothing
+    If Not mCrit Is Nothing Then
+        If mCrit.Exists(ws.Name) Then Set d = mCrit(ws.Name)
+    End If
+    sModo = FL_Modo(ws.Name)
+    Set cfgP = FL_Config(ws.Name, "prazo")
+    If cfgP.Count > 0 Then nPrazo = U_Col(lo, CStr(cfgP(1)(1)))
+    nDias = 7
+    For Each it In FL_Config(ws.Name, "dias")
+        If IsNumeric(it(1)) Then nDias = CLng(it(1))
+    Next it
+    If sModo <> "" And nPrazo = 0 Then
+        Application.ScreenUpdating = True
+        MsgBox "Esta aba nao tem a coluna do proximo contato (Tipo 'Prazo') na TB_Filtros.", vbExclamation, "Filtros"
+        GoTo Fim
+    End If
+
+    Set colsReal = FL_ColsReal(ws.Name, lo)
+    Set dCol = CreateObject("Scripting.Dictionary")
+    If Not d Is Nothing Then
+        For Each k In d.Keys
+            dCol(k) = FL_ColDoCampo(ws.Name, lo, CStr(k))
+        Next k
+    End If
+    ReDim vals(0 To UBound(v, 1))
+    For i = 1 To UBound(v, 1)
+        If FL_LinhaReal(v, i, colsReal) Then
+            ok = True
+            ' pesquisa: todas as palavras em alguma das colunas
+            If Trim(sPesq) <> "" Then
+                sLinha = ""
+                For Each it In cols
+                    If Not IsError(v(i, it)) Then sLinha = sLinha & "|" & FL_NormBusca(FL_Txt(v(i, it)), False)
+                Next it
+                For j = LBound(palavras) To UBound(palavras)
+                    If palavras(j) <> "" Then
+                        If InStr(sLinha, Replace(palavras(j), " ", "")) = 0 Then ok = False: Exit For
+                    End If
+                Next j
+            End If
+            ' campos do painel: igualdade sem acento/maiuscula; data compara o dia
+            If ok And Not d Is Nothing Then
+                For Each k In d.Keys
+                    c = dCol(k)
+                    If c > 0 Then
+                        If IsError(v(i, c)) Then
+                            ok = False
+                        ElseIf IsDate(d(k)) And VarType(v(i, c)) = vbDate Then
+                            If Int(CDbl(v(i, c))) <> Int(CDbl(CDate(d(k)))) Then ok = False
+                        ElseIf U_Norm(FL_Txt(v(i, c))) <> U_Norm(CStr(d(k))) Then
+                            ok = False
+                        End If
+                    End If
+                    If Not ok Then Exit For
+                Next k
+            End If
+            ' atalhos de followup
+            If ok And sModo <> "" Then
+                ok = False
+                If Not IsError(v(i, nPrazo)) Then
+                    If VarType(v(i, nPrazo)) = vbDate Or (IsNumeric(v(i, nPrazo)) And Not IsEmpty(v(i, nPrazo)) And VarType(v(i, nPrazo)) <> vbString) Then
+                        dt = CDate(v(i, nPrazo))
+                        If sModo = "pendentes" Then
+                            ok = (Int(CDbl(dt)) <= Int(CDbl(Date)))
+                        ElseIf sModo = "vencendo" Then
+                            ok = (Int(CDbl(dt)) > Int(CDbl(Date)) And Int(CDbl(dt)) <= Int(CDbl(Date)) + nDias)
+                        End If
+                    End If
+                End If
+            End If
+            If ok Then
+                vals(n) = FL_Txt(v(i, 1))
+                n = n + 1
+            End If
+            nTot = nTot + 1
+        End If
+    Next i
+
+    If lo.AutoFilter Is Nothing Then lo.Range.AutoFilter
+    If n = 0 Then
+        lo.Range.AutoFilter Field:=1, Criteria1:="=#nenhum#"
+    Else
+        ReDim Preserve vals(0 To n - 1)
+        lo.Range.AutoFilter Field:=1, Criteria1:=vals, Operator:=xlFilterValues
+    End If
+    lo.ShowAutoFilterDropDown = False
+    FL_Proteger ws
+    Application.ScreenUpdating = True
+    Application.StatusBar = n & " de " & nTot & " caso(s)" & IIf(sModo = "pendentes", " - followups pendentes (ate' hoje)", IIf(sModo = "vencendo", " - followups vencendo (proximos " & nDias & " dias)", ""))
+    If n = 0 Then MsgBox "Nenhum caso encontrado com esses filtros.", vbInformation, "Filtros"
+Fim:
+    FL_Proteger ws
+    Application.ScreenUpdating = True
+    Exit Sub
+Falha:
+    Application.ScreenUpdating = True
+    MsgBox "Erro " & Err.Number & ": " & Err.Description, vbCritical, "Filtros"
+    On Error Resume Next
+    FL_Proteger ws
+End Sub
+
+' linha com caso de verdade: alguma coluna de pesquisa (fora codigos) preenchida
+Private Function FL_LinhaReal(ByVal v As Variant, ByVal i As Long, ByVal colsReal As Collection) As Boolean
+    Dim c As Variant
+    For Each c In colsReal
+        If Not IsError(v(i, c)) Then
+            If Trim(CStr(v(i, c))) <> "" Then
+                FL_LinhaReal = True
+                Exit Function
+            End If
+        End If
+    Next c
+End Function
+
+' colunas que dizem se a linha tem caso: as de pesquisa, menos as de codigo
+Private Function FL_ColsReal(ByVal sAba As String, ByVal lo As ListObject) As Collection
+    Dim it As Variant, c As Long
+    Set FL_ColsReal = New Collection
+    For Each it In FL_Config(sAba, "pesquisa")
+        If Left(U_Norm(CStr(it(1))), 4) <> "cod." Then
+            c = U_Col(lo, CStr(it(1)))
+            If c > 0 Then FL_ColsReal.Add c
+        End If
+    Next it
+End Function
+
+' sem acento, minuscula, sem espaco/ponto/traco/parenteses/barra (bManterEspaco: separa palavras)
+Private Function FL_NormBusca(ByVal s As String, ByVal bManterEspaco As Boolean) As String
+    Dim v As Variant
+    s = U_Norm(s)
+    For Each v In Array(".", "-", "(", ")", "/", ",", ChrW(160))
+        s = Replace(s, CStr(v), "")
+    Next v
+    If Not bManterEspaco Then s = Replace(s, " ", "")
+    FL_NormBusca = s
+End Function
+
+Private Function FL_Txt(ByVal v As Variant) As String
+    If IsError(v) Then Exit Function
+    If VarType(v) = vbDate Then
+        FL_Txt = Format(v, "dd/mm/yyyy")
+    Else
+        FL_Txt = CStr(v)
+    End If
+End Function
+
+'================================================================
+' Configuracao (TB_Filtros: Aba | Tipo | Rotulo | Coluna)
+'================================================================
+Private Function FL_Config(ByVal sAba As String, ByVal sTipo As String) As Collection
+    Dim lo As ListObject, cA As Long, cT As Long, cR As Long, cC As Long, v As Variant, i As Long
+    Set FL_Config = New Collection
+    Set lo = U_Tabela("TB_Filtros")
+    If lo Is Nothing Then Exit Function
+    If lo.DataBodyRange Is Nothing Then Exit Function
+    cA = U_Col(lo, "Aba"): cT = U_Col(lo, "Tipo"): cR = U_Col(lo, "Rótulo"): cC = U_Col(lo, "Coluna")
+    If cA = 0 Or cT = 0 Or cR = 0 Or cC = 0 Then Exit Function
+    v = lo.DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        If U_Norm(CStr(v(i, cA))) = U_Norm(sAba) And U_Norm(CStr(v(i, cT))) = U_Norm(sTipo) Then
+            FL_Config.Add Array(CStr(v(i, cR)), CStr(v(i, cC)))
+        End If
+    Next i
+End Function
+
+Private Function FL_ColDoCampo(ByVal sAba As String, ByVal lo As ListObject, ByVal sRot As String) As Long
+    Dim it As Variant
+    For Each it In FL_Config(sAba, "campo")
+        If U_Norm(CStr(it(0))) = U_Norm(sRot) Then
+            FL_ColDoCampo = U_Col(lo, CStr(it(1)))
+            Exit Function
+        End If
+    Next it
+End Function
+
+Private Function FL_Tabela(ByVal ws As Worksheet) As ListObject
+    If ws.ListObjects.Count > 0 Then Set FL_Tabela = ws.ListObjects(1)
+End Function
+
+Private Function FL_Combo(ByVal frm As Object, ByVal sInicio As String) As Object
+    Dim ctl As Object
+    For Each ctl In frm.Controls
+        If Left(ctl.Name, 2) = "cb" Then
+            If Left(U_Norm(CStr(ctl.Tag)), Len(sInicio)) = U_Norm(sInicio) Then
+                Set FL_Combo = ctl
+                Exit Function
+            End If
+        End If
+    Next ctl
+End Function
+
+Private Sub FL_GuardarModo(ByVal sAba As String, ByVal sModo As String)
+    If mModo Is Nothing Then Set mModo = CreateObject("Scripting.Dictionary")
+    mModo(sAba) = sModo
+End Sub
+
+Private Function FL_Modo(ByVal sAba As String) As String
+    If mModo Is Nothing Then Exit Function
+    If mModo.Exists(sAba) Then FL_Modo = mModo(sAba)
+End Function
+
+'================================================================
+' Celula de pesquisa: a lupa e' um botao; a celula e' a que esta' sob ela
+' (se a celula mesclada passa por baixo) ou logo a esquerda
+'================================================================
+Private Function FL_CelulaPesquisa(ByVal ws As Worksheet) As Range
+    Dim shp As Shape, c As Range
+    On Error Resume Next
+    Set shp = ws.Shapes(Application.Caller)
+    On Error GoTo 0
+    If shp Is Nothing Then
+        Set FL_CelulaPesquisa = FL_CelulaPesquisaGuardada(ws)
+        Exit Function
+    End If
+    Set c = shp.TopLeftCell
+    If Not c.MergeCells Then Set c = c.Offset(0, -1)
+    Set FL_CelulaPesquisa = c.MergeArea.Cells(1, 1)
+    FL_GuardarCelula ws, FL_CelulaPesquisa
+End Function
+
+' a celula fica guardada num nome da aba (para o painel e o Limpar acharem)
+Private Sub FL_GuardarCelula(ByVal ws As Worksheet, ByVal c As Range)
+    On Error Resume Next
+    ws.Names("FL_Pesquisa").Delete
+    ws.Names.Add Name:="FL_Pesquisa", RefersTo:="='" & ws.Name & "'!" & c.Address, Visible:=False
+End Sub
+
+Private Function FL_CelulaPesquisaGuardada(ByVal ws As Worksheet) As Range
+    On Error Resume Next
+    Set FL_CelulaPesquisaGuardada = ws.Names("FL_Pesquisa").RefersToRange
+End Function
+
+Private Function FL_TextoPesquisa(ByVal ws As Worksheet) As String
+    Dim c As Range
+    Set c = FL_CelulaPesquisaGuardada(ws)
+    If Not c Is Nothing Then FL_TextoPesquisa = CStr(c.Value)
+End Function
+
+'================================================================
+' Protecao: travadas as colunas com formula (vem da consulta), livres as de
+' anotacao e a celula de pesquisa; filtro permitido, ordenar bloqueado
+'================================================================
+Private Sub FL_Desproteger(ByVal ws As Worksheet)
+    On Error Resume Next
+    ws.Unprotect
+End Sub
+
+Private Sub FL_Proteger(ByVal ws As Worksheet)
+    On Error Resume Next
+    Dim lo As ListObject, i As Long, c As Range
+    Set lo = FL_Tabela(ws)
+    If Not lo Is Nothing Then
+        For i = 1 To lo.ListColumns.Count
+            lo.ListColumns(i).DataBodyRange.Locked = lo.DataBodyRange.Cells(1, i).HasFormula
+        Next i
+        lo.HeaderRowRange.Locked = True
+    End If
+    Set c = FL_CelulaPesquisaGuardada(ws)
+    If Not c Is Nothing Then c.MergeArea.Locked = False
+    ws.Protect DrawingObjects:=False, Contents:=True, Scenarios:=True, UserInterfaceOnly:=True, _
+        AllowFiltering:=True, AllowFormattingColumns:=True, AllowFormattingRows:=True
+End Sub
+
+Private Sub FL_Ordenar(ByRef a() As String)
+    Dim i As Long, j As Long, t As String
+    For i = LBound(a) To UBound(a) - 1
+        For j = i + 1 To UBound(a)
+            If U_Norm(a(j)) < U_Norm(a(i)) Then t = a(i): a(i) = a(j): a(j) = t
+        Next j
+    Next i
+End Sub
+
+'================================================================
+' A JANELA (montada por codigo; precisa de acesso ao VBA)
+'================================================================
+Private Function FL_PainelExiste() As Boolean
+    Dim vbc As Object
+    On Error Resume Next
+    Set vbc = ThisWorkbook.VBProject.VBComponents(FL_FORM)
+    FL_PainelExiste = Not vbc Is Nothing
+End Function
+
+' cria (ou recria, se a versao mudou) a janela FL_Painel. True = existe e esta' em dia
+Public Function FL_GarantirPainel() As Boolean
+    On Error GoTo Falha
+    Dim vbp As Object, vbc As Object, ctl As Object, s As String
+    Set vbp = ThisWorkbook.VBProject
+    On Error Resume Next
+    Set vbc = vbp.VBComponents(FL_FORM)
+    On Error GoTo Falha
+    If Not vbc Is Nothing Then
+        If CStr(vbc.Properties("Tag").Value) = FL_VERSAO Then
+            FL_GarantirPainel = True
+            Exit Function
+        End If
+        vbc.Name = FL_FORM & "_velho"   ' a remocao so' termina depois; o nome tem de ficar livre ja'
+        vbp.VBComponents.Remove vbc
+        Set vbc = Nothing
+    End If
+    Set vbc = vbp.VBComponents.Add(3)
+    vbc.Name = FL_FORM
+    vbc.Properties("Caption") = "Filtros"
+    vbc.Properties("Width") = 260
+    vbc.Properties("Height") = 420
+    vbc.Properties("Tag") = FL_VERSAO
+    FL_Botao vbc, "btMeus", "Meus casos", 8, 6, 115
+    FL_Botao vbc, "btPend", "Followups pendentes", 128, 6, 115
+    FL_Botao vbc, "btVenc", "Followups vencendo", 8, 30, 115
+    FL_Botao vbc, "btFechar", "Fechar", 128, 30, 115
+    FL_Botao vbc, "btFiltrar", "Filtrar", 8, 300, 115
+    FL_Botao vbc, "btLimpar", "Limpar", 128, 300, 115
+    s = "Option Explicit" & vbCrLf & _
+        "Private Sub UserForm_Initialize(): FL_MontarCampos Me: End Sub" & vbCrLf & _
+        "Private Sub btMeus_Click(): FL_Rapido Me, ""meus"": End Sub" & vbCrLf & _
+        "Private Sub btPend_Click(): FL_Rapido Me, ""pendentes"": End Sub" & vbCrLf & _
+        "Private Sub btVenc_Click(): FL_Rapido Me, ""vencendo"": End Sub" & vbCrLf & _
+        "Private Sub btFiltrar_Click(): FL_Filtrar Me: End Sub" & vbCrLf & _
+        "Private Sub btLimpar_Click(): FL_Limpar Me: End Sub" & vbCrLf & _
+        "Private Sub btFechar_Click(): Unload Me: End Sub" & vbCrLf
+    With vbc.CodeModule
+        If .CountOfLines > 0 Then .DeleteLines 1, .CountOfLines
+        .AddFromString s
+    End With
+    FL_GarantirPainel = True
+    Exit Function
+Falha:
+    FL_GarantirPainel = False
+End Function
+
+Private Sub FL_Botao(ByVal vbc As Object, ByVal sNome As String, ByVal sTexto As String, ByVal x As Single, ByVal y As Single, ByVal w As Single)
+    Dim b As Object
+    Set b = vbc.Designer.Controls.Add("Forms.CommandButton.1")
+    b.Name = sNome
+    b.Caption = sTexto
+    b.Left = x: b.Top = y: b.Width = w: b.Height = 20
+End Sub

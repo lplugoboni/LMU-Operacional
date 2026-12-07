@@ -1,13 +1,14 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (49ª rodada).
-ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial; arquitetura do painel de filtros proposta em 07/12, aguardando G1 a G4.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (50ª rodada).
+ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial: código entregue 07/12 (módulo Filtros 07.12.2026 16.33.34, AtualizarModulos 16.34.11, importação da TB_Filtros); aguardando montagem e 1º teste.
 
 PARA O AUDITOR (07/12)
-- G1 Decisão: painel de filtros como JANELA FLUTUANTE (abre e fecha pelo botão 'Painel de Opções' da parte congelada, fica aberta enquanto a pessoa trabalha, não some quando o filtro esconde linhas): no topo 3 botões rápidos (Meus casos, Retornos de hoje, Vencidos); abaixo os 14 campos; botões Filtrar e Limpar. (a) assim - recomendado; (b) coluna lateral na planilha (não funciona: o filtro esconde linhas e o painel some junto)
-- G2 Decisão: as listas dos 14 campos se montam sozinhas com os valores que já existem na coluna (sem validação de dados para manter). (a) assim - recomendado; (b) listas fixas da B_Legenda
-- G3 Decisão: setas de filtro do Excel ESCONDIDAS (filtro só pelo painel, que mostra o que está aplicado) + ordenar bloqueado pela proteção da aba. (a) assim - recomendado; (b) setas visíveis
-- G4 Dúvida: o campo 'Data' da lista é qual coluna (Último contato ou data agendada? Data do 1º contato?); e 'Próximo contato' filtra 'até a data' (pega vencidos + hoje) ou 'igual à data'?
-Decididas em 07/12: P1 lupa como botão; P2 abas Comercial, Jurídico, Pós-vendas, Parcerias, Clínicas; F1 pesquisa só em nome do cliente, representante, telefone, CPF e código do caso, sem acento, maiúscula, espaço, ponto e traço, trazendo a linha inteira; F2 painel de filtros por campo (substitui os botões fixos) com alguns botões rápidos
+- R12 Planilha O_Comercial: trocar a barra branca (forma) por uma CÉLULA mesclada no mesmo lugar (branca, com borda, logo à esquerda da lupa ou passando por baixo dela)
+- R13 Botões da O_Comercial: lupa -> PesquisarAba; Painel de Opções -> PainelDeFiltros; Modo view -> ModoView; Atualizar Planilha -> AtualizarPlanilha
+- R14 Atualizar módulos (2 vezes: a 1ª instala, a 2ª monta a janela de filtros) e Importar dados (arquivo '2026.12.07 - 16.40.00 - TB_Filtros (O_Comercial)')
+- R15 Testar: pesquisa por parte do nome, telefone com/sem DDD e espaços, CPF com pontos; Painel de Opções abre/fecha; Meus casos (escolher o Atendente); Followups pendentes; Followups vencendo; combinar campos; Limpar; tentar ordenar (deve bloquear); digitar numa coluna de anotação (deve deixar); Modo view
+- G4b Dúvida: o campo 'Data' do painel ficou ligado à coluna 'Último contato ou data agendada' (V). Se for outra, é só trocar na TB_Filtros
+Decididas em 07/12: G1 (a) janela flutuante; G2 (a) listas sozinhas; G3 (a) setas escondidas e ordenar bloqueado; G4 'Followups pendentes' = próximo contato vencido ou hoje, 'Followups vencendo' = próximos 7 dias (configurável), 'Meus casos' = tudo do atendente; o campo Próximo contato do painel filtra a data exata
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
