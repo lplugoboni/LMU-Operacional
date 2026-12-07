@@ -1,0 +1,11 @@
+﻿MACRO: Desfazer tarefa [MODO TESTE]
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 12:31:53
+------------------------------------------------------------
+12:31:53  Versao: 07.12.2026 - 12.25.56 | DESFAZER tarefa, pedido por luiz | MODO TESTE: SIM
+12:32:04  DESFAZER confirmado: tarefa 20261207-123134-LPL-G15-6605 de luiz, pedido por luiz
+12:32:04  RECIBO DE DESFAZER: D:\Onedrive - LMU\LMU Advogados\Setor de controladoria - Documentos\Arquivos de automações\Teste\Lancamento\Recibos\20261207-123204-LPL-G15-5219.txt
+12:32:04  RECIBOS PENDENTES: 1
+12:32:09    aplicado na Base: 20261207-123204-LPL-G15-5219 tarefa 20261207-123134-LPL-G15-6605 apagada (linha 6)
+12:32:12  MODO TESTE: consultas do Controle NAO atualizadas (elas leem a Base real)

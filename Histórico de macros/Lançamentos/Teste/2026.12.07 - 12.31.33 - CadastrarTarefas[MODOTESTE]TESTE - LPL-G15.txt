@@ -1,0 +1,12 @@
+﻿MACRO: Cadastrar Tarefas [MODO TESTE] TESTE
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 12:31:33
+------------------------------------------------------------
+12:31:33  Versao: 07.12.2026 - 12.25.56 | Formulario: Tarefas | MODO TESTE: SIM (pasta Teste, copia da Base, Controle intocado)
+12:31:34  RECIBO: D:\Onedrive - LMU\LMU Advogados\Setor de controladoria - Documentos\Arquivos de automações\Teste\Lancamento\Recibos\20261207-123134-LPL-G15-6605.txt
+12:31:35  RECIBOS PENDENTES: 1
+12:31:37    linha livre de TB_Tarefas: 6 (ultima usada: nenhuma)
+12:31:37    aplicado na Base: 20261207-123134-LPL-G15-6605 linha 6
+12:31:39  MODO TESTE: consultas do Controle NAO atualizadas (elas leem a Base real)
+12:31:42  FIM: 1 recibo(s) aplicado(s)

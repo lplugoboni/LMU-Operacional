@@ -1,0 +1,41 @@
+﻿MACRO: AtualizarModulos
+Computador: LPL-G15 (LPL-G15)
+Inicio: 07/12/2026 16:52:32
+------------------------------------------------------------
+16:52:32  Versao do AtualizarModulos: 07.12.2026 - 11.45.01
+16:52:32  Repositorio: C:\Automações\LMU-Operacional
+16:52:36  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   51df7a3..80c114a  main       -> origin/main
+Updating 51df7a3..80c114a
+Fast-forward
+ ...2.07 - 16.40.00 - TB_Filtros (O_Comercial).txt" | 104 +++
+ "Pend\303\252ncias.txt"                            |  26 +-
+ .../AtualizarModulos - 07.12.2026 - 16.34.11.txt"  | 729 ++++++++++++++++++++
+ .../VBA/Filtros - 07.12.2026 - 16.33.34.txt"       | 593 ++++++++++++++++
+ .../VBA/Filtros - 07.12.2026 - 16.41.06.txt"       | 655 ++++++++++++++++++
+ .../VBA/Filtros - 07.12.2026 - 16.44.40.txt"       | 748 +++++++++++++++++++++
+ .../VBA/Filtros - 07.12.2026 - 16.48.50.txt"       | 691 +++++++++++++++++++
+ 7 files changed, 3535 insertions(+), 11 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.07 - 16.40.00 - TB_Filtros (O_Comercial).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 07.12.2026 - 16.34.11.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.33.34.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.41.06.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.44.40.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.48.50.txt"
+
+16:52:36  MODULOS NA PASTA: 7
+16:52:36    Filtros: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Filtros - 07.12.2026 - 16.48.50.txt
+16:52:36    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 04.12.2026 - 18.00.02.txt
+16:52:36    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 07.12.2026 - 12.25.56.txt
+16:52:36  INSTALADOS: 3 | ja' atuais: 3 | erro: 0
+16:52:36  ATUALIZADOS:
+  Filtros [07.12.2026 - 16.48.50]
+  ImportacaoDeDados [04.12.2026 - 18.00.02]
+  Lancamento [07.12.2026 - 12.25.56]
+
+16:52:36  MODELOS: ja' atualizados (eded069)
+16:52:37  LOGS DE LANCAMENTO: 0 novo(s) + 3 do modo teste
+16:52:39  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+16:52:41  FIM
