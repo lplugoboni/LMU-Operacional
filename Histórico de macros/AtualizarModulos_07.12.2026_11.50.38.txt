@@ -28,3 +28,4 @@ Fast-forward
 11:50:42  MODELOS: ja' atualizados (eded069)
 11:50:45  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
 11:50:47  FIM
+11:51:16    AtualizarModulos: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\AtualizarModulos - 07.12.2026 - 11.45.01.txt
