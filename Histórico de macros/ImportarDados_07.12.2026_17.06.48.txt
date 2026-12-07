@@ -1,0 +1,115 @@
+﻿MACRO: ImportarDados
+Computador: LPL-G15 (LPL-G15)
+Usuario: Luis Phelipe
+Inicio: 07/12/2026 17:06:48
+------------------------------------------------------------
+17:06:48  Versao: 04.12.2026 - 18.00.02
+17:06:52  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+17:06:52  PENDENTES: 1
+17:07:05  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+17:07:05  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.07 - 16.40.00 - TB_Filtros (O_Comercial).txt
+17:07:05    L4: OK CRIAR_TABELA TB_Filtros em O_Admin.!O5:S6
+17:07:05    L5: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Pesquisa|Cliente] (linha 6)
+17:07:05    L6: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cliente].Aba
+17:07:05    L7: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cliente].Tipo
+17:07:05    L8: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cliente].Rótulo
+17:07:05    L9: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cliente].Coluna
+17:07:05    L10: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Pesquisa|Representante] (linha 7)
+17:07:05    L11: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Representante].Aba
+17:07:05    L12: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Representante].Tipo
+17:07:05    L13: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Representante].Rótulo
+17:07:05    L14: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Representante].Coluna
+17:07:05    L15: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Pesquisa|Telefone] (linha 8)
+17:07:05    L16: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Telefone].Aba
+17:07:05    L17: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Telefone].Tipo
+17:07:05    L18: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Telefone].Rótulo
+17:07:05    L19: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Telefone].Coluna
+17:07:05    L20: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Pesquisa|CPF] (linha 9)
+17:07:05    L21: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|CPF].Aba
+17:07:05    L22: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|CPF].Tipo
+17:07:05    L23: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|CPF].Rótulo
+17:07:05    L24: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|CPF].Coluna
+17:07:06    L25: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Pesquisa|Cód. do caso] (linha 10)
+17:07:06    L26: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cód. do caso].Aba
+17:07:06    L27: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cód. do caso].Tipo
+17:07:06    L28: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cód. do caso].Rótulo
+17:07:06    L29: OK TEXTO TB_Filtros[Chave=O_Comercial|Pesquisa|Cód. do caso].Coluna
+17:07:06    L30: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Atendente] (linha 11)
+17:07:06    L31: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Atendente].Aba
+17:07:06    L32: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Atendente].Tipo
+17:07:06    L33: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Atendente].Rótulo
+17:07:06    L34: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Atendente].Coluna
+17:07:06    L35: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Cliente] (linha 12)
+17:07:06    L36: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Cliente].Aba
+17:07:06    L37: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Cliente].Tipo
+17:07:06    L38: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Cliente].Rótulo
+17:07:06    L39: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Cliente].Coluna
+17:07:06    L40: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Representante] (linha 13)
+17:07:06    L41: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Representante].Aba
+17:07:06    L42: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Representante].Tipo
+17:07:06    L43: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Representante].Rótulo
+17:07:06    L44: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Representante].Coluna
+17:07:06    L45: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Status] (linha 14)
+17:07:06    L46: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Status].Aba
+17:07:06    L47: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Status].Tipo
+17:07:06    L48: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Status].Rótulo
+17:07:06    L49: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Status].Coluna
+17:07:06    L50: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Próximo contato] (linha 15)
+17:07:06    L51: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Próximo contato].Aba
+17:07:06    L52: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Próximo contato].Tipo
+17:07:06    L53: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Próximo contato].Rótulo
+17:07:06    L54: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Próximo contato].Coluna
+17:07:06    L55: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Score de prioridade] (linha 16)
+17:07:06    L56: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Score de prioridade].Aba
+17:07:06    L57: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Score de prioridade].Tipo
+17:07:06    L58: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Score de prioridade].Rótulo
+17:07:06    L59: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Score de prioridade].Coluna
+17:07:06    L60: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Pendência] (linha 17)
+17:07:06    L61: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Pendência].Aba
+17:07:06    L62: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Pendência].Tipo
+17:07:06    L63: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Pendência].Rótulo
+17:07:06    L64: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Pendência].Coluna
+17:07:06    L65: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Objeção] (linha 18)
+17:07:06    L66: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Objeção].Aba
+17:07:06    L67: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Objeção].Tipo
+17:07:06    L68: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Objeção].Rótulo
+17:07:06    L69: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Objeção].Coluna
+17:07:07    L70: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Classe] (linha 19)
+17:07:07    L71: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Classe].Aba
+17:07:07    L72: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Classe].Tipo
+17:07:07    L73: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Classe].Rótulo
+17:07:07    L74: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Classe].Coluna
+17:07:07    L75: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Serviço] (linha 20)
+17:07:07    L76: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Serviço].Aba
+17:07:07    L77: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Serviço].Tipo
+17:07:07    L78: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Serviço].Rótulo
+17:07:07    L79: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Serviço].Coluna
+17:07:07    L80: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Público] (linha 21)
+17:07:07    L81: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Público].Aba
+17:07:07    L82: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Público].Tipo
+17:07:07    L83: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Público].Rótulo
+17:07:07    L84: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Público].Coluna
+17:07:07    L85: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Qualificado?] (linha 22)
+17:07:07    L86: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Qualificado?].Aba
+17:07:07    L87: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Qualificado?].Tipo
+17:07:07    L88: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Qualificado?].Rótulo
+17:07:07    L89: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Qualificado?].Coluna
+17:07:07    L90: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Campo|Motivo do encerramento] (linha 23)
+17:07:07    L91: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Motivo do encerramento].Aba
+17:07:07    L92: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Motivo do encerramento].Tipo
+17:07:07    L93: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Motivo do encerramento].Rótulo
+17:07:08    L94: OK TEXTO TB_Filtros[Chave=O_Comercial|Campo|Motivo do encerramento].Coluna
+17:07:08    L95: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Prazo|Próximo contato] (linha 24)
+17:07:08    L96: OK TEXTO TB_Filtros[Chave=O_Comercial|Prazo|Próximo contato].Aba
+17:07:08    L97: OK TEXTO TB_Filtros[Chave=O_Comercial|Prazo|Próximo contato].Tipo
+17:07:08    L98: OK TEXTO TB_Filtros[Chave=O_Comercial|Prazo|Próximo contato].Rótulo
+17:07:08    L99: OK TEXTO TB_Filtros[Chave=O_Comercial|Prazo|Próximo contato].Coluna
+17:07:08    L100: OK NOVA_LINHA TB_Filtros[Chave=O_Comercial|Dias|Followups vencendo] (linha 25)
+17:07:08    L101: OK TEXTO TB_Filtros[Chave=O_Comercial|Dias|Followups vencendo].Aba
+17:07:09    L102: OK TEXTO TB_Filtros[Chave=O_Comercial|Dias|Followups vencendo].Tipo
+17:07:09    L103: OK TEXTO TB_Filtros[Chave=O_Comercial|Dias|Followups vencendo].Rótulo
+17:07:09    L104: OK TEXTO TB_Filtros[Chave=O_Comercial|Dias|Followups vencendo].Coluna
+17:07:12  RESULTADO: 101 ok | 0 pulada(s) | 0 falha(s)
