@@ -1,15 +1,13 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (48ª rodada).
-ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - arquitetura proposta em 07/12 (chat), começando pela O_Comercial; aguardando F1 a F5.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (49ª rodada).
+ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial; arquitetura do painel de filtros proposta em 07/12, aguardando G1 a G4.
 
 PARA O AUDITOR (07/12)
-- F1 Decisão: pesquisa = célula branca (no lugar do retângulo) + lupa como botão; procura em TODAS as colunas da aba, sem acento e sem maiúscula, várias palavras = todas têm de aparecer na linha; datas como dd/mm/aaaa. (a) assim - recomendado; (b) só em algumas colunas (dizer quais)
-- F2 Decisão: botões de filtro rápido na faixa de cima (sem menu lateral): 'Eu sou' (lista de atendentes, escolhida uma vez) + 'Meus casos', 'Retornos de hoje', 'Vencidos', 'Em andamento', 'Limpar filtros'. (a) assim - recomendado; (b) menu lateral que abre e fecha
-- F3 Decisão: proteção da aba contra erro silencioso - colunas que vêm da consulta (A a P na O_Comercial) e fórmulas ficam travadas; colunas de anotação (Q a AI) liberadas; filtro liberado; ORDENAR bloqueado (ordenar desalinha as anotações dos casos). (a) assim - recomendado; (b) sem proteção
-- F4 Decisão: 'Modo view' = cada pessoa tem o seu Modo de exibição de planilha com o próprio nome; o botão cria/ativa o dela, para o filtro não mexer na tela dos colegas. (a) assim - recomendado, depende do teste P4; (b) só filtros, sem modo view
-- F5 Decisão: os significados dos botões na O_Comercial - 'Retornos de hoje' = Próximo contato igual a hoje; 'Vencidos' = Status Followup 'Vencido' ou 'Agend. vencido'; 'Em andamento' = tudo menos 'Encerrado' e 'Concluído'; 'Meus casos' = Atendente atual igual ao 'Eu sou'. (a) assim; (b) ajustar (dizer)
-- P4 Teste do Modo de exibição de planilha com duas pessoas (depois de fechar F1 a F5)
-Decididas em 07/12: P1 lupa como botão; P2 abas Comercial, Jurídico, Pós-vendas, Parcerias e Clínicas, com a mesma lógica, configurando aba por aba a partir da Comercial
+- G1 Decisão: painel de filtros como JANELA FLUTUANTE (abre e fecha pelo botão 'Painel de Opções' da parte congelada, fica aberta enquanto a pessoa trabalha, não some quando o filtro esconde linhas): no topo 3 botões rápidos (Meus casos, Retornos de hoje, Vencidos); abaixo os 14 campos; botões Filtrar e Limpar. (a) assim - recomendado; (b) coluna lateral na planilha (não funciona: o filtro esconde linhas e o painel some junto)
+- G2 Decisão: as listas dos 14 campos se montam sozinhas com os valores que já existem na coluna (sem validação de dados para manter). (a) assim - recomendado; (b) listas fixas da B_Legenda
+- G3 Decisão: setas de filtro do Excel ESCONDIDAS (filtro só pelo painel, que mostra o que está aplicado) + ordenar bloqueado pela proteção da aba. (a) assim - recomendado; (b) setas visíveis
+- G4 Dúvida: o campo 'Data' da lista é qual coluna (Último contato ou data agendada? Data do 1º contato?); e 'Próximo contato' filtra 'até a data' (pega vencidos + hoje) ou 'igual à data'?
+Decididas em 07/12: P1 lupa como botão; P2 abas Comercial, Jurídico, Pós-vendas, Parcerias, Clínicas; F1 pesquisa só em nome do cliente, representante, telefone, CPF e código do caso, sem acento, maiúscula, espaço, ponto e traço, trazendo a linha inteira; F2 painel de filtros por campo (substitui os botões fixos) com alguns botões rápidos
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
