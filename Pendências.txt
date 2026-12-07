@@ -1,11 +1,11 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 05/12/2026 (40ª rodada).
-ESTAMOS NO ITEM 1.40 (Tarefas) - Jurídico 1, Jurídico 2, Tarefas e Desfazer tarefa com código entregue (Lancamento 05.12.2026 15.13.06); próximo passo: teste conjunto (R7).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (41ª rodada).
+ESTAMOS NO ITEM 1.40 (Tarefas) - teste conjunto de 07/12 OK (Jurídico 1, Jurídico 2, Tarefas); ajustes pedidos entregues no Lancamento 07.12.2026 11.29.56, aguardando reteste.
 
-PARA O AUDITOR (05/12)
-- R8 Botão Desfazer do Tarefas -> DesfazerTarefa
-- R7 Atualizar módulos e testar juntos, em modo teste (C0000640): Jurídico 1 direto, repetir o Jurídico 1 (deve bloquear), Consultar + Jurídico 2, Consultar (3 formulários), Corrigir de um campo jurídico, uma Tarefa e o Desfazer dela
-Decididas em 05/12: J1 (a), J2 duplicidade pelas colunas de cada formulário, J3 (a), J4 (a), J5 (a), J5b TODOS os campos na ficha, J6 só o que tem coluna, J7 (a); T1 pontuação consertada pelo auditor (conferida no esqueleto 15:12: busca em B_Legenda!D230:E499); T2 (a) Tarefas sem Corrigir; Consultar não trava o Jurídico 1/2; N1 botão do Comercial voltou a 'Cadastrar'; Desfazer tarefa: 1 clique, só o último lançamento do PRÓPRIO registrador, rastro no recibo (sem tabela de deleções por ora)
+PARA O AUDITOR (07/12)
+- R9 Atualizar módulos e retestar em modo teste: (1) Jurídico 1 num caso novo de teste (a confirmação agora vem em partes, Sim = continuar); conferir a linha do Cód. do cliente na caixa final; (2) Tribunal 'tj sp' -> TJ/SP, 'trf 3' -> TRF3, 'TJ' sozinho bloqueia; (3) valores em dinheiro aparecem 'R$ 25.000,00' e vão como número; (4) e-mail sem .com/.br bloqueia; (5) 'na' vira N/A; (6) nascimento no futuro bloqueia; (7) Desfazer tarefa (não apareceu nos prints)
+- C1 Decisão/Report: o Cód. do cliente NÃO apareceu na caixa do Jurídico 1. A coluna 'Cód. do cliente' (AT) da B_Jurídico vem preenchida nas 10000 linhas sem fórmula na 1ª: o que há nela (CT por linha, já pronto)? A versão nova diz na caixa por que não calculou
+Decididas: J1 a J7, J5b, T1, T2, N1, Desfazer (ver rodadas anteriores); 07/12: Tribunal TJ e TRE com /UF, TRF e TRT com a região, superiores como estão; dinheiro em R$ 0.000,00 gravado como número; e-mail com @ e terminado em .com/.br; variantes de não se aplica viram N/A (N/I continua N/I); nascimento não futuro e até 120 anos
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
@@ -89,9 +89,9 @@ Cadastro comercial (fluxo passo 2)
 - 1.35 Checklist de documentação: copiar o modelo para a pasta do cliente, um por cliente (Fluxo 03/12, confirmado) (FEITO 04/12)
 
 Jurídico (fluxo passos 3, 4 e 5)
-- 1.36 Cadastro jurídico (formulário Jurídico 1): grava na linha do caso na B_Jurídico pelo Cód. do caso digitado; CT calculado na gravação; ficha A.Cadastro sem financeiros/senha - código entregue 05/12 (Lancamento 14.14.16), aguardando teste
+- 1.36 Cadastro jurídico (formulário Jurídico 1): grava na linha do caso na B_Jurídico pelo Cód. do caso digitado; CT calculado na gravação; ficha A.Cadastro sem financeiros/senha - código entregue 05/12 (Lancamento 14.14.16), aguardando teste (testado em modo teste 07/12)
 - 1.37 Registrar andamentos: botão da O_Jurídico grava na B_Histórico e no histórico jurídico da ficha os casos com data de hoje na última atualização; avisa se não houver; lembrete acima do botão (Macro 9, Fluxo 03/12)
-- 1.38 Trânsito em julgado (formulário Jurídico 2, cabeçalho K98): grava na linha do caso na B_Jurídico; duplicidade pelas colunas dele - código entregue 05/12 (Lancamento 14.14.16), aguardando teste
+- 1.38 Trânsito em julgado (formulário Jurídico 2, cabeçalho K98): grava na linha do caso na B_Jurídico; duplicidade pelas colunas dele - código entregue 05/12 (Lancamento 14.14.16), aguardando teste (testado em modo teste 07/12)
 - 1.49 Consultar e Corrigir: 1º teste OK em 04/12 (C0000640, Atendente corrigido em modo teste). Lancamento 18.54.48: Consultar passa a trazer também Serviço/parceria/parceiro (do recibo do cadastro do caso); Cadastrar BLOQUEIA quando o formulário está com os dados do caso consultado (usar Corrigir ou apagar o Cód. do caso do Consultar); Corrigir não mexe na pasta mas AVISA para renomear a sigla quando o Serviço muda (decisão 4(a) 04/12). Reteste OK em 04/12 (Consultar completo, Cadastrar bloqueado). Lancamento 18.59.42: Cód. do caso só no formato C + 7 dígitos (espaço e minúscula normalizados; '640' bloqueado com aviso); a caixa do Consultar mostra o nome do cliente para conferência (FEITO 04/12: Consultar e Corrigir testados (formato C+7 dígitos, nome do cliente na conferência, bloqueio do Cadastrar com caso consultado))
 - 1.49b Botão Limpar (bloco Consultar): limpa todos os formulários e esquece a consulta - testado OK em 04/12; Lancamento 19.12.05 passa a limpar também o Registrador(a) (pedido do auditor)
 - 1.50 DEFEITO do 1º teste do cadastro comercial (04/12): gravou por cima do caso C0000569 (lead real com Cliente em branco). Corrigido no Lancamento 17.55.23 (linha livre = logo depois da última usada, nunca buraco). Desfazer: arquivo de importação '2026.12.04 - 18.05.00 - Desfazer teste C0000569' (Base + Controle) + apagar a pasta do teste à mão; depois repetir o cadastro (FEITO 04/12)
@@ -109,7 +109,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.39 Refazer ficha: botão que reescreve as abas da ficha a partir da Base, se uma escrita falhar (Fluxo 03/12)
 
 Produtividade (fluxo passo 6, pronta agora e usada depois)
-- 1.40 Cadastro de tarefas: formulário 4 grava na 1ª linha livre da B_Tarefas, sem caso, pasta ou ficha - código entregue 05/12 (Lancamento 14.34.22), aguardando teste junto com os jurídicos <- ESTAMOS AQUI
+- 1.40 Cadastro de tarefas: formulário 4 grava na 1ª linha livre da B_Tarefas, sem caso, pasta ou ficha - código entregue 05/12 (Lancamento 14.34.22), aguardando teste junto com os jurídicos (testado em modo teste 07/12)
 - 1.40b Desfazer tarefa: botão do formulário Tarefas puxa o último lançamento do Registrador(a), mostra e pergunta; Sim apaga (recibo TIPO=DESFAZER com tudo o que foi apagado = rastro); Não limpa o formulário - código entregue 05/12 (Lancamento 15.13.06), aguardando teste
 
 Abrir, fechar, atualizar e salvar
