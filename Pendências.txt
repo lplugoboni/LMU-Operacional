@@ -1,11 +1,11 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (43ª rodada).
-ESTAMOS NO ITEM 1.40 (Tarefas) - teste conjunto de 07/12 OK (Jurídico 1, Jurídico 2, Tarefas); ajustes pedidos entregues no Lancamento 07.12.2026 11.50.40 e AtualizarModulos 07.12.2026 11.45.01, aguardando reteste.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (44ª rodada).
+ESTAMOS NO ITEM 1.40 - reteste de 07/12: Jurídico 1 OK (CT28, confirmação em 2 partes, TJ bloqueado, valores em R$); Desfazer deu erro (corrigido). Ajustes no Lancamento 07.12.2026 12.16.28, aguardando reteste do Desfazer.
 
 PARA O AUDITOR (07/12)
-- R9 Atualizar módulos e retestar em modo teste: (1) Jurídico 1 num caso novo de teste (a confirmação agora vem em partes, Sim = continuar); conferir a linha do Cód. do cliente na caixa final; (2) Tribunal 'tj sp' -> TJ/SP, 'trf 3' -> TRF3, 'TJ' sozinho bloqueia; (3) valores em dinheiro aparecem 'R$ 25.000,00' e vão como número; (4) e-mail sem .com/.br bloqueia; (5) 'na' vira N/A; (6) nascimento no futuro bloqueia; (7) Desfazer tarefa (não apareceu nos prints)
-- C1 Decisão/Report: o Cód. do cliente NÃO apareceu na caixa do Jurídico 1. A coluna 'Cód. do cliente' (AT) da B_Jurídico vem preenchida nas 10000 linhas sem fórmula na 1ª: o que há nela (CT por linha, já pronto)? A versão nova diz na caixa por que não calculou
-Decididas: J1 a J7, J5b, T1, T2, N1, Desfazer (ver rodadas anteriores); 07/12: Tribunal TJ e TRE com /UF, TRF e TRT com a região, superiores como estão; dinheiro em R$ 0.000,00 gravado como número; e-mail com @ e terminado em .com/.br; variantes de não se aplica viram N/A (N/I continua N/I); nascimento não futuro e até 120 anos
+- R10 Atualizar módulos e testar o Desfazer de uma tarefa (modo teste); conferir também a mensagem de 'já registrado' em lista e um Jurídico 2 com código qualquer (o modo teste não exige mais o cadastro comercial); depois Atualizar módulos de novo para os logs subirem
+- O1 Decisão: Órgão (a) deixar de ser obrigatório - tirar o * do rótulo M51 da O_Cadastro - recomendado (Parte contrária continua obrigatória; Órgão só quando for administrativo, ex. 'APS INSS Suzano', '3ª Câmara do CRPS'); (b) manter obrigatório
+Decididas em 07/12: Advogado(a) parceiro(a) 1 e 2 em branco vão para a Base como N/A; os demais campos não obrigatórios podem ficar em branco; no modo teste o Jurídico 1/2 aceita qualquer código (sem exigir o comercial) e a Base real não é afetada pelos códigos de teste
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
