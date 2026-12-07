@@ -1,13 +1,15 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (47ª rodada).
-ESTAMOS NO ITEM 1.56 (Pesquisa e filtros para as atendentes) - proposta em 07/12, aguardando as decisões P1 a P4; depois 1.37 Registrar andamentos.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (48ª rodada).
+ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - arquitetura proposta em 07/12 (chat), começando pela O_Comercial; aguardando F1 a F5.
 
 PARA O AUDITOR (07/12)
-- P1 Decisão: mecanismo da pesquisa (ActiveX descartado). (a) célula de pesquisa: digita e dá Enter, a tabela filtra (procura em nome, telefone, código, CPF ao mesmo tempo); botão 'Limpar pesquisa' - recomendado; (b) igual, mas com botão 'Pesquisar' em vez do Enter; (c) janela de pesquisa que filtra enquanto digita (mais trabalhosa)
-- P2 Decisão: em quais abas - (a) O_Comercial e O_Jurídico - recomendado; (b) outras (dizer quais)
-- P3 Decisão: menu de filtros da O_Comercial com Segmentação de dados (botões clicáveis do próprio Excel, sem macro): Atendente atual, Fase, Status Followup, Serviço; mais o botão 'Meus casos'. (a) assim - recomendado; (b) trocar/acrescentar campos (dizer quais)
-- P4 Teste do auditor antes de construir: o 'Modo de exibição de planilha' (Exibir > Modo de exibição de planilha > Novo) deixa o filtro de cada pessoa só para ela, sem mexer na tela dos colegas. Testar com duas pessoas abertas ao mesmo tempo se o filtro de uma aparece para a outra
-Decididas em 07/12: O1 (a); Desfazer = último da Base de qualquer pessoa; parceiros em branco = N/A; modo teste do Jurídico aceita qualquer código
+- F1 Decisão: pesquisa = célula branca (no lugar do retângulo) + lupa como botão; procura em TODAS as colunas da aba, sem acento e sem maiúscula, várias palavras = todas têm de aparecer na linha; datas como dd/mm/aaaa. (a) assim - recomendado; (b) só em algumas colunas (dizer quais)
+- F2 Decisão: botões de filtro rápido na faixa de cima (sem menu lateral): 'Eu sou' (lista de atendentes, escolhida uma vez) + 'Meus casos', 'Retornos de hoje', 'Vencidos', 'Em andamento', 'Limpar filtros'. (a) assim - recomendado; (b) menu lateral que abre e fecha
+- F3 Decisão: proteção da aba contra erro silencioso - colunas que vêm da consulta (A a P na O_Comercial) e fórmulas ficam travadas; colunas de anotação (Q a AI) liberadas; filtro liberado; ORDENAR bloqueado (ordenar desalinha as anotações dos casos). (a) assim - recomendado; (b) sem proteção
+- F4 Decisão: 'Modo view' = cada pessoa tem o seu Modo de exibição de planilha com o próprio nome; o botão cria/ativa o dela, para o filtro não mexer na tela dos colegas. (a) assim - recomendado, depende do teste P4; (b) só filtros, sem modo view
+- F5 Decisão: os significados dos botões na O_Comercial - 'Retornos de hoje' = Próximo contato igual a hoje; 'Vencidos' = Status Followup 'Vencido' ou 'Agend. vencido'; 'Em andamento' = tudo menos 'Encerrado' e 'Concluído'; 'Meus casos' = Atendente atual igual ao 'Eu sou'. (a) assim; (b) ajustar (dizer)
+- P4 Teste do Modo de exibição de planilha com duas pessoas (depois de fechar F1 a F5)
+Decididas em 07/12: P1 lupa como botão; P2 abas Comercial, Jurídico, Pós-vendas, Parcerias e Clínicas, com a mesma lógica, configurando aba por aba a partir da Comercial
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
