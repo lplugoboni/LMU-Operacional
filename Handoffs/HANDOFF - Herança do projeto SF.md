@@ -117,3 +117,8 @@ As armadilhas abaixo derrubaram o projeto SF inteiro pelo menos uma vez cada. O
 | **Dado pessoal de cliente** (LGPD) | no SF o dado era fiscal de processo público; aqui é cadastro de cliente de escritório de advocacia. **Repositório privado não é lugar de base de clientes.** O esqueleto leva estrutura e, no máximo, linhas fictícias/anonimizadas |
 | **Escrever de um arquivo em outro** | no SF a macro gravava no próprio `.xlsm`. Aqui grava na `Base de dados`, que pode estar aberta por outra pessoa |
 | **Power Query** entre arquivos | o caminho de origem tem de funcionar em todas as máquinas |
+
+
+## Lição de 07/12/2026: tabela inteira nunca vai ByVal
+
+Um `Variant` com a tabela lida de uma vez (`lo.DataBodyRange.Value`) passado a uma função `ByVal v As Variant` é COPIADO a cada chamada. Chamada por linha numa tabela de 10000 x 35 = o Excel fica "Não está respondendo" por minutos (foi o travamento do Painel de pesquisa). Array grande vai sempre `ByRef`.
