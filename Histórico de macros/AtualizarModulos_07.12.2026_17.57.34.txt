@@ -1,0 +1,37 @@
+﻿MACRO: AtualizarModulos
+Computador: LPL-G15 (LPL-G15)
+Inicio: 07/12/2026 17:57:34
+------------------------------------------------------------
+17:57:34  Versao do AtualizarModulos: 07.12.2026 - 16.58.07
+17:57:34  Repositorio: C:\Automações\LMU-Operacional
+17:57:37  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   8cafde0..36f992d  main       -> origin/main
+Updating 8cafde0..36f992d
+Fast-forward
+ ...- TB_Filtros Atendente atual (O_Comercial).txt" |   7 +
+ "Pend\303\252ncias.txt"                            |   2 +-
+ .../PainelDePesquisa - 07.12.2026 - 17.48.01.txt"  | 886 ++++++++++++++++++++
+ .../PainelDePesquisa - 07.12.2026 - 17.52.56.txt"  | 899 +++++++++++++++++++++
+ 4 files changed, 1793 insertions(+), 1 deletion(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.07 - 17.50.00 - TB_Filtros Atendente atual (O_Comercial).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.48.01.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 17.52.56.txt"
+
+17:57:37  MODULOS NA PASTA: 7
+17:57:38    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 07.12.2026 - 12.25.56.txt
+17:57:38    PainelDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PainelDePesquisa - 07.12.2026 - 17.52.56.txt
+17:57:38    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+17:57:38  INSTALADOS: 3 | ja' atuais: 3 | erro: 0
+17:57:38  ATUALIZADOS:
+  Lancamento [07.12.2026 - 12.25.56]
+  PainelDePesquisa [07.12.2026 - 17.52.56]
+  Utils [04.12.2026 - 13.32.44]
+
+17:57:38  PAINEL DE FILTROS: ok
+17:57:38  MODELOS: ja' atualizados (eded069)
+17:57:38  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+17:57:41  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+17:57:44  FIM
+17:58:07    AtualizarModulos: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\AtualizarModulos - 07.12.2026 - 16.58.07.txt
