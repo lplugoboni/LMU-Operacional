@@ -1,0 +1,7 @@
+# Painel de pesquisa O_Comercial: o Atendente sai dos Filtros especificos e vira o campo
+# RESPONSAVEL do menu principal (obrigatorio para Meus casos / Followups), rotulo "Atendente atual".
+# Tipo novo na TB_Filtros: Responsavel (um por aba).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+TEXTO	Controle	TB_Filtros[Chave=O_Comercial|Campo|Atendente].Tipo	Responsável	Campo	
+TEXTO	Controle	TB_Filtros[Chave=O_Comercial|Campo|Atendente].Rótulo	Atendente atual	Atendente	
+TEXTO	Controle	TB_Filtros[Chave=O_Comercial|Campo|Atendente].Chave	O_Comercial|Responsável|Atendente atual	O_Comercial|Campo|Atendente	por ultimo: a chave e' o endereco das linhas acima
