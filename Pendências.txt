@@ -1,6 +1,6 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (41ª rodada).
-ESTAMOS NO ITEM 1.40 (Tarefas) - teste conjunto de 07/12 OK (Jurídico 1, Jurídico 2, Tarefas); ajustes pedidos entregues no Lancamento 07.12.2026 11.29.56, aguardando reteste.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (42ª rodada).
+ESTAMOS NO ITEM 1.40 (Tarefas) - teste conjunto de 07/12 OK (Jurídico 1, Jurídico 2, Tarefas); ajustes pedidos entregues no Lancamento 07.12.2026 11.44.29 e AtualizarModulos 07.12.2026 11.45.01, aguardando reteste.
 
 PARA O AUDITOR (07/12)
 - R9 Atualizar módulos e retestar em modo teste: (1) Jurídico 1 num caso novo de teste (a confirmação agora vem em partes, Sim = continuar); conferir a linha do Cód. do cliente na caixa final; (2) Tribunal 'tj sp' -> TJ/SP, 'trf 3' -> TRF3, 'TJ' sozinho bloqueia; (3) valores em dinheiro aparecem 'R$ 25.000,00' e vão como número; (4) e-mail sem .com/.br bloqueia; (5) 'na' vira N/A; (6) nascimento no futuro bloqueia; (7) Desfazer tarefa (não apareceu nos prints)
@@ -137,7 +137,7 @@ ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
 - 2.16 Power Query, arquivo exato: apontar a consulta direto para a Base, para atualizar mais rápido (03/12)
 - 2.20 Pastas antigas, padronizar: renomear as pastas de casos existentes para o padrão novo de colchetes (03/12)
 - 2.19 Pasta do caso, status: acrescentar [CONCLUÍDO]/[ENCERRADO] ao nome quando o caso termina (Fluxo 03/12)
-- 2.21 Logs da equipe no repositório: o Atualizar módulos copia os logs novos de Arquivos de automações\Logs para o repositório (04/12)
+- 2.21 Logs da equipe no repositório: o Atualizar módulos copia os logs novos de Arquivos de automações\Logs para o repositório (04/12) (código entregue 07/12: AtualizarModulos copia os logs de Arquivos de automações\Logs e Teste\<módulo>\Logs para Histórico de macros\Lançamentos, só os novos desde 07/12 12h; os logs do lançamento deixam de ter nome, telefone, CPF e caminho de pasta)
 - 2.18 Barra de atalho do Excel: relembrar o que era e decidir se vale (item solto)
 
 ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO
