@@ -1,0 +1,28 @@
+﻿MACRO: AtualizarModulos
+Computador: LPL-G15 (LPL-G15)
+Inicio: 07/12/2026 17:00:28
+------------------------------------------------------------
+17:00:28  Versao do AtualizarModulos: 07.12.2026 - 16.58.07
+17:00:28  Repositorio: C:\Automações\LMU-Operacional
+17:00:31  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+17:00:31  MODULOS NA PASTA: 7
+17:00:31  OBSOLETO removido: Filtros
+17:00:31  OBSOLETO removido: FL_Painel
+17:00:32    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 07.12.2026 - 12.25.56.txt
+17:00:32    PainelDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PainelDePesquisa - 07.12.2026 - 16.57.50.txt
+17:00:32    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+17:00:32  INSTALADOS: 3 | ja' atuais: 3 | erro: 0
+17:00:32  ATUALIZADOS:
+  Lancamento [07.12.2026 - 12.25.56]
+  PainelDePesquisa [07.12.2026 - 16.57.50]
+  Utils [04.12.2026 - 13.32.44]
+
+17:00:32  PAINEL DE FILTROS: ok
+17:00:32  MODELOS: ja' atualizados (eded069)
+17:00:32  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+17:00:35  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+17:00:37  FIM
