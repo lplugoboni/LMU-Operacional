@@ -1,6 +1,6 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
 Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (62ª rodada).
-ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial: código entregue 07/12 (módulo PainelDePesquisa 07.12.2026 17.48.01 - 'Filtros específicos' abrem à direita e sempre reabrem recolhidos; 'Atendente atual' no menu principal, obrigatório nos atalhos; modo view achado pelo nome -, AtualizarModulos 16.58.07, importação da TB_Filtros); aguardando montagem e 1º teste.
+ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial: código entregue 07/12 (módulo PainelDePesquisa 07.12.2026 17.52.56 - 'Filtros específicos' abrem à direita e sempre reabrem recolhidos; 'Atendente atual' no menu principal, obrigatório nos atalhos; modo view: usa o ativo, senão o do nome do usuário, e NUNCA cria -, AtualizarModulos 16.58.07, importação da TB_Filtros); aguardando montagem e 1º teste.
 
 PARA O AUDITOR (07/12)
 - R12 Barra de pesquisa: fica a própria FIGURA (não precisa mais de célula). Só dar o nome 'Pesquisa' a ela: selecionar a figura e digitar Pesquisa na Caixa de nome (à esquerda da barra de fórmulas) + Enter. Sem o nome a macro procura a figura à esquerda da lupa
