@@ -1,0 +1,40 @@
+﻿MACRO: AtualizarModulos
+Computador: LPL-G15 (LPL-G15)
+Inicio: 07/12/2026 16:59:06
+------------------------------------------------------------
+16:59:06  Versao do AtualizarModulos: 07.12.2026 - 16.34.11
+16:59:06  Repositorio: C:\Automações\LMU-Operacional
+16:59:10  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   d2f0d14..3b02008  main       -> origin/main
+Updating d2f0d14..3b02008
+Fast-forward
+ "Pend\303\252ncias.txt"                            |   4 +-
+ .../AtualizarModulos - 07.12.2026 - 16.58.07.txt"  | 749 +++++++++++++++++++++
+ .../VBA/Filtros - 07.12.2026 - 16.33.34.txt"       | 593 ----------------
+ .../VBA/Filtros - 07.12.2026 - 16.41.06.txt"       | 655 ------------------
+ .../VBA/Filtros - 07.12.2026 - 16.44.40.txt"       | 748 --------------------
+ .../PainelDePesquisa - 07.12.2026 - 16.57.50.txt"  | 338 +++++-----
+ 6 files changed, 923 insertions(+), 2164 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 07.12.2026 - 16.58.07.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.33.34.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.41.06.txt"
+ delete mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.44.40.txt"
+ rename "Vers\303\265es dos c\303\263digos/VBA/Filtros - 07.12.2026 - 16.48.50.txt" => "Vers\303\265es dos c\303\263digos/VBA/PainelDePesquisa - 07.12.2026 - 16.57.50.txt" (73%)
+
+16:59:10  MODULOS NA PASTA: 7
+16:59:10    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 07.12.2026 - 12.25.56.txt
+16:59:10    PainelDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PainelDePesquisa - 07.12.2026 - 16.57.50.txt
+16:59:10    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+16:59:10  INSTALADOS: 3 | ja' atuais: 3 | erro: 0
+16:59:10  ATUALIZADOS:
+  Lancamento [07.12.2026 - 12.25.56]
+  PainelDePesquisa [07.12.2026 - 16.57.50]
+  Utils [04.12.2026 - 13.32.44]
+
+16:59:10  PAINEL DE FILTROS: ok
+16:59:10  MODELOS: ja' atualizados (eded069)
+16:59:11  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+16:59:19  ESQUELETO: Controle ok, Base ok
+16:59:24  FIM
