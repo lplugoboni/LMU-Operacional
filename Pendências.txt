@@ -1,6 +1,6 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (42ª rodada).
-ESTAMOS NO ITEM 1.40 (Tarefas) - teste conjunto de 07/12 OK (Jurídico 1, Jurídico 2, Tarefas); ajustes pedidos entregues no Lancamento 07.12.2026 11.44.29 e AtualizarModulos 07.12.2026 11.45.01, aguardando reteste.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (43ª rodada).
+ESTAMOS NO ITEM 1.40 (Tarefas) - teste conjunto de 07/12 OK (Jurídico 1, Jurídico 2, Tarefas); ajustes pedidos entregues no Lancamento 07.12.2026 11.50.40 e AtualizarModulos 07.12.2026 11.45.01, aguardando reteste.
 
 PARA O AUDITOR (07/12)
 - R9 Atualizar módulos e retestar em modo teste: (1) Jurídico 1 num caso novo de teste (a confirmação agora vem em partes, Sim = continuar); conferir a linha do Cód. do cliente na caixa final; (2) Tribunal 'tj sp' -> TJ/SP, 'trf 3' -> TRF3, 'TJ' sozinho bloqueia; (3) valores em dinheiro aparecem 'R$ 25.000,00' e vão como número; (4) e-mail sem .com/.br bloqueia; (5) 'na' vira N/A; (6) nascimento no futuro bloqueia; (7) Desfazer tarefa (não apareceu nos prints)
