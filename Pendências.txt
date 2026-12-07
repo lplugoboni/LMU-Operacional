@@ -1,10 +1,13 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (46ª rodada).
-ESTAMOS NO ITEM 1.37 (Registrar andamentos) - formulários Comercial, Jurídico 1, Jurídico 2, Tarefas, Consultar/Corrigir, Limpar e Desfazer testados em 07/12. Aguardando o auditor confirmar a ordem dos próximos itens (Q1).
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (47ª rodada).
+ESTAMOS NO ITEM 1.56 (Pesquisa e filtros para as atendentes) - proposta em 07/12, aguardando as decisões P1 a P4; depois 1.37 Registrar andamentos.
 
 PARA O AUDITOR (07/12)
-- Q1 Decisão: próximo bloco - (a) 1.37 Registrar andamentos (botão da O_Jurídico -> B_Histórico + histórico jurídico da ficha) - recomendado, é o próximo passo do fluxo; (b) 1.41 a 1.44 (atualizar consultas pelo painel, ao abrir, ao fechar, salvamento por evento); (c) 1.39 Refazer ficha
-Decididas em 07/12: O1 (a) Órgão não obrigatório; Desfazer = último lançamento de tarefa da Base de QUALQUER pessoa, o Registrador(a) do formulário é quem desfaz; parceiros em branco = N/A; modo teste do Jurídico aceita qualquer código
+- P1 Decisão: mecanismo da pesquisa (ActiveX descartado). (a) célula de pesquisa: digita e dá Enter, a tabela filtra (procura em nome, telefone, código, CPF ao mesmo tempo); botão 'Limpar pesquisa' - recomendado; (b) igual, mas com botão 'Pesquisar' em vez do Enter; (c) janela de pesquisa que filtra enquanto digita (mais trabalhosa)
+- P2 Decisão: em quais abas - (a) O_Comercial e O_Jurídico - recomendado; (b) outras (dizer quais)
+- P3 Decisão: menu de filtros da O_Comercial com Segmentação de dados (botões clicáveis do próprio Excel, sem macro): Atendente atual, Fase, Status Followup, Serviço; mais o botão 'Meus casos'. (a) assim - recomendado; (b) trocar/acrescentar campos (dizer quais)
+- P4 Teste do auditor antes de construir: o 'Modo de exibição de planilha' (Exibir > Modo de exibição de planilha > Novo) deixa o filtro de cada pessoa só para ela, sem mexer na tela dos colegas. Testar com duas pessoas abertas ao mesmo tempo se o filtro de uma aparece para a outra
+Decididas em 07/12: O1 (a); Desfazer = último da Base de qualquer pessoa; parceiros em branco = N/A; modo teste do Jurídico aceita qualquer código
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
@@ -99,6 +102,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.53 Modo teste do motor de lançamento: CÓDIGO ENTREGUE (Lancamento 04.12.2026 - 18.31.00; 18.26.57 não achava o rótulo 'Modo teste?*'). Campo 'Modo teste?' no bloco Modo teste da aba O_Cadastro (vazio = pede para preencher; volta para Sim ao fim de toda execução até os testes estabilizarem, depois trocar o padrão para Não). Em Sim: cópia 'Base de dados - TESTE.xlsx' em Arquivos de automações\Teste (criada da Base real na 1ª vez; apagar a pasta Teste para recomeçar), recibos em Teste\Recibos, pastas em Teste\Pastas, Controle intocado. Aguardando 1º teste | 18.34.02: dentro de Teste, uma subpasta por módulo (Teste\Lancamento com Recibos, Logs, Pastas); a cópia da Base fica em Teste, comum às macros (FEITO 04/12: testado, C0000640 com pasta e ficha em Teste\Lancamento)
 - 1.54 Erro 1004 no cadastro (04/12): data 11/11/1111 (o Excel não grava data antes de 1900) parou a gravação no meio e deixou meia linha (C0000640) na Base real. Lancamento 18.33.04: datas só de 1990 a ano atual+5; gravação na Base tudo-ou-nada (falhou, desfaz a linha e diz a coluna). Desfazer: importação '2026.12.04 - 18.35.00 - Desfazer meia linha C0000640' + apagar a pasta Arquivos de automações\Teste (FEITO 04/12)
 - 1.55 Pasta do caso no modo teste falhou ('O arquivo não foi localizado'): o caminho na pasta Teste passa de 260 caracteres com o arquivo mais fundo do modelo (104). Lancamento 18.37.38: arquivo/pasta do modelo que passaria do limite é pulado e contado na mensagem (vale também na pasta real, ex.: parceria) (FEITO 04/12)
+- 1.56 Pesquisa e filtros para as atendentes: célula de pesquisa (sem ActiveX, que o Microsoft 365 desativou por padrão), Segmentação de dados para os filtros fixos, botão 'Meus casos', Modo de exibição de planilha para cada pessoa ter o seu filtro - proposta 07/12, aguardando P1 a P4
 - 1.45 Modelo da ficha, ajuste: abas renomeadas com prefixo A. e histórico jurídico criado (FEITO 03/12)
 - 1.46 Modelo da ficha no repositório: versão nova commitada (FEITO 03/12)
 - 1.46b Modelos no repositório, ajuste: planilhas e todas as pastas 0 a 10 subiram (FEITO 04/12)
