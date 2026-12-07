@@ -1,11 +1,10 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
-Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (44ª rodada).
-ESTAMOS NO ITEM 1.40 - reteste de 07/12: Jurídico 1 OK (CT28, confirmação em 2 partes, TJ bloqueado, valores em R$); Desfazer deu erro (corrigido). Ajustes no Lancamento 07.12.2026 12.16.28, aguardando reteste do Desfazer.
+Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (45ª rodada).
+ESTAMOS NO ITEM 1.40 - Desfazer ajustado (Lancamento 07.12.2026 12.25.56): desfaz o ÚLTIMO lançamento de tarefa da Base, de qualquer registrador; aguardando reteste. Logs de lançamento já chegam ao repositório (Histórico de macros\Lançamentos\Teste, 6 em 07/12).
 
 PARA O AUDITOR (07/12)
-- R10 Atualizar módulos e testar o Desfazer de uma tarefa (modo teste); conferir também a mensagem de 'já registrado' em lista e um Jurídico 2 com código qualquer (o modo teste não exige mais o cadastro comercial); depois Atualizar módulos de novo para os logs subirem
-- O1 Decisão: Órgão (a) deixar de ser obrigatório - tirar o * do rótulo M51 da O_Cadastro - recomendado (Parte contrária continua obrigatória; Órgão só quando for administrativo, ex. 'APS INSS Suzano', '3ª Câmara do CRPS'); (b) manter obrigatório
-Decididas em 07/12: Advogado(a) parceiro(a) 1 e 2 em branco vão para a Base como N/A; os demais campos não obrigatórios podem ficar em branco; no modo teste o Jurídico 1/2 aceita qualquer código (sem exigir o comercial) e a Base real não é afetada pelos códigos de teste
+- R11 Atualizar módulos, lançar uma tarefa e clicar Desfazer (modo teste); depois Atualizar módulos de novo para o log do Desfazer subir
+Decididas em 07/12: O1 (a) Órgão não obrigatório (auditor tirou o * e pôs a orientação na validação); Desfazer = último lançamento de tarefa da Base de QUALQUER pessoa, anteriores o gestor apaga à mão; o Registrador(a) do formulário é quem desfaz (fica no rastro); parceiros em branco = N/A; modo teste do Jurídico aceita qualquer código
 
 Formato pronto para colar no Trello. (FEITO dd/mm) = concluído; (decidido dd/mm) = decisão do auditor.
 
@@ -110,7 +109,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 
 Produtividade (fluxo passo 6, pronta agora e usada depois)
 - 1.40 Cadastro de tarefas: formulário 4 grava na 1ª linha livre da B_Tarefas, sem caso, pasta ou ficha - código entregue 05/12 (Lancamento 14.34.22), aguardando teste junto com os jurídicos (testado em modo teste 07/12)
-- 1.40b Desfazer tarefa: botão do formulário Tarefas puxa o último lançamento do Registrador(a), mostra e pergunta; Sim apaga (recibo TIPO=DESFAZER com tudo o que foi apagado = rastro); Não limpa o formulário - código entregue 05/12 (Lancamento 15.13.06), aguardando teste
+- 1.40b Desfazer tarefa: puxa o ÚLTIMO lançamento de tarefa da Base (de qualquer registrador), mostra quem registrou e pergunta; Sim apaga (recibo TIPO=DESFAZER com quem registrou, quem desfez e todos os valores = rastro); Não limpa o formulário. Lancamento 12.25.56, aguardando reteste
 
 Abrir, fechar, atualizar e salvar
 - 1.41 Atualizar consultas, painel: escolher quais consultas atualizar, todas marcadas por padrão, inclui as abas dos estagiários (Macro 10 parte 1)
@@ -137,7 +136,7 @@ ETAPA 2 - OTIMIZAÇÃO (quando sobrar tempo)
 - 2.16 Power Query, arquivo exato: apontar a consulta direto para a Base, para atualizar mais rápido (03/12)
 - 2.20 Pastas antigas, padronizar: renomear as pastas de casos existentes para o padrão novo de colchetes (03/12)
 - 2.19 Pasta do caso, status: acrescentar [CONCLUÍDO]/[ENCERRADO] ao nome quando o caso termina (Fluxo 03/12)
-- 2.21 Logs da equipe no repositório: o Atualizar módulos copia os logs novos de Arquivos de automações\Logs para o repositório (04/12) (código entregue 07/12: AtualizarModulos copia os logs de Arquivos de automações\Logs e Teste\<módulo>\Logs para Histórico de macros\Lançamentos, só os novos desde 07/12 12h; os logs do lançamento deixam de ter nome, telefone, CPF e caminho de pasta)
+- 2.21 Logs da equipe no repositório: o Atualizar módulos copia os logs novos de Arquivos de automações\Logs para o repositório (04/12) (código entregue 07/12: AtualizarModulos copia os logs de Arquivos de automações\Logs e Teste\<módulo>\Logs para Histórico de macros\Lançamentos, só os novos desde 07/12 12h; os logs do lançamento deixam de ter nome, telefone, CPF e caminho de pasta) (FEITO 07/12: 6 logs do modo teste já no repositório)
 - 2.18 Barra de atalho do Excel: relembrar o que era e decidir se vale (item solto)
 
 ETAPA 3 - SÓ SE UM DIA FOR NECESSÁRIO
