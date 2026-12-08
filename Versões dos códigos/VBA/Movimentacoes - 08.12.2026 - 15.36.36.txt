@@ -1,6 +1,6 @@
 '================================================================
-' Movimentacoes - botoes da aba O_Movts (auditor, 08/12/2026) - prefixo MV_
-' Versao: 08.12.2026 - 15.26.03
+' Movimentacoes - botoes da aba O_Mov. (era O_Movts ate' 08/12/2026) (auditor, 08/12/2026) - prefixo MV_
+' Versao: 08.12.2026 - 15.36.36
 '
 '  - LimparCasosExternos: apaga as linhas da TO_Movts de casos que NAO sao do
 '    escritorio = colunas "Codigo do caso" ate' "Tipo" (B a K, todas formulas
@@ -17,7 +17,7 @@
 '================================================================
 Option Explicit
 
-Private Const MV_VERSAO As String = "08.12.2026 - 15.26.03"
+Private Const MV_VERSAO As String = "08.12.2026 - 15.36.36"
 Private Const MV_TABELA As String = "TO_Movts"
 Private mGuarda As Variant       ' formulas da tabela antes do ultimo botao
 Private mGuardaLinhas As Long
@@ -26,7 +26,7 @@ Private mGuardaAcao As String
 Public Sub LimparCasosExternos()
     Dim lo As ListObject, v As Variant, i As Long, c As Long, cIni As Long, cFim As Long, cLista As Long
     Dim bVazio As Boolean, bDado As Boolean, aDel() As Long, n As Long
-    Set lo = U_Tabela(MV_TABELA)
+    Set lo = MV_Tabela()
     If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_TABELA & ".", vbExclamation, "Limpar casos externos": Exit Sub
     If lo.DataBodyRange Is Nothing Then Exit Sub
     cIni = U_Col(lo, "Código do caso"): cFim = U_Col(lo, "Tipo"): cLista = U_Col(lo, "Nº do proc. /prot. atual")
@@ -73,7 +73,7 @@ End Sub
 
 Public Sub LimparListaMovts()
     Dim lo As ListObject, cLista As Long, rg As Range, rC As Range, n As Long
-    Set lo = U_Tabela(MV_TABELA)
+    Set lo = MV_Tabela()
     If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_TABELA & ".", vbExclamation, "Limpar lista": Exit Sub
     If lo.DataBodyRange Is Nothing Then Exit Sub
     cLista = U_Col(lo, "Nº do proc. /prot. atual")
@@ -104,7 +104,7 @@ Public Sub DesfazerMovts()
     If MsgBox("Desfazer o ultimo botao (" & mGuardaAcao & ")?" & vbCrLf & vbCrLf & _
               "A tabela de movimentacoes volta a ser exatamente como estava antes dele (" & mGuardaLinhas & " linha(s))." & vbCrLf & _
               "O que foi colado ou mudado DEPOIS do botao tambem se perde.", vbYesNo + vbQuestion, "Desfazer") <> vbYes Then Exit Sub
-    Set lo = U_Tabela(MV_TABELA)
+    Set lo = MV_Tabela()
     If lo Is Nothing Then Exit Sub
     Application.ScreenUpdating = False
     MV_Desproteger lo.Range.Worksheet
@@ -114,6 +114,21 @@ Public Sub DesfazerMovts()
     MsgBox "Desfeito: " & mGuardaAcao & ".", vbInformation, "Desfazer"
     mGuarda = Empty: mGuardaAcao = ""
 End Sub
+
+' a tabela da aba de movimentacoes: pelo nome (TO_Movts) ou, se a tabela foi
+' renomeada, a 1a tabela da aba O_Mov. / O_Movts
+Private Function MV_Tabela() As ListObject
+    Dim ws As Worksheet, sAba As Variant
+    Set MV_Tabela = U_Tabela(MV_TABELA)
+    If Not MV_Tabela Is Nothing Then Exit Function
+    For Each sAba In Array("O_Mov.", "O_Movts")
+        For Each ws In ThisWorkbook.Worksheets
+            If U_Norm(ws.Name) = U_Norm(CStr(sAba)) Then
+                If ws.ListObjects.Count > 0 Then Set MV_Tabela = ws.ListObjects(1): Exit Function
+            End If
+        Next ws
+    Next sAba
+End Function
 
 Private Sub MV_Guardar(ByVal lo As ListObject, ByVal sAcao As String)
     mGuarda = lo.DataBodyRange.Formula
