@@ -1,0 +1,18 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 19:06:43
+------------------------------------------------------------
+19:06:43  Versao: 08.12.2026 - 18.53.15
+19:06:55  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+19:06:55  PENDENTES: 2
+19:07:19  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+19:07:19  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 19.40.00 - Apagar bloco Histórico (O_Cadastro).txt
+19:07:19    L6: OK EXCLUIR_COLUNAS O_Cadastro!S:Y (1 botao(oes)/figura(s) apagado(s))
+19:07:19  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 19.41.00 - Fórmulas Estado e Cidade (O_Clínicas).txt
+19:07:19    L4: OK FORMULA TO_Clínicas[*].Estado
+19:07:19    L5: OK FORMULA TO_Clínicas[*].Cidade
+19:07:26  RESULTADO: 3 ok | 0 pulada(s) | 0 falha(s)
