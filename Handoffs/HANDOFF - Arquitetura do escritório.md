@@ -352,3 +352,22 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 ## Observação de sincronização (05/12/2026)
 
 No G15 o OneDrive deixou de baixar o `Controle - Operacional.xlsm` e a `Base de dados.xlsx` (presos nas versões de 03/12). O reset do OneDrive não resolveu (o OneDrive dessa máquina fica em `C:\Program Files\Microsoft OneDrive\`, não em `%localappdata%`). O Controle voltou a sincronizar depois que o auditor **ajustou o fuso horário de todos os sites do SharePoint** (configurações regionais). Fica registrado como primeira coisa a conferir quando um arquivo do SharePoint parar de sincronizar numa máquina.
+
+## Regra de onde mora cada formulário (decisão do auditor, 08/12/2026)
+
+> Pergunta dele: "qual é a métrica pra determinar se ele é grande demais pra ficar na aba?" —
+> o critério NÃO é tamanho (obriga a julgar caso a caso e depois se esquece).
+
+**Criar ou acompanhar:**
+- **Criar algo novo** (cliente/caso, etapas do cadastro do caso, tarefa, parceiro, clínica) →
+  formulário na **O_Cadastro**, sempre. A aba da lista pode ter um botão que só LEVA ao formulário.
+- **Acompanhar algo que já existe**, durante o trabalho (andamento de um caso em revisão) →
+  botão/janela **na aba onde aquilo é trabalhado** (Cadastrar andamento na O_Jurídico).
+- **Todo cadastro grava na Base pela macro; o que as abas mostram vem da Base** (Power Query).
+  Exceção nenhuma — Parcerias e Clínicas passam ao fluxo completo (decisão 2 a, 08/12/2026).
+
+Colunas de followup digitadas no Controle (O_Comercial, O_Jurídico: responsável, prazos,
+perícias): ficam no Controle (decisão 08/12/2026: não são dados para o BI; o histórico dos
+andamentos já vai para a B_Histórico). Risco conhecido: elas casam com a consulta pela
+POSIÇÃO da linha — a Base nunca pode ter linhas ordenadas, apagadas ou inseridas no meio
+(a macro só acrescenta no fim e corrige no lugar).
