@@ -422,6 +422,8 @@ No G15 o OneDrive deixou de baixar o `Controle - Operacional.xlsm` e a `Base de 
   último botão (ex.: O_Mov.), que pergunta antes e vale enquanto o Excel está aberto.
 - Texto livre de nomes (ex.: Registrador(a)) é padronizado (espaços, Nome Próprio),
   sem lista fixa que desatualiza.
+- Consultar/Corrigir: pelo **Cód. do caso** (formulários do caso) ou pelo **Cód. de registro**
+  (formulários de listas: Parcerias, Clínicas) - um dos dois campos do bloco Consultar (08/12/2026).
 - Código de caso: sempre `C0000000` (os `CSnn` antigos da B_Histórico foram
   convertidos em 08/12).
 - Nada de dados pessoais de cliente em arquivos de importação, chat ou logs.

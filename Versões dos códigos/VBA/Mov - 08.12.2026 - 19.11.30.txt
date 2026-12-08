@@ -1,6 +1,6 @@
 '================================================================
-' Movimentacoes - botoes da aba O_Mov. (era O_Movts ate' 08/12/2026) (auditor, 08/12/2026) - prefixo MV_
-' Versao: 08.12.2026 - 15.36.36
+' Mov - botoes da aba O_Mov. (modulo era 'Movimentacoes' e a aba O_Movts ate' 08/12/2026) (auditor, 08/12/2026) - prefixo MV_
+' Versao: 08.12.2026 - 19.11.30
 '
 '  - LimparCasosExternos: apaga as linhas da TO_Movts de casos que NAO sao do
 '    escritorio = colunas "Codigo do caso" ate' "Tipo" (B a K, todas formulas
@@ -17,21 +17,22 @@
 '================================================================
 Option Explicit
 
-Private Const MV_VERSAO As String = "08.12.2026 - 15.36.36"
-Private Const MV_TABELA As String = "TO_Movts"
+Private Const MV_VERSAO As String = "08.12.2026 - 19.11.30"
+Private Const MV_NOME_TABELA As String = "TO_Movts"
 Private mGuarda As Variant       ' formulas da tabela antes do ultimo botao
 Private mGuardaLinhas As Long
 Private mGuardaAcao As String
+Private mProtegida As Boolean   ' a aba estava protegida: protege de novo no fim
 
 Public Sub LimparCasosExternos()
     Dim lo As ListObject, v As Variant, i As Long, c As Long, cIni As Long, cFim As Long, cLista As Long
     Dim bVazio As Boolean, bDado As Boolean, aDel() As Long, n As Long
     Set lo = MV_Tabela()
-    If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_TABELA & ".", vbExclamation, "Limpar casos externos": Exit Sub
+    If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_NOME_TABELA & ".", vbExclamation, "Limpar casos externos": Exit Sub
     If lo.DataBodyRange Is Nothing Then Exit Sub
     cIni = U_Col(lo, "Código do caso"): cFim = U_Col(lo, "Tipo"): cLista = U_Col(lo, "Nº do proc. /prot. atual")
     If cIni = 0 Or cFim = 0 Or cLista = 0 Or cFim < cIni Then
-        MsgBox "A tabela " & MV_TABELA & " nao tem as colunas 'Código do caso', 'Tipo' e 'Nº do proc. /prot. atual' na ordem esperada.", vbExclamation, "Limpar casos externos"
+        MsgBox "A tabela " & MV_NOME_TABELA & " nao tem as colunas 'Código do caso', 'Tipo' e 'Nº do proc. /prot. atual' na ordem esperada.", vbExclamation, "Limpar casos externos"
         Exit Sub
     End If
     v = lo.DataBodyRange.Value
@@ -67,6 +68,7 @@ Public Sub LimparCasosExternos()
     For i = n To 1 Step -1
         lo.ListRows(aDel(i)).Delete
     Next i
+    MV_Reproteger lo.Range.Worksheet
     Application.ScreenUpdating = True
     MsgBox n & " linha(s) apagada(s).", vbInformation, "Limpar casos externos"
 End Sub
@@ -74,7 +76,7 @@ End Sub
 Public Sub LimparListaMovts()
     Dim lo As ListObject, cLista As Long, rg As Range, rC As Range, n As Long
     Set lo = MV_Tabela()
-    If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_TABELA & ".", vbExclamation, "Limpar lista": Exit Sub
+    If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_NOME_TABELA & ".", vbExclamation, "Limpar lista": Exit Sub
     If lo.DataBodyRange Is Nothing Then Exit Sub
     cLista = U_Col(lo, "Nº do proc. /prot. atual")
     If cLista = 0 Then MsgBox "A tabela nao tem a coluna 'Nº do proc. /prot. atual'.", vbExclamation, "Limpar lista": Exit Sub
@@ -90,6 +92,7 @@ Public Sub LimparListaMovts()
     Application.ScreenUpdating = False
     MV_Desproteger lo.Range.Worksheet
     rC.ClearContents
+    MV_Reproteger lo.Range.Worksheet
     Application.ScreenUpdating = True
     MsgBox n & " celula(s) apagada(s).", vbInformation, "Limpar lista"
 End Sub
@@ -110,6 +113,7 @@ Public Sub DesfazerMovts()
     MV_Desproteger lo.Range.Worksheet
     lo.Resize lo.Range.Resize(mGuardaLinhas + 1)
     lo.DataBodyRange.Formula = mGuarda
+    MV_Reproteger lo.Range.Worksheet
     Application.ScreenUpdating = True
     MsgBox "Desfeito: " & mGuardaAcao & ".", vbInformation, "Desfazer"
     mGuarda = Empty: mGuardaAcao = ""
@@ -119,7 +123,7 @@ End Sub
 ' renomeada, a 1a tabela da aba O_Mov. / O_Movts
 Private Function MV_Tabela() As ListObject
     Dim ws As Worksheet, sAba As Variant
-    Set MV_Tabela = U_Tabela(MV_TABELA)
+    Set MV_Tabela = U_Tabela(MV_NOME_TABELA)
     If Not MV_Tabela Is Nothing Then Exit Function
     For Each sAba In Array("O_Mov.", "O_Movts")
         For Each ws In ThisWorkbook.Worksheets
@@ -137,7 +141,10 @@ Private Sub MV_Guardar(ByVal lo As ListObject, ByVal sAcao As String)
 End Sub
 
 Private Sub MV_Desproteger(ByVal ws As Worksheet)
-    On Error Resume Next
-    ws.Unprotect
-    On Error GoTo 0
+    mProtegida = U_Desproteger(ws)
+End Sub
+
+Private Sub MV_Reproteger(ByVal ws As Worksheet)
+    If mProtegida Then U_ReprotegerControle ws
+    mProtegida = False
 End Sub
