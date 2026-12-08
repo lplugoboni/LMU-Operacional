@@ -1,0 +1,18 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 13:11:37
+------------------------------------------------------------
+13:11:37  Versao: 08.12.2026 - 11.25.09
+13:11:48  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:11:48  PENDENTES: 1
+13:12:13  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+13:12:13  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 12.50.00 - TB_Filtros Regra (O_Jurídico).txt
+13:12:14    L4: OK NOVA_COLUNA TB_Filtros[Regra] em O_Admin.!T5
+13:12:14    L5: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos].Regra
+13:12:14    L6: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Regra
+13:12:14    L7: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários].Regra
+13:12:20  RESULTADO: 4 ok | 0 pulada(s) | 0 falha(s)
