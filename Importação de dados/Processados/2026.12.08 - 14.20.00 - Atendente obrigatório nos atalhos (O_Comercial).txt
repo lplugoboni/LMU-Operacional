@@ -1,4 +1,7 @@
-# O_Comercial mantém a regra decidida em 07/12/2026: o Atendente atual é obrigatório e combina com TODOS os atalhos.
+﻿# O_Comercial mantém a regra decidida em 07/12/2026: o Atendente atual é obrigatório e combina com TODOS os atalhos.
 # (No O_Jurídico, desde 08/12, só "Meus casos" exige o Colaborador(a).) Para mudar o Comercial, apague esta Regra.
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 TEXTO	Controle	TB_Filtros[Chave=O_Comercial|Responsável|Atendente atual].Regra	obrigatorio nos atalhos		
+
+# ===== RESULTADO 08/12/2026 14:11:11 - PC1
+# L4: OK TEXTO TB_Filtros[Chave=O_Comercial|Responsável|Atendente atual].Regra

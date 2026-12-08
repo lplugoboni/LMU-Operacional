@@ -1,0 +1,17 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 14:10:35
+------------------------------------------------------------
+14:10:35  Versao: 08.12.2026 - 13.22.50
+14:10:46  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+14:10:46  PENDENTES: 2
+14:11:10  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+14:11:10  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 14.20.00 - Atendente obrigatório nos atalhos (O_Comercial).txt
+14:11:11    L4: OK TEXTO TB_Filtros[Chave=O_Comercial|Responsável|Atendente atual].Regra
+14:11:11  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 14.40.00 - Atendente só em Meus casos (O_Comercial).txt
+14:11:11    L4: OK LIMPAR TB_Filtros[Chave=O_Comercial|Responsável|Atendente atual].Regra
+14:11:17  RESULTADO: 2 ok | 0 pulada(s) | 0 falha(s)

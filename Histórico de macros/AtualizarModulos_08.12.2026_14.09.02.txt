@@ -1,0 +1,33 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 08/12/2026 14:09:02
+------------------------------------------------------------
+14:09:02  Versao do AtualizarModulos: 07.12.2026 - 18.53.17
+14:09:02  Repositorio: C:\Automações\LMU-Operacional
+14:09:14  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   4cfcd38..e7add33  main       -> origin/main
+Updating 4cfcd38..e7add33
+Fast-forward
+ ... - 14.40.00 - Atendente s\303\263 em Meus casos (O_Comercial).txt" | 4 ++++
+ "Pend\303\252ncias.txt"                                               | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.08 - 14.40.00 - Atendente s\303\263 em Meus casos (O_Comercial).txt"
+
+14:09:14  MODULOS NA PASTA: 7
+14:09:15    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 08.12.2026 - 13.51.36.txt
+14:09:15    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 14.02.08.txt
+14:09:15    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+14:09:15  INSTALADOS: 3 | ja' atuais: 3 | erro: 0
+14:09:15  ATUALIZADOS:
+  Lancamento [08.12.2026 - 13.51.36]
+  MenuDePesquisa [08.12.2026 - 14.02.08]
+  Utils [04.12.2026 - 13.32.44]
+
+14:09:15  MENU DE PESQUISA: ok
+14:09:16  MODELOS: ja' atualizados (eded069)
+14:09:16  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+14:09:26  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+14:09:32  FIM
+14:09:37    AtualizarModulos: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\AtualizarModulos - 07.12.2026 - 18.53.17.txt
