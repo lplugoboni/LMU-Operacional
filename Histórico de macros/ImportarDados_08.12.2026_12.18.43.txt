@@ -1,0 +1,307 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 12:18:43
+------------------------------------------------------------
+12:18:43  Versao: 04.12.2026 - 18.00.02
+12:18:55  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   92125ec..c2349c8  main       -> origin/main
+Updating 92125ec..c2349c8
+Fast-forward
+ .../HANDOFF - Arquitetura do escrit\303\263rio.md" |    5 +
+ .../HANDOFF - Heran\303\247a do projeto SF.md"     |    5 +
+ .../AtualizarModulos_05.12.2026_12.41.12.txt"      |  198 ++
+ .../AtualizarModulos_05.12.2026_12.41.38.txt"      |   20 +
+ .../AtualizarModulos_05.12.2026_14.25.49.txt"      |   28 +
+ .../AtualizarModulos_05.12.2026_14.45.09.txt"      |   29 +
+ .../AtualizarModulos_05.12.2026_14.51.46.txt"      |   21 +
+ .../AtualizarModulos_05.12.2026_15.12.02.txt"      |   27 +
+ .../AtualizarModulos_07.12.2026_11.02.43.txt"      |   27 +
+ .../AtualizarModulos_07.12.2026_11.50.38.txt"      |   31 +
+ .../AtualizarModulos_07.12.2026_11.51.29.txt"      |   22 +
+ .../AtualizarModulos_07.12.2026_12.22.08.txt"      |   28 +
+ .../AtualizarModulos_07.12.2026_12.30.25.txt"      |   28 +
+ .../AtualizarModulos_07.12.2026_16.52.32.txt"      |   42 +
+ .../AtualizarModulos_07.12.2026_16.59.06.txt"      |   41 +
+ .../AtualizarModulos_07.12.2026_17.00.28.txt"      |   29 +
+ .../AtualizarModulos_07.12.2026_17.06.22.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_17.11.42.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_17.13.02.txt"      |   27 +
+ .../AtualizarModulos_07.12.2026_17.16.46.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_17.17.15.txt"      |   27 +
+ .../AtualizarModulos_07.12.2026_17.20.53.txt"      |   34 +
+ .../AtualizarModulos_07.12.2026_17.29.49.txt"      |   35 +
+ .../AtualizarModulos_07.12.2026_17.36.01.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_17.38.22.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_17.57.34.txt"      |   37 +
+ .../AtualizarModulos_07.12.2026_18.00.01.txt"      |   27 +
+ .../AtualizarModulos_07.12.2026_18.05.22.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_18.10.17.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_18.14.16.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_18.20.39.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_18.24.41.txt"      |   33 +
+ .../AtualizarModulos_07.12.2026_19.01.38.txt"      |   65 +
+ .../AtualizarModulos_07.12.2026_19.02.55.txt"      |   30 +
+ .../AtualizarModulos_07.12.2026_19.03.53.txt"      |   26 +
+ .../AtualizarModulos_08.12.2026_09.52.14.txt"      |   27 +
+ .../AtualizarModulos_08.12.2026_09.52.52.txt"      |   26 +
+ .../AtualizarModulos_08.12.2026_10.25.57.txt"      |   33 +
+ .../AtualizarModulos_08.12.2026_10.27.10.txt"      |   26 +
+ .../ImportarDados_05.12.2026_14.26.57.txt"         |  206 ++
+ .../ImportarDados_05.12.2026_14.52.23.txt"         |   38 +
+ .../ImportarDados_07.12.2026_17.06.48.txt"         |  115 +
+ .../ImportarDados_07.12.2026_17.58.12.txt"         |   17 +
+ .../ImportarDados_07.12.2026_17.59.48.txt"         |   12 +
+ .../ImportarDados_07.12.2026_18.06.35.txt"         |   12 +
+ ...Jur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt" |    7 +
+ ...Jur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt" |    7 +
+ ...Jur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt" |    6 +
+ ...Jur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt" |    6 +
+ ...dastrarComercial[MODOTESTE]TESTE - LPL-G15.txt" |   18 +
+ ...Jur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt" |   13 +
+ ...3.13 - Desfazertarefa[MODOTESTE] - LPL-G15.txt" |   10 +
+ ...1.10 - Desfazertarefa[MODOTESTE] - LPL-G15.txt" |    6 +
+ ...CadastrarTarefas[MODOTESTE]TESTE - LPL-G15.txt" |   12 +
+ ...1.53 - Desfazertarefa[MODOTESTE] - LPL-G15.txt" |   11 +
+ .../PainelDePesquisa_07.12.2026_17.18.38.txt"      |    8 +
+ .../PainelDePesquisa_07.12.2026_17.21.21.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_17.30.14.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_17.36.20.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_17.38.41.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_17.39.44.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_17.40.36.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_17.43.58.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_18.00.34.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_18.03.39.txt"      |   23 +
+ .../PainelDePesquisa_07.12.2026_18.06.49.txt"      |   22 +
+ .../PainelDePesquisa_07.12.2026_18.07.38.txt"      |   22 +
+ .../PainelDePesquisa_07.12.2026_18.08.21.txt"      |   24 +
+ .../PainelDePesquisa_07.12.2026_18.15.10.txt"      |   22 +
+ .../PainelDePesquisa_07.12.2026_18.20.02.txt"      |   22 +
+ .../PainelDePesquisa_07.12.2026_18.22.09.txt"      |   22 +
+ .../PainelDePesquisa_07.12.2026_18.22.25.txt"      |   22 +
+ .../PainelDePesquisa_07.12.2026_18.25.07.txt"      |   22 +
+ .../PainelDePesquisa_07.12.2026_18.37.40.txt"      |   22 +
+ ... 11.30.00 - TB_Filtros (O_Jur\303\255dico).txt" |   94 +
+ ...0 - TB_Formularios (Jur\303\255dico 1 e 2).txt" |  390 +++
+ ...2.05 - 14.40.00 - TB_Formularios (Tarefas).txt" |   52 +
+ ...2.07 - 16.40.00 - TB_Filtros (O_Comercial).txt" |  207 ++
+ ...- TB_Filtros Atendente atual (O_Comercial).txt" |   12 +
+ "Importa\303\247\303\243o de dados/_FORMATO.md"    |    3 +-
+ .../_importados - LPL-G15.txt"                     |    4 +
+ Layouts/Excel/Esqueleto - Base de dados.txt        |    4 +-
+ Layouts/Excel/Esqueleto - Controle Operacional.txt |  224 +-
+ Layouts/Excel/_validar_importacao.py               |    8 +-
+ "Pend\303\252ncias.txt"                            |   23 +-
+ .../AtualizarModulos - 04.12.2026 - 19.12.05.txt"  |  667 +++++
+ .../AtualizarModulos - 07.12.2026 - 11.45.01.txt"  |  716 +++++
+ .../AtualizarModulos - 07.12.2026 - 16.34.11.txt"  |  729 +++++
+ .../AtualizarModulos - 07.12.2026 - 16.58.07.txt"  |  749 ++++++
+ .../AtualizarModulos - 07.12.2026 - 18.53.17.txt"  |  776 ++++++
+ .../ImportacaoDeDados - 08.12.2026 - 11.25.09.txt" | 1038 ++++++++
+ .../VBA/Lancamento - 04.12.2026 - 19.12.05.txt"    | 1980 ++++++++++++++
+ .../VBA/Lancamento - 05.12.2026 - 12.31.45.txt"    | 2019 ++++++++++++++
+ .../VBA/Lancamento - 05.12.2026 - 14.14.16.txt"    | 2396 +++++++++++++++++
+ .../VBA/Lancamento - 05.12.2026 - 14.34.22.txt"    | 2414 +++++++++++++++++
+ .../VBA/Lancamento - 05.12.2026 - 15.02.40.txt"    | 2423 +++++++++++++++++
+ .../VBA/Lancamento - 05.12.2026 - 15.13.06.txt"    | 2620 ++++++++++++++++++
+ .../VBA/Lancamento - 07.12.2026 - 11.29.56.txt"    | 2715 +++++++++++++++++++
+ .../VBA/Lancamento - 07.12.2026 - 11.44.29.txt"    | 2745 +++++++++++++++++++
+ .../VBA/Lancamento - 07.12.2026 - 11.50.40.txt"    | 2753 +++++++++++++++++++
+ .../VBA/Lancamento - 07.12.2026 - 12.16.28.txt"    | 2793 +++++++++++++++++++
+ .../VBA/Lancamento - 07.12.2026 - 12.25.56.txt"    | 2800 ++++++++++++++++++++
+ .../MenuDePesquisa - 07.12.2026 - 18.52.59.txt"    |  949 +++++++
+ .../MenuDePesquisa - 08.12.2026 - 11.24.48.txt"    | 1051 ++++++++
+ 104 files changed, 37470 insertions(+), 126 deletions(-)
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_05.12.2026_12.41.12.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_05.12.2026_12.41.38.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_05.12.2026_14.25.49.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_05.12.2026_14.45.09.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_05.12.2026_14.51.46.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_05.12.2026_15.12.02.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_11.02.43.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_11.50.38.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_11.51.29.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_12.22.08.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_12.30.25.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_16.52.32.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_16.59.06.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.00.28.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.06.22.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.11.42.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.13.02.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.16.46.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.17.15.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.20.53.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.29.49.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.36.01.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.38.22.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_17.57.34.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_18.00.01.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_18.05.22.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_18.10.17.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_18.14.16.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_18.20.39.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_18.24.41.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_19.01.38.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_19.02.55.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_07.12.2026_19.03.53.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_08.12.2026_09.52.14.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_08.12.2026_09.52.52.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_08.12.2026_10.25.57.txt"
+ create mode 100644 "Hist\303\263rico de macros/AtualizarModulos_08.12.2026_10.27.10.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_05.12.2026_14.26.57.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_05.12.2026_14.52.23.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_07.12.2026_17.06.48.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_07.12.2026_17.58.12.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_07.12.2026_17.59.48.txt"
+ create mode 100644 "Hist\303\263rico de macros/ImportarDados_07.12.2026_18.06.35.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.07.14 - CadastrarJur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.07.55 - CadastrarJur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.09.02 - CadastrarJur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.09.25 - CadastrarJur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.11.22 - CadastrarComercial[MODOTESTE]TESTE - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.13.26 - CadastrarJur\303\255dico1[MODOTESTE]TESTE - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.23.13 - Desfazertarefa[MODOTESTE] - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.31.10 - Desfazertarefa[MODOTESTE] - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.31.33 - CadastrarTarefas[MODOTESTE]TESTE - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/Lan\303\247amentos/Teste/2026.12.07 - 12.31.53 - Desfazertarefa[MODOTESTE] - LPL-G15.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.18.38.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.21.21.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.30.14.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.36.20.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.38.41.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.39.44.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.40.36.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_17.43.58.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.00.34.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.03.39.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.06.49.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.07.38.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.08.21.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.15.10.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.20.02.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.22.09.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.22.25.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.25.07.txt"
+ create mode 100644 "Hist\303\263rico de macros/PainelDePesquisa_07.12.2026_18.37.40.txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.08 - 11.30.00 - TB_Filtros (O_Jur\303\255dico).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.05 - 14.20.00 - TB_Formularios (Jur\303\255dico 1 e 2).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.05 - 14.40.00 - TB_Formularios (Tarefas).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.07 - 16.40.00 - TB_Filtros (O_Comercial).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/Processados/2026.12.07 - 17.50.00 - TB_Filtros Atendente atual (O_Comercial).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/_importados - LPL-G15.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 04.12.2026 - 19.12.05.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 07.12.2026 - 11.45.01.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 07.12.2026 - 16.34.11.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 07.12.2026 - 16.58.07.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 07.12.2026 - 18.53.17.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 08.12.2026 - 11.25.09.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 04.12.2026 - 19.12.05.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 05.12.2026 - 12.31.45.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 05.12.2026 - 14.14.16.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 05.12.2026 - 14.34.22.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 05.12.2026 - 15.02.40.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 05.12.2026 - 15.13.06.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 07.12.2026 - 11.29.56.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 07.12.2026 - 11.44.29.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 07.12.2026 - 11.50.40.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 07.12.2026 - 12.16.28.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 07.12.2026 - 12.25.56.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 07.12.2026 - 18.52.59.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 08.12.2026 - 11.24.48.txt"
+
+12:18:55  PENDENTES: 1
+12:19:19  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+12:19:19  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 11.30.00 - TB_Filtros (O_Jurídico).txt
+12:19:19    L6: FALHA TB_Filtros - ALVO sem tabela nem aba (use Tabela[chave=valor].Coluna ou Aba!B5)
+12:19:20    L7: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Pesquisa|Cliente] (linha 26)
+12:19:20    L8: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cliente].Aba
+12:19:20    L9: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cliente].Tipo
+12:19:20    L10: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cliente].Rótulo
+12:19:20    L11: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cliente].Coluna
+12:19:20    L12: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Pesquisa|Representante] (linha 27)
+12:19:21    L13: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Representante].Aba
+12:19:21    L14: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Representante].Tipo
+12:19:21    L15: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Representante].Rótulo
+12:19:21    L16: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Representante].Coluna
+12:19:21    L17: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Pesquisa|Telefone] (linha 28)
+12:19:21    L18: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Telefone].Aba
+12:19:22    L19: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Telefone].Tipo
+12:19:22    L20: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Telefone].Rótulo
+12:19:22    L21: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Telefone].Coluna
+12:19:22    L22: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Pesquisa|CPF] (linha 29)
+12:19:22    L23: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|CPF].Aba
+12:19:22    L24: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|CPF].Tipo
+12:19:23    L25: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|CPF].Rótulo
+12:19:23    L26: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|CPF].Coluna
+12:19:23    L27: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Pesquisa|Cód. do caso] (linha 30)
+12:19:23    L28: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cód. do caso].Aba
+12:19:23    L29: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cód. do caso].Tipo
+12:19:24    L30: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cód. do caso].Rótulo
+12:19:24    L31: OK TEXTO TB_Filtros[Chave=O_Jurídico|Pesquisa|Cód. do caso].Coluna
+12:19:24    L32: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Responsável|Colaborador(a)] (linha 31)
+12:19:24    L33: OK TEXTO TB_Filtros[Chave=O_Jurídico|Responsável|Colaborador(a)].Aba
+12:19:24    L34: OK TEXTO TB_Filtros[Chave=O_Jurídico|Responsável|Colaborador(a)].Tipo
+12:19:24    L35: OK TEXTO TB_Filtros[Chave=O_Jurídico|Responsável|Colaborador(a)].Rótulo
+12:19:25    L36: OK TEXTO TB_Filtros[Chave=O_Jurídico|Responsável|Colaborador(a)].Coluna
+12:19:25    L37: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos] (linha 32)
+12:19:25    L38: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos].Aba
+12:19:25    L39: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos].Tipo
+12:19:25    L40: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos].Rótulo
+12:19:25    L41: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos].Coluna
+12:19:25    L42: FALHA TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos].Regra - a tabela TB_Filtros nao tem a coluna 'Regra'
+12:19:26    L43: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos] (linha 33)
+12:19:26    L44: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Aba
+12:19:26    L45: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Tipo
+12:19:26    L46: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Rótulo
+12:19:26    L47: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Coluna
+12:19:26    L48: FALHA TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Regra - a tabela TB_Filtros nao tem a coluna 'Regra'
+12:19:27    L49: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários] (linha 34)
+12:19:27    L50: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários].Aba
+12:19:27    L51: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários].Tipo
+12:19:27    L52: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários].Rótulo
+12:19:27    L53: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários].Coluna
+12:19:27    L54: FALHA TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários].Regra - a tabela TB_Filtros nao tem a coluna 'Regra'
+12:19:28    L55: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Serviço] (linha 35)
+12:19:28    L56: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Serviço].Aba
+12:19:28    L57: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Serviço].Tipo
+12:19:28    L58: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Serviço].Rótulo
+12:19:28    L59: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Serviço].Coluna
+12:19:28    L60: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Público] (linha 36)
+12:19:29    L61: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Público].Aba
+12:19:29    L62: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Público].Tipo
+12:19:29    L63: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Público].Rótulo
+12:19:29    L64: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Público].Coluna
+12:19:29    L65: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Fase] (linha 37)
+12:19:29    L66: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Fase].Aba
+12:19:30    L67: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Fase].Tipo
+12:19:30    L68: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Fase].Rótulo
+12:19:30    L69: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Fase].Coluna
+12:19:30    L70: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Status] (linha 38)
+12:19:30    L71: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status].Aba
+12:19:30    L72: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status].Tipo
+12:19:31    L73: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status].Rótulo
+12:19:31    L74: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status].Coluna
+12:19:31    L75: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Controller] (linha 39)
+12:19:31    L76: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Controller].Aba
+12:19:31    L77: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Controller].Tipo
+12:19:31    L78: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Controller].Rótulo
+12:19:32    L79: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Controller].Coluna
+12:19:32    L80: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Tipo] (linha 40)
+12:19:32    L81: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Tipo].Aba
+12:19:32    L82: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Tipo].Tipo
+12:19:32    L83: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Tipo].Rótulo
+12:19:32    L84: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Tipo].Coluna
+12:19:33    L85: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Cobrança frequente?] (linha 41)
+12:19:33    L86: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Cobrança frequente?].Aba
+12:19:33    L87: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Cobrança frequente?].Tipo
+12:19:33    L88: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Cobrança frequente?].Rótulo
+12:19:33    L89: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Cobrança frequente?].Coluna
+12:19:34    L90: OK NOVA_LINHA TB_Filtros[Chave=O_Jurídico|Campo|Status da atribuição] (linha 42)
+12:19:34    L91: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status da atribuição].Aba
+12:19:34    L92: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status da atribuição].Tipo
+12:19:34    L93: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status da atribuição].Rótulo
+12:19:34    L94: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status da atribuição].Coluna
+12:19:40  RESULTADO: 85 ok | 0 pulada(s) | 4 falha(s)
