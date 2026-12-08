@@ -353,6 +353,79 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 
 No G15 o OneDrive deixou de baixar o `Controle - Operacional.xlsm` e a `Base de dados.xlsx` (presos nas versões de 03/12). O reset do OneDrive não resolveu (o OneDrive dessa máquina fica em `C:\Program Files\Microsoft OneDrive\`, não em `%localappdata%`). O Controle voltou a sincronizar depois que o auditor **ajustou o fuso horário de todos os sites do SharePoint** (configurações regionais). Fica registrado como primeira coisa a conferir quando um arquivo do SharePoint parar de sincronizar numa máquina.
 
+## DIRETRIZES VIGENTES — consolidado de 08/12/2026 (ler antes de propor arquitetura)
+
+> Pedido do auditor (08/12/2026): "atualize todas as diretrizes que determinamos no handoff".
+> Prioridade dele: **não depender de memória** — regra única, sem exceções, intuitiva
+> para quem não lembra de como o sistema foi feito. Exceção à regra é dívida.
+
+### 1. Caminho do dado — UMA regra, sem exceção
+- **Todo cadastro grava na Base pela macro** (motor de lançamento, por recibo: Base
+  ocupada = fica guardado e entra no próximo cadastro de qualquer pessoa).
+- **O que as abas do Controle mostram vem da Base pelo Power Query.**
+- A Base é só armazenamento de dados brutos: sem macro, sem pesquisa, sem botão
+  (decisão 08/12; a Base é .xlsx). Consulta e filtro moram no Controle.
+- O BI (futuro) lê **só a Base**. Nada de BI lendo o Controle.
+- Parcerias e Clínicas também seguem a regra (decisão 08/12, opção a): tabela na Base,
+  formulário na O_Cadastro, aba pelo Power Query. Nada de "cadastro direto na aba".
+- Histórico de versões das macros: **git + logs** (a aba B_Macros da Base foi
+  dispensada em 08/12).
+
+### 2. Onde mora cada formulário — CRIAR ou ACOMPANHAR (critério não é tamanho)
+- **Criar algo novo** (cliente/caso, etapas do cadastro do caso, tarefa, parceiro,
+  clínica) → bloco na **O_Cadastro**, sempre. A aba da lista pode ter botão que só
+  **leva** ao formulário.
+- **Acompanhar algo que já existe**, durante o trabalho (andamento de caso em revisão)
+  → janela **na aba de trabalho** (Cadastrar andamento na O_Jurídico).
+- Pergunta para decidir: *"estou criando um registro novo, ou anotando algo sobre um
+  registro que já estou vendo?"*
+
+### 3. Followup digitado no Controle e a ORDEM das linhas da Base
+- Colunas de followup digitadas no O_Comercial/O_Jurídico (responsável, prazos,
+  perícias, tipo…) **ficam no Controle** (decisão 08/12: não são dados para o BI; o
+  histórico dos andamentos já vai para a B_Histórico).
+- Risco aceito com contingência: elas casam com a consulta **pela posição da linha**.
+  **A Base nunca pode ter linha ordenada, apagada ou inserida no meio.** A macro só
+  acrescenta no fim e corrige no lugar.
+- Contingências (decisão 08/12): (a) macro de BLOQUEIOS com status por aba (item
+  1.58); (b) Base protegida fora das edições do administrador; (c) equipe orientada a
+  não mexer à mão na Base; (d) histórico de versões do SharePoint para restaurar.
+- ⚠️ Para a Base ficar protegida, o motor de lançamento (Lancamento) e o Importar
+  dados precisam desproteger/reproteger a aba ao gravar, com a MESMA senha das
+  macros do Controle (uma constante só, no Utils). Hoje o Lancamento NÃO desprotege a
+  Base: proteger antes disso faria todo cadastro falhar.
+
+### 4. Menu de pesquisa (módulo MenuDePesquisa) — tudo configurado na TB_Filtros
+- Uma linha por item, aba O_Admin., `TB_Filtros`: Aba | Tipo | Rótulo | Coluna | Regra.
+- Tipos: **Pesquisa** (colunas da barra) · **Responsável** (campo do menu principal) ·
+  **Atalho** (até 3 botões) · **Campo** (Filtros específicos).
+- Regra do Atalho: `ate N` · `de A a B` · `semana` (domingo a sábado) · `igual x; y` ·
+  `exceto x; y` (N, A, B = dias a partir de hoje).
+- Regra do Campo: `lista Tabela[Coluna]` (validação daquela coluna, fonte O_Comercial)
+  · `lista x; y` (opções escritas) · vazia = valores usados na coluna (sem o "0").
+- **Só "Meus casos" exige o responsável**; nos outros atalhos e nos Filtros
+  específicos ele combina se preenchido e, vazio, vale para todos (08/12, vale para
+  todas as abas; o Comercial deixou a regra de 07/12 — decisão b).
+- Aba sem responsável (Legenda, Parcerias, Clínicas): sem "Meus casos".
+- **Modo de exibição por MÁQUINA**: o menu ativa (e cria, se faltar) o modo com o nome
+  do computador; sem ele, NÃO filtra (no Padrão o filtro muda a tela de todos).
+- Filtros específicos abrem à direita e a janela sempre reabre recolhida.
+- Aba protegida pelo menu: fórmulas e cabeçalhos travados, digitação de dados
+  livre, **formatação bloqueada** (decisão 08/12, opção a), ordenar bloqueado.
+- Botão "Modo view" (macro ModoView): esconde/mostra a faixa de opções.
+
+### 5. Comportamento padrão das macros
+- **Modo teste** em todo formulário (padrão Sim, volta para Sim ao fim): Base de teste,
+  pastas/fichas em `Arquivos de automações\Teste\<módulo>`, Controle intocado.
+- Botão que apaga ou muda dados em lote **pergunta antes**, dizendo quantos registros.
+- **Ctrl+Z não desfaz macro**: quando o botão apaga algo, existe um "Desfazer" do
+  último botão (ex.: O_Mov.), que pergunta antes e vale enquanto o Excel está aberto.
+- Texto livre de nomes (ex.: Registrador(a)) é padronizado (espaços, Nome Próprio),
+  sem lista fixa que desatualiza.
+- Código de caso: sempre `C0000000` (os `CSnn` antigos da B_Histórico foram
+  convertidos em 08/12).
+- Nada de dados pessoais de cliente em arquivos de importação, chat ou logs.
+
 ## Regra de onde mora cada formulário (decisão do auditor, 08/12/2026)
 
 > Pergunta dele: "qual é a métrica pra determinar se ele é grande demais pra ficar na aba?" —
