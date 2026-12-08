@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 08/12/2026 18:29:41 por PC0
+﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 08/12/2026 18:45:56 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: QB_Legenda | OCULTA | usado A5:G1011 | protegida nao
@@ -91,15 +91,15 @@
     C Registrador(a) | preenchidas 0
     D Clínica | preenchidas 0
     E Representante | preenchidas 0
-    F Estado | preenchidas 0
-    G Cidade  | preenchidas 0
-    H Potencial | preenchidas 0
-    I Público | preenchidas 0
-    J Serviço | preenchidas 0
-    K Ponte | preenchidas 0
-    L Contato 1 | preenchidas 0
-    M Contato 2 | preenchidas 0
-    N Contato 3 | preenchidas 0
+    F Potencial | preenchidas 0
+    G Público | preenchidas 0
+    H Serviço | preenchidas 0
+    I Ponte | preenchidas 0
+    J Contato 1 | preenchidas 0
+    K Contato 2 | preenchidas 0
+    L Contato 3 | preenchidas 0
+    M Estado2 | preenchidas 0
+    N Cidade 3 | preenchidas 0
     O Rua | preenchidas 0
     P Nº | preenchidas 0
     Q Bairro | preenchidas 0
@@ -145,9 +145,9 @@
     M62 : Atenção: Para responder o campo seguinte,  em casos previdenciários, considere apenas a qtde. de benefícios a receber, excetuando-se os retroativos.
     M66 : Atenção: Para responder o campo seguinte, utilize para o cálculo apenas 30% sobre o valor de 6 benefícios. Se não for caso de benefícios, deixe em branco.
     N86 = =SE(N84="";"";DATADIF(N84;HOJE();"Y"))
-    AB90 : Tarefas
+    AB88 : Tarefas
+    AC90 = =HOJE()
     N92 = =SE(N34="";"";SE(CONT.SES(TQB_Jurídico[CPF do(a) requerente normalizado];N34)>0;"Sim";"Não"))
-    AC92 = =HOJE()
     N94 = =SE(N34="";"";SE(N92="Sim";ÍNDICE(TQB_Jurídico[Cód. do cliente];CORRESP(N34;TQB_Jurídico[CPF do(a) requerente normalizado];0));"CT"&MÁXIMO(SEERRO(--SUBSTITUIR(TQB_Jurídico[Cód. do cliente];"CT";"");0))+1))
     E8 rotulo: Data do registro
     E10 rotulo: Registrador(a)*
@@ -245,26 +245,25 @@
     AB52 rotulo: Registrador(a)*
     AB54 rotulo: Clínica*
     AB56 rotulo: Representante*
-    AB58 rotulo: Estado*
-    AB60 rotulo: Cidade*
-    AB62 rotulo: Potencial*
-    AB64 rotulo: Público*
-    AB66 rotulo: Serviço*
-    AB68 rotulo: Ponte
-    AB70 rotulo: Contato 1*
-    AB72 rotulo: Contato 2
-    AB74 rotulo: Contato 3
-    AB76 rotulo: Cidade*
-    AB78 rotulo: Rua*
-    AB80 rotulo: Nº*
-    AB82 rotulo: Bairro*
-    AB84 rotulo: CEP*
-    AB92 rotulo: Data do registro
-    AB94 rotulo: Registrador(a)*
-    AB96 rotulo: Data da realização da tarefa*
-    AB98 rotulo: Descrição da tarefa*
-    AB100 rotulo: Quantidade*
-    AB102 rotulo: Detalhamento
+    AB58 rotulo: Potencial*
+    AB60 rotulo: Público*
+    AB62 rotulo: Serviço*
+    AB64 rotulo: Ponte
+    AB66 rotulo: Contato 1*
+    AB68 rotulo: Contato 2
+    AB70 rotulo: Contato 3
+    AB72 rotulo: Estado*
+    AB74 rotulo: Cidade*
+    AB76 rotulo: Rua*
+    AB78 rotulo: Nº*
+    AB80 rotulo: Bairro*
+    AB82 rotulo: CEP*
+    AB90 rotulo: Data do registro
+    AB92 rotulo: Registrador(a)*
+    AB94 rotulo: Data da realização da tarefa*
+    AB96 rotulo: Descrição da tarefa*
+    AB98 rotulo: Quantidade*
+    AB100 rotulo: Detalhamento
 ### ABA: QB_Tarefas | OCULTA | usado A5:I30005 | protegida nao
   TABELA TQB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
@@ -402,7 +401,7 @@
   TABELA TO_Parcerias ref=A5:Q1005 | 17 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000 | formula: =TQB_Parcerias[@[Cód. de registro]]
     B Data do registro | preenchidas 1000 | formula: =TQB_Parcerias[@[Data do registro]]
-    C Registradora(a) | preenchidas 1000 | formula: =TQB_Parcerias[@[Registrador(a)]]
+    C Registrador(a) | preenchidas 1000 | formula: =TQB_Parcerias[@[Registrador(a)]]
     D Status | preenchidas 1000 | formula: =TQB_Parcerias[@Status]
     E Parceiro | preenchidas 1000 | formula: =TQB_Parcerias[@Parceiro]
     F Empresa | preenchidas 1000 | formula: =TQB_Parcerias[@Empresa]
@@ -427,15 +426,15 @@ da participação]]
     C Registrador(a) | preenchidas 1000 | formula: =TQB_Clínicas[@[Registrador(a)]]
     D Clínica | preenchidas 1000 | formula: =TQB_Clínicas[@Clínica]
     E Representante | preenchidas 1000 | formula: =TQB_Clínicas[@Representante]
-    F Estado | preenchidas 1000 | formula: =TQB_Clínicas[@Estado]
-    G Cidade  | preenchidas 1000 | formula: =TQB_Clínicas[@[Cidade ]]
-    H Potencial | preenchidas 1000 | formula: =TQB_Clínicas[@Potencial]
-    I Público | preenchidas 1000 | formula: =TQB_Clínicas[@Público]
-    J Serviço | preenchidas 1000 | formula: =TQB_Clínicas[@Serviço]
-    K Ponte | preenchidas 1000 | formula: =TQB_Clínicas[@Ponte]
-    L Contato 1 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 1]]
-    M Contato 2 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 2]]
-    N Contato 3 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 3]]
+    F Potencial | preenchidas 1000 | formula: =TQB_Clínicas[@Potencial]
+    G Público | preenchidas 1000 | formula: =TQB_Clínicas[@Público]
+    H Serviço | preenchidas 1000 | formula: =TQB_Clínicas[@Serviço]
+    I Ponte | preenchidas 1000 | formula: =TQB_Clínicas[@Ponte]
+    J Contato 1 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 1]]
+    K Contato 2 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 2]]
+    L Contato 3 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 3]]
+    M Estado | preenchidas 1000 | formula: =TQB_Clínicas[@Estado2]
+    N Cidade | preenchidas 1000 | formula: =TQB_Clínicas[@[Cidade 3]]
     O Rua | preenchidas 1000 | formula: =TQB_Clínicas[@Rua]
     P Nº | preenchidas 1000 | formula: =TQB_Clínicas[@Nº]
     Q Bairro | preenchidas 1000 | formula: =TQB_Clínicas[@Bairro]
