@@ -10,3 +10,5 @@
 2026.12.08 - 14.11.00 - códigos antigos da b_histórico (base)
 2026.12.08 - 13.55.00 - listas dos filtros (o_jurídico)
 2026.12.08 - 13.56.00 - códigos antigos da b_histórico (base) - 2a vez
+2026.12.08 - 14.20.00 - atendente obrigatório nos atalhos (o_comercial)
+2026.12.08 - 14.40.00 - atendente só em meus casos (o_comercial)
