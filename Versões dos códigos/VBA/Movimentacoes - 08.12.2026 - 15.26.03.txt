@@ -1,0 +1,128 @@
+'================================================================
+' Movimentacoes - botoes da aba O_Movts (auditor, 08/12/2026) - prefixo MV_
+' Versao: 08.12.2026 - 15.26.03
+'
+'  - LimparCasosExternos: apaga as linhas da TO_Movts de casos que NAO sao do
+'    escritorio = colunas "Codigo do caso" ate' "Tipo" (B a K, todas formulas
+'    que buscam o processo na O_Juridico) TODAS vazias, numa linha que tem
+'    algum dado colado da lista. Linha totalmente vazia (reserva da tabela)
+'    fica.
+'  - LimparListaMovts: apaga o que foi COLADO da coluna "No do proc. /prot.
+'    atual" em diante (so' valores; formulas ficam).
+'  - DesfazerMovts: o Ctrl+Z do Excel NAO desfaz o que uma macro fez; antes de
+'    cada botao a tabela inteira e' guardada (em memoria, enquanto o Excel
+'    estiver aberto) e este botao volta a tabela como estava antes do ULTIMO
+'    botao, perguntando antes.
+' Todos perguntam antes, dizendo quantas linhas/celulas serao afetadas.
+'================================================================
+Option Explicit
+
+Private Const MV_VERSAO As String = "08.12.2026 - 15.26.03"
+Private Const MV_TABELA As String = "TO_Movts"
+Private mGuarda As Variant       ' formulas da tabela antes do ultimo botao
+Private mGuardaLinhas As Long
+Private mGuardaAcao As String
+
+Public Sub LimparCasosExternos()
+    Dim lo As ListObject, v As Variant, i As Long, c As Long, cIni As Long, cFim As Long, cLista As Long
+    Dim bVazio As Boolean, bDado As Boolean, aDel() As Long, n As Long
+    Set lo = U_Tabela(MV_TABELA)
+    If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_TABELA & ".", vbExclamation, "Limpar casos externos": Exit Sub
+    If lo.DataBodyRange Is Nothing Then Exit Sub
+    cIni = U_Col(lo, "Código do caso"): cFim = U_Col(lo, "Tipo"): cLista = U_Col(lo, "Nº do proc. /prot. atual")
+    If cIni = 0 Or cFim = 0 Or cLista = 0 Or cFim < cIni Then
+        MsgBox "A tabela " & MV_TABELA & " nao tem as colunas 'Código do caso', 'Tipo' e 'Nº do proc. /prot. atual' na ordem esperada.", vbExclamation, "Limpar casos externos"
+        Exit Sub
+    End If
+    v = lo.DataBodyRange.Value
+    ReDim aDel(1 To UBound(v, 1))
+    For i = 1 To UBound(v, 1)
+        bVazio = True
+        For c = cIni To cFim
+            If Not IsError(v(i, c)) Then
+                If Trim(CStr(v(i, c))) <> "" Then bVazio = False: Exit For
+            Else
+                bVazio = False: Exit For
+            End If
+        Next c
+        If bVazio Then
+            bDado = False
+            For c = cLista To UBound(v, 2)
+                If Not IsError(v(i, c)) Then
+                    If Trim(CStr(v(i, c))) <> "" Then bDado = True: Exit For
+                End If
+            Next c
+            If bDado Then n = n + 1: aDel(n) = i
+        End If
+    Next i
+    If n = 0 Then
+        MsgBox "Nenhum caso externo na lista (toda linha com dado tem o caso no escritorio).", vbInformation, "Limpar casos externos"
+        Exit Sub
+    End If
+    If MsgBox(n & " linha(s) da lista sao de casos que NAO sao do escritorio (colunas de 'Código do caso' a 'Tipo' vazias)." & vbCrLf & vbCrLf & _
+              "Apagar essas linhas?" & vbCrLf & "(o botao Desfazer volta a tabela como esta' agora)", vbYesNo + vbQuestion, "Limpar casos externos") <> vbYes Then Exit Sub
+    MV_Guardar lo, "Limpar casos externos"
+    Application.ScreenUpdating = False
+    MV_Desproteger lo.Range.Worksheet
+    For i = n To 1 Step -1
+        lo.ListRows(aDel(i)).Delete
+    Next i
+    Application.ScreenUpdating = True
+    MsgBox n & " linha(s) apagada(s).", vbInformation, "Limpar casos externos"
+End Sub
+
+Public Sub LimparListaMovts()
+    Dim lo As ListObject, cLista As Long, rg As Range, rC As Range, n As Long
+    Set lo = U_Tabela(MV_TABELA)
+    If lo Is Nothing Then MsgBox "Nao achei a tabela " & MV_TABELA & ".", vbExclamation, "Limpar lista": Exit Sub
+    If lo.DataBodyRange Is Nothing Then Exit Sub
+    cLista = U_Col(lo, "Nº do proc. /prot. atual")
+    If cLista = 0 Then MsgBox "A tabela nao tem a coluna 'Nº do proc. /prot. atual'.", vbExclamation, "Limpar lista": Exit Sub
+    Set rg = lo.DataBodyRange.Resize(, lo.ListColumns.Count - cLista + 1).Offset(0, cLista - 1)
+    On Error Resume Next
+    Set rC = rg.SpecialCells(xlCellTypeConstants)
+    On Error GoTo 0
+    If rC Is Nothing Then MsgBox "A lista ja' esta' vazia.", vbInformation, "Limpar lista": Exit Sub
+    n = rC.Cells.Count
+    If MsgBox("Apagar o que foi colado da coluna 'Nº do proc. /prot. atual' em diante (" & n & " celula(s) com valor; as formulas ficam)?" & vbCrLf & _
+              "(o botao Desfazer volta a tabela como esta' agora)", vbYesNo + vbQuestion, "Limpar lista") <> vbYes Then Exit Sub
+    MV_Guardar lo, "Limpar lista"
+    Application.ScreenUpdating = False
+    MV_Desproteger lo.Range.Worksheet
+    rC.ClearContents
+    Application.ScreenUpdating = True
+    MsgBox n & " celula(s) apagada(s).", vbInformation, "Limpar lista"
+End Sub
+
+Public Sub DesfazerMovts()
+    Dim lo As ListObject
+    If IsEmpty(mGuarda) Or mGuardaAcao = "" Then
+        MsgBox "Nada a desfazer: nenhum botao desta aba foi usado desde que o Excel foi aberto (ou o Atualizar modulos rodou depois)." & vbCrLf & _
+            "O Ctrl+Z do Excel nao desfaz o que uma macro fez.", vbInformation, "Desfazer"
+        Exit Sub
+    End If
+    If MsgBox("Desfazer o ultimo botao (" & mGuardaAcao & ")?" & vbCrLf & vbCrLf & _
+              "A tabela de movimentacoes volta a ser exatamente como estava antes dele (" & mGuardaLinhas & " linha(s))." & vbCrLf & _
+              "O que foi colado ou mudado DEPOIS do botao tambem se perde.", vbYesNo + vbQuestion, "Desfazer") <> vbYes Then Exit Sub
+    Set lo = U_Tabela(MV_TABELA)
+    If lo Is Nothing Then Exit Sub
+    Application.ScreenUpdating = False
+    MV_Desproteger lo.Range.Worksheet
+    lo.Resize lo.Range.Resize(mGuardaLinhas + 1)
+    lo.DataBodyRange.Formula = mGuarda
+    Application.ScreenUpdating = True
+    MsgBox "Desfeito: " & mGuardaAcao & ".", vbInformation, "Desfazer"
+    mGuarda = Empty: mGuardaAcao = ""
+End Sub
+
+Private Sub MV_Guardar(ByVal lo As ListObject, ByVal sAcao As String)
+    mGuarda = lo.DataBodyRange.Formula
+    mGuardaLinhas = lo.ListRows.Count
+    mGuardaAcao = sAcao
+End Sub
+
+Private Sub MV_Desproteger(ByVal ws As Worksheet)
+    On Error Resume Next
+    ws.Unprotect
+    On Error GoTo 0
+End Sub
