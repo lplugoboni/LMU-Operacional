@@ -1,0 +1,47 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 08/12/2026 17:56:51
+------------------------------------------------------------
+17:56:51  Versao do AtualizarModulos: 07.12.2026 - 18.53.17
+17:56:51  Repositorio: C:\Automações\LMU-Operacional
+17:57:03  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   ddea1cb..b3c86ea  main       -> origin/main
+Updating ddea1cb..b3c86ea
+Fast-forward
+ .../HANDOFF - Arquitetura do escrit\303\263rio.md" |   92 +
+ ..._Filtros (O_Legenda e O_P\303\263s_vendas).txt" |  100 +
+ "Pend\303\252ncias.txt"                            |    4 +-
+ .../ImportacaoDeDados - 08.12.2026 - 16.17.21.txt" | 1105 +++++++
+ .../VBA/Lancamento - 08.12.2026 - 16.17.21.txt"    | 3220 ++++++++++++++++++++
+ .../MenuDePesquisa - 08.12.2026 - 15.25.36.txt"    | 1355 ++++++++
+ .../MenuDePesquisa - 08.12.2026 - 16.17.21.txt"    | 1354 ++++++++
+ .../VBA/Movimentacoes - 08.12.2026 - 15.36.36.txt" |  143 +
+ .../VBA/Movimentacoes - 08.12.2026 - 16.17.21.txt" |  150 +
+ .../VBA/Utils - 08.12.2026 - 16.17.21.txt"         |  418 +++
+ 10 files changed, 7940 insertions(+), 1 deletion(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.08 - 15.00.00 - TB_Filtros (O_Legenda e O_P\303\263s_vendas).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 08.12.2026 - 16.17.21.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 08.12.2026 - 16.17.21.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 08.12.2026 - 15.25.36.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 08.12.2026 - 16.17.21.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Movimentacoes - 08.12.2026 - 15.36.36.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Movimentacoes - 08.12.2026 - 16.17.21.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 08.12.2026 - 16.17.21.txt"
+
+17:57:03  MODULOS NA PASTA: 8
+17:57:03    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 08.12.2026 - 16.17.21.txt
+17:57:04    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 08.12.2026 - 16.17.21.txt
+17:57:04    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 16.17.21.txt
+17:57:04    Movimentacoes: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Movimentacoes - 08.12.2026 - 16.17.21.txt
+17:57:04    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 08.12.2026 - 16.17.21.txt
+17:57:04  INSTALADOS: 5 | ja' atuais: 2 | erro: 0
+17:57:04  ATUALIZADOS:
+  ImportacaoDeDados [08.12.2026 - 16.17.21]
+  Lancamento [08.12.2026 - 16.17.21]
+  MenuDePesquisa [08.12.2026 - 16.17.21]
+  Movimentacoes [08.12.2026 - 16.17.21]
+  Utils [08.12.2026 - 16.17.21]
+
+17:57:04  MENU DE PESQUISA: nao montado (Não é possível executar a macro 'MP_GarantirMenu'. Talvez ela não esteja disponível nesta pasta de trabalho ou todas as macros estejam desabilitadas.)

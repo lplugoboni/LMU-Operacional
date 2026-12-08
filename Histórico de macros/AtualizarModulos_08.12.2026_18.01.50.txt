@@ -1,0 +1,34 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 08/12/2026 18:01:50
+------------------------------------------------------------
+18:01:50  Versao do AtualizarModulos: 07.12.2026 - 18.53.17
+18:01:50  Repositorio: C:\Automações\LMU-Operacional
+18:02:01  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   b3c86ea..bd905e5  main       -> origin/main
+Updating b3c86ea..bd905e5
+Fast-forward
+ .../VBA/Movimentacoes - 08.12.2026 - 17.59.38.txt" | 150 +++++++++++++++++++++
+ .../VBA/_auditar_vba.py"                           |   8 ++
+ 2 files changed, 158 insertions(+)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Movimentacoes - 08.12.2026 - 17.59.38.txt"
+
+18:02:01  MODULOS NA PASTA: 8
+18:02:03    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 08.12.2026 - 16.17.21.txt
+18:02:03    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 16.17.21.txt
+18:02:03    Movimentacoes: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Movimentacoes - 08.12.2026 - 17.59.38.txt
+18:02:03    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 08.12.2026 - 16.17.21.txt
+18:02:03  INSTALADOS: 4 | ja' atuais: 3 | erro: 0
+18:02:03  ATUALIZADOS:
+  Lancamento [08.12.2026 - 16.17.21]
+  MenuDePesquisa [08.12.2026 - 16.17.21]
+  Movimentacoes [08.12.2026 - 17.59.38]
+  Utils [08.12.2026 - 16.17.21]
+
+18:02:03  MENU DE PESQUISA: ok
+18:02:04  MODELOS: ja' atualizados (eded069)
+18:02:04  LOGS DE LANCAMENTO: 0 novo(s) + 1 do modo teste
+18:02:15  ESQUELETO: Controle ok, Base ok
+18:02:31  FIM

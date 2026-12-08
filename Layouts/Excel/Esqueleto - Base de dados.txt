@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Base de dados.xlsx - gerado em 07/12/2026 16:59:19 por LPL-G15
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 08/12/2026 18:02:14 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: B_Legenda | visivel | usado A1:G1011 | protegida nao
@@ -84,8 +84,8 @@
     AY Dano moral | preenchidas 0
     AZ Honorários sucumbenciais | preenchidas 0
     BA Percentual dos honorários sucumbenciais (%) | preenchidas 0
-### ABA: B_Histórico | visivel | usado A1:O30005 | protegida nao
-  TABELA TB_Histórico ref=A5:O30005 | 15 colunas | 30000 linhas
+### ABA: B_Histórico | visivel | usado A1:Q30005 | protegida nao
+  TABELA TB_Histórico ref=A5:Q30005 | 17 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
     B Data de registro2 | preenchidas 0
     C Registrador(a) | preenchidas 0
@@ -99,8 +99,10 @@
     K Andamento | preenchidas 0
     L Próximo andamento | preenchidas 42
     M Data para o próximo andamento | preenchidas 42
-    N Responsável pelo próximo andamento | preenchidas 42
+    N Responsável pelo caso | preenchidas 42
     O Observações | preenchidas 0
+    P Serviço | preenchidas 0
+    Q Tipo do próximo andamento | preenchidas 0
 ### ABA: B_Tarefas | visivel | usado A1:I30005 | protegida nao
   TABELA TB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
@@ -112,16 +114,43 @@
     G Tarefa | preenchidas 0
     H Quantidade | preenchidas 0
     I Detalhamento | preenchidas 0
-### ABA: B_Macros | visivel | usado A1:I10005 | protegida nao
-  TABELA TB_Macros ref=A5:I10005 | 9 colunas | 10000 linhas
-    A Cód. de registro | preenchidas 10000
-    B Versão atual2 | preenchidas 6
-    C Data da atualização | preenchidas 6
-    D Registrado por | preenchidas 6
-    E Código da macro | preenchidas 6
-    F Arquivo | preenchidas 6
-    G Aba | preenchidas 6
-    H Regra | preenchidas 0
-    I Descrição da ultima alteração (se houver) | preenchidas 0
+### ABA: B_Parcerias | visivel | usado A1:Q1005 | protegida nao
+  TABELA TB_Parcerias ref=A5:Q1005 | 17 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000
+    B Data do registro | preenchidas 0
+    C Registrador(a) | preenchidas 0
+    D Status | preenchidas 4
+    E Parceiro | preenchidas 4
+    F Empresa | preenchidas 4
+    G Contato | preenchidas 4
+    H Estado | preenchidas 1
+    I Cidade | preenchidas 1
+    J Cód. De origem | preenchidas 4
+    K Tipo | preenchidas 4
+    L Detalhamento da parceria | preenchidas 4
+    M Permuta? | preenchidas 4
+    N Custo mensal | preenchidas 2
+    O Frequência | preenchidas 3
+    P Participação do parceiro | preenchidas 3
+    Q Detalhamento da participação | preenchidas 0
+### ABA: B_Clínicas | visivel | usado A1:Q1005 | protegida nao
+  TABELA TB_Clínicas ref=A5:Q1005 | 17 colunas | 1000 linhas
+    A Cod. de registro | preenchidas 1000
+    B Data do registro | preenchidas 0
+    C Registrador(a) | preenchidas 0
+    D Representante | preenchidas 0
+    E Estado | preenchidas 0
+    F Cidade  | preenchidas 0
+    G Potencial | preenchidas 0
+    H Público | preenchidas 0
+    I Serviço | preenchidas 0
+    J Ponte | preenchidas 0
+    K Contato 1 | preenchidas 0
+    L Contato 2 | preenchidas 0
+    M Contato 3 | preenchidas 0
+    N Rua | preenchidas 0
+    O Nº | preenchidas 0
+    P Bairro | preenchidas 0
+    Q CEP | preenchidas 0
 
 ### CONSULTAS DO POWER QUERY

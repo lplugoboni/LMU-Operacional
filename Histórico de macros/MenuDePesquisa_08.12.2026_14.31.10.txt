@@ -1,0 +1,18 @@
+﻿MACRO: MenuDePesquisa
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 14:31:10
+------------------------------------------------------------
+14:31:11  0,00s  abrir painel (MP_Menu_08122026140208)
+14:31:11  0,01s  montar campos: inicio
+14:31:11  0,25s    campo 1: Serviço
+14:31:11  0,26s    campo 2: Público
+14:31:11  0,27s    campo 3: Fase
+14:31:11  0,28s    campo 4: Status
+14:31:11  0,29s    campo 5: Controller
+14:31:11  0,32s    campo 6: Tipo
+14:31:11  0,36s    campo 7: Cobrança frequente?
+14:31:11  0,36s    campo 8: Status da atribuição
+14:31:11  0,41s  montar campos: fim (8 campo(s))
+14:31:11  0,43s  janela carregada; mostrando
+14:31:11  0,44s  painel aberto

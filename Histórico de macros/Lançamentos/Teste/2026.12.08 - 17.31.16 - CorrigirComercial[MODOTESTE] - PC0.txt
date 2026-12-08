@@ -1,0 +1,7 @@
+﻿MACRO: Corrigir Comercial [MODO TESTE]
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 17:31:16
+------------------------------------------------------------
+17:31:16  Versao: 08.12.2026 - 13.51.36 | CORRIGIR Comercial | MODO TESTE: SIM
+17:31:16  PARADO: sem Consultar do caso (consultado: '|T', no campo: '')

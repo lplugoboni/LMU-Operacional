@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 07/12/2026 16:59:13 por LPL-G15
+﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 08/12/2026 18:02:14 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: QB_Legenda | OCULTA | usado A5:G1011 | protegida nao
@@ -84,26 +84,32 @@
     AY Dano moral | preenchidas 0
     AZ Honorários sucumbenciais | preenchidas 0
     BA Percentual dos honorários sucumbenciais (%) | preenchidas 0
-### ABA: O_Cadastro | visivel | usado A1:AM116 | protegida nao
+### ABA: O_Cadastro | visivel | usado A1:AM149 | protegida nao
     C6 : Comercial
-    K6 : Jurídico 1 (Req./pet. protocolada)
+    K6 : Jurídico 
     S6 : Histórico
-    Z6 : Tarefas
+    Z6 : Gerais
     AH6 : Consultar
     F8 = =HOJE()
-    N8 = =HOJE()
+    M8 : Cadastro 1 (Req./pet. protocolada)
     V8 = =AGORA()
-    AC8 = =HOJE()
-    N12 : C0000641
+    AB8 : Parcerias
+    N10 = =HOJE()
+    AC10 = =HOJE()
+    N14 : C0000641
     AH16 : Modo teste
     E28 : Atenção: Em caso de dúvida para responder o campo seguinte, utilize a aba "Legenda" para identificar o significado das opções de siglas.
-    N32 = =SE(N30="";"";TEXTO(VALOR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(N30;".";"");"-";"");" ";"");"/";""));"00000000000"))
-    F34 = =PROCX(F30;O_Legenda!D520:D556;O_Legenda!B520:B556)
-    M60 : Atenção: Para responder o campo seguinte,  em casos previdenciários, considere apenas a qtde. de benefícios a receber, excetuando-se os retroativos.
-    M64 : Atenção: Para responder o campo seguinte, utilize para o cálculo apenas 30% sobre o valor de 6 benefícios. Se não for caso de benefícios, deixe em branco.
-    N84 = =SE(N82="";"";DATADIF(N82;HOJE();"Y"))
-    N90 = =SE(N32="";"";SE(CONT.SES(TQB_Jurídico[CPF do(a) requerente normalizado];N32)>0;"Sim";"Não"))
-    N92 = =SE(N32="";"";SE(N90="Sim";ÍNDICE(TQB_Jurídico[Cód. do cliente];CORRESP(N32;TQB_Jurídico[CPF do(a) requerente normalizado];0));"CT"&MÁXIMO(SEERRO(--SUBSTITUIR(TQB_Jurídico[Cód. do cliente];"CT";"");0))+1))
+    F32 = =PROCX($F$30;O_Legenda!$D$520:$D$556;O_Legenda!$B$520:$B$556)
+    N34 = =SE(N32="";"";TEXTO(VALOR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(N32;".";"");"-";"");" ";"");"/";""));"00000000000"))
+    AB48 : Clínicas
+    AC50 = =HOJE()
+    M62 : Atenção: Para responder o campo seguinte,  em casos previdenciários, considere apenas a qtde. de benefícios a receber, excetuando-se os retroativos.
+    M66 : Atenção: Para responder o campo seguinte, utilize para o cálculo apenas 30% sobre o valor de 6 benefícios. Se não for caso de benefícios, deixe em branco.
+    N86 = =SE(N84="";"";DATADIF(N84;HOJE();"Y"))
+    AB90 : Tarefas
+    N92 = =SE(N34="";"";SE(CONT.SES(TQB_Jurídico[CPF do(a) requerente normalizado];N34)>0;"Sim";"Não"))
+    AC92 = =HOJE()
+    N94 = =SE(N34="";"";SE(N92="Sim";ÍNDICE(TQB_Jurídico[Cód. do cliente];CORRESP(N34;TQB_Jurídico[CPF do(a) requerente normalizado];0));"CT"&MÁXIMO(SEERRO(--SUBSTITUIR(TQB_Jurídico[Cód. do cliente];"CT";"");0))+1))
     E8 rotulo: Data do registro
     E10 rotulo: Registrador(a)*
     E12 rotulo: Atendente inicial*
@@ -115,58 +121,59 @@
     E24 rotulo: Data da 1ª resposta humana*
     E26 rotulo: Horário da 1ª resposta humana*
     E30 rotulo: Sigla de origem
-    E34 rotulo: Cód. de origem
+    E32 rotulo: Cód. de origem
     E36 rotulo: Serviço
     E38 rotulo: O caso será realizado em parceria?*
     E40 rotulo: Nome do(a) parceiro(a)*
-    M8 rotulo: Data do registro
-    M10 rotulo: Registrador(a)*
-    M12 rotulo: Cód. do caso*
-    M14 rotulo: Tipo*
-    M16 rotulo: Serviço*
-    M18 rotulo: Subtema*
-    M20 rotulo: Público*
-    M22 rotulo: Data do fechamento*
-    M24 rotulo: Responsável pelo fechamento*
-    M26 rotulo: Data do protocolo*
-    M28 rotulo: Link do processo*
-    M30 rotulo: CPF do(a)  requerente*
-    M32 rotulo: CPF do(a)  requerente normalizado
-    M34 rotulo: Senha "gov.br"
-    M36 rotulo: Nº do proc./prot. do req. Atual*
-    M38 rotulo: Nº do processo/prot. do req. originário*
-    M40 rotulo: Número do benefício (NB)
-    M42 rotulo: Advogado(a) responsável*
-    M44 rotulo: Advogado(a) Parceiro(a) 1
-    M46 rotulo: Advogado(a) Parceiro(a) 2
-    M48 rotulo: Parte contrária*
-    M50 rotulo: Órgão administrativo
-    M52 rotulo: Tribunal
-    M54 rotulo: Comarca
-    M56 rotulo: Vara/agência
-    M58 rotulo: Valor da causa (R$)*
-    M62 rotulo: Honorários contratuais (R$)*
-    M66 rotulo: Honorário méd.  de benefícios atrasados (R$)*
-    M68 rotulo: Percentual  do escritório (%)*
-    M70 rotulo: Cliente com plano de saúde ou SUS?
-    M72 rotulo: Cliente recebe tratamento completo?
-    M74 rotulo: Cidade*
-    M76 rotulo: Estado*
-    M78 rotulo: Profissão*
-    M80 rotulo: E-mail
-    M82 rotulo: Data de nascimento*
-    M84 rotulo: Idade
-    M86 rotulo: Vencimento do Cad. Único
-    M88 rotulo: Vencimento do relatório médico
-    M90 rotulo: Cliente já possui caso anterior no escritório?*
-    M92 rotulo: Código do(a) cliente*
-    M99 rotulo: Código do caso*
-    M101 rotulo: Data do trânsito em julgado*
-    M103 rotulo: Data do  arquivamento
-    M105 rotulo: Resultado do processo*
-    M107 rotulo: Dano moral (R$)*
-    M109 rotulo: Honorários sucumbenciais (R$)*
-    M111 rotulo: Percentual de honorários sucumbenciais (%)*
+    M10 rotulo: Data do registro
+    M12 rotulo: Registrador(a)*
+    M14 rotulo: Cód. do caso*
+    M16 rotulo: Tipo*
+    M18 rotulo: Serviço*
+    M20 rotulo: Subtema*
+    M22 rotulo: Público*
+    M24 rotulo: Data do fechamento*
+    M26 rotulo: Responsável pelo fechamento*
+    M28 rotulo: Data do protocolo*
+    M30 rotulo: Link do processo*
+    M32 rotulo: CPF do(a)  requerente*
+    M34 rotulo: CPF do(a)  requerente normalizado
+    M36 rotulo: Senha "gov.br"
+    M38 rotulo: Nº do proc./prot. do req. Atual*
+    M40 rotulo: Nº do processo/prot. do req. originário*
+    M42 rotulo: Número do benefício (NB)
+    M44 rotulo: Advogado(a) responsável*
+    M46 rotulo: Advogado(a) Parceiro(a) 1
+    M48 rotulo: Advogado(a) Parceiro(a) 2
+    M50 rotulo: Parte contrária*
+    M52 rotulo: Órgão administrativo
+    M54 rotulo: Tribunal
+    M56 rotulo: Comarca
+    M58 rotulo: Vara/agência
+    M60 rotulo: Valor da causa (R$)*
+    M64 rotulo: Honorários contratuais (R$)*
+    M68 rotulo: Honorário méd.  de benefícios atrasados (R$)*
+    M70 rotulo: Percentual  do escritório (%)*
+    M72 rotulo: Cliente com plano de saúde ou SUS?
+    M74 rotulo: Cliente recebe tratamento completo?
+    M76 rotulo: Cidade*
+    M78 rotulo: Estado*
+    M80 rotulo: Profissão*
+    M82 rotulo: E-mail
+    M84 rotulo: Data de nascimento*
+    M86 rotulo: Idade
+    M88 rotulo: Vencimento do Cad. Único
+    M90 rotulo: Vencimento do relatório médico
+    M92 rotulo: Cliente já possui caso anterior no escritório?*
+    M94 rotulo: Código do(a) cliente*
+    M100 rotulo: Cadastro 2 (Pós-trânsito em julgado)
+    M102 rotulo: Código do caso*
+    M104 rotulo: Data do trânsito em julgado*
+    M106 rotulo: Data do  arquivamento
+    M108 rotulo: Resultado do processo*
+    M110 rotulo: Dano moral (R$)*
+    M112 rotulo: Honorários sucumbenciais (R$)*
+    M114 rotulo: Percentual de honorários sucumbenciais (%)*
     U8 rotulo: Data do registro
     U10 rotulo: Registrador(a)*
     U12 rotulo: Código do caso*
@@ -179,12 +186,46 @@
     U28 rotulo: Data para o próximo andamento
     U30 rotulo: Responsável pelo próximo andamento
     U32 rotulo: Observações
-    AB8 rotulo: Data do registro
-    AB10 rotulo: Registrador(a)*
-    AB12 rotulo: Data da realização da tarefa*
-    AB14 rotulo: Descrição da tarefa*
-    AB16 rotulo: Quantidade*
-    AB18 rotulo: Detalhamento
+    AB10 rotulo: Data do registro
+    AB12 rotulo: Registrador(a)*
+    AB14 rotulo: Status*
+    AB16 rotulo: Parceiro*
+    AB18 rotulo: Empresa*
+    AB20 rotulo: Contato*
+    AB22 rotulo: Estado*
+    AB24 rotulo: Cidade*
+    AB26 rotulo: Cód. de origem
+    AB28 rotulo: Tipo*
+    AB30 rotulo: Detalhamento
+    AB32 rotulo: Permuta?*
+    AB36 rotulo: Custo mensal (se houver)
+    AB38 rotulo: Frequência
+    AB40 rotulo: Participação do parceiro (%)
+    AB42 rotulo: Detalhamento da participação
+    AB50 rotulo: Data do registro
+    AB52 rotulo: Registrador(a)*
+    AB54 rotulo: Clínica*
+    AB56 rotulo: Representante*
+    AB58 rotulo: Estado*
+    AB60 rotulo: Cidade*
+    AB62 rotulo: Potencial*
+    AB64 rotulo: Público*
+    AB66 rotulo: Serviço*
+    AB68 rotulo: Ponte
+    AB70 rotulo: Contato 1*
+    AB72 rotulo: Contato 2
+    AB74 rotulo: Contato 3
+    AB76 rotulo: Cidade*
+    AB78 rotulo: Rua*
+    AB80 rotulo: Nº*
+    AB82 rotulo: Bairro*
+    AB84 rotulo: CEP*
+    AB92 rotulo: Data do registro
+    AB94 rotulo: Registrador(a)*
+    AB96 rotulo: Data da realização da tarefa*
+    AB98 rotulo: Descrição da tarefa*
+    AB100 rotulo: Quantidade*
+    AB102 rotulo: Detalhamento
 ### ABA: QB_Tarefas | OCULTA | usado A5:I30005 | protegida nao
   TABELA TQB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
@@ -249,8 +290,8 @@
     AG Detalhamento da qualificação | preenchidas 5
     AH Motivo do  encerramento | preenchidas 251
     AI Detalhamento | preenchidas 99
-### ABA: O_Jurídico | visivel | usado A1:AT10005 | protegida nao
-  TABELA TO_Jurídico ref=A5:AT10005 | 46 colunas | 10000 linhas
+### ABA: O_Jurídico | visivel | usado A1:AU10005 | protegida nao
+  TABELA TO_Jurídico ref=A5:AU10005 | 47 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000 | formula: =TQB_Jurídico[@[Cód. de registro]]
     B Cliente | preenchidas 10000 | formula: =TQB_Comercial[@Cliente]
     C Representante | preenchidas 10000 | formula: =TQB_Comercial[@Representante]
@@ -296,10 +337,11 @@
     AP Atribuir tarefa (Trello) | preenchidas 10000 | formula: =SE([@Pendência]="";"";PROCX([@Pendência];TQB_Legenda[Siglas/Cor];TQB_Legenda[Sigla de ação/Msg de saudação];"N/A"))
     AQ Status da atribuição | preenchidas 10000 | formula: =SE([@[Atribuir tarefa (Trello)]]="N/A";"N/A";SE([@[Atribuir tarefa (Trello)]]<>[@[Última tarefa atribuída (Trello)]];"Pendente";"Ok"))
     AR Última tarefa atribuída (Trello) | preenchidas 0
-    AS Próximo andamento | preenchidas 45
-    AT Coluna1 | preenchidas 1
-### ABA: O_Pós_vendas | visivel | usado A1:P10005 | protegida nao
-  TABELA TO_Pós_vendas ref=A5:P10005 | 16 colunas | 10000 linhas
+    AS Último  andamento | preenchidas 45
+    AT Próximo andamento | preenchidas 45
+    AU Observações | preenchidas 0
+### ABA: O_Pós_vendas | visivel | usado A1:Q10005 | protegida nao
+  TABELA TO_Pós_vendas ref=A5:Q10005 | 17 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000
     B Cód. do caso | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. do caso]]
     C Fase | preenchidas 10000 | formula: =TO_Comercial[@Fase]
@@ -309,49 +351,54 @@
     G Público | preenchidas 10000 | formula: =TQB_Jurídico[@Público]
     H Cliente | preenchidas 10000 | formula: =TQB_Comercial[@Cliente]
     I Representante | preenchidas 10000 | formula: =TQB_Comercial[@Representante]
-    J Atendente atual | preenchidas 10000 | formula: =TO_Comercial[@[Atendente atual]]
-    K Data de nascimento | preenchidas 10000 | formula: =TQB_Jurídico[@[Data de nascimento]]
-    L Data de aniversário | preenchidas 10000 | formula: =SE([@[Data de nascimento]]<=0;"";DATA(ANO($A$1);MÊS([@[Data de nascimento]]);DIA([@[Data de nascimento]])))
-    M Aniversário hoje? | preenchidas 10000 | formula: =SE([@[Data de aniversário]]="";"";SE([@[Data de aniversário]]=$A$1;"Sim";"Não"))
-    N Último parabéns enviado | preenchidas 0
-    O Avaliação solicitada? | preenchidas 0
-    P Indicação solicitada? | preenchidas 0
-### ABA: O_Parcerias | visivel | usado A1:O1005 | protegida nao
-  TABELA TO_Parcerias ref=A5:O1005 | 15 colunas | 1000 linhas
+    J CPF | preenchidas 10000 | formula: =TQB_Jurídico[@[CPF do(a) requerente]]
+    K Atendente atual | preenchidas 10000 | formula: =TO_Comercial[@[Atendente atual]]
+    L Data de nascimento | preenchidas 10000 | formula: =TQB_Jurídico[@[Data de nascimento]]
+    M Data de aniversário | preenchidas 10000 | formula: =SE([@[Data de nascimento]]<=0;"";DATA(ANO($A$1);MÊS([@[Data de nascimento]]);DIA([@[Data de nascimento]])))
+    N Aniversário hoje? | preenchidas 10000 | formula: =SE([@[Data de aniversário]]="";"";SE([@[Data de aniversário]]=$A$1;"Sim";"Não"))
+    O Último parabéns enviado | preenchidas 0
+    P Avaliação solicitada? | preenchidas 0
+    Q Indicação solicitada? | preenchidas 0
+### ABA: O_Parcerias | visivel | usado A1:Q1005 | protegida nao
+  TABELA TO_Parcerias ref=A5:Q1005 | 17 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000
-    B Status | preenchidas 4
-    C Nome | preenchidas 4
-    D Empresa | preenchidas 4
-    E Contato | preenchidas 4
-    F Estado | preenchidas 1
-    G Cidade | preenchidas 1
-    H Cód. De origem | preenchidas 4
-    I Tipo | preenchidas 4
-    J Detalhamento da parceria | preenchidas 4
-    K Permuta? | preenchidas 4
-    L Valor | preenchidas 2
-    M Frequência | preenchidas 3
-    N Participação do parceiro | preenchidas 3
-    O Detalhamento da participação | preenchidas 0
-### ABA: O_Clínicas | visivel | usado A1:P1005 | protegida nao
-  TABELA TO_Clínicas ref=A5:P1005 | 16 colunas | 1000 linhas
+    B Data do registro | preenchidas 0
+    C Registradora(a) | preenchidas 0
+    D Status | preenchidas 4
+    E Parceiro | preenchidas 4
+    F Empresa | preenchidas 4
+    G Contato | preenchidas 4
+    H Estado | preenchidas 1
+    I Cidade | preenchidas 1
+    J Cód. De origem | preenchidas 4
+    K Tipo | preenchidas 4
+    L Detalhamento da parceria | preenchidas 4
+    M Permuta? | preenchidas 4
+    N Custo mensal | preenchidas 2
+    O Frequência | preenchidas 3
+    P Participação do parceiro | preenchidas 3
+    Q Detalhamento da participação | preenchidas 0
+### ABA: O_Clínicas | visivel | usado A1:R1005 | protegida nao
+  TABELA TO_Clínicas ref=A5:R1005 | 18 colunas | 1000 linhas
     A Cod. de registro | preenchidas 1000
-    B Estado | preenchidas 0
-    C Cidade  | preenchidas 0
-    D Potencial | preenchidas 0
-    E Alvo | preenchidas 0
-    F Público | preenchidas 0
-    G Serviço | preenchidas 0
-    H Nome | preenchidas 0
-    I Ponte | preenchidas 0
-    J Contato | preenchidas 0
-    K Responsável | preenchidas 0
-    L Contato2 | preenchidas 0
-    M Proprietário Majoritário | preenchidas 0
-    N Proprietário minoritário | preenchidas 0
-    O Contato3 | preenchidas 0
-    P Endereço | preenchidas 0
-### ABA: O_Movts | visivel | usado A1:CE126 | protegida nao
+    B Data do registro | preenchidas 0
+    C Registrador(a) | preenchidas 0
+    D Clínica | preenchidas 0
+    E Representante | preenchidas 0
+    F Estado | preenchidas 0
+    G Cidade  | preenchidas 0
+    H Potencial | preenchidas 0
+    I Público | preenchidas 0
+    J Serviço | preenchidas 0
+    K Ponte | preenchidas 0
+    L Contato 1 | preenchidas 0
+    M Contato 2 | preenchidas 0
+    N Contato 3 | preenchidas 0
+    O Rua | preenchidas 0
+    P Nº | preenchidas 0
+    Q Bairro | preenchidas 0
+    R CEP | preenchidas 0
+### ABA: O_Mov. | visivel | usado A1:CE126 | protegida nao
   TABELA TO_Movts ref=A5:CE126 | 83 colunas | 121 linhas
     A Cód. de registro | preenchidas 95
     B Código do caso  | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Cód. do caso];""))
@@ -436,6 +483,21 @@
     CC Coluna50 | preenchidas 0
     CD Coluna51 | preenchidas 0
     CE Coluna52 | preenchidas 0
+### ABA: O_Agenda | OCULTA | usado A1:M1005 | protegida nao
+  TABELA TO_Agenda ref=A5:M1005 | 13 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000
+    B Data | preenchidas 0
+    C Cliente | preenchidas 0
+    D Representante | preenchidas 0
+    E Prestador(a) de serviço | preenchidas 0
+    F Evento | preenchidas 0
+    G Detalhamento | preenchidas 0
+    H Advogado(a) responsável | preenchidas 0
+    I Advogado(a) parceiro(a) | preenchidas 0
+    J Produto | preenchidas 0
+    K Detalhamento2 | preenchidas 0
+    L Assunto | preenchidas 0
+    M Observações | preenchidas 0
 ### ABA: O_Calculadora | visivel | usado A1:Y248 | protegida nao
   TABELA TO_Calculadora ref=A5:X6 | 24 colunas | 1 linhas
     A Disponibilização (remessa/fechamento) | preenchidas 1
@@ -462,21 +524,6 @@
     V Prazo STF | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(N$6:N$247)))
     W Prazo ADM | preenchidas 1 | formula: =SE(D6="";"";DIATRABALHO(DIATRABALHO(D6;1;O$6:O$247)+B6-1;0;O$6:O$247))
     X Prazo INT | preenchidas 1 | formula: =SE(D6="";"";DIATRABALHO(DIATRABALHO(D6;1;P$6:P$247)+B6-1;0;P$6:P$247))
-### ABA: O_Agenda | visivel | usado A1:M1005 | protegida nao
-  TABELA TO_Agenda ref=A5:M1005 | 13 colunas | 1000 linhas
-    A Cód. de registro | preenchidas 1000
-    B Data | preenchidas 0
-    C Cliente | preenchidas 0
-    D Representante | preenchidas 0
-    E Prestador(a) de serviço | preenchidas 0
-    F Evento | preenchidas 0
-    G Detalhamento | preenchidas 0
-    H Advogado(a) responsável | preenchidas 0
-    I Advogado(a) parceiro(a) | preenchidas 0
-    J Produto | preenchidas 0
-    K Detalhamento2 | preenchidas 0
-    L Assunto | preenchidas 0
-    M Observações | preenchidas 0
 ### ABA: O_Erros | visivel | usado A1:U185 | protegida nao
   TABELA TO_Erros ref=B5:H20 | 7 colunas | 15 linhas
     B Tabela | preenchidas 15
@@ -487,11 +534,11 @@
     G Linhas esperadas | preenchidas 15 | formula: =SE($G$3="OFF";"";1000)
     H Linhas atuais | preenchidas 15 | formula: =SE($G$3="OFF";"";CONT.VALORES(TQB_Legenda[Cód. de registro]))
 ### ABA: O_Painel | visivel | usado A1:AE49 | protegida nao
-    A1 : MANUTENÇÃO
-    C10 : LPL-G15
-    F10 : LPL-G15
-    I10 : LPL-G15
-    L10 : LPL-G15
+    B1 :        MANUTENÇÃO
+    C10 : PC1
+    F10 : PC1
+    I10 : PC1
+    L10 : PC1
     C12 : Padrão
     I12 : Sim
     L12 : Não
@@ -499,7 +546,7 @@
     H12 rotulo: Fazer upload do excel?
     K12 rotulo: Destacar texto p/ revisão?
     K14 rotulo: Gerar backup?
-### ABA: O_Admin. | visivel | usado B5:M74 | protegida nao
+### ABA: O_Admin. | visivel | usado B5:T74 | protegida nao
   TABELA TB_Computador ref=B5:H6 | 7 colunas | 1 linhas
     B Computador | preenchidas 1
     C Apelido | preenchidas 1
@@ -513,6 +560,13 @@
     K Formulário | preenchidas 69
     L Rótulo | preenchidas 69
     M Destino | preenchidas 69
+  TABELA TB_Filtros ref=O5:T42 | 6 colunas | 37 linhas
+    O Chave | preenchidas 37
+    P Aba | preenchidas 37
+    Q Tipo | preenchidas 37
+    R Rótulo | preenchidas 37
+    S Coluna | preenchidas 37
+    T Regra | preenchidas 8
 
 ### CONSULTAS DO POWER QUERY
   CONSULTA QB_Comercial
