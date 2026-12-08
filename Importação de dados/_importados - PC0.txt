@@ -4,3 +4,4 @@
 2026.12.04 - 18.05.00 - desfazer teste c0000569
 2026.12.04 - 18.35.00 - desfazer meia linha c0000640
 2026.12.08 - 11.30.00 - tb_filtros (o_jurídico)
+2026.12.08 - 12.50.00 - tb_filtros regra (o_jurídico)
