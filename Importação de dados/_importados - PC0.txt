@@ -12,3 +12,6 @@
 2026.12.08 - 13.56.00 - códigos antigos da b_histórico (base) - 2a vez
 2026.12.08 - 14.20.00 - atendente obrigatório nos atalhos (o_comercial)
 2026.12.08 - 14.40.00 - atendente só em meus casos (o_comercial)
+2026.12.08 - 15.00.00 - tb_filtros (o_legenda e o_pós_vendas)
+2026.12.08 - 19.00.00 - tb_formularios (parcerias e clínicas)
+2026.12.08 - 19.01.00 - tb_filtros (o_parcerias e o_clínicas)
