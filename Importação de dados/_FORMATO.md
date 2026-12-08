@@ -19,7 +19,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 
 | Coluna | O que é |
 |---|---|
-| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO` |
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS` |
 | `ARQUIVO` | `Controle` (o Controle - Operacional) ou `Base` (a Base de dados) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
@@ -38,6 +38,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | `RESTAURAR` | ALVO `TB_Comercial[Cód. do caso=C0000569]` (só Base), VALOR `dd/mm/aaaa hh:mm` ou vazio, ESPERADO `Coluna=valor` | devolve a linha ao estado do backup da Base (`Setor de controladoria\Arquivos de automações\Backups`) mais recente ANTERIOR ao VALOR: todas as colunas não calculadas; coluna que o backup não tem (ex.: `ID do lançamento`) é limpa. ESPERADO = como a linha tem de estar AGORA (senão pula); backup que já tem esse valor é recusado. Log só com nomes de coluna, nunca valores |
 | `NOVA_COLUNA` | ALVO `TB_Filtros`, VALOR `Regra` | acrescenta a coluna no fim da tabela; coluna que já existe é pulada |
 | `NORMALIZAR_CASO` | ALVO `TB_Histórico[*].Código do caso` | troca código de caso antigo (`CS11`, `C11`) pelo atual (`C0000011`); só texto nesse formato; log só com contagens |
+| `EXCLUIR_COLUNAS` | ALVO `O_Cadastro!S:Y`, ESPERADO `S6=Histórico` | apaga as colunas (e os botões inteiros dentro delas); sem o ESPERADO conferindo, nada é apagado |
 | `CONSULTA` | `QB_Comercial` (ARQUIVO = Controle) | troca a fórmula M; consulta inexistente é criada só como conexão. No VALOR, `\n` = quebra de linha |
 
 A coluna e a chave são achadas pelo **nome do cabeçalho** (sem acento e sem

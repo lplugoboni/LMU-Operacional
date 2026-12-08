@@ -1,0 +1,5 @@
+# O_Clínicas: as colunas Estado e Cidade apontavam para "Estado2" e "Cidade 3" (nomes provisórios da consulta,
+# de antes da correção da Base). ANTES desta importação: Dados > Atualizar Tudo (a consulta passa a trazer Estado e Cidade).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+FORMULA	Controle	TO_Clínicas[*].Estado	=TQB_Clínicas[@Estado]		
+FORMULA	Controle	TO_Clínicas[*].Cidade	=TQB_Clínicas[@Cidade]		
