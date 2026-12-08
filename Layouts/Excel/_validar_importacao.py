@@ -18,7 +18,7 @@ import unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
-ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR"}
+ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA"}
 
 
 def norm(s):
@@ -79,6 +79,12 @@ def conferir(arq, esq):
                 erros.append(f"L{n}: aba '{alvo.split('!')[0]}' não existe no {qual}")
             else:
                 e["tabelas"][norm(partes[0])] = {norm(x) for x in partes[1:]}
+            continue
+        if acao == "NOVA_COLUNA":
+            if not c[3].strip():
+                erros.append(f"L{n}: NOVA_COLUNA precisa do cabeçalho no VALOR")
+            elif norm(alvo) in e["tabelas"]:
+                e["tabelas"][norm(alvo)].add(norm(c[3]))
             continue
         if acao == "CONSULTA":
             if qual != "controle":
