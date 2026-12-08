@@ -1,9 +1,9 @@
-﻿ESQUELETO DE Base de dados.xlsx - gerado em 08/12/2026 18:02:14 por PC0
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 08/12/2026 18:29:42 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: B_Legenda | visivel | usado A1:G1011 | protegida nao
-  TABELA TB_Legenda ref=A5:G1011 | 7 colunas | 1006 linhas
-    A Cód. de registro | preenchidas 1006 | formula: ="RL" & (LIN() - 5)
+  TABELA TB_Legenda ref=A5:G1005 | 7 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000 | formula: ="RL" & (LIN() - 5)
     B Cód. de legenda | preenchidas 566
     C Campo | preenchidas 567
     D Siglas/Cor | preenchidas 578
@@ -133,24 +133,25 @@
     O Frequência | preenchidas 3
     P Participação do parceiro | preenchidas 3
     Q Detalhamento da participação | preenchidas 0
-### ABA: B_Clínicas | visivel | usado A1:Q1005 | protegida nao
-  TABELA TB_Clínicas ref=A5:Q1005 | 17 colunas | 1000 linhas
-    A Cod. de registro | preenchidas 1000
+### ABA: B_Clínicas | visivel | usado A1:R1005 | protegida nao
+  TABELA TB_Clínicas ref=A5:R1005 | 18 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000
     B Data do registro | preenchidas 0
     C Registrador(a) | preenchidas 0
-    D Representante | preenchidas 0
-    E Estado | preenchidas 0
-    F Cidade  | preenchidas 0
-    G Potencial | preenchidas 0
-    H Público | preenchidas 0
-    I Serviço | preenchidas 0
-    J Ponte | preenchidas 0
-    K Contato 1 | preenchidas 0
-    L Contato 2 | preenchidas 0
-    M Contato 3 | preenchidas 0
-    N Rua | preenchidas 0
-    O Nº | preenchidas 0
-    P Bairro | preenchidas 0
-    Q CEP | preenchidas 0
+    D Clínica | preenchidas 0
+    E Representante | preenchidas 0
+    F Estado | preenchidas 0
+    G Cidade  | preenchidas 0
+    H Potencial | preenchidas 0
+    I Público | preenchidas 0
+    J Serviço | preenchidas 0
+    K Ponte | preenchidas 0
+    L Contato 1 | preenchidas 0
+    M Contato 2 | preenchidas 0
+    N Contato 3 | preenchidas 0
+    O Rua | preenchidas 0
+    P Nº | preenchidas 0
+    Q Bairro | preenchidas 0
+    R CEP | preenchidas 0
 
 ### CONSULTAS DO POWER QUERY
