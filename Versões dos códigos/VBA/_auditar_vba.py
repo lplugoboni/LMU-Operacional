@@ -894,6 +894,14 @@ def auditar(caminho, globais=None):
                     % (i, m_c.group(1), m_c.group(2).strip(), m_nome.group(1)))
                 break
 
+    # ── Nome de modulo (Const/variavel) igual ao de um procedimento ──
+    # VBA nao distingue maiusculas: `Private Const MV_TABELA` e `Function
+    # MV_Tabela()` no mesmo modulo sao "declaracao duplicada" e o PROJETO
+    # inteiro para de compilar (08/12/2026, Movimentacoes - o Atualizar modulos
+    # deu erro de depuracao).
+    _procs_low = {n.lower() for n in procs}
+    for _n in sorted(nomes_de_modulo(caminho) & _procs_low):
+        erros.append("nome '%s' declarado no modulo (Const/variavel) E como procedimento - VBA nao distingue maiusculas: nao compila" % _n)
     return erros, abre
 
 
