@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 08/12/2026 19:05:58 por PC0
+﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 08/12/2026 19:08:47 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: QB_Legenda | OCULTA | usado A5:G1011 | protegida nao
@@ -123,30 +123,28 @@
     O Frequência | preenchidas 3
     P Participação do parceiro | preenchidas 3
     Q Detalhamento da participação | preenchidas 0
-### ABA: O_Cadastro | visivel | usado A1:AM149 | protegida nao
+### ABA: O_Cadastro | visivel | usado A1:AF149 | protegida nao
     C6 : Comercial
     K6 : Jurídico 
-    S6 : Histórico
-    Z6 : Gerais
-    AH6 : Consultar
+    S6 : Gerais
+    AA6 : Consultar
     F8 = =HOJE()
     M8 : Cadastro 1 (Req./pet. protocolada)
-    V8 = =AGORA()
-    AB8 : Parcerias
+    U8 : Parcerias
     N10 = =HOJE()
-    AC10 = =HOJE()
+    V10 = =HOJE()
     N14 : C0000641
-    AH18 : Modo teste
+    AA18 : Modo teste
     E28 : Atenção: Em caso de dúvida para responder o campo seguinte, utilize a aba "Legenda" para identificar o significado das opções de siglas.
     F32 = =PROCX($F$30;O_Legenda!$D$520:$D$556;O_Legenda!$B$520:$B$556)
     N34 = =SE(N32="";"";TEXTO(VALOR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(N32;".";"");"-";"");" ";"");"/";""));"00000000000"))
-    AB48 : Clínicas
-    AC50 = =HOJE()
+    U48 : Clínicas
+    V50 = =HOJE()
     M62 : Atenção: Para responder o campo seguinte,  em casos previdenciários, considere apenas a qtde. de benefícios a receber, excetuando-se os retroativos.
     M66 : Atenção: Para responder o campo seguinte, utilize para o cálculo apenas 30% sobre o valor de 6 benefícios. Se não for caso de benefícios, deixe em branco.
     N86 = =SE(N84="";"";DATADIF(N84;HOJE();"Y"))
-    AB88 : Tarefas
-    AC90 = =HOJE()
+    U88 : Tarefas
+    V90 = =HOJE()
     N92 = =SE(N34="";"";SE(CONT.SES(TQB_Jurídico[CPF do(a) requerente normalizado];N34)>0;"Sim";"Não"))
     N94 = =SE(N34="";"";SE(N92="Sim";ÍNDICE(TQB_Jurídico[Cód. do cliente];CORRESP(N34;TQB_Jurídico[CPF do(a) requerente normalizado];0));"CT"&MÁXIMO(SEERRO(--SUBSTITUIR(TQB_Jurídico[Cód. do cliente];"CT";"");0))+1))
     E8 rotulo: Data do registro
@@ -213,57 +211,45 @@
     M110 rotulo: Dano moral (R$)*
     M112 rotulo: Honorários sucumbenciais (R$)*
     M114 rotulo: Percentual de honorários sucumbenciais (%)*
-    U8 rotulo: Data do registro
-    U10 rotulo: Registrador(a)*
-    U12 rotulo: Código do caso*
-    U14 rotulo: Data do andamento*
-    U16 rotulo: Tipo do andamento*
-    U18 rotulo: Tipo de pedido/processo*
-    U20 rotulo: Fase*
-    U24 rotulo: Andamento*
-    U26 rotulo: Próximo andamento
-    U28 rotulo: Data para o próximo andamento
-    U30 rotulo: Responsável pelo próximo andamento
-    U32 rotulo: Observações
-    AB10 rotulo: Data do registro
-    AB12 rotulo: Registrador(a)*
-    AB14 rotulo: Status*
-    AB16 rotulo: Parceiro*
-    AB18 rotulo: Empresa*
-    AB20 rotulo: Contato*
-    AB22 rotulo: Estado*
-    AB24 rotulo: Cidade*
-    AB26 rotulo: Cód. de origem
-    AB28 rotulo: Tipo*
-    AB30 rotulo: Detalhamento
-    AB32 rotulo: Permuta?*
-    AB36 rotulo: Custo mensal (se houver)
-    AB38 rotulo: Frequência
-    AB40 rotulo: Participação do parceiro (%)
-    AB42 rotulo: Detalhamento da participação
-    AB50 rotulo: Data do registro
-    AB52 rotulo: Registrador(a)*
-    AB54 rotulo: Clínica*
-    AB56 rotulo: Representante*
-    AB58 rotulo: Potencial*
-    AB60 rotulo: Público*
-    AB62 rotulo: Serviço*
-    AB64 rotulo: Ponte
-    AB66 rotulo: Contato 1*
-    AB68 rotulo: Contato 2
-    AB70 rotulo: Contato 3
-    AB72 rotulo: Estado*
-    AB74 rotulo: Cidade*
-    AB76 rotulo: Rua*
-    AB78 rotulo: Nº*
-    AB80 rotulo: Bairro*
-    AB82 rotulo: CEP*
-    AB90 rotulo: Data do registro
-    AB92 rotulo: Registrador(a)*
-    AB94 rotulo: Data da realização da tarefa*
-    AB96 rotulo: Descrição da tarefa*
-    AB98 rotulo: Quantidade*
-    AB100 rotulo: Detalhamento
+    U10 rotulo: Data do registro
+    U12 rotulo: Registrador(a)*
+    U14 rotulo: Status*
+    U16 rotulo: Parceiro*
+    U18 rotulo: Empresa*
+    U20 rotulo: Contato*
+    U22 rotulo: Estado*
+    U24 rotulo: Cidade*
+    U26 rotulo: Cód. de origem
+    U28 rotulo: Tipo*
+    U30 rotulo: Detalhamento
+    U32 rotulo: Permuta?*
+    U36 rotulo: Custo mensal (se houver)
+    U38 rotulo: Frequência
+    U40 rotulo: Participação do parceiro (%)
+    U42 rotulo: Detalhamento da participação
+    U50 rotulo: Data do registro
+    U52 rotulo: Registrador(a)*
+    U54 rotulo: Clínica*
+    U56 rotulo: Representante*
+    U58 rotulo: Potencial*
+    U60 rotulo: Público*
+    U62 rotulo: Serviço*
+    U64 rotulo: Ponte
+    U66 rotulo: Contato 1*
+    U68 rotulo: Contato 2
+    U70 rotulo: Contato 3
+    U72 rotulo: Estado*
+    U74 rotulo: Cidade*
+    U76 rotulo: Rua*
+    U78 rotulo: Nº*
+    U80 rotulo: Bairro*
+    U82 rotulo: CEP*
+    U90 rotulo: Data do registro
+    U92 rotulo: Registrador(a)*
+    U94 rotulo: Data da realização da tarefa*
+    U96 rotulo: Descrição da tarefa*
+    U98 rotulo: Quantidade*
+    U100 rotulo: Detalhamento
 ### ABA: QB_Tarefas | OCULTA | usado A5:I30005 | protegida nao
   TABELA TQB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
@@ -433,8 +419,8 @@ da participação]]
     J Contato 1 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 1]]
     K Contato 2 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 2]]
     L Contato 3 | preenchidas 1000 | formula: =TQB_Clínicas[@[Contato 3]]
-    M Estado | preenchidas 1000 | formula: =#REF!
-    N Cidade | preenchidas 1000 | formula: =#REF!
+    M Estado | preenchidas 1000 | formula: =TQB_Clínicas[@Estado]
+    N Cidade | preenchidas 1000 | formula: =TQB_Clínicas[@Cidade]
     O Rua | preenchidas 1000 | formula: =TQB_Clínicas[@Rua]
     P Nº | preenchidas 1000 | formula: =TQB_Clínicas[@Nº]
     Q Bairro | preenchidas 1000 | formula: =TQB_Clínicas[@Bairro]
