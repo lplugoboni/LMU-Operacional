@@ -1,0 +1,38 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 08/12/2026 13:52:59
+------------------------------------------------------------
+13:52:59  Versao do AtualizarModulos: 07.12.2026 - 18.53.17
+13:52:59  Repositorio: C:\Automações\LMU-Operacional
+13:53:10  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   ea53485..c1c8951  main       -> origin/main
+Updating ea53485..c1c8951
+Fast-forward
+ ...0 - Listas dos filtros (O_Jur\303\255dico).txt" |    9 +
+ ...igos da B_Hist\303\263rico (Base) - 2a vez.txt" |    4 +
+ "Pend\303\252ncias.txt"                            |    2 +-
+ .../VBA/Lancamento - 08.12.2026 - 13.51.36.txt"    | 3208 ++++++++++++++++++++
+ .../MenuDePesquisa - 08.12.2026 - 13.51.36.txt"    | 1322 ++++++++
+ 5 files changed, 4544 insertions(+), 1 deletion(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.08 - 13.55.00 - Listas dos filtros (O_Jur\303\255dico).txt"
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.08 - 13.56.00 - C\303\263digos antigos da B_Hist\303\263rico (Base) - 2a vez.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 08.12.2026 - 13.51.36.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 08.12.2026 - 13.51.36.txt"
+
+13:53:10  MODULOS NA PASTA: 7
+13:53:11    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 08.12.2026 - 13.51.36.txt
+13:53:12    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 13.51.36.txt
+13:53:12    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+13:53:12  INSTALADOS: 3 | ja' atuais: 3 | erro: 0
+13:53:12  ATUALIZADOS:
+  Lancamento [08.12.2026 - 13.51.36]
+  MenuDePesquisa [08.12.2026 - 13.51.36]
+  Utils [04.12.2026 - 13.32.44]
+
+13:53:12  MENU DE PESQUISA: ok
+13:53:12  MODELOS: ja' atualizados (eded069)
+13:53:12  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+13:53:22  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:53:29  FIM
