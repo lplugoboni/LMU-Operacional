@@ -1,0 +1,28 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 08/12/2026 13:24:49
+------------------------------------------------------------
+13:24:49  Versao do AtualizarModulos: 07.12.2026 - 18.53.17
+13:24:49  Repositorio: C:\Automações\LMU-Operacional
+13:25:02  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:25:02  MODULOS NA PASTA: 7
+13:25:02    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 08.12.2026 - 13.22.50.txt
+13:25:03    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 08.12.2026 - 13.15.23.txt
+13:25:03    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 13.22.28.txt
+13:25:03    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 04.12.2026 - 13.32.44.txt
+13:25:03  INSTALADOS: 4 | ja' atuais: 2 | erro: 0
+13:25:03  ATUALIZADOS:
+  ImportacaoDeDados [08.12.2026 - 13.22.50]
+  Lancamento [08.12.2026 - 13.15.23]
+  MenuDePesquisa [08.12.2026 - 13.22.28]
+  Utils [04.12.2026 - 13.32.44]
+
+13:25:03  MENU DE PESQUISA: ok
+13:25:04  MODELOS: ja' atualizados (eded069)
+13:25:04  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+13:25:14  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:25:20  FIM
