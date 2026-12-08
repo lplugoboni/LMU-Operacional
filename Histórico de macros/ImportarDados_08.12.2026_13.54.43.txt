@@ -1,0 +1,23 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 13:54:43
+------------------------------------------------------------
+13:54:43  Versao: 08.12.2026 - 13.22.50
+13:54:55  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:54:55  PENDENTES: 2
+13:55:18  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+13:55:18  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 13.55.00 - Listas dos filtros (O_Jurídico).txt
+13:55:19    L5: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Serviço].Regra
+13:55:19    L6: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Público].Regra
+13:55:19    L7: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Fase].Regra
+13:55:19    L8: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Status].Regra
+13:55:19    L9: OK TEXTO TB_Filtros[Chave=O_Jurídico|Campo|Cobrança frequente?].Regra
+13:55:19  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 13.56.00 - Códigos antigos da B_Histórico (Base) - 2a vez.txt
+13:55:24  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+13:55:24    L4: OK NORMALIZAR_CASO TB_Histórico[*].Código do caso: 42 convertido(s), 0 ja' no formato atual
+13:55:47  CONSULTAS: 5 atualizada(s)
+13:55:53  RESULTADO: 6 ok | 0 pulada(s) | 0 falha(s)
