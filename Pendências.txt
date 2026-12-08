@@ -1,6 +1,6 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
 Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (62ª rodada).
-ESTAMOS NO ITEM 1.56/1.37 - O_Jurídico: Menu de pesquisa e CADASTRAR ANDAMENTO entregues; ajustes 08/12 13.51 (listas dos filtros pela coluna Regra 'lista ...' - fonte O_Comercial; Registrador texto livre normalizado) - aguardando importações (listas + códigos antigos da B_Histórico, 2a vez) e 1º teste.
+ESTAMOS NO ITEM 1.56/1.37 - O_Jurídico: Menu de pesquisa e CADASTRAR ANDAMENTO entregues; ajustes 08/12 13.51 (listas dos filtros pela coluna Regra 'lista ...' - fonte O_Comercial; Registrador texto livre normalizado) - importações OK (42 códigos convertidos); 08/12 14.2x: só 'Meus casos' exige o Colaborador(a) no Jurídico (Comercial mantém a regra de 07/12 pela Regra 'obrigatorio nos atalhos') - aguardando 1º teste.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
 - Base única: a Base de dados é a única fonte de verdade; controles e fichas só consomem (Arquitetura geral)
