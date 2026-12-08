@@ -1,0 +1,6 @@
+﻿# Texto do botão do atalho padronizado com os demais (auditor, 08/12/2026)
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Rótulo	Casos vencendo/vencidos	Vencendo/vencidos	
+
+# ===== RESULTADO 08/12/2026 13:23:48 - PC1
+# L3: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Rótulo
