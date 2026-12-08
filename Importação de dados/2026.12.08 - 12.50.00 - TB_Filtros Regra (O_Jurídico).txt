@@ -1,0 +1,7 @@
+# Refaz o que falhou na importacao de 11.30.00 (rodou com o Importar dados antigo, sem NOVA_COLUNA):
+# cria a coluna Regra da TB_Filtros e grava as regras dos 3 atalhos da O_Jurídico.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+NOVA_COLUNA	Controle	TB_Filtros	Regra		coluna dos atalhos
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Atalho|Casos ativos].Regra	exceto Triagem 1; Triagem 2; Proposta enviada; Contrato enviado; Concluído; Encerrado		
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Regra	ate 10		
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Atalho|Casos prioritários].Regra	igual 4; 5		

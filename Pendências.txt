@@ -1,6 +1,6 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
 Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (62ª rodada).
-ESTAMOS NO ITEM 1.56 (Pesquisa e filtros) - O_Comercial PRONTO (07/12); O_Jurídico entregue 08/12 (MenuDePesquisa 08.12.2026 11.24.48 com ATALHOS configuráveis na TB_Filtros - Tipo Atalho + coluna Regra; ImportacaoDeDados ganha NOVA_COLUNA; importação TB_Filtros O_Jurídico) - aguardando teste. Depois: 1.37 Cadastrar andamentos (manual do auditor 08/12) - aguardando decisões.
+ESTAMOS NO ITEM 1.56/1.37 - O_Jurídico: Menu de pesquisa (atalhos configuráveis; importação da coluna Regra refeita 08/12 12.50) e CADASTRAR ANDAMENTO entregues 08/12 (MenuDePesquisa 08.12.2026 12.44.12 janela MP_Cad_*; Lancamento 08.12.2026 12.43.10 LC_GravarAndamento: ficha A.Jurídico + O_Jurídico AS/AT/AU/AF/AC/AH; modo teste = cópia da ficha) - aguardando teste. Pendente: C2 (histórico na Base?).
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
 - Base única: a Base de dados é a única fonte de verdade; controles e fichas só consomem (Arquitetura geral)
