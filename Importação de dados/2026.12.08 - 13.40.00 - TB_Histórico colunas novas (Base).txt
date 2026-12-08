@@ -1,0 +1,4 @@
+# B_Histórico (Base): duas colunas que a ficha tem e a tabela não - o Cadastrar andamento grava nelas (C2 a, 08/12/2026).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+NOVA_COLUNA	Base	TB_Histórico	Serviço		
+NOVA_COLUNA	Base	TB_Histórico	Tipo do próximo andamento		
