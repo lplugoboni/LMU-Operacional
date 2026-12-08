@@ -1,0 +1,4 @@
+# Decisão do auditor 08/12/2026 (b): no O_Comercial vale a regra do Jurídico - só "Meus casos" exige o Atendente atual;
+# nos atalhos de followup ele combina se preenchido e, vazio, mostra os casos de todos. (Substitui a regra de 07/12.)
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+LIMPAR	Controle	TB_Filtros[Chave=O_Comercial|Responsável|Atendente atual].Regra		obrigatorio nos atalhos	
