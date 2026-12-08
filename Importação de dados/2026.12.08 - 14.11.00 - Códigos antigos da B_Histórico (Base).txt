@@ -1,0 +1,5 @@
+# B_Histórico: as linhas antigas usam o código de caso antigo (CS11); passam ao atual (C0000011),
+# o mesmo que o Cadastrar andamento grava - assim o histórico inteiro de um caso fica sob um código só.
+# Recomendado: campo "Gerar backup?" = Sim no bloco M4 antes de rodar.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+NORMALIZAR_CASO	Base	TB_Histórico[*].Código do caso			

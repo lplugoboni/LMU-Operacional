@@ -1,6 +1,6 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
 Atualizado pelo chat ao fim de cada rodada. Última atualização: 07/12/2026 (62ª rodada).
-ESTAMOS NO ITEM 1.56/1.37 - O_Jurídico: Menu de pesquisa (atalhos configuráveis; coluna Regra OK 08/12 13.12) e CADASTRAR ANDAMENTO (MenuDePesquisa 08.12.2026 12.44.12; Lancamento 08.12.2026 13.4x: Base B_Histórico por recibo + ficha A.Jurídico + O_Jurídico AS/AT/AU/AF/AC/AH; modo teste = Base de teste + cópia da ficha) - aguardando importação das 2 colunas da TB_Histórico e 1º teste. Decisões abertas: códigos antigos CSnn na B_Histórico; apagar B_Macros e a pesquisa da Base.
+ESTAMOS NO ITEM 1.56/1.37 - O_Jurídico: Menu de pesquisa e CADASTRAR ANDAMENTO (Base B_Histórico + ficha + O_Jurídico) entregues; ajustes 08/12 14h (sem '0' nas listas, Registrador = lista do Atendente, botão 'Casos vencendo/vencidos'; Importar dados ganha NORMALIZAR_CASO para os códigos antigos CSnn da B_Histórico) - aguardando importações e 1º teste.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
 - Base única: a Base de dados é a única fonte de verdade; controles e fichas só consomem (Arquitetura geral)
