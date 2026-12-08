@@ -8,3 +8,5 @@
 2026.12.08 - 13.40.00 - tb_histórico colunas novas (base)
 2026.12.08 - 14.10.00 - texto do atalho (o_jurídico)
 2026.12.08 - 14.11.00 - códigos antigos da b_histórico (base)
+2026.12.08 - 13.55.00 - listas dos filtros (o_jurídico)
+2026.12.08 - 13.56.00 - códigos antigos da b_histórico (base) - 2a vez
