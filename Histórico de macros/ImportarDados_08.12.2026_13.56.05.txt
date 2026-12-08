@@ -1,0 +1,12 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 13:56:05
+------------------------------------------------------------
+13:56:05  Versao: 08.12.2026 - 13.22.50
+13:56:16  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:56:16  PENDENTES: 0
+13:56:16  nada a importar
