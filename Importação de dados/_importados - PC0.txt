@@ -15,3 +15,5 @@
 2026.12.08 - 15.00.00 - tb_filtros (o_legenda e o_pós_vendas)
 2026.12.08 - 19.00.00 - tb_formularios (parcerias e clínicas)
 2026.12.08 - 19.01.00 - tb_filtros (o_parcerias e o_clínicas)
+2026.12.08 - 19.40.00 - apagar bloco histórico (o_cadastro)
+2026.12.08 - 19.41.00 - fórmulas estado e cidade (o_clínicas)

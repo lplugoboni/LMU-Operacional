@@ -1,6 +1,9 @@
-# O_Cadastro: o bloco antigo "Histórico" (andamentos) virou a janela Cadastrar andamento da O_Jurídico (decisão 8 a, 08/12/2026).
+﻿# O_Cadastro: o bloco antigo "Histórico" (andamentos) virou a janela Cadastrar andamento da O_Jurídico (decisão 8 a, 08/12/2026).
 # Apaga as colunas S:Y (o bloco e o espaço até o próximo); "Gerais" (Parcerias, Clínicas, Tarefas) vem para a coluna S,
 # ficando à mesma distância do Jurídico que o Jurídico do Comercial. Os botões que estão inteiros nessas colunas saem junto.
 # Recomendado: "Gerar backup?" = Sim no bloco M4.
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 EXCLUIR_COLUNAS	Controle	O_Cadastro!S:Y		S6=Histórico	
+
+# ===== RESULTADO 08/12/2026 19:07:19 - PC1
+# L6: OK EXCLUIR_COLUNAS O_Cadastro!S:Y (1 botao(oes)/figura(s) apagado(s))
