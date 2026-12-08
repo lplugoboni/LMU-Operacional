@@ -1,0 +1,22 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 08/12/2026 13:23:11
+------------------------------------------------------------
+13:23:11  Versao: 08.12.2026 - 11.25.09
+13:23:22  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:23:22  PENDENTES: 3
+13:23:47  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+13:23:47  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 13.40.00 - TB_Histórico colunas novas (Base).txt
+13:23:47  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+13:23:47    L3: OK NOVA_COLUNA TB_Histórico[Serviço] em B_Histórico!P5
+13:23:47    L4: OK NOVA_COLUNA TB_Histórico[Tipo do próximo andamento] em B_Histórico!Q5
+13:23:47  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 14.10.00 - Texto do atalho (O_Jurídico).txt
+13:23:48    L3: OK TEXTO TB_Filtros[Chave=O_Jurídico|Atalho|Vencendo/vencidos].Rótulo
+13:23:48  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.08 - 14.11.00 - Códigos antigos da B_Histórico (Base).txt
+13:23:48    L5: FALHA TB_Histórico[*].Código do caso - acao desconhecida: 'NORMALIZAR_CASO'
+13:24:28  CONSULTAS: 5 atualizada(s)
+13:24:34  RESULTADO: 3 ok | 0 pulada(s) | 1 falha(s)
