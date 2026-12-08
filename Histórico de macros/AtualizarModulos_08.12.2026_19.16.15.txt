@@ -1,0 +1,27 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 08/12/2026 19:16:15
+------------------------------------------------------------
+19:16:15  Versao do AtualizarModulos: 08.12.2026 - 19.11.30
+19:16:15  Repositorio: C:\Automações\LMU-Operacional
+19:16:27  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+19:16:28  MODULOS NA PASTA: 8
+19:16:28  OBSOLETO removido: Movimentacoes
+19:16:29    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 08.12.2026 - 19.11.09.txt
+19:16:29    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 16.17.21.txt
+19:16:29    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 08.12.2026 - 16.17.21.txt
+19:16:29  INSTALADOS: 3 | ja' atuais: 4 | erro: 0
+19:16:29  ATUALIZADOS:
+  Lancamento [08.12.2026 - 19.11.09]
+  MenuDePesquisa [08.12.2026 - 16.17.21]
+  Utils [08.12.2026 - 16.17.21]
+
+19:16:29  MENU DE PESQUISA: ok
+19:16:30  MODELOS: ja' atualizados (eded069)
+19:16:30  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+19:16:40  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+19:16:47  FIM
