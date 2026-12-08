@@ -1,0 +1,9 @@
+# Listas dos Filtros específicos da O_Jurídico (auditor, 08/12/2026): coluna Regra das linhas Campo.
+#   lista Tabela[Coluna] = a validação de dados daquela coluna (fonte: O_Comercial)
+#   lista x; y           = as opções escritas (Status: as saídas da fórmula, sem o vazio)
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Campo|Serviço].Regra	lista TO_Comercial[Serviço]		
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Campo|Público].Regra	lista TO_Comercial[Público]		
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Campo|Fase].Regra	lista TO_Comercial[Fase]		
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Campo|Status].Regra	lista 15+; 7+; 3+; 2; 1; Prazo ideal; Vence hoje; Prazo decorrido		
+TEXTO	Controle	TB_Filtros[Chave=O_Jurídico|Campo|Cobrança frequente?].Regra	lista Sim; Não		

@@ -1,0 +1,4 @@
+# Repete a conversão que falhou às 13:24 (o Importar dados ainda era o antigo, sem NORMALIZAR_CASO).
+# B_Histórico: código de caso antigo (CS11) passa ao atual (C0000011). Recomendado: "Gerar backup?" = Sim no M4.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+NORMALIZAR_CASO	Base	TB_Histórico[*].Código do caso			
