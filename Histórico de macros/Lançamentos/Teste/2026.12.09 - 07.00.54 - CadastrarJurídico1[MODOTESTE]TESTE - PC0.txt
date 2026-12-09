@@ -1,0 +1,7 @@
+﻿MACRO: Cadastrar Jurídico 1 [MODO TESTE] TESTE
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 07:00:54
+------------------------------------------------------------
+07:00:54  Versao: 08.12.2026 - 19.11.09 | Formulario: Jurídico 1 | MODO TESTE: SIM (pasta Teste, copia da Base, Controle intocado)
+07:01:00  PARADO: Nao achei o formulario 'Jurídico 1' na aba O_Cadastro.
