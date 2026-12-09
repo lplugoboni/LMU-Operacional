@@ -1,6 +1,6 @@
 PENDÊNCIAS DO PROJETO - LMU-Operacional
 Atualizado pelo chat ao fim de cada rodada. Última atualização: 09/12/2026 (63ª rodada).
-ESTAMOS NO ITEM 1.56 - Menu de pesquisa nas demais abas: O_Legenda e O_Pós_vendas entregues 08/12 15h (MenuDePesquisa: macro _Legenda, aba sem responsável, regra 'semana'); O_Mov. (era O_Movts): módulo Mov (era Movimentacoes, 08/12) (Limpar casos externos, Limpar lista, Desfazer); O_Parcerias e O_Clínicas: decisão 08/12 = fluxo completo (formulário na O_Cadastro + tabela na Base + aba pelo Power Query + botão-atalho na aba) - aguardando o esqueleto novo. Regra: criar -> O_Cadastro; acompanhar -> aba de trabalho (handoff Arquitetura). Jurídico/Cadastrar andamento: aguardando teste do auditor.
+ESTAMOS NO ITEM 2.15 - Revisão de desempenho/escala (09/12): análise do esqueleto entregue; Followup (1.61) e Padronizar pastas (1.60) entregues; revisão dos pendentes da Etapa 1 em andamento.
 
 REGRAS FIXAS (valem para toda macro, não são tarefas)
 - Base única: a Base de dados é a única fonte de verdade; controles e fichas só consomem (Arquitetura geral)
@@ -53,7 +53,7 @@ Motor de lançamento (usado por todo botão Cadastrar/Registrar, Macro 1 etapas 
 - 1.17 Validar formulário: obrigatório = rótulo com *; "Selecione uma opção" = não preenchido; datas e números; duplicidade pelo telefone (ver 1.31b); fase NÃO é validada por ora (decidido 04/12) (FEITO 04/12)
 - 1.18 Confirmar antes de gravar: todos os campos preenchidos, resumidos, Sim/Não (decidido 04/12) (FEITO 04/12)
 - 1.19 Gravação segura, recibos: código entregue (recibo em Arquivos de automações\Recibos; aplicados vão para Recibos\Aplicados; coluna 'ID do lançamento' criada na Base na 1ª vez), aguardando 1º teste (04/12) (FEITO 04/12: recibos, Aplicados e coluna ID do lançamento funcionando)
-- 1.20 Conflito do OneDrive: a cópia de conflito é movida para Backups e nomeada; os recibos garantem os lançamentos, então não há o que puxar dela (04/12)
+- 1.20 Conflito do OneDrive: a cópia de conflito é movida para Backups e nomeada; os recibos garantem os lançamentos, então não há o que puxar dela (04/12) (FEITO, conferido no código em 09/12)
 - 1.20b Cópia local da Base atrasada (05/12): Lancamento 05.12.2026 12.31.45 compara a última linha com cliente da cópia local com a da nuvem (Power Query do Controle); se a nuvem está à frente, NÃO grava, o recibo fica guardado e a caixa diz como destravar o OneDrive. Aguardando teste
 - 1.21 Backup da Base, 10 últimos: em Setor de controladoria\Arquivos de automações (decidido 04/12) (FEITO 04/12)
 - 1.22 Abrir a Base invisível: abrir, conferir que abriu e fechar sem salvar se algo falhar (M1 etapa 5) (FEITO 04/12)
@@ -73,7 +73,7 @@ Cadastro comercial (fluxo passo 2)
 - 1.31c Correspondência formulário -> Base: TB_Formularios criada pelo Importar dados (arquivo na pasta, 04/12) (FEITO 04/12)
 - 1.32 Pasta do caso: copiar a "Pasta modelo - completo" com o nome "<Cód. do caso> - Nome [SERVIÇO]"; sem parceria vai em Setor jurídico\<pasta da área>\Clientes; com parceria vai em Setor jurídico\Processos em parceria\<pasta do parceiro>\<área>; a pasta da área é achada pela coluna F da B_Legenda, por aproximação ("Saúde" acha "Direito da saúde") (decidido 03/12) (FEITO 04/12 (sem parceria testado; com parceria ainda não exercitado))
 - 1.32g Limite de caminho na pasta do caso: medido, a pasta-modelo dentro de um caso em parceria com nome longo chega a ~292 caracteres (limite do Windows: 260); a macro de cadastro tem de medir e encurtar o nome antes de criar (04/12) (FEITO 04/12: nome encurtado e arquivo do modelo que não cabe é pulado e avisado)
-- 1.32d Parceiro: achar a pasta do parceiro pelo 1º nome, ou pelos 2 primeiros se houver mais de uma, com normalização (decidido 03/12)
+- 1.32d Parceiro: achar a pasta do parceiro pelo 1º nome, ou pelos 2 primeiros se houver mais de uma, com normalização (decidido 03/12) (FEITO, conferido no código em 09/12)
 - 1.32e Texto entre colchetes: coluna Siglas/Cor da B_Legenda em maiúsculas, ex. [BPC] (decidido 03/12) (FEITO 04/12)
 - 1.32f Serviços sem pasta: S1.0 e S2.0 preenchidos; S0 "Outro" deixou de ser serviço (FEITO 04/12)
 - 1.32c Serviço -> pasta: coluna F da B_Legenda nas linhas de Serviço (FEITO 03/12)
@@ -101,7 +101,7 @@ Jurídico (fluxo passos 3, 4 e 5)
 - 1.45 Modelo da ficha, ajuste: abas renomeadas com prefixo A. e histórico jurídico criado (FEITO 03/12)
 - 1.46 Modelo da ficha no repositório: versão nova commitada (FEITO 03/12)
 - 1.46b Modelos no repositório, ajuste: planilhas e todas as pastas 0 a 10 subiram (FEITO 04/12)
-- 1.46c Modelos para a equipe: o Atualizar módulos copia a pasta Modelos do repositório para Arquivos gerais\Outros\Automações - arquivos auxiliares, de onde a macro de cadastro copia (decidido 03/12)
+- 1.46c Modelos para a equipe: o Atualizar módulos copia a pasta Modelos do repositório para Arquivos gerais\Outros\Automações - arquivos auxiliares, de onde a macro de cadastro copia (decidido 03/12) (FEITO, conferido no código em 09/12)
 - 1.47 Modelo da ficha, colunas repetidas: resolvido (FEITO 03/12)
 - 1.48 Modelo da ficha, abas B. ocultas: apagadas (FEITO 03/12)
 - 1.39 Refazer ficha: botão que reescreve as abas da ficha a partir da Base, se uma escrita falhar (Fluxo 03/12)

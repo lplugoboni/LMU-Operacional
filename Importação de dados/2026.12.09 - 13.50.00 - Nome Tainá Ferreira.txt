@@ -1,0 +1,11 @@
+# Tainá -> Tainá Ferreira (auditor, 09/12/2026)
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+NOMES	Base	TB_Comercial[*].Registrador(a)	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Base	TB_Comercial[*].Atendente inicial	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Base	TB_Jurídico[*].Registrador(a)	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Base	TB_Jurídico[*].Responsável pelo fechamento	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Base	TB_Histórico[*].Registrador(a)	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Base	TB_Histórico[*].Responsável pelo caso	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Controle	TO_Comercial[*].Atendente atual	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Controle	TO_Jurídico[*].Controller	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+NOMES	Controle	TO_Jurídico[*].Responsável	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
