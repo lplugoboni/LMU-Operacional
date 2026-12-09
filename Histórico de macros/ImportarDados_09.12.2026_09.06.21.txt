@@ -1,0 +1,44 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 09:06:21
+------------------------------------------------------------
+09:06:21  Versao: 08.12.2026 - 18.53.15
+09:06:31  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+09:06:31  PENDENTES: 1
+09:06:55  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+09:06:55  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 09.00.00 - TB_Excecoes (Padronizar pastas).txt
+09:06:55    L4: OK CRIAR_TABELA TB_Excecoes em O_Admin.!V5:V6
+09:06:55    L5: OK NOVA_LINHA TB_Excecoes[Palavra=CPF] (linha 6)
+09:06:55    L6: OK NOVA_LINHA TB_Excecoes[Palavra=RG] (linha 7)
+09:06:56    L7: OK NOVA_LINHA TB_Excecoes[Palavra=CNH] (linha 8)
+09:06:56    L8: OK NOVA_LINHA TB_Excecoes[Palavra=CTPS] (linha 9)
+09:06:56    L9: OK NOVA_LINHA TB_Excecoes[Palavra=CNIS] (linha 10)
+09:06:57    L10: OK NOVA_LINHA TB_Excecoes[Palavra=INSS] (linha 11)
+09:06:57    L11: OK NOVA_LINHA TB_Excecoes[Palavra=BPC] (linha 12)
+09:06:57    L12: OK NOVA_LINHA TB_Excecoes[Palavra=LOAS] (linha 13)
+09:06:58    L13: OK NOVA_LINHA TB_Excecoes[Palavra=OAB] (linha 14)
+09:06:58    L14: OK NOVA_LINHA TB_Excecoes[Palavra=PIS] (linha 15)
+09:06:58    L15: OK NOVA_LINHA TB_Excecoes[Palavra=NIS] (linha 16)
+09:06:59    L16: OK NOVA_LINHA TB_Excecoes[Palavra=SUS] (linha 17)
+09:06:59    L17: OK NOVA_LINHA TB_Excecoes[Palavra=CID] (linha 18)
+09:06:59    L18: OK NOVA_LINHA TB_Excecoes[Palavra=CEP] (linha 19)
+09:07:00    L19: OK NOVA_LINHA TB_Excecoes[Palavra=CRM] (linha 20)
+09:07:00    L20: OK NOVA_LINHA TB_Excecoes[Palavra=PDF] (linha 21)
+09:07:00    L21: OK NOVA_LINHA TB_Excecoes[Palavra=TCU] (linha 22)
+09:07:00    L22: OK NOVA_LINHA TB_Excecoes[Palavra=STJ] (linha 23)
+09:07:01    L23: OK NOVA_LINHA TB_Excecoes[Palavra=STF] (linha 24)
+09:07:01    L24: OK NOVA_LINHA TB_Excecoes[Palavra=TJ] (linha 25)
+09:07:01    L25: OK NOVA_LINHA TB_Excecoes[Palavra=TRF] (linha 26)
+09:07:02    L26: OK NOVA_LINHA TB_Excecoes[Palavra=JEF] (linha 27)
+09:07:02    L27: OK NOVA_LINHA TB_Excecoes[Palavra=RPV] (linha 28)
+09:07:02    L28: OK NOVA_LINHA TB_Excecoes[Palavra=Dr.] (linha 29)
+09:07:03    L29: OK NOVA_LINHA TB_Excecoes[Palavra=Dra.] (linha 30)
+09:07:03    L30: OK NOVA_LINHA TB_Excecoes[Palavra=LMU] (linha 31)
+09:07:03    L31: OK NOVA_LINHA TB_Excecoes[Palavra=ME] (linha 32)
+09:07:04    L32: OK NOVA_LINHA TB_Excecoes[Palavra=EPP] (linha 33)
+09:07:04    L33: OK NOVA_LINHA TB_Excecoes[Palavra=LTDA] (linha 34)
+09:07:11  RESULTADO: 30 ok | 0 pulada(s) | 0 falha(s)
