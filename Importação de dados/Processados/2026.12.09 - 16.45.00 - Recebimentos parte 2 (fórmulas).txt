@@ -1,4 +1,4 @@
-# Controle de recebimentos - PARTE 2 de 2 (auditor, 09/12/2026): fórmulas que leem a TF_Pagamentos.
+﻿# Controle de recebimentos - PARTE 2 de 2 (auditor, 09/12/2026): fórmulas que leem a TF_Pagamentos.
 # SÓ rodar depois que a consulta QR_Pagamentos estiver carregada na aba F_Pagamentos (senão as fórmulas não acham a tabela).
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 FORMULA	Financeiro	TF_Contratos[*].Total recebido	=SE([@[Cód. do caso]]="";"";SOMASES(QR_Pagamentos[Valor];QR_Pagamentos[Cód. do caso];[@[Cód. do caso]];QR_Pagamentos[Situação];"Pago";QR_Pagamentos[Tipo];"<>Repasse"))		
@@ -8,3 +8,12 @@ FORMULA	Financeiro	TF_Contratos[*].Status	=SE([@[Cód. do caso]]="";"";SE(N([@[T
 FORMULA	Financeiro	TF_Contratos[*].Repasse devido	=SE([@[Cód. do caso]]="";"";N([@[Total recebido]])*(N([@[% Dra. Marcella]])+N([@[% Dra. Miriam]])))		
 FORMULA	Financeiro	TF_Contratos[*].Repasse feito	=SE([@[Cód. do caso]]="";"";SOMASES(QR_Pagamentos[Valor];QR_Pagamentos[Cód. do caso];[@[Cód. do caso]];QR_Pagamentos[Tipo];"Repasse"))		
 FORMULA	Financeiro	TF_Contratos[*].Repasse pendente	=SE([@[Cód. do caso]]="";"";N([@[Repasse devido]])-N([@[Repasse feito]]))		
+
+# ===== RESULTADO 09/12/2026 16:53:18 - PC1
+# L4: OK FORMULA TF_Contratos[*].Total recebido
+# L5: OK FORMULA TF_Contratos[*].Total em aberto
+# L6: OK FORMULA TF_Contratos[*].Próximo vencimento
+# L7: OK FORMULA TF_Contratos[*].Status
+# L8: OK FORMULA TF_Contratos[*].Repasse devido
+# L9: OK FORMULA TF_Contratos[*].Repasse feito
+# L10: OK FORMULA TF_Contratos[*].Repasse pendente
