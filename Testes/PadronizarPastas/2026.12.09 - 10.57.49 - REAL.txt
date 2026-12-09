@@ -1,0 +1,66 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 10.43.45 | 09/12/2026 10:57:37 | PC1
+MODO TESTE: NAO | Limite: 1 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Setor jurídico - Documentos | Subpasta: Direito previdenciário
+  ficha C0000003: 0 preenchido(s), 11 ignorada(s), 0 diferente(s)
+  ficha C0000009: 0 preenchido(s), 10 ignorada(s), 0 diferente(s)
+  ficha C0000012: 0 preenchido(s), 12 ignorada(s), 0 diferente(s)
+  + C0000015: subpasta 0 - Versões em imagem
+  + C0000015: subpasta 1 - Pedidos anteriores
+  + C0000015: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000015: subpasta 10 - Protocolos
+  + C0000015: subpasta 11 - Decisões e despachos
+  + C0000015: subpasta 2 - Documentos pessoais
+  + C0000015: OAB
+  + C0000015: subpasta 3 - Documentos médicos
+  + C0000015: subpasta Exames
+  + C0000015: subpasta Multidisciplinares
+  + C0000015: subpasta Fono
+  + C0000015: subpasta Psicológicos
+  + C0000015: subpasta Médicos
+  + C0000015: subpasta Cardiológicos
+  + C0000015: subpasta Neurológicos
+  + C0000015: subpasta Relatórios
+  + C0000015: subpasta Multidisciplinares
+  + C0000015: subpasta Fono
+  + C0000015: subpasta Psicológicos
+  + C0000015: subpasta Médicos
+  + C0000015: subpasta Cardiológicos
+  + C0000015: subpasta Neurológicos
+  + C0000015: subpasta 4 - Comprovantes
+  + C0000015: subpasta Despesas
+  + C0000015: subpasta Negativas
+  + C0000015: subpasta Notificações extrajudiciais
+  + C0000015: subpasta Orçamentos
+  + C0000015: subpasta Reembolsos
+  + C0000015: subpasta Renda
+  + C0000015: subpasta 5 - Documentos constitutivos
+  + C0000015: subpasta 6 - Documentos complementares
+  + C0000015: subpasta 7 - Documentos não anexados
+  + C0000015: subpasta 8 - Peças
+  + C0000015: subpasta 1 - Peça - Esfera - Instância
+  + C0000015: subpasta 9 - Para revisão
+  + C0000015: subpasta Revisados
+  + C0000015: Checklist inicial - documentos
+  + C0000015: Ficha de atendimento
+  + C0000015: Checklist de documentos
+  ficha C0000015: 9 preenchido(s), 11 ignorada(s), 0 diferente(s)
+
+LIMITE ATINGIDO: 1 caso(s) que precisavam de padronizacao (pastas ja' certas nao contam).
+
+Casos PADRONIZADOS: C0000015
+
+RESUMO
+  tempo: Base e ficha modelo (s): 8
+  pastas de clientes: 4
+  pastas puladas (encerrado): 2
+  cadastro: fichas ja' completas: 3
+  pastas ja' padronizadas (sem alteracao): 3
+  subpastas criadas: 35
+  arquivos do modelo criados: 4
+  arquivos renomeados: 1
+  cadastro: fichas preenchidas: 1
+  pastas que precisaram de padronizacao: 1
+  tempo medio por ficha aberta (s): 2,4
+  tempo total (s): 21
