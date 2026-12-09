@@ -1,4 +1,4 @@
-# Controle de recebimentos - PARTE 1 de 2 (auditor, 09/12/2026): tabelas TF_Contratos e TF_Lancamentos no Controle - Financeiro.xlsm.
+﻿# Controle de recebimentos - PARTE 1 de 2 (auditor, 09/12/2026): tabelas TF_Contratos e TF_Lancamentos no Controle - Financeiro.xlsm.
 # Depois desta: criar a consulta TF_Pagamentos (Power Query, por cliques) e só então rodar a PARTE 2.
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 CRIAR_TABELA	Financeiro	F_Contratos!A5	TF_Contratos|Status|Cód. do caso|Cliente|CPF|Serviço|Forma de pgto|Valor da entrada|Qtde de parcelas|Valor da parcela|Valor atrasados|Valor sucumbenciais|% Escritório|% Dra. Marcella|% Dra. Miriam|Conferência %|Total contratado|Total recebido|Total em aberto|Próximo vencimento|Repasse devido|Repasse feito|Repasse pendente|Observações		uma linha por contrato de honorários
@@ -47,3 +47,51 @@ AJUDA	Financeiro	TF_Lancamentos[*].Pagamento	Pagamento|Data em que o cliente PAG
 AJUDA	Financeiro	TF_Lancamentos[*].Recebimento	Recebimento|Data em que o dinheiro ENTROU na conta.		
 AJUDA	Financeiro	TF_Lancamentos[*].Valor	Valor|Valor pago (ou, no Repasse, o valor repassado).		
 AJUDA	Financeiro	TF_Lancamentos[*].Parceiro	Parceiro|Só no Tipo Repasse: para quem foi repassado.		
+
+# ===== RESULTADO 09/12/2026 16:30:42 - PC1
+# L4: OK CRIAR_TABELA TF_Contratos em F_Contratos!A5:W6
+# L5: OK CRIAR_TABELA TF_Lancamentos em F_Lançamentos!A5:I6
+# L6: OK FORMULA TF_Contratos[*].Conferência %
+# L7: OK FORMULA TF_Contratos[*].Total contratado
+# L8: OK FORMATO TF_Contratos[*].Valor da entrada
+# L9: OK FORMATO TF_Contratos[*].Valor da parcela
+# L10: OK FORMATO TF_Contratos[*].Valor atrasados
+# L11: OK FORMATO TF_Contratos[*].Valor sucumbenciais
+# L12: OK FORMATO TF_Contratos[*].Total contratado
+# L13: OK FORMATO TF_Contratos[*].Total recebido
+# L14: OK FORMATO TF_Contratos[*].Total em aberto
+# L15: OK FORMATO TF_Contratos[*].Repasse devido
+# L16: OK FORMATO TF_Contratos[*].Repasse feito
+# L17: OK FORMATO TF_Contratos[*].Repasse pendente
+# L18: OK FORMATO TF_Contratos[*].% Escritório
+# L19: OK FORMATO TF_Contratos[*].% Dra. Marcella
+# L20: OK FORMATO TF_Contratos[*].% Dra. Miriam
+# L21: OK FORMATO TF_Contratos[*].Próximo vencimento
+# L22: OK FORMATO TF_Contratos[*].CPF
+# L23: OK FORMATO TF_Lancamentos[*].Vencimento
+# L24: OK FORMATO TF_Lancamentos[*].Pagamento
+# L25: OK FORMATO TF_Lancamentos[*].Recebimento
+# L26: OK FORMATO TF_Lancamentos[*].Valor
+# L27: OK VALIDACAO TF_Lancamentos[*].Tipo
+# L28: OK VALIDACAO TF_Lancamentos[*].Parceiro
+# L29: OK AJUDA TF_Contratos[*].Status
+# L30: OK AJUDA TF_Contratos[*].Cód. do caso
+# L31: OK AJUDA TF_Contratos[*].CPF
+# L32: OK AJUDA TF_Contratos[*].Valor da entrada
+# L33: OK AJUDA TF_Contratos[*].Qtde de parcelas
+# L34: OK AJUDA TF_Contratos[*].Valor da parcela
+# L35: OK AJUDA TF_Contratos[*].Valor atrasados
+# L36: OK AJUDA TF_Contratos[*].Valor sucumbenciais
+# L37: OK AJUDA TF_Contratos[*].% Escritório
+# L38: OK AJUDA TF_Contratos[*].% Dra. Marcella
+# L39: OK AJUDA TF_Contratos[*].% Dra. Miriam
+# L40: OK AJUDA TF_Contratos[*].Total recebido
+# L41: OK AJUDA TF_Contratos[*].Repasse pendente
+# L42: OK AJUDA TF_Lancamentos[*].Cód. do caso
+# L43: OK AJUDA TF_Lancamentos[*].Tipo
+# L44: OK AJUDA TF_Lancamentos[*].Nº da parcela
+# L45: OK AJUDA TF_Lancamentos[*].Vencimento
+# L46: OK AJUDA TF_Lancamentos[*].Pagamento
+# L47: OK AJUDA TF_Lancamentos[*].Recebimento
+# L48: OK AJUDA TF_Lancamentos[*].Valor
+# L49: OK AJUDA TF_Lancamentos[*].Parceiro
