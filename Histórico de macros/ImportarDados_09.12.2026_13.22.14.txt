@@ -1,0 +1,38 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 13:22:14
+------------------------------------------------------------
+13:22:14  Versao: 09.12.2026 - 13.12.38
+13:22:25  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:22:25  PENDENTES: 1
+13:22:49  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+13:22:49  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 13.20.00 - Nomes da equipe.txt
+13:22:54  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+13:22:54    L4: OK NOMES TB_Comercial[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+13:22:54    L5: OK NOMES TB_Comercial[*].Atendente inicial: 247 trocado(s) | fora do mapa (1): Tainá
+13:22:54    L6: OK NOMES TB_Jurídico[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+13:22:54    L7: OK NOMES TB_Jurídico[*].Responsável pelo fechamento: 0 trocado(s)
+13:22:54    L8: OK NOMES TB_Histórico[*].Registrador(a): 0 trocado(s)
+13:22:54    L9: OK NOMES TB_Histórico[*].Responsável pelo caso: 41 trocado(s) | fora do mapa (1): N/A
+13:22:55    L10: OK NOMES TB_Tarefas[*].Registrador(a): 0 trocado(s)
+13:22:55    L11: OK NOMES TB_Parcerias[*].Registrador(a): 0 trocado(s)
+13:22:55    L12: OK NOMES TB_Clínicas[*].Registrador(a): 0 trocado(s)
+13:22:55    L13: OK NOMES TO_Comercial[*].Atendente atual: 268 trocado(s)
+13:22:55    L14: OK NOMES TO_Jurídico[*].Controller: 52 trocado(s)
+13:22:55    L15: OK NOMES TO_Jurídico[*].Responsável: 52 trocado(s)
+13:22:55    L16: OK VALIDACAO O_Cadastro!F10
+13:22:55    L17: OK VALIDACAO O_Cadastro!F12
+13:22:55    L18: OK VALIDACAO O_Cadastro!N12
+13:22:55    L19: OK VALIDACAO O_Cadastro!V12
+13:22:55    L20: OK VALIDACAO O_Cadastro!V52
+13:22:55    L21: OK VALIDACAO O_Cadastro!V92
+13:22:55    L22: OK VALIDACAO TO_Comercial[*].Atendente atual
+13:22:55    L23: OK VALIDACAO O_Cadastro!N26
+13:22:55    L24: OK VALIDACAO TO_Jurídico[*].Controller
+13:22:55    L25: OK VALIDACAO TO_Jurídico[*].Responsável
+13:23:25  CONSULTAS: 7 atualizada(s)
+13:23:32  RESULTADO: 22 ok | 0 pulada(s) | 0 falha(s)
