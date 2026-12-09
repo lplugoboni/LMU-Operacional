@@ -1,0 +1,179 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 10.43.45 | 09/12/2026 10:47:10 | PC1
+MODO TESTE: NAO | Limite: 3 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Setor jurídico - Documentos | Subpasta: Direito previdenciário
+  pulada (encerrado): C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO]
+PASTA C0000003 -Manoel -> C0000003 - Manoel
+  + subpasta 0 - Versões em imagem (em C0000003 - Manoel)
+  + subpasta 1 - Pedidos anteriores (em C0000003 - Manoel)
+  + subpasta 1 - Data - Assunto - tipo (administrativo ou judicial) (em 1 - Pedidos anteriores)
+  + subpasta 10 - Protocolos (em C0000003 - Manoel)
+  + subpasta 11 - Decisões e despachos (em C0000003 - Manoel)
+  + subpasta 2 - Documentos pessoais (em C0000003 - Manoel)
+  + arquivo OAB - Dra. Marcella.pdf
+  + subpasta 3 - Documentos médicos (em C0000003 - Manoel)
+  + subpasta Exames (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Exames)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Exames)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta Relatórios (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Relatórios)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Relatórios)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta 4 - Comprovantes (em C0000003 - Manoel)
+  + subpasta Despesas (em 4 - Comprovantes)
+  + subpasta Negativas (em 4 - Comprovantes)
+  + subpasta Notificações extrajudiciais (em 4 - Comprovantes)
+  + subpasta Orçamentos (em 4 - Comprovantes)
+  + subpasta Reembolsos (em 4 - Comprovantes)
+  + subpasta Renda (em 4 - Comprovantes)
+  + subpasta 5 - Documentos constitutivos (em C0000003 - Manoel)
+  + subpasta 6 - Documentos complementares (em C0000003 - Manoel)
+  + subpasta 7 - Documentos não anexados (em C0000003 - Manoel)
+  + subpasta 8 - Peças (em C0000003 - Manoel)
+  + subpasta 1 - Peça - Esfera - Instância (em 8 - Peças)
+  + subpasta 9 - Para revisão (em C0000003 - Manoel)
+  + subpasta Revisados (em 9 - Para revisão)
+  + arquivo Checklist inicial - documentos - C0000003 - Manoel - Versão atualizada.xlsx
+  + arquivo Ficha de atendimento - C0000003 - Manoel - Versão atualizada.xlsx
+  + arquivo Checklist de documentos - C0000003 - Manoel - Versão atualizada.txt
+  arquivo Checklist inicial - documentos - C0000003 - Manoel - Versão atualizada.xlsx -> Checklist inicial - Documentos - C0000003 - Manoel - Versão atualizada.xlsx
+  ficha Ficha de atendimento - C0000003 - Manoel - Versão atualizada.xlsx: 9 preenchido(s), 11 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+  + subpasta 0 - Versões em imagem (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 1 - Pedidos anteriores (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 1 - Data - Assunto - tipo (administrativo ou judicial) (em 1 - Pedidos anteriores)
+  + subpasta 10 - Protocolos (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 11 - Decisões e despachos (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 2 - Documentos pessoais (em C0000009 - Isaque dos Santos Vieira)
+  + arquivo OAB - Dra. Marcella.pdf
+  + subpasta 3 - Documentos médicos (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta Exames (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Exames)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Exames)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta Relatórios (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Relatórios)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Relatórios)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta 4 - Comprovantes (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta Despesas (em 4 - Comprovantes)
+  + subpasta Negativas (em 4 - Comprovantes)
+  + subpasta Notificações extrajudiciais (em 4 - Comprovantes)
+  + subpasta Orçamentos (em 4 - Comprovantes)
+  + subpasta Reembolsos (em 4 - Comprovantes)
+  + subpasta Renda (em 4 - Comprovantes)
+  + subpasta 5 - Documentos constitutivos (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 6 - Documentos complementares (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 7 - Documentos não anexados (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 8 - Peças (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta 1 - Peça - Esfera - Instância (em 8 - Peças)
+  + subpasta 9 - Para revisão (em C0000009 - Isaque dos Santos Vieira)
+  + subpasta Revisados (em 9 - Para revisão)
+  + arquivo Checklist inicial - documentos - C0000009 - Isaque dos Santos Vieira - Versão atualizada.xlsx
+  + arquivo Ficha de atendimento - C0000009 - Isaque dos Santos Vieira - Versão atualizada.xlsx
+  + arquivo Checklist de documentos - C0000009 - Versão atualizada.txt
+  arquivo anotações.txt -> Anotações.txt
+  arquivo cadastro unico atualizado 2.jpeg -> Cadastro Unico Atualizado 2.jpeg
+  arquivo cadastro unico atualizado.jpeg -> Cadastro Unico Atualizado.jpeg
+  arquivo Carta ao médico - fono.docx -> Carta ao médico - Fono.docx
+  arquivo carteira de trabalho fisica - cicero - sem registro 2.jpeg -> Carteira de Trabalho Fisica - Cicero - Sem Registro 2.jpeg
+  arquivo carteira de trabalho fisica - cicero - sem registro 3.jpeg -> Carteira de Trabalho Fisica - Cicero - Sem Registro 3.jpeg
+  arquivo carteira de trabalho fisica - cicero - sem registro 4.jpeg -> Carteira de Trabalho Fisica - Cicero - Sem Registro 4.jpeg
+  arquivo carteira de trabalho fisica - cicero - sem registro.jpeg -> Carteira de Trabalho Fisica - Cicero - Sem Registro.jpeg
+  arquivo carteira de trabalho fisica - cicero verso.jpeg -> Carteira de Trabalho Fisica - Cicero Verso.jpeg
+  arquivo carteira de trabalho fisica - cicero.jpeg -> Carteira de Trabalho Fisica - Cicero.jpeg
+  arquivo certidão de nascimento pai do isaque.jpeg -> Certidão de Nascimento Pai do Isaque.jpeg
+  arquivo Checklist inicial - documentos - C0000009 - Isaque dos Santos Vieira - Versão atualizada.xlsx -> Checklist inicial - Documentos - C0000009 - Isaque dos Santos Vieira - Versão atualizada.xlsx
+  arquivo cpf pai do isaque.jpeg -> CPF Pai do Isaque.jpeg
+  arquivo declaração de moradia e locação (comprovante de pagamento de aluguel).pdf -> Declaração de Moradia e Locação (comprovante de Pagamento de Aluguel).pdf
+  arquivo Declaração fono - TO.jpeg -> Declaração fono - To.jpeg
+  arquivo conta vivo agosto.pdf -> Conta Vivo Agosto.pdf
+  arquivo gastos com alimentação 1.jpeg -> Gastos Com Alimentação 1.jpeg
+  arquivo gastos com alimentação 10.jpeg -> Gastos Com Alimentação 10.jpeg
+  arquivo gastos com alimentação 11.jpeg -> Gastos Com Alimentação 11.jpeg
+  arquivo gastos com alimentação 12.jpeg -> Gastos Com Alimentação 12.jpeg
+  arquivo gastos com alimentação 13.jpeg -> Gastos Com Alimentação 13.jpeg
+  arquivo gastos com alimentação 14.jpeg -> Gastos Com Alimentação 14.jpeg
+  arquivo gastos com alimentação 15.jpeg -> Gastos Com Alimentação 15.jpeg
+  arquivo gastos com alimentação 2.jpeg -> Gastos Com Alimentação 2.jpeg
+  arquivo gastos com alimentação 3.jpeg -> Gastos Com Alimentação 3.jpeg
+  arquivo gastos com alimentação 4.jpeg -> Gastos Com Alimentação 4.jpeg
+  arquivo gastos com alimentação 5.jpeg -> Gastos Com Alimentação 5.jpeg
+  arquivo gastos com alimentação 6.jpeg -> Gastos Com Alimentação 6.jpeg
+  arquivo gastos com alimentação 7.jpeg -> Gastos Com Alimentação 7.jpeg
+  arquivo gastos com alimentação 8.jpeg -> Gastos Com Alimentação 8.jpeg
+  arquivo gastos com alimentação 9.jpeg -> Gastos Com Alimentação 9.jpeg
+  ficha Ficha de atendimento - C0000009 - Isaque dos Santos Vieira - Versão atualizada.xlsx: 9 preenchido(s), 10 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+PASTA C0000012-Simone Lopes -> C0000012 - Simone Lopes
+  + subpasta 0 - Versões em imagem (em C0000012 - Simone Lopes)
+  + subpasta 1 - Pedidos anteriores (em C0000012 - Simone Lopes)
+  + subpasta 1 - Data - Assunto - tipo (administrativo ou judicial) (em 1 - Pedidos anteriores)
+  + subpasta 10 - Protocolos (em C0000012 - Simone Lopes)
+  + subpasta 11 - Decisões e despachos (em C0000012 - Simone Lopes)
+  + subpasta 2 - Documentos pessoais (em C0000012 - Simone Lopes)
+  + arquivo OAB - Dra. Marcella.pdf
+  + subpasta 3 - Documentos médicos (em C0000012 - Simone Lopes)
+  + subpasta Exames (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Exames)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Exames)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta Relatórios (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Relatórios)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Relatórios)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta 4 - Comprovantes (em C0000012 - Simone Lopes)
+  + subpasta Despesas (em 4 - Comprovantes)
+  + subpasta Negativas (em 4 - Comprovantes)
+  + subpasta Notificações extrajudiciais (em 4 - Comprovantes)
+  + subpasta Orçamentos (em 4 - Comprovantes)
+  + subpasta Reembolsos (em 4 - Comprovantes)
+  + subpasta Renda (em 4 - Comprovantes)
+  + subpasta 5 - Documentos constitutivos (em C0000012 - Simone Lopes)
+  + subpasta 6 - Documentos complementares (em C0000012 - Simone Lopes)
+  + subpasta 7 - Documentos não anexados (em C0000012 - Simone Lopes)
+  + subpasta 8 - Peças (em C0000012 - Simone Lopes)
+  + subpasta 1 - Peça - Esfera - Instância (em 8 - Peças)
+  + subpasta 9 - Para revisão (em C0000012 - Simone Lopes)
+  + subpasta Revisados (em 9 - Para revisão)
+  + arquivo Checklist inicial - documentos - C0000012 - Simone Lopes - Versão atualizada.xlsx
+  + arquivo Ficha de atendimento - C0000012 - Simone Lopes - Versão atualizada.xlsx
+  + arquivo Checklist de documentos - C0000012 - Simone Lopes - Versão atualizada.txt
+  arquivo Checklist inicial - documentos - C0000012 - Simone Lopes - Versão atualizada.xlsx -> Checklist inicial - Documentos - C0000012 - Simone Lopes - Versão atualizada.xlsx
+  arquivo Ficha de atendimento - Simone Lopes .xlsx -> Ficha de atendimento - Simone Lopes.xlsx
+  ficha Ficha de atendimento - C0000012 - Simone Lopes - Versão atualizada.xlsx: 10 preenchido(s), 12 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+
+LIMITE ATINGIDO: 3 caso(s) que precisavam de padronizacao (pastas ja' certas nao contam).
+
+Casos PADRONIZADOS: C0000003, C0000009, C0000012
+
+RESUMO
+  tempo: Base e ficha modelo (s): 8
+  pastas de clientes: 3
+  pastas puladas (encerrado): 1
+  pastas renomeadas: 2
+  subpastas criadas: 105
+  arquivos do modelo criados: 12
+  arquivos renomeados: 34
+  cadastro: fichas preenchidas: 3
+  pastas que precisaram de padronizacao: 3
+  tempo medio por ficha aberta (s): 3,5
+  tempo total (s): 21
