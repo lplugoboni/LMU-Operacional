@@ -1,4 +1,4 @@
-# Nomes da equipe com nome e sobrenome (auditor, 09/12/2026). Rodar DEPOIS do Atualizar módulos (ações NOMES e VALIDACAO são novas).
+﻿# Nomes da equipe com nome e sobrenome (auditor, 09/12/2026). Rodar DEPOIS do Atualizar módulos (ações NOMES e VALIDACAO são novas).
 # O log de cada NOMES mostra os nomes da coluna que ficaram FORA do mapa - me mande se aparecer algum.
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 NOMES	Base	TB_Comercial[*].Registrador(a)	Luiz=Luiz Phelipe;Luiz Lugoboni=Luiz Phelipe;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
@@ -23,3 +23,27 @@ VALIDACAO	Controle	TO_Comercial[*].Atendente atual	NENHUMA		atendente atual: tex
 VALIDACAO	Controle	O_Cadastro!N26	Luiz Phelipe;Marcella Marin;Miriam Matos;Thalia Lopes		responsável pelo fechamento: lista com nome e sobrenome
 VALIDACAO	Controle	TO_Jurídico[*].Controller	Luiz Phelipe;Marcella Marin;Miriam Matos;Thalia Lopes		lista com nome e sobrenome
 VALIDACAO	Controle	TO_Jurídico[*].Responsável	Luiz Phelipe;Marcella Marin;Miriam Matos;Thalia Lopes		lista com nome e sobrenome
+
+# ===== RESULTADO 09/12/2026 13:22:55 - PC1
+# L4: OK NOMES TB_Comercial[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+# L5: OK NOMES TB_Comercial[*].Atendente inicial: 247 trocado(s) | fora do mapa (1): Tainá
+# L6: OK NOMES TB_Jurídico[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+# L7: OK NOMES TB_Jurídico[*].Responsável pelo fechamento: 0 trocado(s)
+# L8: OK NOMES TB_Histórico[*].Registrador(a): 0 trocado(s)
+# L9: OK NOMES TB_Histórico[*].Responsável pelo caso: 41 trocado(s) | fora do mapa (1): N/A
+# L10: OK NOMES TB_Tarefas[*].Registrador(a): 0 trocado(s)
+# L11: OK NOMES TB_Parcerias[*].Registrador(a): 0 trocado(s)
+# L12: OK NOMES TB_Clínicas[*].Registrador(a): 0 trocado(s)
+# L13: OK NOMES TO_Comercial[*].Atendente atual: 268 trocado(s)
+# L14: OK NOMES TO_Jurídico[*].Controller: 52 trocado(s)
+# L15: OK NOMES TO_Jurídico[*].Responsável: 52 trocado(s)
+# L16: OK VALIDACAO O_Cadastro!F10
+# L17: OK VALIDACAO O_Cadastro!F12
+# L18: OK VALIDACAO O_Cadastro!N12
+# L19: OK VALIDACAO O_Cadastro!V12
+# L20: OK VALIDACAO O_Cadastro!V52
+# L21: OK VALIDACAO O_Cadastro!V92
+# L22: OK VALIDACAO TO_Comercial[*].Atendente atual
+# L23: OK VALIDACAO O_Cadastro!N26
+# L24: OK VALIDACAO TO_Jurídico[*].Controller
+# L25: OK VALIDACAO TO_Jurídico[*].Responsável
