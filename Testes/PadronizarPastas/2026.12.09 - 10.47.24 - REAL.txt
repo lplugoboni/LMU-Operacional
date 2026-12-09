@@ -1,0 +1,144 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 10.43.45 | 09/12/2026 10:47:10 | PC1
+MODO TESTE: NAO | Limite: 3 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Setor jurídico - Documentos | Subpasta: Direito previdenciário
+PASTA C0000003: nome padronizado
+  + C0000003: subpasta 0 - Versões em imagem
+  + C0000003: subpasta 1 - Pedidos anteriores
+  + C0000003: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000003: subpasta 10 - Protocolos
+  + C0000003: subpasta 11 - Decisões e despachos
+  + C0000003: subpasta 2 - Documentos pessoais
+  + C0000003: OAB
+  + C0000003: subpasta 3 - Documentos médicos
+  + C0000003: subpasta Exames
+  + C0000003: subpasta Multidisciplinares
+  + C0000003: subpasta Fono
+  + C0000003: subpasta Psicológicos
+  + C0000003: subpasta Médicos
+  + C0000003: subpasta Cardiológicos
+  + C0000003: subpasta Neurológicos
+  + C0000003: subpasta Relatórios
+  + C0000003: subpasta Multidisciplinares
+  + C0000003: subpasta Fono
+  + C0000003: subpasta Psicológicos
+  + C0000003: subpasta Médicos
+  + C0000003: subpasta Cardiológicos
+  + C0000003: subpasta Neurológicos
+  + C0000003: subpasta 4 - Comprovantes
+  + C0000003: subpasta Despesas
+  + C0000003: subpasta Negativas
+  + C0000003: subpasta Notificações extrajudiciais
+  + C0000003: subpasta Orçamentos
+  + C0000003: subpasta Reembolsos
+  + C0000003: subpasta Renda
+  + C0000003: subpasta 5 - Documentos constitutivos
+  + C0000003: subpasta 6 - Documentos complementares
+  + C0000003: subpasta 7 - Documentos não anexados
+  + C0000003: subpasta 8 - Peças
+  + C0000003: subpasta 1 - Peça - Esfera - Instância
+  + C0000003: subpasta 9 - Para revisão
+  + C0000003: subpasta Revisados
+  + C0000003: Checklist inicial - documentos
+  + C0000003: Ficha de atendimento
+  + C0000003: Checklist de documentos
+  ficha C0000003: 9 preenchido(s), 11 ignorada(s), 0 diferente(s)
+  + C0000009: subpasta 0 - Versões em imagem
+  + C0000009: subpasta 1 - Pedidos anteriores
+  + C0000009: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000009: subpasta 10 - Protocolos
+  + C0000009: subpasta 11 - Decisões e despachos
+  + C0000009: subpasta 2 - Documentos pessoais
+  + C0000009: OAB
+  + C0000009: subpasta 3 - Documentos médicos
+  + C0000009: subpasta Exames
+  + C0000009: subpasta Multidisciplinares
+  + C0000009: subpasta Fono
+  + C0000009: subpasta Psicológicos
+  + C0000009: subpasta Médicos
+  + C0000009: subpasta Cardiológicos
+  + C0000009: subpasta Neurológicos
+  + C0000009: subpasta Relatórios
+  + C0000009: subpasta Multidisciplinares
+  + C0000009: subpasta Fono
+  + C0000009: subpasta Psicológicos
+  + C0000009: subpasta Médicos
+  + C0000009: subpasta Cardiológicos
+  + C0000009: subpasta Neurológicos
+  + C0000009: subpasta 4 - Comprovantes
+  + C0000009: subpasta Despesas
+  + C0000009: subpasta Negativas
+  + C0000009: subpasta Notificações extrajudiciais
+  + C0000009: subpasta Orçamentos
+  + C0000009: subpasta Reembolsos
+  + C0000009: subpasta Renda
+  + C0000009: subpasta 5 - Documentos constitutivos
+  + C0000009: subpasta 6 - Documentos complementares
+  + C0000009: subpasta 7 - Documentos não anexados
+  + C0000009: subpasta 8 - Peças
+  + C0000009: subpasta 1 - Peça - Esfera - Instância
+  + C0000009: subpasta 9 - Para revisão
+  + C0000009: subpasta Revisados
+  + C0000009: Checklist inicial - documentos
+  + C0000009: Ficha de atendimento
+  + C0000009: Checklist de documentos
+  ficha C0000009: 9 preenchido(s), 10 ignorada(s), 0 diferente(s)
+PASTA C0000012: nome padronizado
+  + C0000012: subpasta 0 - Versões em imagem
+  + C0000012: subpasta 1 - Pedidos anteriores
+  + C0000012: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000012: subpasta 10 - Protocolos
+  + C0000012: subpasta 11 - Decisões e despachos
+  + C0000012: subpasta 2 - Documentos pessoais
+  + C0000012: OAB
+  + C0000012: subpasta 3 - Documentos médicos
+  + C0000012: subpasta Exames
+  + C0000012: subpasta Multidisciplinares
+  + C0000012: subpasta Fono
+  + C0000012: subpasta Psicológicos
+  + C0000012: subpasta Médicos
+  + C0000012: subpasta Cardiológicos
+  + C0000012: subpasta Neurológicos
+  + C0000012: subpasta Relatórios
+  + C0000012: subpasta Multidisciplinares
+  + C0000012: subpasta Fono
+  + C0000012: subpasta Psicológicos
+  + C0000012: subpasta Médicos
+  + C0000012: subpasta Cardiológicos
+  + C0000012: subpasta Neurológicos
+  + C0000012: subpasta 4 - Comprovantes
+  + C0000012: subpasta Despesas
+  + C0000012: subpasta Negativas
+  + C0000012: subpasta Notificações extrajudiciais
+  + C0000012: subpasta Orçamentos
+  + C0000012: subpasta Reembolsos
+  + C0000012: subpasta Renda
+  + C0000012: subpasta 5 - Documentos constitutivos
+  + C0000012: subpasta 6 - Documentos complementares
+  + C0000012: subpasta 7 - Documentos não anexados
+  + C0000012: subpasta 8 - Peças
+  + C0000012: subpasta 1 - Peça - Esfera - Instância
+  + C0000012: subpasta 9 - Para revisão
+  + C0000012: subpasta Revisados
+  + C0000012: Checklist inicial - documentos
+  + C0000012: Ficha de atendimento
+  + C0000012: Checklist de documentos
+  ficha C0000012: 10 preenchido(s), 12 ignorada(s), 0 diferente(s)
+
+LIMITE ATINGIDO: 3 caso(s) que precisavam de padronizacao (pastas ja' certas nao contam).
+
+Casos PADRONIZADOS: C0000003, C0000009, C0000012
+
+RESUMO
+  tempo: Base e ficha modelo (s): 8
+  pastas de clientes: 3
+  pastas puladas (encerrado): 1
+  pastas renomeadas: 2
+  subpastas criadas: 105
+  arquivos do modelo criados: 12
+  arquivos renomeados: 34
+  cadastro: fichas preenchidas: 3
+  pastas que precisaram de padronizacao: 3
+  tempo medio por ficha aberta (s): 3,5
+  tempo total (s): 21
