@@ -1,4 +1,4 @@
-﻿ESQUELETO DE REFERENCIA Controle financeiro - aba F_honorários .xlsx - gerado em 09/12/2026 14:50:13
+﻿ESQUELETO DE REFERENCIA Controle financeiro - aba F_honorários .xlsx - gerado em 09/12/2026 14:58:50
 (estrutura e formulas; NENHUM valor digitado)
 
 VINCULOS EXTERNOS (2):
@@ -6,155 +6,156 @@ VINCULOS EXTERNOS (2):
   https://lmuadvogados.sharepoint.com/sites/Setoresgerais/Documentos Compartilhados/Setor de contralodoria/Controles/Controle - Comercial.xlsx
 
 ### ABA: F_Honorários | visivel | usado A1:ES13790 | tabelas 0 | formatacoes condicionais 37
-  cabecalho: linhas 1 a 0 | dados: linhas 1 a 13790
-    A (sem rotulo) | preenchidas 13255 | formulas 13254 (1 diferente(s)) | digitado: texto | formula: =SE(N2="Pago";"Pago";SE(N2="Quitado";N2;SE(ÉCÉL.VAZIA(N2);"";SE((N2+30)<HOJE();"Vencido 30d+";SE((N2+14)<HOJE();"Vencido 14d+";SE(N2<HOJE();"Vencido";SE(N2=HOJE();"Vence hoje";SE(N2-HOJE()=1;"Vence amanhã";SE(E(N2-HOJE()>=2;N2-HOJE()<=4);"Vence essa semana";SE(N2-HOJE()>=5;"No prazo"))))))))))
-    B (sem rotulo) | preenchidas 10884 | formulas 10169 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$A$1:$A$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    C (sem rotulo) | preenchidas 10292 | formulas 10291 (1 diferente(s)) | digitado: texto | formula: =I2-J2
-    D (sem rotulo) | preenchidas 10932 | formulas 10931 (2 diferente(s)) | digitado: texto | formula: =(SOMA(AB2+AC2))-I2
-    E (sem rotulo) | preenchidas 10370 | formulas 10369 (1 diferente(s)) | digitado: texto | formula: =SOMA(AA2;AT2;V2)-H2
-    F (sem rotulo) | preenchidas 10176 | formulas 10175 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$C$1:$C$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    G (sem rotulo) | preenchidas 10138 | formulas 10137 (1 diferente(s)) | digitado: texto | formula: =E2*F2
-    H (sem rotulo) | preenchidas 10120 | formulas 10119 (1 diferente(s)) | digitado: texto | formula: =SOMA(BA2;BF2;BK2;BP2;BU2;BZ2;CE2;CJ2;CO2;CT2;CY2;DD2;DI2;DN2;DS2;DX2;EC2)
-    I (sem rotulo) | preenchidas 10292 | formulas 10291 (1 diferente(s)) | digitado: texto | formula: =CONT.NÚM(AZ2;BE2;BJ2;BO2;BT2;BY2;CD2;CI2;CN2;CS2;CX2;DC2;DH2;DM2;DR2;DW2;EB2)
-    J (sem rotulo) | preenchidas 10291 | formulas 10290 (1 diferente(s)) | digitado: texto | formula: =CONT.NÚM(BB2;BG2;BL2;BQ2;BV2;CA2;CF2;CK2;CP2;CU2;CZ2;DE2;DJ2;DO2;DT2;DY2;ED2)
-    K (sem rotulo) | preenchidas 10193 | formulas 10192 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$D$1:$D$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    L (sem rotulo) | preenchidas 10884 | formulas 10248 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$E$1:$E$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    M (sem rotulo) | preenchidas 4 | digitado: texto
-    N (sem rotulo) | preenchidas 4 | digitado: texto
-    O (sem rotulo) | preenchidas 10292 | formulas 8879 (1 diferente(s)) | digitado: texto | formula: =CONT.NÚM(BG1414;BL1414;BQ1414;BV1414;CA1414;CF1414;CK1414;CP1414;CU1414;CZ1414;DE1414;DJ1414;DO1414;DT1414;DY1414;ED1414;EI1414)
-    P (sem rotulo) | preenchidas 4 | digitado: texto
-    Q (sem rotulo) | preenchidas 10842 | formulas 10841 (2 diferente(s)) | digitado: texto | formula: =SE(E(BD2="";BE2="");"";SE(E(BD2<>"";BD2<>"N/A";BE2="");"Agd. pgto";SE(BD2="N/A";"N/A";"Pago")))
-    R (sem rotulo) | preenchidas 11396 | formulas 11395 (1 diferente(s)) | digitado: texto | formula: =SE(E(AY2="";AZ2="");"";SE(E(AY2<>"";AY2<>"N/A";AZ2="");"Agd. pgto";SE(AY2="N/A";"N/A";"Pago")))
-    S (sem rotulo) | preenchidas 10884 | formulas 10255 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!F$1:F$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    T (sem rotulo) | preenchidas 10884 | formulas 10319 (2 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!G$1:G$10000; CORRESP(N2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    U (sem rotulo) | preenchidas 10884 | formulas 10255 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!H$1:H$10000; CORRESP(P2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    V (sem rotulo) | preenchidas 10256 | formulas 10255 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!I$1:I$10000; CORRESP(Q2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
-    W (sem rotulo) | preenchidas 4 | digitado: texto
-    X (sem rotulo) | preenchidas 4 | digitado: texto | validacao: N/A;1º;2º dia útil;3º dia útil;4º dia útil;5º dia útil;6º dia útil;7º dia útil;8º dia útil;9º dia útil;10º dia útil;11º dia útil;12º dia útil;13º dia útil;14º dia útil;15º dia útil
-    Y (sem rotulo) | preenchidas 4 | digitado: texto
-    Z (sem rotulo) | preenchidas 4 | digitado: texto
-    AA (sem rotulo) | preenchidas 12791 | formulas 12790 (1 diferente(s)) | digitado: texto | formula: =SE(NÃO(ÉNÚM(AC2));((AB2-1)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);SE(NÃO(ÉNÚM(AL2));(((AB2-1)+AC2)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);((AB2-1)*AH2)+(AC2*AL2)+AD2+SE(ÉNÚM(AP2);AP2;0)))
-    AB (sem rotulo) | preenchidas 4 | digitado: texto
-    AC (sem rotulo) | preenchidas 4 | digitado: texto
-    AD (sem rotulo) | preenchidas 4 | digitado: texto
-    AE (sem rotulo) | preenchidas 4 | formulas 3 (2 diferente(s)) | digitado: texto | formula: =AD2*0,5
-    AF (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,1
-    AG (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,4
-    AH (sem rotulo) | preenchidas 4 | digitado: texto
-    AI (sem rotulo) | preenchidas 4 | formulas 3 (2 diferente(s)) | digitado: texto | formula: =AH2*0,5
-    AJ (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,1
-    AK (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,4
-    AL (sem rotulo) | preenchidas 4 | digitado: texto
-    AM (sem rotulo) | preenchidas 4 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,5
-    AN (sem rotulo) | preenchidas 4 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,1
-    AO (sem rotulo) | preenchidas 4 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,4
-    AP (sem rotulo) | preenchidas 4 | digitado: texto
-    AQ (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,5
-    AR (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,1
-    AS (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,4
-    AT (sem rotulo) | preenchidas 4 | digitado: texto
-    AU (sem rotulo) | preenchidas 4 | digitado: texto
-    AV (sem rotulo) | preenchidas 4 | digitado: texto
-    AW (sem rotulo) | preenchidas 4 | digitado: texto
-    AX (sem rotulo) | preenchidas 4 | digitado: texto
-    AY (sem rotulo) | preenchidas 4 | digitado: texto
-    AZ (sem rotulo) | preenchidas 4 | digitado: texto
-    BA (sem rotulo) | preenchidas 4 | digitado: texto
-    BB (sem rotulo) | preenchidas 4 | digitado: texto
-    BC (sem rotulo) | preenchidas 4 | digitado: texto
-    BD (sem rotulo) | preenchidas 11760 | formulas 11759 (2 diferente(s)) | digitado: texto | formula: =SE(BC2="";"";SE(BC2="N/A";"N/A";BC2+2))
-    BE (sem rotulo) | preenchidas 4 | digitado: texto
-    BF (sem rotulo) | preenchidas 4 | digitado: texto
-    BG (sem rotulo) | preenchidas 4 | digitado: texto
-    BH (sem rotulo) | preenchidas 4 | digitado: texto
-    BI (sem rotulo) | preenchidas 12070 | formulas 12069 (1 diferente(s)) | digitado: texto | formula: =SE(BH2="";"";SE(BH2="N/A";"N/A";BH2+2))
-    BJ (sem rotulo) | preenchidas 4 | digitado: texto
-    BK (sem rotulo) | preenchidas 4 | digitado: texto
-    BL (sem rotulo) | preenchidas 4 | digitado: texto
-    BM (sem rotulo) | preenchidas 4 | digitado: texto
-    BN (sem rotulo) | preenchidas 11252 | formulas 11251 (1 diferente(s)) | digitado: texto | formula: =SE(BM2="";"";SE(BM2="N/A";"N/A";BM2+2))
-    BO (sem rotulo) | preenchidas 4 | digitado: texto
-    BP (sem rotulo) | preenchidas 4 | digitado: texto
-    BQ (sem rotulo) | preenchidas 4 | digitado: texto
-    BR (sem rotulo) | preenchidas 4 | digitado: texto
-    BS (sem rotulo) | preenchidas 11308 | formulas 11307 (1 diferente(s)) | digitado: texto | formula: =SE(BR2="";"";SE(BR2="N/A";"N/A";BR2+2))
-    BT (sem rotulo) | preenchidas 4 | digitado: texto
-    BU (sem rotulo) | preenchidas 4 | digitado: texto
-    BV (sem rotulo) | preenchidas 4 | digitado: texto
-    BW (sem rotulo) | preenchidas 4 | digitado: texto
-    BX (sem rotulo) | preenchidas 12076 | formulas 12075 (1 diferente(s)) | digitado: texto | formula: =SE(BW2="";"";SE(BW2="N/A";"N/A";BW2+2))
-    BY (sem rotulo) | preenchidas 4 | digitado: texto
-    BZ (sem rotulo) | preenchidas 4 | digitado: texto
-    CA (sem rotulo) | preenchidas 4 | digitado: texto
-    CB (sem rotulo) | preenchidas 3 | digitado: texto
-    CC (sem rotulo) | preenchidas 11203 | formulas 11202 (1 diferente(s)) | digitado: texto | formula: =SE(CB2="";"";SE(CB2="N/A";"N/A";CB2+2))
-    CD (sem rotulo) | preenchidas 3 | digitado: texto
-    CE (sem rotulo) | preenchidas 3 | digitado: texto
-    CF (sem rotulo) | preenchidas 4 | digitado: texto
-    CG (sem rotulo) | preenchidas 3 | digitado: texto
-    CH (sem rotulo) | preenchidas 11588 | formulas 11587 (1 diferente(s)) | digitado: texto | formula: =SE(CG2="";"";SE(CG2="N/A";"N/A";CG2+2))
-    CI (sem rotulo) | preenchidas 3 | digitado: texto
-    CJ (sem rotulo) | preenchidas 3 | digitado: texto
-    CK (sem rotulo) | preenchidas 4 | digitado: texto
-    CL (sem rotulo) | preenchidas 1019 | digitado: texto
-    CM (sem rotulo) | preenchidas 11377 | formulas 11376 (1 diferente(s)) | digitado: texto | formula: =SE(CL2="";"";SE(CL2="N/A";"N/A";CL2+2))
-    CN (sem rotulo) | preenchidas 1019 | digitado: texto
-    CO (sem rotulo) | preenchidas 1019 | digitado: texto
-    CP (sem rotulo) | preenchidas 1019 | digitado: texto
-    CQ (sem rotulo) | preenchidas 1019 | digitado: texto
-    CR (sem rotulo) | preenchidas 11596 | formulas 11595 (1 diferente(s)) | digitado: texto | formula: =SE(CQ2="";"";SE(CQ2="N/A";"N/A";CQ2+2))
-    CS (sem rotulo) | preenchidas 1019 | digitado: texto
-    CT (sem rotulo) | preenchidas 1019 | digitado: texto
-    CU (sem rotulo) | preenchidas 1019 | digitado: texto
-    CV (sem rotulo) | preenchidas 1019 | digitado: texto
-    CW (sem rotulo) | preenchidas 11132 | formulas 11131 (1 diferente(s)) | digitado: texto | formula: =SE(CV2="";"";SE(CV2="N/A";"N/A";CV2+2))
-    CX (sem rotulo) | preenchidas 1019 | digitado: texto
-    CY (sem rotulo) | preenchidas 1019 | digitado: texto
-    CZ (sem rotulo) | preenchidas 1019 | digitado: texto
-    DA (sem rotulo) | preenchidas 1019 | digitado: texto
-    DB (sem rotulo) | preenchidas 11621 | formulas 11620 (2 diferente(s)) | digitado: texto | formula: =SE(DA2="";"";SE(DA2="N/A";"N/A";DA2+2))
-    DC (sem rotulo) | preenchidas 1019 | digitado: texto
-    DD (sem rotulo) | preenchidas 1019 | digitado: texto
-    DE (sem rotulo) | preenchidas 1019 | digitado: texto
-    DF (sem rotulo) | preenchidas 1019 | digitado: texto
-    DG (sem rotulo) | preenchidas 11116 | formulas 11115 (2 diferente(s)) | digitado: texto | formula: =SE(DF2="";"";SE(DF2="N/A";"N/A";DF2+2))
-    DH (sem rotulo) | preenchidas 1019 | digitado: texto
-    DI (sem rotulo) | preenchidas 1019 | digitado: texto
-    DJ (sem rotulo) | preenchidas 1019 | digitado: texto
-    DK (sem rotulo) | preenchidas 1019 | digitado: texto
-    DL (sem rotulo) | preenchidas 11444 | formulas 11443 (1 diferente(s)) | digitado: texto | formula: =SE(DK2="";"";SE(DK2="N/A";"N/A";DK2+2))
-    DM (sem rotulo) | preenchidas 1019 | digitado: texto
-    DN (sem rotulo) | preenchidas 1019 | digitado: texto
-    DO (sem rotulo) | preenchidas 1019 | digitado: texto
-    DP (sem rotulo) | preenchidas 1019 | digitado: texto
-    DQ (sem rotulo) | preenchidas 11764 | formulas 11763 (1 diferente(s)) | digitado: texto | formula: =SE(DP2="";"";SE(DP2="N/A";"N/A";DP2+2))
-    DR (sem rotulo) | preenchidas 1019 | digitado: texto
-    DS (sem rotulo) | preenchidas 1019 | digitado: texto
-    DT (sem rotulo) | preenchidas 1019 | digitado: texto
-    DU (sem rotulo) | preenchidas 1019 | digitado: texto
-    DV (sem rotulo) | preenchidas 11768 | formulas 11767 (1 diferente(s)) | digitado: texto | formula: =SE(DU2="";"";SE(DU2="N/A";"N/A";DU2+2))
-    DW (sem rotulo) | preenchidas 1019 | digitado: texto
-    DX (sem rotulo) | preenchidas 1019 | digitado: texto
-    DY (sem rotulo) | preenchidas 1019 | digitado: texto
-    DZ (sem rotulo) | preenchidas 1019 | digitado: texto
-    EA (sem rotulo) | preenchidas 11653 | formulas 11652 (1 diferente(s)) | digitado: texto | formula: =SE(DZ2="";"";SE(DZ2="N/A";"N/A";DZ2+2))
-    EB (sem rotulo) | preenchidas 1019 | digitado: texto
-    EC (sem rotulo) | preenchidas 1019 | digitado: texto
-    ED (sem rotulo) | preenchidas 1019 | digitado: texto
-    EE (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =BJ2
-    EF (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =BO2
-    EG (sem rotulo) | preenchidas 11556 | formulas 11555 (1 diferente(s)) | digitado: numero | formula: =BT2
-    EH (sem rotulo) | preenchidas 10878 | formulas 10877 (2 diferente(s)) | digitado: numero | formula: =BY2
-    EI (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CD2
-    EJ (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CI2
-    EK (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CN2
-    EL (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CS2
-    EM (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CX2
-    EN (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DC2
-    EO (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DH2
-    EP (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DP2
-    EQ (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DR2
-    ER (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DW2
-    ES (sem rotulo) | preenchidas 10930 | formulas 10929 (1 diferente(s)) | digitado: numero | formula: =EB2
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 13790
+  L1: A=Status prox. Vec. | B=Cliente | C=Repasses pendentes | D=Qtde  Parcelas faltantes | E=Total em aberto | F=Percentual do escritório | G=Valor do escritório a receber | H=Valor quitado | I=Pagamentos | J=Repasses realizados | K=Código geral de origem | L=Serviço | M=Cód. do cliente | N=Data  próx. venc. | O=Repasses realizados | P=Boletos pendentes de envio | Q=Status atrasados | R=Status sucumbenciais | S=Forma de pgto padrão | T=Forma de pgto específica  (valor total) | U=Forma de pgto específica  (qtd de parcelas) | V=Honorários futuros estimados | W=Nº do benefício | X=Dia padrão de recebimento (INSS) | Y=CPF | Z=Senha INSS | AA=Valor total Honorários contratuais ((A-1)*D)+(B*E)+C+F | AB=Qtde  de parcelas  c/ reajuste + atrasados + sucumb. (A) | AC=Qtde de parcelas  C/ reajuste + atrasados + sucumb. (A) | AD=Valor  entrada (1ª parcela) (C) | AE=Honorários  Escritório | AF=Honorários  Dra. Marcella | AG=Honorários Dra. Miriam | AH=Valor  demais parcelas (sem reajuste) (D) | AI=Honorários  Escritório | AJ=Honorários  Dra. Marcella | AK=Honorários Dra. Miriam | AL=Valor demais parcelas (com reajuste) (E) | AM=Honorários  Escritório | AN=Honorários  Dra. Marcella | AO=Honorários Dra. Miriam | AP=Valor (atrasados) (F) | AQ=Honorários  Escritório | AR=Honorários  Dra. Marcella | AS=Honorários Dra. Miriam | AT=Valor  (sucumbenciais) | AU=Honorários  Escritório | AV=Honorários  Dra. Marcella | AW=Honorários Dra. Miriam | AX=Sucumbenciais Determinação | AY=Sucumbenciais Recebimento | AZ=Sucumbenciais Pagamento | BA=Sucumbenciais Valor pago | BB=Repasse | BC=Atrasados Recebimento | BD=Atrasados Vencimento | BE=Atrasados Pagamento | BF=Atrasados valor pago | BG=Repasse | BH=1º parcela Recebimento | BI=1º parcela Vencimento | BJ=1ª parcela Pagamento | BK=1º parcela Valor pago | BL=1ª parcela Repasse | BM=2º parcela Recebimento | BN=2º parcela Vencimento | BO=2ª parcela Pagamento | BP=2º parcela Valor pago | BQ=2ª parcela Repasse | BR=3º parcela Recebimento | BS=3º parcela Vencimento | BT=3ª parcela Pagamento | BU=3º parcela Valor pago | BV=3ª parcela Repasse | BW=4º parcela Recebimento | BX=4º parcela Vencimento | BY=4ª parcela Pagamento | BZ=4º parcela Valor pago | CA=4ª parcela Repasse | CB=5º parcela Recebimento | CC=5º parcela Vencimento | CD=5ª parcela Pagamento | CE=5º parcela Valor pago | CF=5ª parcela Repasse | CG=6º parcela Recebimento | CH=6º parcela Vencimento | CI=6ª parcela Pagamento | CJ=6º parcela Valor pago | CK=6ª parcela Repasse | CL=7º parcela Recebimento | CM=7º parcela Vencimento | CN=7ª parcela Pagamento | CO=7º parcela Valor pago | CP=7ª parcela Repasse | CQ=8º parcela Recebimento | CR=8º parcela Vencimento | CS=8ª parcela Pagamento | CT=8º parcela Valor pago | CU=8ª parcela Repasse | CV=9º parcela Recebimento | CW=9º parcela Vencimento | CX=9ª parcela Pagamento | CY=9º parcela Valor pago | CZ=9ª parcela Repasse | DA=10º parcela Recebimento | DB=10º parcela Vencimento | DC=10ª parcela Pagamento | DD=10º parcela Valor pago | DE=10ª parcela Repasse | DF=11º parcela Recebimento | DG=11º parcela Vencimento | DH=11ª parcela Pagamento | DI=11º parcela Valor pago | DJ=11ª parcela Repasse | DK=12º parcela Recebimento | DL=12º parcela Vencimento | DM=12ª parcela Pagamento | DN=12º parcela Valor pago | DO=12ª parcela Repasse | DP=13º parcela Recebimento | DQ=13º parcela Vencimento | DR=13ª parcela Pagamento | DS=13º parcela Valor pago | DT=13ª parcela Repasse | DU=14º parcela Recebimento | DV=14º parcela Vencimento | DW=14ª parcela Pagamento | DX=14º parcela Valor pago | DY=14ª parcela Repasse | DZ=15º parcela Recebimento | EA=15º parcela Vencimento | EB=15ª parcela Pagamento | EC=15º parcela Valor pago | ED=15ª parcela Repasse | EE=1 | EF=2 | EG=3 | EH=4 | EI=5 | EJ=6 | EK=7 | EL=8 | EM=9 | EN=10 | EO=11 | EP=12 | EQ=13 | ER=14 | ES=15 | 
+    A Status prox. Vec. | preenchidas 13254 | formulas 13254 (1 diferente(s)) | formula: =SE(N2="Pago";"Pago";SE(N2="Quitado";N2;SE(ÉCÉL.VAZIA(N2);"";SE((N2+30)<HOJE();"Vencido 30d+";SE((N2+14)<HOJE();"Vencido 14d+";SE(N2<HOJE();"Vencido";SE(N2=HOJE();"Vence hoje";SE(N2-HOJE()=1;"Vence amanhã";SE(E(N2-HOJE()>=2;N2-HOJE()<=4);"Vence essa semana";SE(N2-HOJE()>=5;"No prazo"))))))))))
+    B Cliente | preenchidas 10883 | formulas 10169 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$A$1:$A$10000; CORRESP(M2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    C Repasses pendentes | preenchidas 10291 | formulas 10291 (1 diferente(s)) | formula: =I2-J2
+    D Qtde  Parcelas faltantes | preenchidas 10931 | formulas 10931 (2 diferente(s)) | formula: =(SOMA(AB2+AC2))-I2
+    E Total em aberto | preenchidas 10369 | formulas 10369 (1 diferente(s)) | formula: =SOMA(AA2;AT2;V2)-H2
+    F Percentual do escritório | preenchidas 10175 | formulas 10175 (1 diferente(s)) | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$C$1:$C$10000; CORRESP(M2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    G Valor do escritório a receber | preenchidas 10137 | formulas 10137 (1 diferente(s)) | formula: =E2*F2
+    H Valor quitado | preenchidas 10119 | formulas 10119 (1 diferente(s)) | formula: =SOMA(BA2;BF2;BK2;BP2;BU2;BZ2;CE2;CJ2;CO2;CT2;CY2;DD2;DI2;DN2;DS2;DX2;EC2)
+    I Pagamentos | preenchidas 10291 | formulas 10291 (1 diferente(s)) | formula: =CONT.NÚM(AZ2;BE2;BJ2;BO2;BT2;BY2;CD2;CI2;CN2;CS2;CX2;DC2;DH2;DM2;DR2;DW2;EB2)
+    J Repasses realizados | preenchidas 10290 | formulas 10290 (1 diferente(s)) | formula: =CONT.NÚM(BB2;BG2;BL2;BQ2;BV2;CA2;CF2;CK2;CP2;CU2;CZ2;DE2;DJ2;DO2;DT2;DY2;ED2)
+    K Código geral de origem | preenchidas 10192 | formulas 10192 (1 diferente(s)) | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$D$1:$D$10000; CORRESP(M2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    L Serviço | preenchidas 10883 | formulas 10248 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$E$1:$E$10000; CORRESP(M2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    M Cód. do cliente | preenchidas 3 | digitado: texto
+    N Data  próx. venc. | preenchidas 3 | digitado: texto
+    O Repasses realizados | preenchidas 10291 | formulas 8879 (1 diferente(s)) | digitado: numero | formula: =CONT.NÚM(BG1414;BL1414;BQ1414;BV1414;CA1414;CF1414;CK1414;CP1414;CU1414;CZ1414;DE1414;DJ1414;DO1414;DT1414;DY1414;ED1414;EI1414)
+    P Boletos pendentes de envio | preenchidas 3 | digitado: numero
+    Q Status atrasados | preenchidas 10841 | formulas 10841 (2 diferente(s)) | formula: =SE(E(BD2="";BE2="");"";SE(E(BD2<>"";BD2<>"N/A";BE2="");"Agd. pgto";SE(BD2="N/A";"N/A";"Pago")))
+    R Status sucumbenciais | preenchidas 11395 | formulas 11395 (1 diferente(s)) | formula: =SE(E(AY2="";AZ2="");"";SE(E(AY2<>"";AY2<>"N/A";AZ2="");"Agd. pgto";SE(AY2="N/A";"N/A";"Pago")))
+    S Forma de pgto padrão | preenchidas 10883 | formulas 10255 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!F$1:F$10000; CORRESP(M2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    T Forma de pgto específica  (valor total) | preenchidas 10883 | formulas 10319 (2 diferente(s)) | digitado: erro | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!G$1:G$10000; CORRESP(N2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    U Forma de pgto específica  (qtd de parcelas) | preenchidas 10883 | formulas 10255 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!H$1:H$10000; CORRESP(P2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    V Honorários futuros estimados | preenchidas 10255 | formulas 10255 (1 diferente(s)) | formula: =ÍNDICE('https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!I$1:I$10000; CORRESP(Q2;'https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    W Nº do benefício | preenchidas 3 | digitado: numero
+    X Dia padrão de recebimento (INSS) | preenchidas 3 | digitado: texto | validacao: N/A;1º;2º dia útil;3º dia útil;4º dia útil;5º dia útil;6º dia útil;7º dia útil;8º dia útil;9º dia útil;10º dia útil;11º dia útil;12º dia útil;13º dia útil;14º dia útil;15º dia útil
+    Y CPF | preenchidas 3 | digitado: numero
+    Z Senha INSS | preenchidas 3 | digitado: texto
+    AA Valor total Honorários contratuais ((A-1)*D)+(B*E)+C+F | preenchidas 12790 | formulas 12790 (1 diferente(s)) | formula: =SE(NÃO(ÉNÚM(AC2));((AB2-1)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);SE(NÃO(ÉNÚM(AL2));(((AB2-1)+AC2)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);((AB2-1)*AH2)+(AC2*AL2)+AD2+SE(ÉNÚM(AP2);AP2;0)))
+    AB Qtde  de parcelas  c/ reajuste + atrasados + sucumb. (A) | preenchidas 3 | digitado: numero
+    AC Qtde de parcelas  C/ reajuste + atrasados + sucumb. (A) | preenchidas 3 | digitado: numero
+    AD Valor  entrada (1ª parcela) (C) | preenchidas 3 | digitado: numero
+    AE Honorários  Escritório | preenchidas 3 | formulas 3 (2 diferente(s)) | formula: =AD2*0,5
+    AF Honorários  Dra. Marcella | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,1
+    AG Honorários Dra. Miriam | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,4
+    AH Valor  demais parcelas (sem reajuste) (D) | preenchidas 3 | digitado: numero
+    AI Honorários  Escritório | preenchidas 3 | formulas 3 (2 diferente(s)) | formula: =AH2*0,5
+    AJ Honorários  Dra. Marcella | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,1
+    AK Honorários Dra. Miriam | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,4
+    AL Valor demais parcelas (com reajuste) (E) | preenchidas 3 | digitado: numero
+    AM Honorários  Escritório | preenchidas 3 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,5
+    AN Honorários  Dra. Marcella | preenchidas 3 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,1
+    AO Honorários Dra. Miriam | preenchidas 3 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,4
+    AP Valor (atrasados) (F) | preenchidas 3 | digitado: numero
+    AQ Honorários  Escritório | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,5
+    AR Honorários  Dra. Marcella | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,1
+    AS Honorários Dra. Miriam | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,4
+    AT Valor  (sucumbenciais) | preenchidas 3 | digitado: texto
+    AU Honorários  Escritório | preenchidas 3 | digitado: texto
+    AV Honorários  Dra. Marcella | preenchidas 3 | digitado: texto
+    AW Honorários Dra. Miriam | preenchidas 3 | digitado: texto
+    AX Sucumbenciais Determinação | preenchidas 3 | digitado: texto
+    AY Sucumbenciais Recebimento | preenchidas 3 | digitado: texto
+    AZ Sucumbenciais Pagamento | preenchidas 3 | digitado: texto
+    BA Sucumbenciais Valor pago | preenchidas 3 | digitado: texto
+    BB Repasse | preenchidas 3 | digitado: texto
+    BC Atrasados Recebimento | preenchidas 3 | digitado: data
+    BD Atrasados Vencimento | preenchidas 11759 | formulas 11759 (2 diferente(s)) | formula: =SE(BC2="";"";SE(BC2="N/A";"N/A";BC2+2))
+    BE Atrasados Pagamento | preenchidas 3 | digitado: data
+    BF Atrasados valor pago | preenchidas 3 | digitado: numero
+    BG Repasse | preenchidas 3 | digitado: data
+    BH 1º parcela Recebimento | preenchidas 3 | digitado: data
+    BI 1º parcela Vencimento | preenchidas 12069 | formulas 12069 (1 diferente(s)) | formula: =SE(BH2="";"";SE(BH2="N/A";"N/A";BH2+2))
+    BJ 1ª parcela Pagamento | preenchidas 3 | digitado: data
+    BK 1º parcela Valor pago | preenchidas 3 | digitado: numero
+    BL 1ª parcela Repasse | preenchidas 3 | digitado: data
+    BM 2º parcela Recebimento | preenchidas 3 | digitado: data
+    BN 2º parcela Vencimento | preenchidas 11251 | formulas 11251 (1 diferente(s)) | formula: =SE(BM2="";"";SE(BM2="N/A";"N/A";BM2+2))
+    BO 2ª parcela Pagamento | preenchidas 3 | digitado: data
+    BP 2º parcela Valor pago | preenchidas 3 | digitado: numero
+    BQ 2ª parcela Repasse | preenchidas 3 | digitado: data
+    BR 3º parcela Recebimento | preenchidas 3 | digitado: data
+    BS 3º parcela Vencimento | preenchidas 11307 | formulas 11307 (1 diferente(s)) | formula: =SE(BR2="";"";SE(BR2="N/A";"N/A";BR2+2))
+    BT 3ª parcela Pagamento | preenchidas 3 | digitado: data
+    BU 3º parcela Valor pago | preenchidas 3 | digitado: numero
+    BV 3ª parcela Repasse | preenchidas 3 | digitado: data
+    BW 4º parcela Recebimento | preenchidas 3 | digitado: data
+    BX 4º parcela Vencimento | preenchidas 12075 | formulas 12075 (1 diferente(s)) | formula: =SE(BW2="";"";SE(BW2="N/A";"N/A";BW2+2))
+    BY 4ª parcela Pagamento | preenchidas 3 | digitado: data
+    BZ 4º parcela Valor pago | preenchidas 3 | digitado: numero
+    CA 4ª parcela Repasse | preenchidas 3 | digitado: data
+    CB 5º parcela Recebimento | preenchidas 2 | digitado: data
+    CC 5º parcela Vencimento | preenchidas 11202 | formulas 11202 (1 diferente(s)) | formula: =SE(CB2="";"";SE(CB2="N/A";"N/A";CB2+2))
+    CD 5ª parcela Pagamento | preenchidas 2 | digitado: data
+    CE 5º parcela Valor pago | preenchidas 2 | digitado: numero
+    CF 5ª parcela Repasse | preenchidas 3 | digitado: data
+    CG 6º parcela Recebimento | preenchidas 2 | digitado: data
+    CH 6º parcela Vencimento | preenchidas 11587 | formulas 11587 (1 diferente(s)) | formula: =SE(CG2="";"";SE(CG2="N/A";"N/A";CG2+2))
+    CI 6ª parcela Pagamento | preenchidas 2 | digitado: data
+    CJ 6º parcela Valor pago | preenchidas 2 | digitado: numero
+    CK 6ª parcela Repasse | preenchidas 3 | digitado: data
+    CL 7º parcela Recebimento | preenchidas 1018 | digitado: data
+    CM 7º parcela Vencimento | preenchidas 11376 | formulas 11376 (1 diferente(s)) | formula: =SE(CL2="";"";SE(CL2="N/A";"N/A";CL2+2))
+    CN 7ª parcela Pagamento | preenchidas 1018 | digitado: data
+    CO 7º parcela Valor pago | preenchidas 1018 | digitado: numero
+    CP 7ª parcela Repasse | preenchidas 1018 | digitado: data
+    CQ 8º parcela Recebimento | preenchidas 1018 | digitado: data
+    CR 8º parcela Vencimento | preenchidas 11595 | formulas 11595 (1 diferente(s)) | formula: =SE(CQ2="";"";SE(CQ2="N/A";"N/A";CQ2+2))
+    CS 8ª parcela Pagamento | preenchidas 1018 | digitado: data
+    CT 8º parcela Valor pago | preenchidas 1018 | digitado: numero
+    CU 8ª parcela Repasse | preenchidas 1018 | digitado: data
+    CV 9º parcela Recebimento | preenchidas 1018 | digitado: data
+    CW 9º parcela Vencimento | preenchidas 11131 | formulas 11131 (1 diferente(s)) | formula: =SE(CV2="";"";SE(CV2="N/A";"N/A";CV2+2))
+    CX 9ª parcela Pagamento | preenchidas 1018 | digitado: data
+    CY 9º parcela Valor pago | preenchidas 1018 | digitado: numero
+    CZ 9ª parcela Repasse | preenchidas 1018 | digitado: data
+    DA 10º parcela Recebimento | preenchidas 1018 | digitado: data
+    DB 10º parcela Vencimento | preenchidas 11620 | formulas 11620 (2 diferente(s)) | formula: =SE(DA2="";"";SE(DA2="N/A";"N/A";DA2+2))
+    DC 10ª parcela Pagamento | preenchidas 1018 | digitado: data
+    DD 10º parcela Valor pago | preenchidas 1018 | digitado: numero
+    DE 10ª parcela Repasse | preenchidas 1018 | digitado: data
+    DF 11º parcela Recebimento | preenchidas 1018 | digitado: data
+    DG 11º parcela Vencimento | preenchidas 11115 | formulas 11115 (2 diferente(s)) | formula: =SE(DF2="";"";SE(DF2="N/A";"N/A";DF2+2))
+    DH 11ª parcela Pagamento | preenchidas 1018 | digitado: data
+    DI 11º parcela Valor pago | preenchidas 1018 | digitado: numero
+    DJ 11ª parcela Repasse | preenchidas 1018 | digitado: data
+    DK 12º parcela Recebimento | preenchidas 1018 | digitado: data
+    DL 12º parcela Vencimento | preenchidas 11443 | formulas 11443 (1 diferente(s)) | formula: =SE(DK2="";"";SE(DK2="N/A";"N/A";DK2+2))
+    DM 12ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    DN 12º parcela Valor pago | preenchidas 1018 | digitado: numero
+    DO 12ª parcela Repasse | preenchidas 1018 | digitado: data
+    DP 13º parcela Recebimento | preenchidas 1018 | digitado: texto
+    DQ 13º parcela Vencimento | preenchidas 11763 | formulas 11763 (1 diferente(s)) | formula: =SE(DP2="";"";SE(DP2="N/A";"N/A";DP2+2))
+    DR 13ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    DS 13º parcela Valor pago | preenchidas 1018 | digitado: texto
+    DT 13ª parcela Repasse | preenchidas 1018 | digitado: texto
+    DU 14º parcela Recebimento | preenchidas 1018 | digitado: texto
+    DV 14º parcela Vencimento | preenchidas 11767 | formulas 11767 (1 diferente(s)) | formula: =SE(DU2="";"";SE(DU2="N/A";"N/A";DU2+2))
+    DW 14ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    DX 14º parcela Valor pago | preenchidas 1018 | digitado: texto
+    DY 14ª parcela Repasse | preenchidas 1018 | digitado: texto
+    DZ 15º parcela Recebimento | preenchidas 1018 | digitado: texto
+    EA 15º parcela Vencimento | preenchidas 11652 | formulas 11652 (1 diferente(s)) | formula: =SE(DZ2="";"";SE(DZ2="N/A";"N/A";DZ2+2))
+    EB 15ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    EC 15º parcela Valor pago | preenchidas 1018 | digitado: texto
+    ED 15ª parcela Repasse | preenchidas 1018 | digitado: texto
+    EE 1 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =BJ2
+    EF 2 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =BO2
+    EG 3 | preenchidas 11555 | formulas 11555 (1 diferente(s)) | formula: =BT2
+    EH 4 | preenchidas 10877 | formulas 10877 (2 diferente(s)) | formula: =BY2
+    EI 5 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CD2
+    EJ 6 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CI2
+    EK 7 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CN2
+    EL 8 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CS2
+    EM 9 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CX2
+    EN 10 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DC2
+    EO 11 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DH2
+    EP 12 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DP2
+    EQ 13 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DR2
+    ER 14 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DW2
+    ES 15 | preenchidas 10929 | formulas 10929 (1 diferente(s)) | formula: =EB2
 ### ABA: Plan1 | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
