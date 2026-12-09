@@ -1,0 +1,33 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 17:45:04
+------------------------------------------------------------
+17:45:04  Versao: 09.12.2026 - 16.21.57
+17:45:13  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+17:45:13  PENDENTES: 1
+17:45:36  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+17:45:36  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 17.40.00 - Recebimentos parte 3 (contrato da Base).txt
+17:45:36  FINANCEIRO (ja' aberto): https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/Controle - Financeiro.xlsm
+17:45:36    L4: OK FORMULA TF_Contratos[*].Cliente
+17:45:36    L5: FALHA TF_Contratos[*].CPF - a celula nao ficou com formula
+17:45:36    L6: OK FORMULA TF_Contratos[*].Serviço
+17:45:36    L7: OK FORMULA TF_Contratos[*].Qtde de parcelas
+17:45:36    L8: OK FORMULA TF_Contratos[*].Valor atrasados
+17:45:36    L9: OK FORMULA TF_Contratos[*].Valor sucumbenciais
+17:45:36    L10: OK FORMULA TF_Contratos[*].% Escritório
+17:45:36    L11: OK FORMULA TF_Contratos[*].Total contratado
+17:45:36    L12: OK AJUDA TF_Contratos[*].Cliente
+17:45:36    L13: OK AJUDA TF_Contratos[*].CPF
+17:45:36    L14: OK AJUDA TF_Contratos[*].Serviço
+17:45:36    L15: OK AJUDA TF_Contratos[*].Qtde de parcelas
+17:45:36    L16: OK AJUDA TF_Contratos[*].Valor atrasados
+17:45:36    L17: OK AJUDA TF_Contratos[*].Valor sucumbenciais
+17:45:36    L18: OK AJUDA TF_Contratos[*].% Escritório
+17:45:36    L19: OK AJUDA TF_Contratos[*].Valor da entrada
+17:45:36    L20: OK AJUDA TF_Contratos[*].Valor da parcela
+17:45:36    L21: OK AJUDA TF_Contratos[*].Total contratado
+17:45:45  RESULTADO: 17 ok | 0 pulada(s) | 1 falha(s)
