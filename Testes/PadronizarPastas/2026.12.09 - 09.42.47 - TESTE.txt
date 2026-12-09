@@ -1,0 +1,55 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 09.35.52 | 09/12/2026 09:42:45 | PC1
+MODO TESTE: SIM (nada foi alterado) | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: C0000630
+(procurada pelo codigo/nome: 1 pasta(s))
+  + C0000630: subpasta 0 - Pedidos anteriores
+  + C0000630: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000630: subpasta 1 - Documentos pessoais
+  + C0000630: OAB
+  + C0000630: subpasta 10 - Decisões e despachos
+  + C0000630: subpasta 2 - Documentos médicos
+  + C0000630: subpasta Exames
+  + C0000630: subpasta Multidisciplinares
+  + C0000630: subpasta Fono
+  + C0000630: subpasta Psicológicos
+  + C0000630: subpasta Médicos
+  + C0000630: subpasta Cardiológicos
+  + C0000630: subpasta Neurológicos
+  + C0000630: subpasta Relatórios
+  + C0000630: subpasta Multidisciplinares
+  + C0000630: subpasta Fono
+  + C0000630: subpasta Psicológicos
+  + C0000630: subpasta Médicos
+  + C0000630: subpasta Cardiológicos
+  + C0000630: subpasta Neurológicos
+  + C0000630: subpasta 3 - Comprovantes
+  + C0000630: subpasta Despesas
+  + C0000630: subpasta Negativas
+  + C0000630: subpasta Notificações extrajudiciais
+  + C0000630: subpasta Orçamentos
+  + C0000630: subpasta Reembolsos
+  + C0000630: subpasta Renda
+  + C0000630: subpasta 4 - Documentos constitutivos
+  + C0000630: subpasta 5 - Documentos complementares
+  + C0000630: subpasta 6 - Documentos não anexados
+  + C0000630: subpasta 7 - Peças
+  + C0000630: subpasta 1 - Peça - Esfera - Instância
+  + C0000630: subpasta 8 - Para revisão
+  + C0000630: subpasta Revisados
+  + C0000630: subpasta 9 - Protocolos
+  + C0000630: Checklist inicial de documentos
+  + C0000630: Ficha de atendimento
+  + C0000630: Checklist de documentos
+  ficha C0000630 [aba nova]: 9 preenchido(s), 14 acrescentado(s), 0 diferente(s)
+
+RESUMO
+  pastas de clientes: 1
+  subpastas criadas: 34
+  arquivos do modelo criados: 4
+  arquivos renomeados: 3
+  cadastro: aba criada (ficha antiga): 1
+  cadastro: fichas preenchidas: 1
+  tempo medio por ficha aberta (s): 0,7
+  tempo total (s): 62
