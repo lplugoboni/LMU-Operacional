@@ -388,7 +388,7 @@ No G15 o OneDrive deixou de baixar o `Controle - Operacional.xlsm` e a `Base de 
   **A Base nunca pode ter linha ordenada, apagada ou inserida no meio.** A macro só
   acrescenta no fim e corrige no lugar.
 - Contingências (decisão 08/12): (a) macro de BLOQUEIOS com status por aba (item
-  1.58); (b) Base protegida fora das edições do administrador; (c) equipe orientada a
+  1.58 - botão BloquearTudo no O_Painel, 09/12); (b) Base protegida fora das edições do administrador; (c) equipe orientada a
   não mexer à mão na Base; (d) histórico de versões do SharePoint para restaurar.
 - ⚠️ Para a Base ficar protegida, o motor de lançamento (Lancamento) e o Importar
   dados precisam desproteger/reproteger a aba ao gravar, com a MESMA senha das
