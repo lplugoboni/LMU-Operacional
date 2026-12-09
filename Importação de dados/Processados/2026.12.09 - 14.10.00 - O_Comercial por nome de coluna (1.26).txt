@@ -1,6 +1,11 @@
-# 1.26 (auditor, 09/12/2026): as 3 colunas da O_Comercial que liam a QB_Jurídico pela LETRA passam a ler pelo NOME da coluna
+﻿# 1.26 (auditor, 09/12/2026): as 3 colunas da O_Comercial que liam a QB_Jurídico pela LETRA passam a ler pelo NOME da coluna
 # (coluna nova na Base não desloca mais o CPF/senha/código). A linha continua sendo a mesma, como no resto do arquivo.
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 FORMULA	Controle	TO_Comercial[*].CPF	=TQB_Jurídico[@[CPF do(a) requerente]]		1.26: era =QB_Jurídico!$Q6 (posição de coluna)
 FORMULA	Controle	TO_Comercial[*].Senha Gov.br	=TQB_Jurídico[@[Senha gov.br]]		1.26: era =QB_Jurídico!$S6
 FORMULA	Controle	TO_Comercial[*].Cód. do cliente	=TQB_Jurídico[@[Cód. do cliente]]		1.26: era =QB_Jurídico!$AT6
+
+# ===== RESULTADO 09/12/2026 14:40:02 - PC1
+# L4: OK FORMULA TO_Comercial[*].CPF
+# L5: OK FORMULA TO_Comercial[*].Senha Gov.br
+# L6: OK FORMULA TO_Comercial[*].Cód. do cliente
