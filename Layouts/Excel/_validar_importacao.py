@@ -18,7 +18,7 @@ import unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
-ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO"}
+ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO", "AJUDA"}
 
 
 def norm(s):

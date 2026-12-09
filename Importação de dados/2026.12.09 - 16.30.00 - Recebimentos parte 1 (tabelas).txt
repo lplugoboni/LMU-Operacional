@@ -1,0 +1,49 @@
+# Controle de recebimentos - PARTE 1 de 2 (auditor, 09/12/2026): tabelas TF_Contratos e TF_Lancamentos no Controle - Financeiro.xlsm.
+# Depois desta: criar a consulta TF_Pagamentos (Power Query, por cliques) e só então rodar a PARTE 2.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+CRIAR_TABELA	Financeiro	F_Contratos!A5	TF_Contratos|Status|Cód. do caso|Cliente|CPF|Serviço|Forma de pgto|Valor da entrada|Qtde de parcelas|Valor da parcela|Valor atrasados|Valor sucumbenciais|% Escritório|% Dra. Marcella|% Dra. Miriam|Conferência %|Total contratado|Total recebido|Total em aberto|Próximo vencimento|Repasse devido|Repasse feito|Repasse pendente|Observações		uma linha por contrato de honorários
+CRIAR_TABELA	Financeiro	F_Lançamentos!A5	TF_Lancamentos|Cód. do caso|Tipo|Nº da parcela|Vencimento|Pagamento|Recebimento|Valor|Parceiro|Observações		o que NÃO vem do Asaas: atrasados, sucumbenciais, repasses
+FORMULA	Financeiro	TF_Contratos[*].Conferência %	=SE([@[Cód. do caso]]="";"";SE(ARRED(N([@[% Escritório]])+N([@[% Dra. Marcella]])+N([@[% Dra. Miriam]]);4)=1;"Ok";"Soma dos % diferente de 100%"))		
+FORMULA	Financeiro	TF_Contratos[*].Total contratado	=SE([@[Cód. do caso]]="";"";N([@[Valor da entrada]])+N([@[Qtde de parcelas]])*N([@[Valor da parcela]])+N([@[Valor atrasados]])+N([@[Valor sucumbenciais]]))		
+FORMATO	Financeiro	TF_Contratos[*].Valor da entrada	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Valor da parcela	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Valor atrasados	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Valor sucumbenciais	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Total contratado	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Total recebido	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Total em aberto	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Repasse devido	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Repasse feito	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Repasse pendente	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].% Escritório	0%		
+FORMATO	Financeiro	TF_Contratos[*].% Dra. Marcella	0%		
+FORMATO	Financeiro	TF_Contratos[*].% Dra. Miriam	0%		
+FORMATO	Financeiro	TF_Contratos[*].Próximo vencimento	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Contratos[*].CPF	@		
+FORMATO	Financeiro	TF_Lancamentos[*].Vencimento	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Lancamentos[*].Pagamento	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Lancamentos[*].Recebimento	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Lancamentos[*].Valor	[$R$-416] #,##0.00		
+VALIDACAO	Financeiro	TF_Lancamentos[*].Tipo	Entrada;Parcela;Atrasados;Sucumbenciais;Repasse;Outro		
+VALIDACAO	Financeiro	TF_Lancamentos[*].Parceiro	Dra. Marcella;Dra. Miriam		
+AJUDA	Financeiro	TF_Contratos[*].Status	Status|Calculado: Quitado, Vencido, Vence em 7 dias, Em dia ou Sem cobrança. Filtre aqui quem precisa ser cobrado.		
+AJUDA	Financeiro	TF_Contratos[*].Cód. do caso	Cód. do caso|Código do caso no Controle (C0000000). Liga o contrato aos pagamentos.		
+AJUDA	Financeiro	TF_Contratos[*].CPF	CPF|Só números. É por ele que a cobrança do Asaas encontra este contrato.		
+AJUDA	Financeiro	TF_Contratos[*].Valor da entrada	Valor da entrada|Valor da 1ª parcela (entrada). Em branco se não houver.		
+AJUDA	Financeiro	TF_Contratos[*].Qtde de parcelas	Qtde de parcelas|Quantas parcelas, SEM contar a entrada.		
+AJUDA	Financeiro	TF_Contratos[*].Valor da parcela	Valor da parcela|Valor de cada parcela (sem a entrada).		
+AJUDA	Financeiro	TF_Contratos[*].Valor atrasados	Valor atrasados|Honorários sobre os atrasados (benefício retroativo) a receber.		
+AJUDA	Financeiro	TF_Contratos[*].Valor sucumbenciais	Valor sucumbenciais|Honorários de sucumbência a receber.		
+AJUDA	Financeiro	TF_Contratos[*].% Escritório	% Escritório|Parte do escritório neste contrato. Os 3 % têm de somar 100%.		
+AJUDA	Financeiro	TF_Contratos[*].% Dra. Marcella	% Dra. Marcella|Parte da parceira neste contrato (vira repasse).		
+AJUDA	Financeiro	TF_Contratos[*].% Dra. Miriam	% Dra. Miriam|Parte da parceira neste contrato (vira repasse).		
+AJUDA	Financeiro	TF_Contratos[*].Total recebido	Total recebido|Calculado: soma dos pagamentos PAGOS deste caso (Asaas + lançamentos).		
+AJUDA	Financeiro	TF_Contratos[*].Repasse pendente	Repasse pendente|Calculado: repasse devido às parceiras menos o já repassado.		
+AJUDA	Financeiro	TF_Lancamentos[*].Cód. do caso	Cód. do caso|Código do caso (C0000000) do contrato.		
+AJUDA	Financeiro	TF_Lancamentos[*].Tipo	Tipo|Entrada, Parcela, Atrasados, Sucumbenciais, Repasse (pago às parceiras) ou Outro.		
+AJUDA	Financeiro	TF_Lancamentos[*].Nº da parcela	Nº da parcela|Número da parcela, se for parcela.		
+AJUDA	Financeiro	TF_Lancamentos[*].Vencimento	Vencimento|Data de vencimento da cobrança (se boleto).		
+AJUDA	Financeiro	TF_Lancamentos[*].Pagamento	Pagamento|Data em que o cliente PAGOU. Em branco = ainda não pago.		
+AJUDA	Financeiro	TF_Lancamentos[*].Recebimento	Recebimento|Data em que o dinheiro ENTROU na conta.		
+AJUDA	Financeiro	TF_Lancamentos[*].Valor	Valor|Valor pago (ou, no Repasse, o valor repassado).		
+AJUDA	Financeiro	TF_Lancamentos[*].Parceiro	Parceiro|Só no Tipo Repasse: para quem foi repassado.		

@@ -19,8 +19,8 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 
 | Coluna | O que é |
 |---|---|
-| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO` |
-| `ARQUIVO` | `Controle` (o Controle - Operacional) ou `Base` (a Base de dados) |
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA` |
+| `ARQUIVO` | `Controle` (o Controle - Operacional), `Base` (a Base de dados) ou `Financeiro` (o Controle - Financeiro.xlsm do Setor estratégico) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
 | `ESPERADO` | pré-condição: não conferindo, a linha é **pulada** e nomeada |
@@ -39,6 +39,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | `NOVA_COLUNA` | ALVO `TB_Filtros`, VALOR `Regra` | acrescenta a coluna no fim da tabela; coluna que já existe é pulada |
 | `NOMES` | ALVO `TB_Comercial[*].Registrador(a)`, VALOR `Luiz=Luiz Lugoboni;Thalia=Thalia Lopes` | troca o nome curto (ou o completo com outra grafia) pelo completo numa coluna inteira; fórmula não é tocada; o log diz quantos trocou e os nomes fora do mapa |
 | `VALIDACAO` | ALVO `O_Cadastro!F10` ou `TO_Comercial[*].Atendente atual`, VALOR `a;b;c` ou `NENHUMA` | troca a lista da validação de dados (NENHUMA = tira) |
+| `AJUDA` | ALVO como o VALIDACAO, VALOR `Título\|Texto` | mensagem que aparece ao clicar na célula (mantém a lista da validação, se houver) |
 | `NORMALIZAR_CASO` | ALVO `TB_Histórico[*].Código do caso` | troca código de caso antigo (`CS11`, `C11`) pelo atual (`C0000011`); só texto nesse formato; log só com contagens |
 | `EXCLUIR_COLUNAS` | ALVO `O_Cadastro!S:Y`, ESPERADO `S6=Histórico` | apaga as colunas (e os botões inteiros dentro delas); sem o ESPERADO conferindo, nada é apagado |
 | `CONSULTA` | `QB_Comercial` (ARQUIVO = Controle) | troca a fórmula M; consulta inexistente é criada só como conexão. No VALOR, `\n` = quebra de linha |

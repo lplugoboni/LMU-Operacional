@@ -1,0 +1,10 @@
+# Controle de recebimentos - PARTE 2 de 2 (auditor, 09/12/2026): fórmulas que leem a TF_Pagamentos.
+# SÓ rodar depois que a consulta TF_Pagamentos estiver carregada na aba F_Pagamentos (senão as fórmulas não acham a tabela).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+FORMULA	Financeiro	TF_Contratos[*].Total recebido	=SE([@[Cód. do caso]]="";"";SOMASES(TF_Pagamentos[Valor];TF_Pagamentos[Cód. do caso];[@[Cód. do caso]];TF_Pagamentos[Situação];"Pago";TF_Pagamentos[Tipo];"<>Repasse"))		
+FORMULA	Financeiro	TF_Contratos[*].Total em aberto	=SE([@[Cód. do caso]]="";"";N([@[Total contratado]])-N([@[Total recebido]]))		
+FORMULA	Financeiro	TF_Contratos[*].Próximo vencimento	=SE([@[Cód. do caso]]="";"";SEERRO(1/(1/MÍNIMOSES(TF_Pagamentos[Vencimento];TF_Pagamentos[Cód. do caso];[@[Cód. do caso]];TF_Pagamentos[Situação];"Pendente"));""))		
+FORMULA	Financeiro	TF_Contratos[*].Status	=SE([@[Cód. do caso]]="";"";SE(N([@[Total em aberto]])<=0;"Quitado";SE(CONT.SES(TF_Pagamentos[Cód. do caso];[@[Cód. do caso]];TF_Pagamentos[Situação];"Vencido")>0;"Vencido";SE([@[Próximo vencimento]]="";"Sem cobrança";SE([@[Próximo vencimento]]-HOJE()<=7;"Vence em 7 dias";"Em dia")))))		
+FORMULA	Financeiro	TF_Contratos[*].Repasse devido	=SE([@[Cód. do caso]]="";"";N([@[Total recebido]])*(N([@[% Dra. Marcella]])+N([@[% Dra. Miriam]])))		
+FORMULA	Financeiro	TF_Contratos[*].Repasse feito	=SE([@[Cód. do caso]]="";"";SOMASES(TF_Pagamentos[Valor];TF_Pagamentos[Cód. do caso];[@[Cód. do caso]];TF_Pagamentos[Tipo];"Repasse"))		
+FORMULA	Financeiro	TF_Contratos[*].Repasse pendente	=SE([@[Cód. do caso]]="";"";N([@[Repasse devido]])-N([@[Repasse feito]]))		

@@ -1,0 +1,90 @@
+// TF_Pagamentos - Controle de recebimentos (09/12/2026)
+// Junta (1) todas as exportacoes de cobrancas do Asaas da pasta "Relatórios - Asaas"
+// (Setor estrategico; qualquer nome de arquivo .xlsx) com (2) a tabela TF_Lancamentos
+// (o que nao vem do Asaas: atrasados, sucumbenciais, repasses).
+// - cobranca repetida em duas exportacoes conta UMA vez (pelo Identificador do Asaas;
+//   vale a do arquivo mais novo)
+// - o caso: Identificador externo, se for um Cod. do caso da TF_Contratos; senao o CPF
+//   (um contrato com aquele CPF). CPF com 2+ contratos ou sem contrato: "VERIFICAR: ..."
+// - Situacao: Pago / Pendente / Vencido (Repasse, nos lancamentos de repasse)
+let
+    T = (x) => if x = null then "" else Text.From(x),
+    Data = (x) => if x = null or x = "" then null else try Date.From(x, "pt-BR") otherwise null,
+    Num = (x) => if x = null or x = "" then null else try Number.From(x, "pt-BR") otherwise null,
+    Digitos = (x) => Text.Select(T(x), {"0".."9"}),
+
+    // contratos (para achar o caso e o cliente)
+    Contratos = Excel.CurrentWorkbook(){[Name = "TF_Contratos"]}[Content],
+    Casos = List.Transform(List.Select(Contratos[#"Cód. do caso"], each T(_) <> ""), each Text.Upper(T(_))),
+    PorCPF = Table.Group(Table.AddColumn(Contratos, "cpf", each Digitos([CPF])), {"cpf"},
+        {{"casos", each List.Select([#"Cód. do caso"], (c) => T(c) <> "")}}),
+    CasoDe = (ext, cpf) =>
+        let e = Text.Upper(Text.Trim(T(ext))),
+            l = try PorCPF{[cpf = Digitos(cpf)]}[casos] otherwise {}
+        in if List.Contains(Casos, e) then e
+           else if List.Count(l) = 1 then Text.Upper(T(l{0}))
+           else if List.Count(l) > 1 then "VERIFICAR: CPF com " & Text.From(List.Count(l)) & " contratos"
+           else "VERIFICAR: CPF sem contrato",
+    ClienteDe = (caso) => try T(Table.SelectRows(Contratos, each Text.Upper(T([#"Cód. do caso"])) = caso){0}[Cliente]) otherwise null,
+    Situacao = (s) => let t = Text.Lower(T(s)) in
+        if Text.Contains(t, "receb") or Text.Contains(t, "confirm") then "Pago"
+        else if Text.Contains(t, "vencid") then "Vencido"
+        else if Text.Contains(t, "aguard") or Text.Contains(t, "pendent") then "Pendente"
+        else T(s),
+
+    // 1. Asaas
+    Site = SharePoint.Files("https://lmuadvogados.sharepoint.com/sites/Setorestrategico", [ApiVersion = 15]),
+    Arquivos = Table.SelectRows(Site, each Text.Contains([Folder Path], "/Relatórios - Asaas/") and Text.EndsWith(Text.Lower([Name]), ".xlsx")),
+    ComDados = Table.AddColumn(Arquivos, "Dados", each Table.PromoteHeaders(Excel.Workbook([Content], null, true){0}[Data], [PromoteAllScalars = true])),
+    Juntos = Table.ExpandTableColumn(Table.SelectColumns(ComDados, {"Date modified", "Dados"}), "Dados",
+        {"Identificador", "Identificador externo", "Nome", "CPF ou CNPJ", "Forma de pagamento", "Vencimento",
+         "Data de Pagamento", "Data de crédito", "Valor", "Valor Líquido", "Situação", "Descrição"}),
+    MaisNovo = Table.Buffer(Table.Sort(Juntos, {{"Date modified", Order.Descending}})),
+    SemRepetir = Table.Distinct(MaisNovo, {"Identificador"}),
+    Asaas = Table.FromRecords(List.Transform(Table.ToRecords(SemRepetir), each
+        let caso = CasoDe([#"Identificador externo"], [#"CPF ou CNPJ"]) in [
+        Origem = "Asaas",
+        #"Cód. do caso" = caso,
+        Cliente = [Nome],
+        Tipo = "Parcela",
+        #"Nº da parcela" = null,
+        Vencimento = Data([Vencimento]),
+        Pagamento = Data([#"Data de Pagamento"]),
+        Recebimento = Data([#"Data de crédito"]),
+        Valor = Num([Valor]),
+        #"Valor líquido" = Num([#"Valor Líquido"]),
+        #"Situação" = Situacao([#"Situação"]),
+        Forma = [#"Forma de pagamento"],
+        Parceiro = null,
+        #"Observações" = [#"Descrição"],
+        #"Identificador Asaas" = T([Identificador])
+    ])),
+
+    // 2. Lancamentos manuais
+    Manuais0 = Table.SelectRows(Excel.CurrentWorkbook(){[Name = "TF_Lancamentos"]}[Content], each T([#"Cód. do caso"]) <> ""),
+    Manuais = Table.FromRecords(List.Transform(Table.ToRecords(Manuais0), each
+        let caso = Text.Upper(Text.Trim(T([#"Cód. do caso"]))), venc = Data([Vencimento]), pg = Data([Pagamento]) in [
+        Origem = "Manual",
+        #"Cód. do caso" = caso,
+        Cliente = ClienteDe(caso),
+        Tipo = [Tipo],
+        #"Nº da parcela" = [#"Nº da parcela"],
+        Vencimento = venc,
+        Pagamento = pg,
+        Recebimento = Data([Recebimento]),
+        Valor = Num([Valor]),
+        #"Valor líquido" = null,
+        #"Situação" = if [Tipo] = "Repasse" then "Repasse" else if pg <> null then "Pago"
+                      else if venc <> null and venc < Date.From(DateTime.LocalNow()) then "Vencido" else "Pendente",
+        Forma = null,
+        Parceiro = [Parceiro],
+        #"Observações" = [#"Observações"],
+        #"Identificador Asaas" = null
+    ])),
+
+    Tudo = Table.Combine({Asaas, Manuais}),
+    Tipos = Table.TransformColumnTypes(Tudo, {{"Vencimento", type date}, {"Pagamento", type date}, {"Recebimento", type date},
+        {"Valor", type number}, {"Valor líquido", type number}}),
+    Ordenado = Table.Sort(Tipos, {{"Cód. do caso", Order.Ascending}, {"Vencimento", Order.Ascending}})
+in
+    Ordenado
