@@ -1,0 +1,34 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 15:19:32
+------------------------------------------------------------
+15:19:32  Versao do AtualizarModulos: 09.12.2026 - 14.51.35
+15:19:32  Repositorio: C:\Automações\LMU-Operacional
+15:19:42  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   ac57936..825d24e  main       -> origin/main
+Updating ac57936..825d24e
+Fast-forward
+ "Pend\303\252ncias.txt"                            |   2 +-
+ .../AtualizarModulos - 09.12.2026 - 15.14.41.txt"  | 960 +++++++++++++++++++++
+ 2 files changed, 961 insertions(+), 1 deletion(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 09.12.2026 - 15.14.41.txt"
+
+15:19:42  MODULOS NA PASTA: 10
+15:19:44    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 13.34.04.txt
+15:19:44    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 13.18.13.txt
+15:19:45    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+15:19:45  INSTALADOS: 3 | ja' atuais: 6 | erro: 0
+15:19:45  ATUALIZADOS:
+  Lancamento [09.12.2026 - 13.34.04]
+  MenuDePesquisa [09.12.2026 - 13.18.13]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+15:19:45  MENU DE PESQUISA: ok
+15:19:45  PADRONIZAR PASTAS (janela): ok
+15:19:54  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+15:19:54  MODELOS: ja' atualizados (8b4b387)
+15:19:55  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+15:20:04  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+15:20:10  FIM
