@@ -1,0 +1,25 @@
+# Nomes da equipe com nome e sobrenome (auditor, 09/12/2026). Rodar DEPOIS do Atualizar módulos (ações NOMES e VALIDACAO são novas).
+# O log de cada NOMES mostra os nomes da coluna que ficaram FORA do mapa - me mande se aparecer algum.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+NOMES	Base	TB_Comercial[*].Registrador(a)	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Comercial[*].Atendente inicial	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Jurídico[*].Registrador(a)	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Jurídico[*].Responsável pelo fechamento	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Histórico[*].Registrador(a)	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Histórico[*].Responsável pelo caso	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Tarefas[*].Registrador(a)	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Parcerias[*].Registrador(a)	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Base	TB_Clínicas[*].Registrador(a)	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Controle	TO_Comercial[*].Atendente atual	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Controle	TO_Jurídico[*].Controller	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+NOMES	Controle	TO_Jurídico[*].Responsável	Luiz=Luiz Lugoboni;Marcella=Marcella Marin;Miriam=Miriam Matos;Thalia=Thalia Lopes		nome curto -> nome e sobrenome
+VALIDACAO	Controle	O_Cadastro!F10	NENHUMA		registrador/atendente: texto livre, a macro padroniza e exige 2 nomes
+VALIDACAO	Controle	O_Cadastro!F12	NENHUMA		registrador/atendente: texto livre, a macro padroniza e exige 2 nomes
+VALIDACAO	Controle	O_Cadastro!N12	NENHUMA		registrador/atendente: texto livre, a macro padroniza e exige 2 nomes
+VALIDACAO	Controle	O_Cadastro!V12	NENHUMA		registrador/atendente: texto livre, a macro padroniza e exige 2 nomes
+VALIDACAO	Controle	O_Cadastro!V52	NENHUMA		registrador/atendente: texto livre, a macro padroniza e exige 2 nomes
+VALIDACAO	Controle	O_Cadastro!V92	NENHUMA		registrador/atendente: texto livre, a macro padroniza e exige 2 nomes
+VALIDACAO	Controle	TO_Comercial[*].Atendente atual	NENHUMA		atendente atual: texto livre (o Followup padroniza)
+VALIDACAO	Controle	O_Cadastro!N26	Luiz Lugoboni;Marcella Marin;Miriam Matos;Thalia Lopes		responsável pelo fechamento: lista com nome e sobrenome
+VALIDACAO	Controle	TO_Jurídico[*].Controller	Luiz Lugoboni;Marcella Marin;Miriam Matos;Thalia Lopes		lista com nome e sobrenome
+VALIDACAO	Controle	TO_Jurídico[*].Responsável	Luiz Lugoboni;Marcella Marin;Miriam Matos;Thalia Lopes		lista com nome e sobrenome

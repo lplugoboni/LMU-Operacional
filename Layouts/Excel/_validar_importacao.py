@@ -18,7 +18,7 @@ import unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
-ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS"}
+ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO"}
 
 
 def norm(s):
@@ -85,6 +85,10 @@ def conferir(arq, esq):
                 erros.append(f"L{n}: EXCLUIR_COLUNAS usa ALVO Aba!S:Y e ESPERADO Celula=texto")
             elif norm(alvo.split("!")[0].strip("'")) not in e["abas"]:
                 erros.append(f"L{n}: aba '{alvo.split('!')[0]}' não existe no {qual}")
+            continue
+        if acao == "NOMES":
+            if "[*]." not in alvo or "=" not in c[3]:
+                erros.append(f"L{n}: NOMES usa ALVO Tabela[*].Coluna e VALOR Curto=Completo;...")
             continue
         if acao == "NORMALIZAR_CASO":
             if "[*]." not in alvo:
