@@ -1,0 +1,22 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 16:52:45
+------------------------------------------------------------
+16:52:45  Versao: 09.12.2026 - 16.21.57
+16:52:55  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+16:52:55  PENDENTES: 1
+16:53:17  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+16:53:17  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 16.45.00 - Recebimentos parte 2 (fórmulas).txt
+16:53:17  FINANCEIRO (ja' aberto): https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/Controle - Financeiro.xlsm
+16:53:17    L4: OK FORMULA TF_Contratos[*].Total recebido
+16:53:17    L5: OK FORMULA TF_Contratos[*].Total em aberto
+16:53:17    L6: OK FORMULA TF_Contratos[*].Próximo vencimento
+16:53:17    L7: OK FORMULA TF_Contratos[*].Status
+16:53:17    L8: OK FORMULA TF_Contratos[*].Repasse devido
+16:53:18    L9: OK FORMULA TF_Contratos[*].Repasse feito
+16:53:18    L10: OK FORMULA TF_Contratos[*].Repasse pendente
+16:53:27  RESULTADO: 7 ok | 0 pulada(s) | 0 falha(s)
