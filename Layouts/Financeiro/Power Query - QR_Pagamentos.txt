@@ -1,4 +1,4 @@
-// TF_Pagamentos - Controle de recebimentos (09/12/2026)
+// QR_Pagamentos (era TF_Pagamentos) - Controle de recebimentos (09/12/2026)
 // Junta (1) todas as exportacoes de cobrancas do Asaas da pasta "Relatórios - Asaas"
 // (Setor estrategico; qualquer nome de arquivo .xlsx) com (2) a tabela TF_Lancamentos
 // (o que nao vem do Asaas: atrasados, sucumbenciais, repasses).
