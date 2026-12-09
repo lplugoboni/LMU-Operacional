@@ -1,0 +1,61 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 16:30:10
+------------------------------------------------------------
+16:30:10  Versao: 09.12.2026 - 16.21.57
+16:30:19  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+16:30:19  PENDENTES: 1
+16:30:42  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+16:30:42  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 16.30.00 - Recebimentos parte 1 (tabelas).txt
+16:30:42  FINANCEIRO (ja' aberto): https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/Controle - Financeiro.xlsm
+16:30:42    L4: OK CRIAR_TABELA TF_Contratos em F_Contratos!A5:W6
+16:30:42    L5: OK CRIAR_TABELA TF_Lancamentos em F_Lançamentos!A5:I6
+16:30:42    L6: OK FORMULA TF_Contratos[*].Conferência %
+16:30:42    L7: OK FORMULA TF_Contratos[*].Total contratado
+16:30:42    L8: OK FORMATO TF_Contratos[*].Valor da entrada
+16:30:42    L9: OK FORMATO TF_Contratos[*].Valor da parcela
+16:30:42    L10: OK FORMATO TF_Contratos[*].Valor atrasados
+16:30:42    L11: OK FORMATO TF_Contratos[*].Valor sucumbenciais
+16:30:42    L12: OK FORMATO TF_Contratos[*].Total contratado
+16:30:42    L13: OK FORMATO TF_Contratos[*].Total recebido
+16:30:42    L14: OK FORMATO TF_Contratos[*].Total em aberto
+16:30:42    L15: OK FORMATO TF_Contratos[*].Repasse devido
+16:30:42    L16: OK FORMATO TF_Contratos[*].Repasse feito
+16:30:42    L17: OK FORMATO TF_Contratos[*].Repasse pendente
+16:30:42    L18: OK FORMATO TF_Contratos[*].% Escritório
+16:30:42    L19: OK FORMATO TF_Contratos[*].% Dra. Marcella
+16:30:42    L20: OK FORMATO TF_Contratos[*].% Dra. Miriam
+16:30:42    L21: OK FORMATO TF_Contratos[*].Próximo vencimento
+16:30:42    L22: OK FORMATO TF_Contratos[*].CPF
+16:30:42    L23: OK FORMATO TF_Lancamentos[*].Vencimento
+16:30:42    L24: OK FORMATO TF_Lancamentos[*].Pagamento
+16:30:42    L25: OK FORMATO TF_Lancamentos[*].Recebimento
+16:30:42    L26: OK FORMATO TF_Lancamentos[*].Valor
+16:30:42    L27: OK VALIDACAO TF_Lancamentos[*].Tipo
+16:30:42    L28: OK VALIDACAO TF_Lancamentos[*].Parceiro
+16:30:42    L29: OK AJUDA TF_Contratos[*].Status
+16:30:42    L30: OK AJUDA TF_Contratos[*].Cód. do caso
+16:30:42    L31: OK AJUDA TF_Contratos[*].CPF
+16:30:42    L32: OK AJUDA TF_Contratos[*].Valor da entrada
+16:30:42    L33: OK AJUDA TF_Contratos[*].Qtde de parcelas
+16:30:42    L34: OK AJUDA TF_Contratos[*].Valor da parcela
+16:30:42    L35: OK AJUDA TF_Contratos[*].Valor atrasados
+16:30:42    L36: OK AJUDA TF_Contratos[*].Valor sucumbenciais
+16:30:42    L37: OK AJUDA TF_Contratos[*].% Escritório
+16:30:42    L38: OK AJUDA TF_Contratos[*].% Dra. Marcella
+16:30:42    L39: OK AJUDA TF_Contratos[*].% Dra. Miriam
+16:30:42    L40: OK AJUDA TF_Contratos[*].Total recebido
+16:30:42    L41: OK AJUDA TF_Contratos[*].Repasse pendente
+16:30:42    L42: OK AJUDA TF_Lancamentos[*].Cód. do caso
+16:30:42    L43: OK AJUDA TF_Lancamentos[*].Tipo
+16:30:42    L44: OK AJUDA TF_Lancamentos[*].Nº da parcela
+16:30:42    L45: OK AJUDA TF_Lancamentos[*].Vencimento
+16:30:42    L46: OK AJUDA TF_Lancamentos[*].Pagamento
+16:30:42    L47: OK AJUDA TF_Lancamentos[*].Recebimento
+16:30:42    L48: OK AJUDA TF_Lancamentos[*].Valor
+16:30:42    L49: OK AJUDA TF_Lancamentos[*].Parceiro
+16:30:52  RESULTADO: 46 ok | 0 pulada(s) | 0 falha(s)
