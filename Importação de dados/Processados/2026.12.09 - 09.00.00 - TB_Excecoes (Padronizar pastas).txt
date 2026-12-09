@@ -1,0 +1,65 @@
+﻿# Exceções de texto do Padronizar pastas (auditor, 09/12/2026): palavras que ficam SEMPRE como escritas aqui.
+# Lista inicial sugerida - depois edite pelo botão "Adicionar exceção" do painel.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+CRIAR_TABELA	Controle	O_Admin.!V5	TB_Excecoes|Palavra		lista do botao Adicionar excecao (Padronizar pastas)
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=CPF]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=RG]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=CNH]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=CTPS]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=CNIS]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=INSS]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=BPC]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=LOAS]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=OAB]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=PIS]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=NIS]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=SUS]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=CID]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=CEP]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=CRM]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=PDF]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=TCU]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=STJ]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=STF]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=TJ]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=TRF]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=JEF]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=RPV]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=Dr.]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=Dra.]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=LMU]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=ME]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=EPP]			
+NOVA_LINHA	Controle	TB_Excecoes[Palavra=LTDA]			
+
+# ===== RESULTADO 09/12/2026 09:07:04 - PC1
+# L4: OK CRIAR_TABELA TB_Excecoes em O_Admin.!V5:V6
+# L5: OK NOVA_LINHA TB_Excecoes[Palavra=CPF] (linha 6)
+# L6: OK NOVA_LINHA TB_Excecoes[Palavra=RG] (linha 7)
+# L7: OK NOVA_LINHA TB_Excecoes[Palavra=CNH] (linha 8)
+# L8: OK NOVA_LINHA TB_Excecoes[Palavra=CTPS] (linha 9)
+# L9: OK NOVA_LINHA TB_Excecoes[Palavra=CNIS] (linha 10)
+# L10: OK NOVA_LINHA TB_Excecoes[Palavra=INSS] (linha 11)
+# L11: OK NOVA_LINHA TB_Excecoes[Palavra=BPC] (linha 12)
+# L12: OK NOVA_LINHA TB_Excecoes[Palavra=LOAS] (linha 13)
+# L13: OK NOVA_LINHA TB_Excecoes[Palavra=OAB] (linha 14)
+# L14: OK NOVA_LINHA TB_Excecoes[Palavra=PIS] (linha 15)
+# L15: OK NOVA_LINHA TB_Excecoes[Palavra=NIS] (linha 16)
+# L16: OK NOVA_LINHA TB_Excecoes[Palavra=SUS] (linha 17)
+# L17: OK NOVA_LINHA TB_Excecoes[Palavra=CID] (linha 18)
+# L18: OK NOVA_LINHA TB_Excecoes[Palavra=CEP] (linha 19)
+# L19: OK NOVA_LINHA TB_Excecoes[Palavra=CRM] (linha 20)
+# L20: OK NOVA_LINHA TB_Excecoes[Palavra=PDF] (linha 21)
+# L21: OK NOVA_LINHA TB_Excecoes[Palavra=TCU] (linha 22)
+# L22: OK NOVA_LINHA TB_Excecoes[Palavra=STJ] (linha 23)
+# L23: OK NOVA_LINHA TB_Excecoes[Palavra=STF] (linha 24)
+# L24: OK NOVA_LINHA TB_Excecoes[Palavra=TJ] (linha 25)
+# L25: OK NOVA_LINHA TB_Excecoes[Palavra=TRF] (linha 26)
+# L26: OK NOVA_LINHA TB_Excecoes[Palavra=JEF] (linha 27)
+# L27: OK NOVA_LINHA TB_Excecoes[Palavra=RPV] (linha 28)
+# L28: OK NOVA_LINHA TB_Excecoes[Palavra=Dr.] (linha 29)
+# L29: OK NOVA_LINHA TB_Excecoes[Palavra=Dra.] (linha 30)
+# L30: OK NOVA_LINHA TB_Excecoes[Palavra=LMU] (linha 31)
+# L31: OK NOVA_LINHA TB_Excecoes[Palavra=ME] (linha 32)
+# L32: OK NOVA_LINHA TB_Excecoes[Palavra=EPP] (linha 33)
+# L33: OK NOVA_LINHA TB_Excecoes[Palavra=LTDA] (linha 34)

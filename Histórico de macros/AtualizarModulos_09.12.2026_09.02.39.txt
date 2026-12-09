@@ -1,0 +1,40 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 09:02:39
+------------------------------------------------------------
+09:02:39  Versao do AtualizarModulos: 09.12.2026 - 07.55.51
+09:02:39  Repositorio: C:\Automações\LMU-Operacional
+09:02:50  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   c5314e3..c87c59d  main       -> origin/main
+Updating c5314e3..c87c59d
+Fast-forward
+ ...09.00.00 - TB_Excecoes (Padronizar pastas).txt" |   33 +
+ "Pend\303\252ncias.txt"                            |    3 +-
+ .../AtualizarModulos - 09.12.2026 - 08.56.10.txt"  |  798 +++++
+ .../VBA/Lancamento - 09.12.2026 - 08.39.13.txt"    | 3443 ++++++++++++++++++++
+ .../PadronizarPastas - 09.12.2026 - 08.55.43.txt"  |  658 ++++
+ 5 files changed, 4934 insertions(+), 1 deletion(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.09 - 09.00.00 - TB_Excecoes (Padronizar pastas).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 09.12.2026 - 08.56.10.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 09.12.2026 - 08.39.13.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/PadronizarPastas - 09.12.2026 - 08.55.43.txt"
+
+09:02:50  MODULOS NA PASTA: 10
+09:02:52    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 08.39.13.txt
+09:02:52    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 16.17.21.txt
+09:02:52    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 08.55.43.txt
+09:02:52  INSTALADOS: 3 | ja' atuais: 6 | erro: 0
+09:02:52  ATUALIZADOS:
+  Lancamento [09.12.2026 - 08.39.13]
+  MenuDePesquisa [08.12.2026 - 16.17.21]
+  PadronizarPastas [09.12.2026 - 08.55.43]
+
+09:02:52  MENU DE PESQUISA: ok
+09:03:04  BLOQUEIO: 0 aba(s) bloqueada(s) agora
+09:03:04  MODELOS: ja' atualizados (eded069)
+09:03:05  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+09:03:14  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+09:03:20  FIM
+09:03:38    AtualizarModulos: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\AtualizarModulos - 09.12.2026 - 08.56.10.txt
