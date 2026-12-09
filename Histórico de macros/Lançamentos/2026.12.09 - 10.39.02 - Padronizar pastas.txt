@@ -1,0 +1,62 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 10.34.05 | 09/12/2026 10:38:56 | PC1
+MODO TESTE: NAO | Limite: 1 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Setor jurídico - Documentos | Subpasta: Direito previdenciário
+PASTA C0000001 - Geovana Michelle Baptista - [BPC-LOAS] [ENCERRADO] -> C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO]
+  + subpasta 0 - Versões em imagem (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 1 - Pedidos anteriores (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 1 - Data - Assunto - tipo (administrativo ou judicial) (em 1 - Pedidos anteriores)
+  + subpasta 10 - Protocolos (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 11 - Decisões e despachos (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 2 - Documentos pessoais (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + arquivo OAB - Dra. Marcella.pdf
+  + subpasta 3 - Documentos médicos (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta Exames (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Exames)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Exames)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta Relatórios (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Relatórios)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Relatórios)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta 4 - Comprovantes (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta Despesas (em 4 - Comprovantes)
+  + subpasta Negativas (em 4 - Comprovantes)
+  + subpasta Notificações extrajudiciais (em 4 - Comprovantes)
+  + subpasta Orçamentos (em 4 - Comprovantes)
+  + subpasta Reembolsos (em 4 - Comprovantes)
+  + subpasta Renda (em 4 - Comprovantes)
+  + subpasta 5 - Documentos constitutivos (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 6 - Documentos complementares (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 7 - Documentos não anexados (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 8 - Peças (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta 1 - Peça - Esfera - Instância (em 8 - Peças)
+  + subpasta 9 - Para revisão (em C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO])
+  + subpasta Revisados (em 9 - Para revisão)
+>> Checklist inicial - documentos em C:\Users\PC Luiz\LMU Advogados\Setor jurídico - Documentos\Direito previdenciário\Clientes\C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO]: caminho longo demais - nao criado
+  + arquivo Ficha de atendimento - C0000001 - Geovana Michelle Baptista - [bpc-loas] - Versão atualizada.xlsx
+>> Checklist de documentos em C:\Users\PC Luiz\LMU Advogados\Setor jurídico - Documentos\Direito previdenciário\Clientes\C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO]\8 - Peças\1 - Peça - Esfera - Instância: caminho longo demais - nao criado
+  ficha Ficha de atendimento - C0000001 - Geovana Michelle Baptista - [bpc-loas] - Versão atualizada.xlsx: 9 preenchido(s), 11 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+
+LIMITE ATINGIDO: 1 caso(s) que precisavam de padronizacao (pastas ja' certas nao contam).
+
+Casos PADRONIZADOS: C0000001
+
+RESUMO
+  tempo: Base e ficha modelo (s): 78
+  pastas de clientes: 1
+  pastas renomeadas: 1
+  subpastas criadas: 35
+  arquivos do modelo criados: 2
+  nao criados (caminho longo): 2
+  cadastro: fichas preenchidas: 1
+  pastas que precisaram de padronizacao: 1
+  tempo medio por ficha aberta (s): 5,0
+  tempo total (s): 84
