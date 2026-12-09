@@ -1,0 +1,69 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 10.43.45 | 09/12/2026 10:57:37 | PC1
+MODO TESTE: NAO | Limite: 1 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Setor jurídico - Documentos | Subpasta: Direito previdenciário
+  pulada (encerrado): C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO]
+  ficha Ficha de atendimento - C0000003 - Manoel - Versão atualizada.xlsx: 0 preenchido(s), 11 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+  ficha Ficha de atendimento - C0000009 - Isaque dos Santos Vieira - Versão atualizada.xlsx: 0 preenchido(s), 10 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+  ficha Ficha de atendimento - C0000012 - Simone Lopes - Versão atualizada.xlsx: 0 preenchido(s), 12 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+  pulada (encerrado): C0000013 - Ágatha Cecília - [ENCERRADO]
+  + subpasta 0 - Versões em imagem (em C0000015 - Antonella)
+  + subpasta 1 - Pedidos anteriores (em C0000015 - Antonella)
+  + subpasta 1 - Data - Assunto - tipo (administrativo ou judicial) (em 1 - Pedidos anteriores)
+  + subpasta 10 - Protocolos (em C0000015 - Antonella)
+  + subpasta 11 - Decisões e despachos (em C0000015 - Antonella)
+  + subpasta 2 - Documentos pessoais (em C0000015 - Antonella)
+  + arquivo OAB - Dra. Marcella.pdf
+  + subpasta 3 - Documentos médicos (em C0000015 - Antonella)
+  + subpasta Exames (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Exames)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Exames)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta Relatórios (em 3 - Documentos médicos)
+  + subpasta Multidisciplinares (em Relatórios)
+  + subpasta Fono (em Multidisciplinares)
+  + subpasta Psicológicos (em Multidisciplinares)
+  + subpasta Médicos (em Relatórios)
+  + subpasta Cardiológicos (em Médicos)
+  + subpasta Neurológicos (em Médicos)
+  + subpasta 4 - Comprovantes (em C0000015 - Antonella)
+  + subpasta Despesas (em 4 - Comprovantes)
+  + subpasta Negativas (em 4 - Comprovantes)
+  + subpasta Notificações extrajudiciais (em 4 - Comprovantes)
+  + subpasta Orçamentos (em 4 - Comprovantes)
+  + subpasta Reembolsos (em 4 - Comprovantes)
+  + subpasta Renda (em 4 - Comprovantes)
+  + subpasta 5 - Documentos constitutivos (em C0000015 - Antonella)
+  + subpasta 6 - Documentos complementares (em C0000015 - Antonella)
+  + subpasta 7 - Documentos não anexados (em C0000015 - Antonella)
+  + subpasta 8 - Peças (em C0000015 - Antonella)
+  + subpasta 1 - Peça - Esfera - Instância (em 8 - Peças)
+  + subpasta 9 - Para revisão (em C0000015 - Antonella)
+  + subpasta Revisados (em 9 - Para revisão)
+  + arquivo Checklist inicial - documentos - C0000015 - Antonella - Versão atualizada.xlsx
+  + arquivo Ficha de atendimento - C0000015 - Antonella - Versão atualizada.xlsx
+  + arquivo Checklist de documentos - C0000015 - Antonella - Versão atualizada.txt
+  arquivo Checklist inicial - documentos - C0000015 - Antonella - Versão atualizada.xlsx -> Checklist inicial - Documentos - C0000015 - Antonella - Versão atualizada.xlsx
+  ficha Ficha de atendimento - C0000015 - Antonella - Versão atualizada.xlsx: 9 preenchido(s), 11 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+
+LIMITE ATINGIDO: 1 caso(s) que precisavam de padronizacao (pastas ja' certas nao contam).
+
+Casos PADRONIZADOS: C0000015
+
+RESUMO
+  tempo: Base e ficha modelo (s): 8
+  pastas de clientes: 4
+  pastas puladas (encerrado): 2
+  cadastro: fichas ja' completas: 3
+  pastas ja' padronizadas (sem alteracao): 3
+  subpastas criadas: 35
+  arquivos do modelo criados: 4
+  arquivos renomeados: 1
+  cadastro: fichas preenchidas: 1
+  pastas que precisaram de padronizacao: 1
+  tempo medio por ficha aberta (s): 2,4
+  tempo total (s): 21

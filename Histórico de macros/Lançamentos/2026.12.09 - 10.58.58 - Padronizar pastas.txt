@@ -1,0 +1,28 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 10.43.45 | 09/12/2026 10:58:53 | PC1
+MODO TESTE: NAO | Limite: 1 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Setor jurídico - Documentos | Subpasta: C0000001
+(procurada pelo nome/codigo: 1 pasta(s) de cliente)
+  -> C:\Users\PC Luiz\LMU Advogados\Setor jurídico - Documentos\Direito previdenciário\Clientes\C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO]
+PASTA C0000001 - Geovana Michelle Baptista - [bpc-loas] [ENCERRADO] -> C0000001 - Geovana Michelle Baptista [BPC-LOAS] [ENCERRADO]
+  + arquivo Checklist inicial - documentos - C0000001 - Geovana Michelle Baptista - Versão atualizada.xlsx
+  + arquivo Checklist de documentos - C0000001 - Versão atualizada.txt
+  arquivo Checklist inicial - documentos - C0000001 - Geovana Michelle Baptista - Versão atualizada.xlsx -> Checklist inicial - Documentos - C0000001 - Geovana Michelle Baptista - Versão atualizada.xlsx
+  ficha Ficha de atendimento - C0000001 - Geovana Michelle Baptista - [bpc-loas] - Versão atualizada.xlsx: 0 preenchido(s), 11 coluna(s) da Base sem rotulo na ficha (ignoradas), 0 diferente(s) da Base (mantidos)
+
+LIMITE ATINGIDO: 1 caso(s) que precisavam de padronizacao (pastas ja' certas nao contam).
+
+Casos PADRONIZADOS: C0000001
+
+RESUMO
+  tempo: Base e ficha modelo (s): 8
+  tempo: procurar pasta pelo nome/codigo (s): 0
+  pastas de clientes: 1
+  pastas renomeadas: 1
+  arquivos do modelo criados: 2
+  arquivos renomeados: 1
+  cadastro: fichas ja' completas: 1
+  pastas que precisaram de padronizacao: 1
+  tempo medio por ficha aberta (s): 4,3
+  tempo total (s): 13
