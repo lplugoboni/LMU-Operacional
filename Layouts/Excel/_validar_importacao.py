@@ -64,9 +64,11 @@ def conferir(arq, esq):
         if acao not in ACOES:
             erros.append(f"L{n}: ACAO desconhecida '{c[0]}'")
             continue
-        if qual not in ("controle", "base"):
-            erros.append(f"L{n}: ARQUIVO deve ser Controle ou Base (veio '{c[1]}')")
+        if qual not in ("controle", "base", "financeiro"):
+            erros.append(f"L{n}: ARQUIVO deve ser Controle, Base ou Financeiro (veio '{c[1]}')")
             continue
+        if qual == "financeiro" and esq.get(qual) is None:
+            continue   # Controle - Financeiro: ainda sem esqueleto proprio (so' o formato e' conferido)
         e = esq.get(qual)
         if e is None:
             erros.append(f"L{n}: sem esqueleto do arquivo '{qual}' para conferir")
