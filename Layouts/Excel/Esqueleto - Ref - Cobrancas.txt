@@ -1,4 +1,4 @@
-﻿ESQUELETO DE REFERENCIA Cobrancas.xlsx - gerado em 09/12/2026 16:13:26
+﻿ESQUELETO DE REFERENCIA Cobrancas.xlsx - gerado em 09/12/2026 16:29:26
 (estrutura e formulas; NENHUM valor digitado)
 
 ### ABA: Sheet0 | visivel | usado A1:Z25 | tabelas 0 | formatacoes condicionais 0

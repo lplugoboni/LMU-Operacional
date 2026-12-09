@@ -1,4 +1,4 @@
-﻿ESQUELETO DE REFERENCIA Controle - Financeiro.xlsm - gerado em 09/12/2026 16:13:42
+﻿ESQUELETO DE REFERENCIA Controle - Financeiro.xlsm - gerado em 09/12/2026 16:29:36
 (estrutura e formulas; NENHUM valor digitado)
 
 VINCULOS EXTERNOS (1):
@@ -244,6 +244,8 @@ VINCULOS EXTERNOS (1):
     ER 14 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DW2
     ES 15 | preenchidas 10929 | formulas 10929 (1 diferente(s)) | formula: =EB2
 ### ABA: F_Contratos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
+### ABA: F_Lançamentos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
 ### ABA: F_Pagamentos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 1

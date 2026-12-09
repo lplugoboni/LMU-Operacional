@@ -1,4 +1,4 @@
-﻿ESQUELETO DE REFERENCIA Controle financeiro - aba F_honorários .xlsx - gerado em 09/12/2026 16:13:32
+﻿ESQUELETO DE REFERENCIA Controle financeiro - aba F_honorários .xlsx - gerado em 09/12/2026 16:29:31
 (estrutura e formulas; NENHUM valor digitado)
 
 VINCULOS EXTERNOS (2):
