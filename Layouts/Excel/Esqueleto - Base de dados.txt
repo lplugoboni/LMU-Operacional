@@ -1,16 +1,17 @@
-﻿ESQUELETO DE Base de dados.xlsx - gerado em 08/12/2026 19:08:53 por PC0
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 09/12/2026 14:50:07 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
-### ABA: B_Legenda | visivel | usado A1:G1011 | protegida nao
+### ABA: B_Legenda | visivel | usado A1:G1011 | protegida sim
   TABELA TB_Legenda ref=A5:G1005 | 7 colunas | 1000 linhas
-    A Cód. de registro | preenchidas 1000 | formula: ="RL" & (LIN() - 5)
+    A Cód. de registro | preenchidas 1000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     B Cód. de legenda | preenchidas 566
     C Campo | preenchidas 567
     D Siglas/Cor | preenchidas 578
     E Significado/pts. | preenchidas 513
     F Sigla de ação/Msg de saudação | preenchidas 77
     G Link de página | preenchidas 5
-### ABA: B_Comercial | visivel | usado A1:Q10005 | protegida nao
+### ABA: B_Comercial | visivel | usado A1:Q10005 | protegida sim
   TABELA TB_Comercial ref=A5:Q10005 | 17 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000
     B Data do registro | preenchidas 639
@@ -27,15 +28,20 @@
     M Sigla de origem | preenchidas 10000
     N Cód. de origem | preenchidas 10000
     O Cód. raíz do caso | preenchidas 10000
-    P Cód. do caso | preenchidas 10000 | formula: =SE([@[Cód. raíz do caso]]="";"";"C"&TEXTO(VALOR(SUBSTITUIR([@[Cód. raíz do caso]];"C";""));"0000000"))
+    P Cód. do caso | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     Q ID do lançamento | preenchidas 0
-### ABA: B_Jurídico | visivel | usado A1:BA10005 | protegida nao
+### ABA: B_Jurídico | visivel | usado A1:BA10005 | protegida sim
   TABELA TB_Jurídico ref=A5:BA10005 | 53 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000
-    B Cód. do caso | preenchidas 10000 | formula: =TB_Comercial[@[Cód. do caso]]
-    C Cliente | preenchidas 10000 | formula: =TB_Comercial[@Cliente]
-    D Representante | preenchidas 10000 | formula: =TB_Comercial[@Representante]
-    E Telefone | preenchidas 10000 | formula: =TB_Comercial[@Telefone]
+    B Cód. do caso | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    C Cliente | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    D Representante | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    E Telefone | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     F Data do registro | preenchidas 627
     G Registrador(a) | preenchidas 627
     H Cód. do caso 2 | preenchidas 0
@@ -84,7 +90,22 @@
     AY Dano moral | preenchidas 0
     AZ Honorários sucumbenciais | preenchidas 0
     BA Percentual dos honorários sucumbenciais (%) | preenchidas 0
-### ABA: B_Histórico | visivel | usado A1:Q30005 | protegida nao
+### ABA: B_Followup | visivel | usado A1:M1005 | protegida sim
+  TABELA TB_Followup ref=A5:M1005 | 13 colunas | 1000 linhas
+    A Cód. de registro | preenchidas 1000
+    B Data do registro | preenchidas 0
+    C Registrador(a) | preenchidas 0
+    D Cód. do caso | preenchidas 0
+    E Ação | preenchidas 0
+    F Data do contato | preenchidas 0
+    G Qtd. de contatos | preenchidas 0
+    H Total de contatos | preenchidas 0
+    I Fase | preenchidas 0
+    J Observações | preenchidas 0
+    K Campos alterados | preenchidas 0
+    L Valores anteriores | preenchidas 0
+    M Cód. do lote | preenchidas 0
+### ABA: B_Histórico | visivel | usado A1:Q30005 | protegida sim
   TABELA TB_Histórico ref=A5:Q30005 | 17 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
     B Data de registro2 | preenchidas 0
@@ -103,7 +124,7 @@
     O Observações | preenchidas 0
     P Serviço | preenchidas 0
     Q Tipo do próximo andamento | preenchidas 0
-### ABA: B_Tarefas | visivel | usado A1:I30005 | protegida nao
+### ABA: B_Tarefas | visivel | usado A1:I30005 | protegida sim
   TABELA TB_Tarefas ref=A5:I30005 | 9 colunas | 30000 linhas
     A Cód. de registro | preenchidas 30000
     B Pontuação da tarefa | preenchidas 30000 | formula: =SE($G6=""; ""; PROCX($G6;B_Legenda!$D$230:$D$499;B_Legenda!$E$230:$E$499; "Valor não encontrado"))
@@ -114,7 +135,7 @@
     G Tarefa | preenchidas 0
     H Quantidade | preenchidas 0
     I Detalhamento | preenchidas 0
-### ABA: B_Parcerias | visivel | usado A1:Q1005 | protegida nao
+### ABA: B_Parcerias | visivel | usado A1:Q1005 | protegida sim
   TABELA TB_Parcerias ref=A5:Q1005 | 17 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000
     B Data do registro | preenchidas 0
@@ -133,7 +154,7 @@
     O Frequência | preenchidas 3
     P Participação do parceiro | preenchidas 3
     Q Detalhamento da participação | preenchidas 0
-### ABA: B_Clínicas | visivel | usado A1:R1005 | protegida nao
+### ABA: B_Clínicas | visivel | usado A1:R1005 | protegida sim
   TABELA TB_Clínicas ref=A5:R1005 | 18 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000
     B Data do registro | preenchidas 0

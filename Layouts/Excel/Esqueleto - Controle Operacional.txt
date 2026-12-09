@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 08/12/2026 19:08:47 por PC0
+﻿ESQUELETO DE Controle - Operacional.xlsm - gerado em 09/12/2026 14:50:01 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: QB_Legenda | OCULTA | usado A5:G1011 | protegida nao
@@ -123,30 +123,30 @@
     O Frequência | preenchidas 3
     P Participação do parceiro | preenchidas 3
     Q Detalhamento da participação | preenchidas 0
-### ABA: O_Cadastro | visivel | usado A1:AF149 | protegida nao
+### ABA: O_Cadastro | visivel | usado A1:AF149 | protegida sim
     C6 : Comercial
     K6 : Jurídico 
     S6 : Gerais
     AA6 : Consultar
-    F8 = =HOJE()
+    >> ERRO em O_Cadastro antes de G8: Erro de definição de aplicativo ou de definição de objeto
     M8 : Cadastro 1 (Req./pet. protocolada)
     U8 : Parcerias
-    N10 = =HOJE()
-    V10 = =HOJE()
+    >> ERRO em O_Cadastro antes de O10: Erro de definição de aplicativo ou de definição de objeto
+    >> ERRO em O_Cadastro antes de W10: Erro de definição de aplicativo ou de definição de objeto
     N14 : C0000641
     AA18 : Modo teste
     E28 : Atenção: Em caso de dúvida para responder o campo seguinte, utilize a aba "Legenda" para identificar o significado das opções de siglas.
-    F32 = =PROCX($F$30;O_Legenda!$D$520:$D$556;O_Legenda!$B$520:$B$556)
+    >> ERRO em O_Cadastro antes de G32: Erro de definição de aplicativo ou de definição de objeto
     N34 = =SE(N32="";"";TEXTO(VALOR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(SUBSTITUIR(N32;".";"");"-";"");" ";"");"/";""));"00000000000"))
     U48 : Clínicas
-    V50 = =HOJE()
+    >> ERRO em O_Cadastro antes de W50: Erro de definição de aplicativo ou de definição de objeto
     M62 : Atenção: Para responder o campo seguinte,  em casos previdenciários, considere apenas a qtde. de benefícios a receber, excetuando-se os retroativos.
     M66 : Atenção: Para responder o campo seguinte, utilize para o cálculo apenas 30% sobre o valor de 6 benefícios. Se não for caso de benefícios, deixe em branco.
-    N86 = =SE(N84="";"";DATADIF(N84;HOJE();"Y"))
+    >> ERRO em O_Cadastro antes de O86: Erro de definição de aplicativo ou de definição de objeto
     U88 : Tarefas
-    V90 = =HOJE()
-    N92 = =SE(N34="";"";SE(CONT.SES(TQB_Jurídico[CPF do(a) requerente normalizado];N34)>0;"Sim";"Não"))
-    N94 = =SE(N34="";"";SE(N92="Sim";ÍNDICE(TQB_Jurídico[Cód. do cliente];CORRESP(N34;TQB_Jurídico[CPF do(a) requerente normalizado];0));"CT"&MÁXIMO(SEERRO(--SUBSTITUIR(TQB_Jurídico[Cód. do cliente];"CT";"");0))+1))
+    >> ERRO em O_Cadastro antes de W90: Erro de definição de aplicativo ou de definição de objeto
+    >> ERRO em O_Cadastro antes de O92: Erro de definição de aplicativo ou de definição de objeto
+    >> ERRO em O_Cadastro antes de O94: Erro de definição de aplicativo ou de definição de objeto
     E8 rotulo: Data do registro
     E10 rotulo: Registrador(a)*
     E12 rotulo: Atendente inicial*
@@ -261,14 +261,14 @@
     G Tarefa | preenchidas 0
     H Quantidade | preenchidas 0
     I Detalhamento | preenchidas 0
-### ABA: O_Fluxo | visivel | usado A1:E24 | protegida nao
+### ABA: O_Fluxo | visivel | usado A1:E24 | protegida sim
   TABELA TO_Fluxo ref=A5:E99 | 5 colunas | 94 linhas
     A Ordem | preenchidas 19
     B Tipo | preenchidas 19
     C Setor | preenchidas 19
     D Atividade | preenchidas 19
     E Observação | preenchidas 1
-### ABA: O_Legenda | visivel | usado A1:G1005 | protegida nao
+### ABA: O_Legenda | visivel | usado A1:G1005 | protegida sim
   TABELA TO_Legenda ref=A5:G1005 | 7 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000 | formula: =TQB_Legenda[@[Cód. de registro]]
     B Cód. de legenda | preenchidas 1000 | formula: =TQB_Legenda[@[Cód. de legenda]]
@@ -277,23 +277,36 @@
     E Significado/pts. | preenchidas 1000 | formula: =TQB_Legenda[@[Significado/pts.]]
     F Sigla de ação / Msg. de saudação | preenchidas 1000 | formula: =TQB_Legenda[@[Sigla de ação/Msg de saudação]]
     G Link da página | preenchidas 1000 | formula: =TQB_Legenda[@[Link de página]]
-### ABA: O_Comercial | visivel | usado A1:AI10005 | protegida nao
+### ABA: O_Comercial | visivel | usado A1:AI10005 | protegida sim
   TABELA TO_Comercial ref=A5:AI10005 | 35 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. de registro]]
-    B Cliente | preenchidas 10000 | formula: =TQB_Comercial[@Cliente]
-    C Representante | preenchidas 10000 | formula: =TQB_Comercial[@Representante]
-    D Telefone | preenchidas 10000 | formula: =TQB_Comercial[@Telefone]
-    E Cód. do caso | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. do caso]]
-    F CPF | preenchidas 10000 | formula: =QB_Jurídico!$Q6
-    G Senha Gov.br | preenchidas 10000 | formula: =QB_Jurídico!$S6
-    H Atendente inicial | preenchidas 10000 | formula: =TQB_Comercial[@[Atendente inicial]]
-    I Cód. do cliente | preenchidas 10000 | formula: =QB_Jurídico!$AT6
+    B Cliente | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    C Representante | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    D Telefone | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    E Cód. do caso | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    F CPF | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    G Senha Gov.br | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    H Atendente inicial | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    I Cód. do cliente | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     J Cód. de registro2 | preenchidas 10000
-    K Cód. de fase | preenchidas 10000 | formula: =SE([@Fase]="";"";SE([@Fase]="Encerrado";"F14";PROCX([@Fase];TQB_Legenda[Siglas/Cor];TQB_Legenda[Cód. de legenda];"")))
-    L Status Followup | preenchidas 10000 | formula: =SE([@[Próximo contato ]]="";"";SE([@[Próximo contato ]]="Encerrado";"Encerrado";SE(OU([@Fase]="Encerrado";[@Fase]="Concluído");[@Fase];SE([@[Qtd. de contatos]]="Contato ativo";"Contato ativo";SE([@[Último contato ou data agendada]]="";"";SE([@[Próximo contato ]]<HOJE();SE([@[Data agendada?]]="Sim";"Agend. vencido";"Vencido");SE([@[Data agendada?]]="Sim";"Agend. no prazo";"No prazo")))))))
-    M Próximo contato (término em dia últil ou não) | preenchidas 10000 | formula: =SE([@Fase]="Encerrado";"Encerrado";SE([@[Qtd. de contatos]]="Concluído";"Concluído";SE([@[Qtd. de contatos]]=6;"Encerrado";SE([@[Último contato ou data agendada]]="";"";SE([@[Qtd. de contatos]]="";"";SE([@[Qtd. de contatos]]="Contato ativo";[@[Último contato ou data agendada]];[@[Último contato ou data agendada]]+ESCOLHER([@[Qtd. de contatos]];0;1;7;14;28;56)))))))
-    N Próximo contato  | preenchidas 10000 | formula: =SE([@Fase]="";"";SE([@Fase]="Encerrado";"Encerrado";SE([@[Qtd. de contatos]]="Contato ativo";"Contato ativo";SE(E([@[Data agendada?]]="Sim";[@[Qtd. de contatos]]<>6);[@[Último contato ou data agendada]];SE(ÉTEXTO([@[Próximo contato (término em dia últil ou não)]]);[@[Próximo contato (término em dia últil ou não)]];SE(ÉNÚM([@[Próximo contato (término em dia últil ou não)]]);DIATRABALHO([@[Próximo contato (término em dia últil ou não)]];1);""))))))
-    O Score de Prioridade | preenchidas 10000 | formula: =SE(OU([@Fase]="";NÃO(ÉNÚM(CORRESP([@Fase];{"Agd. início";"Triagem 1";"Triagem 2";"Prop. enviada";"Ct. enviado";"Assinado"};0))));"";PROCX([@Fase];{"Agd. início";"Triagem 1";"Triagem 2";"Prop. enviada";"Ct. enviado";"Assinado"};{10;20;30;40;50;70})+SE([@[Qtd. de contatos]]="Contato ativo";30;SE([@[Qtd. de contatos]]="";30;SE([@[Qtd. de contatos]]=0;25;SE([@[Qtd. de contatos]]=1;20;SE([@[Qtd. de contatos]]=2;15;SE([@[Qtd. de contatos]]=3;10;SE([@[Qtd. de contatos]]=4;5;SE([@[Qtd. de contatos]]=5;2;0)))))))))
+    K Cód. de fase | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    L Status Followup | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    M Próximo contato (término em dia últil ou não) | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    N Próximo contato  | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    O Score de Prioridade | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     P Origem (sigla) | preenchidas 10000 | formula: =TQB_Comercial[@[Sigla de origem]]
     Q Atendente atual | preenchidas 268
     R Fase | preenchidas 636
@@ -314,9 +327,10 @@
     AG Detalhamento da qualificação | preenchidas 5
     AH Motivo do  encerramento | preenchidas 251
     AI Detalhamento | preenchidas 99
-### ABA: O_Jurídico | visivel | usado A1:AU10005 | protegida nao
+### ABA: O_Jurídico | visivel | usado A1:AU10005 | protegida sim
   TABELA TO_Jurídico ref=A5:AU10005 | 47 colunas | 10000 linhas
-    A Cód. de registro | preenchidas 10000 | formula: =TQB_Jurídico[@[Cód. de registro]]
+    A Cód. de registro | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     B Cliente | preenchidas 10000 | formula: =TQB_Comercial[@Cliente]
     C Representante | preenchidas 10000 | formula: =TQB_Comercial[@Representante]
     D Cód. do caso | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. do caso]]
@@ -326,24 +340,33 @@
     H Cód. da fase | preenchidas 10000 | formula: =TO_Comercial[@[Cód. de fase]]
     I Sigla de origem | preenchidas 10000 | formula: =TO_Comercial[@[Origem
 (sigla)]]
-    J Data de vec. do cad. Único | preenchidas 10000 | formula: =TQB_Jurídico[@[Data de venc. Cád. Único]]
-    K Data de venc. do rel. méd. | preenchidas 10000 | formula: =TQB_Jurídico[@[Data de venc. Relatório médico]]
+    J Data de vec. do cad. Único | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    K Data de venc. do rel. méd. | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     L Telefone | preenchidas 10000 | formula: =TQB_Comercial[@Telefone]
     M CPF | preenchidas 10000 | formula: =TQB_Jurídico[@[CPF do(a) requerente normalizado]]
     N Senha Gov.br | preenchidas 10000 | formula: =TQB_Jurídico[@[Senha gov.br]]
     O Nº do proc./prot. atual | preenchidas 9999 | formula: =TQB_Jurídico[@[Nº do proc./prot. atual]]
     P Link do proc./prot. atual | preenchidas 10000 | formula: =TQB_Jurídico[@[Link do proc./prot. atual]]
     Q Link resumido do proc./prot. atual | preenchidas 10000 | formula: =SE(OU([@[Link do proc./prot. atual]]=0;[@[Link do proc./prot. atual]]="");0;HIPERLINK([@[Link do proc./prot. atual]];"Clique aqui"))
-    R Serviço | preenchidas 10000 | formula: =TQB_Jurídico[@Serviço]
-    S Público | preenchidas 10000 | formula: =TQB_Jurídico[@Público]
-    T Fase | preenchidas 10000 | formula: =SE(TO_Comercial[@Fase]="";"";HIPERLINK("#'O_Comercial'!R"&LIN();TO_Comercial[@Fase]))
-    U Pendência | preenchidas 10000 | formula: =SE(TO_Comercial[@Pendência]="";"";HIPERLINK("#'O_Comercial'!S"&LIN();TO_Comercial[@Pendência]))
-    V Documentos vencidos | preenchidas 10000 | formula: =SE(E([@[Data de vec. do cad. Único]]<=0;[@[Data de venc. do rel. méd.]]<=0);"";SE(E([@[Data de vec. do cad. Único]]>0;[@[Data de vec. do cad. Único]]<HOJE();[@[Data de venc. do rel. méd.]]>0;[@[Data de venc. do rel. méd.]]<HOJE());"Cád.único e rel.méd.";SE(E([@[Data de vec. do cad. Único]]>0;[@[Data de vec. do cad. Único]]<HOJE());"Cád.único";SE(E([@[Data de venc. do rel. méd.]]>0;[@[Data de venc. do rel. méd.]]<HOJE());"Rel.méd.";""))))
+    R Serviço | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    S Público | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    T Fase | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    U Pendência | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    V Documentos vencidos | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     W Cadastro 1 | preenchidas 10000 | formula: =SE([@[Cód. da fase]]="";"";SE([@[Cód. da fase]]="F14";"Caso encerrado";SE(ÉNÚM(CORRESP([@[Cód. da fase]];{"F5";"F6";"F7";"F8";"F9";"F10";"F11"};0));SE(CONT.VALORES(QB_Jurídico!$G6:$AP6)>=24;"Dados completos";"Dados incompletos");"N/A")))
     X Cadastro 2 | preenchidas 10000 | formula: =SE([@[Cód. da fase]]="";"";SE([@[Cód. da fase]]="F14";"Caso encerrado";SE(ÉNÚM(CORRESP([@[Cód. da fase]];{"F12";"F13"};0));SE(CONT.VALORES(QB_Jurídico!$AU6:$BA6)>=6;"Dados completos";"Dados incompletos");"N/A")))
     Y Vinculação da procuração | preenchidas 0
-    Z Status | preenchidas 10000 | formula: =SE(OU([@[Dias faltantes]]="";[@[Data do próx. andam.]]="");"";SE([@[Dias faltantes]]>=16;"15+";SE(E([@[Dias faltantes]]>=8;[@[Dias faltantes]]<=15);"7+";SE(E([@[Dias faltantes]]>=4;[@[Dias faltantes]]<=7);"3+";SE([@[Dias faltantes]]=3;"2";SE([@[Dias faltantes]]=2;"1";SE([@[Dias faltantes]]=1;"Prazo ideal";SE([@[Dias faltantes]]=0;"Vence hoje";SE([@[Dias faltantes]]<0;"Prazo decorrido";"")))))))))
-    AA Dias faltantes | preenchidas 10000 | formula: =SE([@[Data do próx. andam.]]="";"";[@[Data do próx. andam.]]-HOJE())
+    Z Status | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    AA Dias faltantes | preenchidas 10000
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     AB Prioridade | preenchidas 10000 | formula: =SE(E($AH6<>"";$AI6="Sim");5;SE(OU($AH6="Processual";$AH6="Peça inicial";$AH6="Cobrança");5;SE($AH6="Pericial";4;SE($AH6="Documental";3;SE(OU($AH6="Impuls.";$AH6="Controle");2;SE($AH6="Interno";1;""))))))
     AC Última atualização | preenchidas 53
     AD Controller | preenchidas 52
@@ -364,7 +387,7 @@
     AS Último  andamento | preenchidas 45
     AT Próximo andamento | preenchidas 45
     AU Observações | preenchidas 0
-### ABA: O_Pós_vendas | visivel | usado A1:Q10005 | protegida nao
+### ABA: O_Pós_vendas | visivel | usado A1:Q10005 | protegida sim
   TABELA TO_Pós_vendas ref=A5:Q10005 | 17 colunas | 10000 linhas
     A Cód. de registro | preenchidas 10000
     B Cód. do caso | preenchidas 10000 | formula: =TQB_Comercial[@[Cód. do caso]]
@@ -383,7 +406,7 @@
     O Último parabéns enviado | preenchidas 0
     P Avaliação solicitada? | preenchidas 0
     Q Indicação solicitada? | preenchidas 0
-### ABA: O_Parcerias | visivel | usado A1:Q1005 | protegida nao
+### ABA: O_Parcerias | visivel | usado A1:Q1005 | protegida sim
   TABELA TO_Parcerias ref=A5:Q1005 | 17 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000 | formula: =TQB_Parcerias[@[Cód. de registro]]
     B Data do registro | preenchidas 1000 | formula: =TQB_Parcerias[@[Data do registro]]
@@ -405,7 +428,7 @@ da parceria]]
 do parceiro]]
     Q Detalhamento da participação | preenchidas 1000 | formula: =TQB_Parcerias[@[Detalhamento
 da participação]]
-### ABA: O_Clínicas | visivel | usado A1:R1005 | protegida nao
+### ABA: O_Clínicas | visivel | usado A1:R1005 | protegida sim
   TABELA TO_Clínicas ref=A5:R1005 | 18 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000 | formula: =TQB_Clínicas[@[Cód. de registro]]
     B Data do registro | preenchidas 1000 | formula: =TQB_Clínicas[@[Data do registro]]
@@ -425,7 +448,7 @@ da participação]]
     P Nº | preenchidas 1000 | formula: =TQB_Clínicas[@Nº]
     Q Bairro | preenchidas 1000 | formula: =TQB_Clínicas[@Bairro]
     R CEP | preenchidas 1000 | formula: =TQB_Clínicas[@CEP]
-### ABA: O_Mov. | visivel | usado A1:CE126 | protegida nao
+### ABA: O_Mov. | visivel | usado A1:CE126 | protegida sim
   TABELA TO_Movts ref=A5:CE126 | 83 colunas | 121 linhas
     A Cód. de registro | preenchidas 95
     B Código do caso  | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Cód. do caso];""))
@@ -439,7 +462,8 @@ da participação]]
     J Link | preenchidas 121 | formula: =SE(OU([@[Link do proc./prot. atual ]]="";[@[Link do proc./prot. atual ]]=0);"";HIPERLINK([@[Link do proc./prot. atual ]];"Clique aqui"))
     K Tipo | preenchidas 100 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";PROCX([@[Nº do proc. /prot. atual ]];TQB_Jurídico[Nº do proc./prot. atual];TQB_Jurídico[Tipo];""))
     L Fim do prazo | preenchidas 121 | formula: =SE(OU([@[Data de publicação]]="";[@[Sigla de jurisdição]]="";[@[Prazo (dias)]]="");"";ESCOLHER(CORRESP(ARRUMAR(MAIÚSCULA([@[Sigla de jurisdição]]));{"JC";"JF";"JT";"TST";"STJ";"STF";"ADM";"INT"};0);[@JC];[@JF];[@JT];[@TST];[@STJ];[@STF];[@ADM];[@INT]))
-    M Dias restantes | preenchidas 121 | formula: =SE([@[Fim do prazo]]="";"";MÁXIMO(0;[@[Fim do prazo]]-HOJE()))
+    M Dias restantes | preenchidas 121
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     N Nº do proc. /pedido normalizado | preenchidas 121 | formula: =SE([@[Nº do proc. /prot. atual ]]="";"";SUBSTITUIR(SUBSTITUIR([@[Nº do proc. /prot. atual ]];".";"");"-";""))
     O JC | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$I$6:$I$100)))
     P JF | preenchidas 121 | formula: =SE([@[Data de publicação]]="";("");DIATRABALHO([@[Data de publicação]];[@[Prazo (dias)]];(O_Calculadora!$J$6:$J$100)))
@@ -510,7 +534,7 @@ da participação]]
     CC Coluna50 | preenchidas 0
     CD Coluna51 | preenchidas 0
     CE Coluna52 | preenchidas 0
-### ABA: O_Agenda | OCULTA | usado A1:M1005 | protegida nao
+### ABA: O_Agenda | OCULTA | usado A1:M1005 | protegida sim
   TABELA TO_Agenda ref=A5:M1005 | 13 colunas | 1000 linhas
     A Cód. de registro | preenchidas 1000
     B Data | preenchidas 0
@@ -525,14 +549,16 @@ da participação]]
     K Detalhamento2 | preenchidas 0
     L Assunto | preenchidas 0
     M Observações | preenchidas 0
-### ABA: O_Calculadora | visivel | usado A1:Y248 | protegida nao
+### ABA: O_Calculadora | visivel | usado A1:Y248 | protegida sim
   TABELA TO_Calculadora ref=A5:X6 | 24 colunas | 1 linhas
     A Disponibilização (remessa/fechamento) | preenchidas 1
     B Prazo (dias) | preenchidas 1
     C Jurisdição | preenchidas 1
-    D Publicação / ciência | preenchidas 1 | formula: =SE(A6="";("");SE(OU(C6="ADM";(C6="INT"));A6;DIATRABALHO(A6;1;(I6:O$247))))
+    D Publicação / ciência | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     E Fim do prazo | preenchidas 1 | formula: =SE(C6="JC";Q6;SE(C6="JF";R6;SE(C6="JT";S6;SE(C6="TST";T6;SE(C6="STJ";U6;SE(C6="STF";V6;SE(C6="ADM";W6;SE(C6="INT";X6;""))))))))
-    F Dias restantes | preenchidas 1 | formula: =SE(E6="";"";E6-HOJE())
+    F Dias restantes | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
     G Coluna1 | preenchidas 0
     H Coluna2 | preenchidas 0
     I Feriados JC (TJSP) | preenchidas 1
@@ -543,15 +569,23 @@ da participação]]
     N Feriados STF | preenchidas 1
     O Feriados ADM  (Gov.br) | preenchidas 1
     P Feriados INT (Pref. de Suzano) | preenchidas 0
-    Q Prazo JC | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(I$6:I$247)))
-    R Prazo JF | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(J$6:J$247)))
-    S Prazo JT | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(K$6:K$247)))
-    T Prazo TST | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(L$6:L$247)))
-    U Prazo STJ | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(M$6:M$247)))
-    V Prazo STF | preenchidas 1 | formula: =SE(D6="";("");DIATRABALHO(D6;B6;(N$6:N$247)))
-    W Prazo ADM | preenchidas 1 | formula: =SE(D6="";"";DIATRABALHO(DIATRABALHO(D6;1;O$6:O$247)+B6-1;0;O$6:O$247))
-    X Prazo INT | preenchidas 1 | formula: =SE(D6="";"";DIATRABALHO(DIATRABALHO(D6;1;P$6:P$247)+B6-1;0;P$6:P$247))
-### ABA: O_Erros | visivel | usado A1:U185 | protegida nao
+    Q Prazo JC | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    R Prazo JF | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    S Prazo JT | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    T Prazo TST | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    U Prazo STJ | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    V Prazo STF | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    W Prazo ADM | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+    X Prazo INT | preenchidas 1
+      >> ERRO ao ler esta coluna: 1004 Erro de definição de aplicativo ou de definição de objeto
+### ABA: O_Erros | visivel | usado A1:U185 | protegida sim
   TABELA TO_Erros ref=B5:H20 | 7 colunas | 15 linhas
     B Tabela | preenchidas 15
     C Colunas c/ erros de cálculo | preenchidas 15 | formula: =SE($G$3="OFF";"";SE(SOMARPRODUTO(--ÉERRO(INDIRETO(I6)))=0;"Ok";SOMARPRODUTO(--ÉERRO(INDIRETO(I6)))))
@@ -560,20 +594,42 @@ da participação]]
     F Divergência de linhas esperadas e atuais | preenchidas 15 | formula: =SE($G$3="OFF";"";SE([@[Linhas atuais]]=[@[Linhas esperadas]];"Ok";[@[Linhas atuais]]-[@[Linhas esperadas]]))
     G Linhas esperadas | preenchidas 15 | formula: =SE($G$3="OFF";"";1000)
     H Linhas atuais | preenchidas 15 | formula: =SE($G$3="OFF";"";CONT.VALORES(TQB_Legenda[Cód. de registro]))
-### ABA: O_Painel | visivel | usado A1:AE49 | protegida nao
+### ABA: O_Painel | visivel | usado A1:AE48 | protegida nao
     B1 :        MANUTENÇÃO
-    C10 : PC1
-    F10 : PC1
-    I10 : PC1
-    L10 : PC1
-    C12 : Padrão
-    I12 : Sim
-    L12 : Não
-    L14 : Sim
-    H12 rotulo: Fazer upload do excel?
-    K12 rotulo: Destacar texto p/ revisão?
-    K14 rotulo: Gerar backup?
-### ABA: O_Admin. | visivel | usado B5:T107 | protegida nao
+    C9 : PC1
+    F9 : PC1
+    I9 : PC1
+    L9 : PC1
+    O9 : PC1
+    R9 : PC1
+    C11 : Padrão
+    I11 : Sim
+    L11 : Não
+    L13 : Sim
+    R13 : Sim - 3 casos
+    R15 : Sim
+    R17 : Sim
+    R19 : Sim
+    R21 : Sim
+    R23 : Não
+    R25 : Não
+    H11 rotulo: Fazer upload do excel?
+    K11 rotulo: Destacar texto p/ revisão?
+    K13 rotulo: Gerar backup?
+    Q13 rotulo: Modo teste?
+    Q15 rotulo: Subpastas
+    Q17 rotulo: Arquivos modelo
+    Q19 rotulo: Cadastro
+    Q21 rotulo: Oab
+    Q23 rotulo: Encerrados
+    Q25 rotulo: Concluídos
+    Q27 rotulo: Pasta 1
+    Q29 rotulo: Subpasta 1
+    Q31 rotulo: Pasta 2
+    Q33 rotulo: Subpasta 2
+    Q35 rotulo: Pasta 3
+    Q37 rotulo: Subpasta 3
+### ABA: O_Admin. | visivel | usado B5:V107 | protegida nao
   TABELA TB_Computador ref=B5:H6 | 7 colunas | 1 linhas
     B Computador | preenchidas 1
     C Apelido | preenchidas 1
@@ -594,6 +650,8 @@ da participação]]
     R Rótulo | preenchidas 73
     S Coluna | preenchidas 73
     T Regra | preenchidas 14
+  TABELA TB_Excecoes ref=V5:V34 | 1 colunas | 29 linhas
+    V Palavra | preenchidas 29
 
 ### CONSULTAS DO POWER QUERY
   CONSULTA QB_Comercial

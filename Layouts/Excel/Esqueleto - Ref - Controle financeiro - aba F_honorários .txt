@@ -1,0 +1,160 @@
+﻿ESQUELETO DE REFERENCIA Controle financeiro - aba F_honorários .xlsx - gerado em 09/12/2026 14:50:13
+(estrutura e formulas; NENHUM valor digitado)
+
+VINCULOS EXTERNOS (2):
+  https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/Controle - Financeiro.xlsx
+  https://lmuadvogados.sharepoint.com/sites/Setoresgerais/Documentos Compartilhados/Setor de contralodoria/Controles/Controle - Comercial.xlsx
+
+### ABA: F_Honorários | visivel | usado A1:ES13790 | tabelas 0 | formatacoes condicionais 37
+  cabecalho: linhas 1 a 0 | dados: linhas 1 a 13790
+    A (sem rotulo) | preenchidas 13255 | formulas 13254 (1 diferente(s)) | digitado: texto | formula: =SE(N2="Pago";"Pago";SE(N2="Quitado";N2;SE(ÉCÉL.VAZIA(N2);"";SE((N2+30)<HOJE();"Vencido 30d+";SE((N2+14)<HOJE();"Vencido 14d+";SE(N2<HOJE();"Vencido";SE(N2=HOJE();"Vence hoje";SE(N2-HOJE()=1;"Vence amanhã";SE(E(N2-HOJE()>=2;N2-HOJE()<=4);"Vence essa semana";SE(N2-HOJE()>=5;"No prazo"))))))))))
+    B (sem rotulo) | preenchidas 10884 | formulas 10169 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$A$1:$A$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    C (sem rotulo) | preenchidas 10292 | formulas 10291 (1 diferente(s)) | digitado: texto | formula: =I2-J2
+    D (sem rotulo) | preenchidas 10932 | formulas 10931 (2 diferente(s)) | digitado: texto | formula: =(SOMA(AB2+AC2))-I2
+    E (sem rotulo) | preenchidas 10370 | formulas 10369 (1 diferente(s)) | digitado: texto | formula: =SOMA(AA2;AT2;V2)-H2
+    F (sem rotulo) | preenchidas 10176 | formulas 10175 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$C$1:$C$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    G (sem rotulo) | preenchidas 10138 | formulas 10137 (1 diferente(s)) | digitado: texto | formula: =E2*F2
+    H (sem rotulo) | preenchidas 10120 | formulas 10119 (1 diferente(s)) | digitado: texto | formula: =SOMA(BA2;BF2;BK2;BP2;BU2;BZ2;CE2;CJ2;CO2;CT2;CY2;DD2;DI2;DN2;DS2;DX2;EC2)
+    I (sem rotulo) | preenchidas 10292 | formulas 10291 (1 diferente(s)) | digitado: texto | formula: =CONT.NÚM(AZ2;BE2;BJ2;BO2;BT2;BY2;CD2;CI2;CN2;CS2;CX2;DC2;DH2;DM2;DR2;DW2;EB2)
+    J (sem rotulo) | preenchidas 10291 | formulas 10290 (1 diferente(s)) | digitado: texto | formula: =CONT.NÚM(BB2;BG2;BL2;BQ2;BV2;CA2;CF2;CK2;CP2;CU2;CZ2;DE2;DJ2;DO2;DT2;DY2;ED2)
+    K (sem rotulo) | preenchidas 10193 | formulas 10192 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$D$1:$D$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    L (sem rotulo) | preenchidas 10884 | formulas 10248 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!$E$1:$E$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    M (sem rotulo) | preenchidas 4 | digitado: texto
+    N (sem rotulo) | preenchidas 4 | digitado: texto
+    O (sem rotulo) | preenchidas 10292 | formulas 8879 (1 diferente(s)) | digitado: texto | formula: =CONT.NÚM(BG1414;BL1414;BQ1414;BV1414;CA1414;CF1414;CK1414;CP1414;CU1414;CZ1414;DE1414;DJ1414;DO1414;DT1414;DY1414;ED1414;EI1414)
+    P (sem rotulo) | preenchidas 4 | digitado: texto
+    Q (sem rotulo) | preenchidas 10842 | formulas 10841 (2 diferente(s)) | digitado: texto | formula: =SE(E(BD2="";BE2="");"";SE(E(BD2<>"";BD2<>"N/A";BE2="");"Agd. pgto";SE(BD2="N/A";"N/A";"Pago")))
+    R (sem rotulo) | preenchidas 11396 | formulas 11395 (1 diferente(s)) | digitado: texto | formula: =SE(E(AY2="";AZ2="");"";SE(E(AY2<>"";AY2<>"N/A";AZ2="");"Agd. pgto";SE(AY2="N/A";"N/A";"Pago")))
+    S (sem rotulo) | preenchidas 10884 | formulas 10255 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!F$1:F$10000; CORRESP(M2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    T (sem rotulo) | preenchidas 10884 | formulas 10319 (2 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!G$1:G$10000; CORRESP(N2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    U (sem rotulo) | preenchidas 10884 | formulas 10255 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!H$1:H$10000; CORRESP(P2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    V (sem rotulo) | preenchidas 10256 | formulas 10255 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('[Controle - Financeiro.xlsx]F_Dados-Honorários'!I$1:I$10000; CORRESP(Q2;'[Controle - Financeiro.xlsx]F_Dados-Honorários'!$B$1:$B$10000;0))
+    W (sem rotulo) | preenchidas 4 | digitado: texto
+    X (sem rotulo) | preenchidas 4 | digitado: texto | validacao: N/A;1º;2º dia útil;3º dia útil;4º dia útil;5º dia útil;6º dia útil;7º dia útil;8º dia útil;9º dia útil;10º dia útil;11º dia útil;12º dia útil;13º dia útil;14º dia útil;15º dia útil
+    Y (sem rotulo) | preenchidas 4 | digitado: texto
+    Z (sem rotulo) | preenchidas 4 | digitado: texto
+    AA (sem rotulo) | preenchidas 12791 | formulas 12790 (1 diferente(s)) | digitado: texto | formula: =SE(NÃO(ÉNÚM(AC2));((AB2-1)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);SE(NÃO(ÉNÚM(AL2));(((AB2-1)+AC2)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);((AB2-1)*AH2)+(AC2*AL2)+AD2+SE(ÉNÚM(AP2);AP2;0)))
+    AB (sem rotulo) | preenchidas 4 | digitado: texto
+    AC (sem rotulo) | preenchidas 4 | digitado: texto
+    AD (sem rotulo) | preenchidas 4 | digitado: texto
+    AE (sem rotulo) | preenchidas 4 | formulas 3 (2 diferente(s)) | digitado: texto | formula: =AD2*0,5
+    AF (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,1
+    AG (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,4
+    AH (sem rotulo) | preenchidas 4 | digitado: texto
+    AI (sem rotulo) | preenchidas 4 | formulas 3 (2 diferente(s)) | digitado: texto | formula: =AH2*0,5
+    AJ (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,1
+    AK (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,4
+    AL (sem rotulo) | preenchidas 4 | digitado: texto
+    AM (sem rotulo) | preenchidas 4 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,5
+    AN (sem rotulo) | preenchidas 4 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,1
+    AO (sem rotulo) | preenchidas 4 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,4
+    AP (sem rotulo) | preenchidas 4 | digitado: texto
+    AQ (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,5
+    AR (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,1
+    AS (sem rotulo) | preenchidas 4 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,4
+    AT (sem rotulo) | preenchidas 4 | digitado: texto
+    AU (sem rotulo) | preenchidas 4 | digitado: texto
+    AV (sem rotulo) | preenchidas 4 | digitado: texto
+    AW (sem rotulo) | preenchidas 4 | digitado: texto
+    AX (sem rotulo) | preenchidas 4 | digitado: texto
+    AY (sem rotulo) | preenchidas 4 | digitado: texto
+    AZ (sem rotulo) | preenchidas 4 | digitado: texto
+    BA (sem rotulo) | preenchidas 4 | digitado: texto
+    BB (sem rotulo) | preenchidas 4 | digitado: texto
+    BC (sem rotulo) | preenchidas 4 | digitado: texto
+    BD (sem rotulo) | preenchidas 11760 | formulas 11759 (2 diferente(s)) | digitado: texto | formula: =SE(BC2="";"";SE(BC2="N/A";"N/A";BC2+2))
+    BE (sem rotulo) | preenchidas 4 | digitado: texto
+    BF (sem rotulo) | preenchidas 4 | digitado: texto
+    BG (sem rotulo) | preenchidas 4 | digitado: texto
+    BH (sem rotulo) | preenchidas 4 | digitado: texto
+    BI (sem rotulo) | preenchidas 12070 | formulas 12069 (1 diferente(s)) | digitado: texto | formula: =SE(BH2="";"";SE(BH2="N/A";"N/A";BH2+2))
+    BJ (sem rotulo) | preenchidas 4 | digitado: texto
+    BK (sem rotulo) | preenchidas 4 | digitado: texto
+    BL (sem rotulo) | preenchidas 4 | digitado: texto
+    BM (sem rotulo) | preenchidas 4 | digitado: texto
+    BN (sem rotulo) | preenchidas 11252 | formulas 11251 (1 diferente(s)) | digitado: texto | formula: =SE(BM2="";"";SE(BM2="N/A";"N/A";BM2+2))
+    BO (sem rotulo) | preenchidas 4 | digitado: texto
+    BP (sem rotulo) | preenchidas 4 | digitado: texto
+    BQ (sem rotulo) | preenchidas 4 | digitado: texto
+    BR (sem rotulo) | preenchidas 4 | digitado: texto
+    BS (sem rotulo) | preenchidas 11308 | formulas 11307 (1 diferente(s)) | digitado: texto | formula: =SE(BR2="";"";SE(BR2="N/A";"N/A";BR2+2))
+    BT (sem rotulo) | preenchidas 4 | digitado: texto
+    BU (sem rotulo) | preenchidas 4 | digitado: texto
+    BV (sem rotulo) | preenchidas 4 | digitado: texto
+    BW (sem rotulo) | preenchidas 4 | digitado: texto
+    BX (sem rotulo) | preenchidas 12076 | formulas 12075 (1 diferente(s)) | digitado: texto | formula: =SE(BW2="";"";SE(BW2="N/A";"N/A";BW2+2))
+    BY (sem rotulo) | preenchidas 4 | digitado: texto
+    BZ (sem rotulo) | preenchidas 4 | digitado: texto
+    CA (sem rotulo) | preenchidas 4 | digitado: texto
+    CB (sem rotulo) | preenchidas 3 | digitado: texto
+    CC (sem rotulo) | preenchidas 11203 | formulas 11202 (1 diferente(s)) | digitado: texto | formula: =SE(CB2="";"";SE(CB2="N/A";"N/A";CB2+2))
+    CD (sem rotulo) | preenchidas 3 | digitado: texto
+    CE (sem rotulo) | preenchidas 3 | digitado: texto
+    CF (sem rotulo) | preenchidas 4 | digitado: texto
+    CG (sem rotulo) | preenchidas 3 | digitado: texto
+    CH (sem rotulo) | preenchidas 11588 | formulas 11587 (1 diferente(s)) | digitado: texto | formula: =SE(CG2="";"";SE(CG2="N/A";"N/A";CG2+2))
+    CI (sem rotulo) | preenchidas 3 | digitado: texto
+    CJ (sem rotulo) | preenchidas 3 | digitado: texto
+    CK (sem rotulo) | preenchidas 4 | digitado: texto
+    CL (sem rotulo) | preenchidas 1019 | digitado: texto
+    CM (sem rotulo) | preenchidas 11377 | formulas 11376 (1 diferente(s)) | digitado: texto | formula: =SE(CL2="";"";SE(CL2="N/A";"N/A";CL2+2))
+    CN (sem rotulo) | preenchidas 1019 | digitado: texto
+    CO (sem rotulo) | preenchidas 1019 | digitado: texto
+    CP (sem rotulo) | preenchidas 1019 | digitado: texto
+    CQ (sem rotulo) | preenchidas 1019 | digitado: texto
+    CR (sem rotulo) | preenchidas 11596 | formulas 11595 (1 diferente(s)) | digitado: texto | formula: =SE(CQ2="";"";SE(CQ2="N/A";"N/A";CQ2+2))
+    CS (sem rotulo) | preenchidas 1019 | digitado: texto
+    CT (sem rotulo) | preenchidas 1019 | digitado: texto
+    CU (sem rotulo) | preenchidas 1019 | digitado: texto
+    CV (sem rotulo) | preenchidas 1019 | digitado: texto
+    CW (sem rotulo) | preenchidas 11132 | formulas 11131 (1 diferente(s)) | digitado: texto | formula: =SE(CV2="";"";SE(CV2="N/A";"N/A";CV2+2))
+    CX (sem rotulo) | preenchidas 1019 | digitado: texto
+    CY (sem rotulo) | preenchidas 1019 | digitado: texto
+    CZ (sem rotulo) | preenchidas 1019 | digitado: texto
+    DA (sem rotulo) | preenchidas 1019 | digitado: texto
+    DB (sem rotulo) | preenchidas 11621 | formulas 11620 (2 diferente(s)) | digitado: texto | formula: =SE(DA2="";"";SE(DA2="N/A";"N/A";DA2+2))
+    DC (sem rotulo) | preenchidas 1019 | digitado: texto
+    DD (sem rotulo) | preenchidas 1019 | digitado: texto
+    DE (sem rotulo) | preenchidas 1019 | digitado: texto
+    DF (sem rotulo) | preenchidas 1019 | digitado: texto
+    DG (sem rotulo) | preenchidas 11116 | formulas 11115 (2 diferente(s)) | digitado: texto | formula: =SE(DF2="";"";SE(DF2="N/A";"N/A";DF2+2))
+    DH (sem rotulo) | preenchidas 1019 | digitado: texto
+    DI (sem rotulo) | preenchidas 1019 | digitado: texto
+    DJ (sem rotulo) | preenchidas 1019 | digitado: texto
+    DK (sem rotulo) | preenchidas 1019 | digitado: texto
+    DL (sem rotulo) | preenchidas 11444 | formulas 11443 (1 diferente(s)) | digitado: texto | formula: =SE(DK2="";"";SE(DK2="N/A";"N/A";DK2+2))
+    DM (sem rotulo) | preenchidas 1019 | digitado: texto
+    DN (sem rotulo) | preenchidas 1019 | digitado: texto
+    DO (sem rotulo) | preenchidas 1019 | digitado: texto
+    DP (sem rotulo) | preenchidas 1019 | digitado: texto
+    DQ (sem rotulo) | preenchidas 11764 | formulas 11763 (1 diferente(s)) | digitado: texto | formula: =SE(DP2="";"";SE(DP2="N/A";"N/A";DP2+2))
+    DR (sem rotulo) | preenchidas 1019 | digitado: texto
+    DS (sem rotulo) | preenchidas 1019 | digitado: texto
+    DT (sem rotulo) | preenchidas 1019 | digitado: texto
+    DU (sem rotulo) | preenchidas 1019 | digitado: texto
+    DV (sem rotulo) | preenchidas 11768 | formulas 11767 (1 diferente(s)) | digitado: texto | formula: =SE(DU2="";"";SE(DU2="N/A";"N/A";DU2+2))
+    DW (sem rotulo) | preenchidas 1019 | digitado: texto
+    DX (sem rotulo) | preenchidas 1019 | digitado: texto
+    DY (sem rotulo) | preenchidas 1019 | digitado: texto
+    DZ (sem rotulo) | preenchidas 1019 | digitado: texto
+    EA (sem rotulo) | preenchidas 11653 | formulas 11652 (1 diferente(s)) | digitado: texto | formula: =SE(DZ2="";"";SE(DZ2="N/A";"N/A";DZ2+2))
+    EB (sem rotulo) | preenchidas 1019 | digitado: texto
+    EC (sem rotulo) | preenchidas 1019 | digitado: texto
+    ED (sem rotulo) | preenchidas 1019 | digitado: texto
+    EE (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =BJ2
+    EF (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =BO2
+    EG (sem rotulo) | preenchidas 11556 | formulas 11555 (1 diferente(s)) | digitado: numero | formula: =BT2
+    EH (sem rotulo) | preenchidas 10878 | formulas 10877 (2 diferente(s)) | digitado: numero | formula: =BY2
+    EI (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CD2
+    EJ (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CI2
+    EK (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CN2
+    EL (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CS2
+    EM (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =CX2
+    EN (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DC2
+    EO (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DH2
+    EP (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DP2
+    EQ (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DR2
+    ER (sem rotulo) | preenchidas 10878 | formulas 10877 (1 diferente(s)) | digitado: numero | formula: =DW2
+    ES (sem rotulo) | preenchidas 10930 | formulas 10929 (1 diferente(s)) | digitado: numero | formula: =EB2
+### ABA: Plan1 | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
