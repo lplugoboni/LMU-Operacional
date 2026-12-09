@@ -1,0 +1,790 @@
+'================================================================
+' AtualizarModulos (M3) - Controle - Operacional (prefixo AM_)
+' Versao: 09.12.2026 - 07.55.51
+'
+' O que faz, em ordem:
+'   1. git pull do repositorio desta maquina;
+'   2. instala no VBProject a versao mais nova de cada modulo de
+'      "Versoes dos codigos\VBA" (pela DATA+HORA do nome do arquivo);
+'   3. copia a pasta Modelos do repositorio para a pasta da equipe no
+'      SharePoint (Arquivos gerais\Outros\Automacoes - arquivos auxiliares),
+'      so' quando os modelos mudaram;
+'   4. com "Fazer upload do excel?" = Sim, grava o ESQUELETO do Controle e da
+'      Base (abas, tabelas, cabecalhos, formulas, consultas - nunca valores) e
+'      devolve o campo para "Nao";
+'   5. log + auto-commit; MsgBox; e por ultimo atualiza a si mesmo.
+'
+' BOOTSTRAPPER: nao depende de nenhum outro modulo (nem do Utils). Se o Utils
+' nao compilar, este continua instalando o conserto. Regra herdada do SF.
+'================================================================
+Option Explicit
+
+Private Const AM_VERSAO As String = "09.12.2026 - 07.55.51"
+Private Const AM_REPO_PADRAO As String = "C:\Automações\LMU-Operacional"
+Private Const AM_BLOCO As String = "Computador [M3]"
+Private Const AM_DESTINO_MODELOS As String = "Outros\Automações - arquivos auxiliares\Modelos"
+
+Private mLog As String
+
+Public Sub AtualizarModulos()
+    Dim sRepo As String, sGit As String, sSaida As String, nRc As Long
+    Dim fso As Object, dMod As Object, dData As Object, oF As Object
+    Dim sPastaVBA As String, sNome As String, sMod As String, dt As Date
+    Dim k As Variant, nOk As Long, nIgual As Long, nErro As Long
+    Dim sErros As String, sInstalados As String, sMsg As String, sAviso As String, sLogsL As String
+    Dim sArqProprio As String, sEsq As String, sModelos As String, sCommit As String
+    Dim q As String: q = Chr(34)
+
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sRepo = AM_Repo()
+    If sRepo = "" Then
+        MsgBox "Esta maquina nao tem o repositorio em " & AM_REPO_PADRAO & "." & vbCrLf & vbCrLf & _
+            "O Atualizar modulos roda so' nas maquinas do administrador. Clone o " & _
+            "repositorio LMU-Operacional nesse caminho pelo GitHub Desktop.", vbExclamation, "Atualizar modulos"
+        Exit Sub
+    End If
+
+    AM_LogInicio sRepo
+    AM_Log "Versao do AtualizarModulos: " & AM_VERSAO
+    AM_Log "Repositorio: " & sRepo
+    AM_Carimbar
+
+    If Not AM_TemAcessoVBA() Then
+        MsgBox "O Excel esta' sem acesso ao codigo VBA." & vbCrLf & vbCrLf & _
+            "Arquivo > Opcoes > Central de Confiabilidade > Configuracoes > " & _
+            "Configuracoes de Macro > marque 'Confiar no acesso ao modelo de objeto do projeto do VBA'.", _
+            vbCritical, "Atualizar modulos"
+        Exit Sub
+    End If
+
+    ' 1. git pull
+    sGit = AM_GitExe()
+    If sGit = "" Then
+        sAviso = sAviso & ">> git nao encontrado: instalei o que ja' estava no disco (sem pull)." & vbCrLf
+        AM_Log "GIT: nao encontrado"
+    Else
+        sSaida = AM_Cmd(sGit & " -C " & q & sRepo & q & " -c gc.auto=0 -c pull.rebase=false pull --no-edit origin main", nRc)
+        AM_Log "GIT PULL (rc=" & nRc & "):" & vbCrLf & sSaida
+        If nRc <> 0 Then sAviso = sAviso & ">> ATENCAO: o git pull FALHOU - instalei o que ja' estava no disco. Veja o log." & vbCrLf
+    End If
+
+    ' 2. a versao mais nova de cada modulo
+    sPastaVBA = sRepo & "\Vers" & ChrW(245) & "es dos c" & ChrW(243) & "digos\VBA"
+    Set dMod = CreateObject("Scripting.Dictionary")
+    Set dData = CreateObject("Scripting.Dictionary")
+    If fso.FolderExists(sPastaVBA) Then
+        For Each oF In fso.GetFolder(sPastaVBA).Files
+            sNome = oF.Name
+            If LCase(Right(sNome, 4)) = ".txt" And Left(sNome, 1) <> "_" And InStr(sNome, " - ") > 1 Then
+                sMod = Trim(Left(sNome, InStr(sNome, " - ") - 1))
+                dt = AM_DataDoNome(sNome)
+                If dt > 0 Then
+                    If Not dData.Exists(sMod) Then
+                        dData.Add sMod, dt
+                        dMod.Add sMod, oF.Path
+                    ElseIf dt > dData(sMod) Then
+                        dData(sMod) = dt
+                        dMod(sMod) = oF.Path
+                    End If
+                End If
+            End If
+        Next oF
+    End If
+    AM_Log "MODULOS NA PASTA: " & dMod.Count
+
+    ' 2a. modulos e janelas OBSOLETOS saem do projeto ANTES da instalacao (um
+    ' modulo renomeado deixaria as macros publicas em dobro e o projeto nao
+    ' compilaria). Lista mantida aqui: o nome antigo | motivo.
+    '   Filtros, FL_Painel, FL_Busca -> viraram PainelDePesquisa / PP_Painel (07/12/2026)
+    '   PainelDePesquisa + janelas PP_Painel_* -> viraram MenuDePesquisa / MP_Menu_* (07/12/2026)
+    '   Movimentacoes -> virou Mov (nome da aba O_Mov., 08/12/2026)
+    Dim vObs As Variant, oObs As Object, colObs As New Collection
+    For Each oObs In ThisWorkbook.VBProject.VBComponents
+        If Left(oObs.Name, 10) = "PP_Painel_" Then colObs.Add oObs.Name
+    Next oObs
+    For Each vObs In Array("Filtros", "FL_Painel", "FL_Busca", "PainelDePesquisa", "Movimentacoes")
+        colObs.Add CStr(vObs)
+    Next vObs
+    For Each vObs In colObs
+        Set oObs = Nothing
+        On Error Resume Next
+        Set oObs = ThisWorkbook.VBProject.VBComponents(CStr(vObs))
+        On Error GoTo 0
+        If Not oObs Is Nothing Then
+            On Error Resume Next
+            oObs.Name = CStr(vObs) & "_removido"
+            ThisWorkbook.VBProject.VBComponents.Remove oObs
+            AM_Log "OBSOLETO removido: " & CStr(vObs) & IIf(Err.Number <> 0, " (ERRO: " & Err.Description & ")", "")
+            Err.Clear
+            On Error GoTo 0
+        End If
+    Next vObs
+
+    For Each k In dMod.Keys
+        If LCase(CStr(k)) = "atualizarmodulos" Then
+            sArqProprio = dMod(k)
+        Else
+            Select Case AM_Instalar(CStr(k), CStr(dMod(k)))
+                Case 1
+                    nOk = nOk + 1
+                    sInstalados = sInstalados & "  " & k & " [" & AM_CarimboDoNome(CStr(dMod(k))) & "]" & vbCrLf
+                Case 0
+                    nIgual = nIgual + 1
+                Case Else
+                    nErro = nErro + 1
+                    sErros = sErros & "  " & k & vbCrLf
+            End Select
+        End If
+    Next k
+    AM_Log "INSTALADOS: " & nOk & " | ja' atuais: " & nIgual & " | erro: " & nErro
+    If sInstalados <> "" Then AM_Log "ATUALIZADOS:" & vbCrLf & sInstalados
+
+    ' 2b. janela do Menu de pesquisa: montada por codigo aqui, na maquina do
+    ' administrador (precisa do acesso ao VBA); fica salva no arquivo para a equipe
+    Dim vPainel As Variant
+    On Error Resume Next
+    vPainel = Application.Run("MP_GarantirMenu")
+    If Err.Number <> 0 Then
+        AM_Log "MENU DE PESQUISA: nao montado (" & Err.Description & ")"
+    Else
+        AM_Log "MENU DE PESQUISA: " & IIf(CBool(vPainel), "ok", ">> NAO montado")
+    End If
+    Err.Clear
+    On Error GoTo 0
+
+    ' 2c. botoes que ainda chamam macro de nome antigo passam ao nome novo
+    '   PainelDePesquisa_<aba> -> MenuDePesquisa_<aba> (07/12/2026)
+    Dim wsB As Worksheet, shB As Shape, sAcao As String, nBot As Long
+    For Each wsB In ThisWorkbook.Worksheets
+        For Each shB In wsB.Shapes
+            sAcao = ""
+            On Error Resume Next
+            sAcao = shB.OnAction
+            On Error GoTo 0
+            If InStr(1, sAcao, "PainelDePesquisa_", vbTextCompare) > 0 Then
+                On Error Resume Next
+                shB.OnAction = Replace(sAcao, "PainelDePesquisa_", "MenuDePesquisa_", , , vbTextCompare)
+                If Err.Number = 0 Then nBot = nBot + 1 Else AM_Log "BOTAO NAO ATUALIZADO: " & wsB.Name & " / " & shB.Name & " (" & Err.Description & ")"
+                Err.Clear
+                On Error GoTo 0
+            End If
+        Next shB
+    Next wsB
+    If nBot > 0 Then AM_Log "BOTOES: " & nBot & " passaram de PainelDePesquisa_ para MenuDePesquisa_"
+
+    ' 2d. contingencia (auditor, 09/12/2026): bloqueia o que ficou desbloqueado
+    ' no Controle e na Base (macro do botao "Bloquear abas"), em silencio
+    Dim vBloq As Variant
+    On Error Resume Next
+    vBloq = Application.Run("BL_BloquearParaLog")
+    If Err.Number <> 0 Then
+        AM_Log "BLOQUEIO: nao rodou (" & Err.Description & ")"
+    Else
+        AM_Log "BLOQUEIO: " & CStr(vBloq)
+    End If
+    Err.Clear
+    On Error GoTo 0
+
+    ' 3. modelos para a equipe
+    sModelos = AM_CopiarModelos(sRepo, sGit)
+    AM_Log "MODELOS: " & sModelos
+
+    ' 3b. logs dos lancamentos da equipe (SharePoint) -> repositorio
+    sLogsL = AM_CopiarLogsLancamento(sRepo)
+    AM_Log "LOGS DE LANCAMENTO: " & sLogsL
+
+    ' 4. esqueleto
+    If AM_Norm(AM_LerCampo("Fazer upload do excel?")) = "sim" Then
+        sEsq = AM_GerarEsqueletos(sRepo)
+        AM_Log "ESQUELETO: " & sEsq
+        AM_GravarCampo "Fazer upload do excel?", "Não"
+    Else
+        sEsq = "nao pedido (campo 'Fazer upload do excel?' = Nao)"
+        AM_Log "ESQUELETO: " & sEsq
+    End If
+
+    ' 5. salvar, log, commit
+    On Error Resume Next
+    If Application.Calculation <> xlCalculationAutomatic Then Application.Calculation = xlCalculationAutomatic
+    ThisWorkbook.Save
+    If Err.Number <> 0 Then sAviso = sAviso & ">> nao consegui salvar a planilha: " & Err.Description & vbCrLf
+    Err.Clear
+    On Error GoTo 0
+
+    AM_Log "FIM"
+    If sGit <> "" Then
+        sSaida = AM_Cmd(sGit & " -C " & q & sRepo & q & " add --ignore-removal " & q & "Hist" & ChrW(243) & "rico de macros" & q & " " & q & "Layouts" & q & _
+            " && " & sGit & " -C " & q & sRepo & q & " -c gc.auto=0 commit -m " & q & "[log] AtualizarModulos " & Format(Now, "dd.mm.yyyy hh.nn.ss") & q & _
+            " && ( " & sGit & " -C " & q & sRepo & q & " push origin main || ( " & sGit & " -C " & q & sRepo & q & _
+            " -c gc.auto=0 -c pull.rebase=false pull --no-edit origin main && " & sGit & " -C " & q & sRepo & q & " push origin main ) )", nRc)
+        If nRc <> 0 Then sAviso = sAviso & ">> ATENCAO: commit/push do log NAO confirmou (rc=" & nRc & ")." & vbCrLf
+    End If
+
+    sMsg = sAviso
+    sMsg = sMsg & "Atualizar modulos " & AM_VERSAO & vbCrLf & vbCrLf
+    sMsg = sMsg & "Instalados agora: " & nOk & " | ja' atuais: " & nIgual & " | com erro: " & nErro & vbCrLf
+    If sInstalados <> "" Then sMsg = sMsg & sInstalados
+    If sErros <> "" Then sMsg = sMsg & ">> NAO instalados (veja o log):" & vbCrLf & sErros
+    sMsg = sMsg & vbCrLf & "Modelos: " & sModelos & vbCrLf & "Logs de lancamento: " & sLogsL & vbCrLf & "Esqueleto: " & sEsq & vbCrLf
+    sMsg = sMsg & vbCrLf & "Log: " & mLog
+    MsgBox sMsg, IIf(nErro > 0 Or sAviso <> "", vbExclamation, vbInformation), "Atualizar modulos"
+
+    ' 6. por ultimo, a si mesmo (reescrever o modulo em execucao pode encerrar
+    ' a execucao aqui - por isso nada importante vem depois)
+    If sArqProprio <> "" Then
+        If AM_Instalar("AtualizarModulos", sArqProprio) = 1 Then
+            On Error Resume Next
+            ThisWorkbook.Save
+            On Error GoTo 0
+        End If
+    End If
+End Sub
+
+'----------------------------------------------------------------
+' Instala um modulo: 1 = instalou, 0 = ja' estava igual, -1 = erro.
+'----------------------------------------------------------------
+Private Function AM_Instalar(ByVal sMod As String, ByVal sArq As String) As Long
+    On Error GoTo Falha
+    Dim sNovo As String, vbc As Object, cm As Object, sAtual As String
+    sNovo = AM_SemAtributos(AM_LerTexto(sArq))
+    If Len(sNovo) < 20 Then
+        AM_Log "  " & sMod & ": arquivo vazio ou ilegivel - " & sArq
+        AM_Instalar = -1
+        Exit Function
+    End If
+    Set vbc = Nothing
+    On Error Resume Next
+    Set vbc = ThisWorkbook.VBProject.VBComponents(sMod)
+    On Error GoTo Falha
+    If vbc Is Nothing Then
+        Set vbc = ThisWorkbook.VBProject.VBComponents.Add(1)
+        vbc.Name = sMod
+    End If
+    Set cm = vbc.CodeModule
+    If cm.CountOfLines > 0 Then sAtual = cm.Lines(1, cm.CountOfLines)
+    If AM_Comparavel(sAtual) = AM_Comparavel(sNovo) Then
+        AM_Instalar = 0
+        Exit Function
+    End If
+    If cm.CountOfLines > 0 Then cm.DeleteLines 1, cm.CountOfLines
+    cm.InsertLines 1, sNovo
+    AM_Log "  " & sMod & ": instalado de " & sArq
+    AM_Instalar = 1
+    Exit Function
+Falha:
+    AM_Log "  " & sMod & ": ERRO " & Err.Number & " - " & Err.Description
+    AM_Instalar = -1
+End Function
+
+' Texto como o VBProject o guardaria (codepage do Windows), sem diferencas de
+' quebra de linha nem espacos no fim da linha.
+Private Function AM_Comparavel(ByVal s As String) As String
+    Dim v As Variant, i As Long
+    s = StrConv(StrConv(s, vbFromUnicode), vbUnicode)
+    s = Replace(s, vbCrLf, vbLf)
+    v = Split(s, vbLf)
+    For i = LBound(v) To UBound(v)
+        v(i) = RTrim(v(i))
+    Next i
+    s = Join(v, vbLf)
+    Do While Right(s, 1) = vbLf
+        s = Left(s, Len(s) - 1)
+    Loop
+    AM_Comparavel = s
+End Function
+
+Private Function AM_SemAtributos(ByVal s As String) As String
+    Dim v As Variant, i As Long, sOut As String
+    s = Replace(s, vbCrLf, vbLf)
+    v = Split(s, vbLf)
+    For i = LBound(v) To UBound(v)
+        If Left(LTrim(v(i)), 10) <> "Attribute " Then sOut = sOut & v(i) & vbCrLf
+    Next i
+    AM_SemAtributos = sOut
+End Function
+
+Private Function AM_TemAcessoVBA() As Boolean
+    On Error Resume Next
+    Dim n As Long
+    n = ThisWorkbook.VBProject.VBComponents.Count
+    AM_TemAcessoVBA = (Err.Number = 0 And n > 0)
+    On Error GoTo 0
+End Function
+
+'----------------------------------------------------------------
+' Copia Modelos\ do repositorio para a pasta da equipe, so' quando o ultimo
+' commit que mexeu em Modelos\ e' diferente do registrado na copia.
+'----------------------------------------------------------------
+Private Function AM_CopiarModelos(ByVal sRepo As String, ByVal sGit As String) As String
+    On Error GoTo Falha
+    Dim fso As Object, sOrig As String, sBib As String, sDest As String, sMarca As String
+    Dim sHash As String, nRc As Long, q As String
+    q = Chr(34)
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sOrig = sRepo & "\Modelos"
+    If Not fso.FolderExists(sOrig) Then
+        AM_CopiarModelos = "pasta Modelos nao existe no repositorio"
+        Exit Function
+    End If
+    sBib = AM_Biblioteca("Arquivos gerais - Documentos")
+    If sBib = "" Then
+        AM_CopiarModelos = ">> biblioteca 'Arquivos gerais - Documentos' nao esta' sincronizada nesta maquina - copia nao feita"
+        Exit Function
+    End If
+    sDest = sBib & "\" & AM_DESTINO_MODELOS
+    sMarca = sDest & "\versao dos modelos.txt"
+    If sGit <> "" Then sHash = Trim(AM_Cmd(sGit & " -C " & q & sRepo & q & " log -1 --format=%H -- Modelos", nRc))
+    If sHash <> "" And fso.FileExists(sMarca) Then
+        If Trim(AM_LerTexto(sMarca)) = sHash Then
+            AM_CopiarModelos = "ja' atualizados (" & Left(sHash, 7) & ")"
+            Exit Function
+        End If
+    End If
+    ' 🚩 So' as pastas "Pasta modelo ..." vao para a equipe. A "Pastas
+    ' exemplificativas" e' material do gestor e tem caminhos de ate' 301
+    ' caracteres no destino - o FileSystemObject para no limite de 260 do
+    ' Windows ("Caminho nao localizado", medido no PC1 em 04/12/2026).
+    ' E a copia e' arquivo a arquivo: o que passar de 250 caracteres e' PULADO e
+    ' NOMEADO, em vez de derrubar a copia inteira.
+    Dim oSub As Object, nCop As Long, nLongos As Long, sLongos As String, sPastas As String
+    AM_CriarPastas sDest
+    For Each oSub In fso.GetFolder(sOrig).SubFolders
+        If Left(AM_Norm(oSub.Name), 12) = "pasta modelo" Then
+            If fso.FolderExists(sDest & "\" & oSub.Name) Then fso.DeleteFolder sDest & "\" & oSub.Name, True
+            AM_CopiarArvore oSub, sDest & "\" & oSub.Name, nCop, nLongos, sLongos
+            sPastas = sPastas & oSub.Name & "; "
+        End If
+    Next oSub
+    AM_GravarTexto sMarca, sHash
+    AM_CopiarModelos = nCop & " arquivo(s) de [" & sPastas & "] copiados para " & sDest & _
+        IIf(sHash <> "", " (" & Left(sHash, 7) & ")", "")
+    If nLongos > 0 Then AM_CopiarModelos = ">> " & AM_CopiarModelos & vbCrLf & ">> " & nLongos & _
+        " arquivo(s) PULADO(S) por caminho longo demais (> 250): " & sLongos
+    Exit Function
+Falha:
+    AM_CopiarModelos = ">> ERRO ao copiar os modelos: " & Err.Description
+End Function
+
+' Copia oOrig para sDest arquivo a arquivo (sem .gitkeep), pulando e
+' nomeando o que passaria de 250 caracteres de caminho.
+Private Sub AM_CopiarArvore(ByVal oOrig As Object, ByVal sDest As String, ByRef nCop As Long, _
+                            ByRef nLongos As Long, ByRef sLongos As String)
+    Dim fso As Object, oF As Object, oSub As Object, sAlvo As String
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    If Len(sDest) > 250 Then
+        nLongos = nLongos + 1
+        If nLongos <= 3 Then sLongos = sLongos & sDest & " | "
+        Exit Sub
+    End If
+    If Not fso.FolderExists(sDest) Then fso.CreateFolder sDest
+    For Each oF In oOrig.Files
+        If LCase(oF.Name) <> ".gitkeep" Then
+            sAlvo = sDest & "\" & oF.Name
+            If Len(sAlvo) > 250 Then
+                nLongos = nLongos + 1
+                If nLongos <= 3 Then sLongos = sLongos & sAlvo & " | "
+            Else
+                oF.Copy sAlvo, True
+                nCop = nCop + 1
+            End If
+        End If
+    Next oF
+    For Each oSub In oOrig.SubFolders
+        AM_CopiarArvore oSub, sDest & "\" & oSub.Name, nCop, nLongos, sLongos
+    Next oSub
+End Sub
+
+Private Sub AM_CriarPastas(ByVal sCaminho As String)
+    Dim fso As Object, v As Variant, i As Long, s As String
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    v = Split(sCaminho, "\")
+    s = v(0)
+    For i = 1 To UBound(v)
+        s = s & "\" & v(i)
+        If Not fso.FolderExists(s) Then fso.CreateFolder s
+    Next i
+End Sub
+
+'----------------------------------------------------------------
+' ESQUELETO: estrutura do Controle (este arquivo) e da Base (aberta so' para
+' leitura). Nunca grava valor de celula de dado - so' nomes, cabecalhos,
+' formulas, contagens e rotulos protegidos (LGPD).
+'----------------------------------------------------------------
+' Logs das macros de lancamento (Cadastrar/Corrigir/Desfazer) de TODAS as
+' maquinas ficam em Setor de controladoria\Arquivos de automacoes\Logs (e os do
+' modo teste em ...\Teste\<modulo>\Logs). Aqui eles sao COPIADOS para
+' Historico de macros\Lancamentos (e \Lancamentos\Teste) do repositorio - as
+' maquinas da equipe nao precisam de git (item 2.21, 07/12/2026). So' os
+' arquivos novos e so' a partir de AM_LOGS_DESDE: os anteriores podiam ter dado
+' de cliente; os de agora sao gerados sem (LGPD).
+Private Function AM_CopiarLogsLancamento(ByVal sRepo As String) As String
+    On Error GoTo Falha
+    Const AM_LOGS_DESDE As String = "2026.12.07 - 12.00.00"
+    Dim fso As Object, sBib As String, sSist As String, sDest As String, oF As Object, oM As Object, n As Long, nT As Long
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sBib = AM_Biblioteca("Setor de controladoria - Documentos")
+    If sBib = "" Then
+        AM_CopiarLogsLancamento = ">> biblioteca 'Setor de controladoria - Documentos' nao sincronizada - logs nao copiados"
+        Exit Function
+    End If
+    sSist = sBib & "\Arquivos de automa" & ChrW(231) & ChrW(245) & "es"
+    sDest = sRepo & "\Hist" & ChrW(243) & "rico de macros\Lan" & ChrW(231) & "amentos"
+    If Not fso.FolderExists(sDest) Then fso.CreateFolder sDest
+    If fso.FolderExists(sSist & "\Logs") Then n = AM_CopiarNovos(fso, sSist & "\Logs", sDest, AM_LOGS_DESDE)
+    If fso.FolderExists(sSist & "\Teste") Then
+        If Not fso.FolderExists(sDest & "\Teste") Then fso.CreateFolder sDest & "\Teste"
+        For Each oM In fso.GetFolder(sSist & "\Teste").SubFolders
+            If fso.FolderExists(oM.Path & "\Logs") Then nT = nT + AM_CopiarNovos(fso, oM.Path & "\Logs", sDest & "\Teste", AM_LOGS_DESDE)
+        Next oM
+    End If
+    AM_CopiarLogsLancamento = n & " novo(s) + " & nT & " do modo teste"
+    Exit Function
+Falha:
+    AM_CopiarLogsLancamento = ">> ERRO ao copiar logs de lancamento: " & Err.Description
+End Function
+
+Private Function AM_CopiarNovos(ByVal fso As Object, ByVal sOrig As String, ByVal sDest As String, ByVal sDesde As String) As Long
+    Dim oF As Object
+    For Each oF In fso.GetFolder(sOrig).Files
+        If LCase(fso.GetExtensionName(oF.Name)) = "txt" And Left(oF.Name, 21) >= sDesde Then
+            If Not fso.FileExists(sDest & "\" & oF.Name) Then
+                oF.Copy sDest & "\" & oF.Name, False
+                AM_CopiarNovos = AM_CopiarNovos + 1
+            End If
+        End If
+    Next oF
+End Function
+
+Private Function AM_GerarEsqueletos(ByVal sRepo As String) As String
+    On Error GoTo Falha
+    Dim sPasta As String, sBib As String, sBase As String, wbB As Workbook, sRes As String
+    sPasta = sRepo & "\Layouts\Excel"
+    AM_CriarPastas sPasta
+    AM_GravarTexto sPasta & "\Esqueleto - Controle Operacional.txt", AM_Esqueleto(ThisWorkbook)
+    sRes = "Controle ok"
+    sBib = AM_Biblioteca("Setor de controladoria - Documentos")
+    sBase = sBib & "\Base de dados.xlsx"
+    If sBib <> "" And Dir(sBase) <> "" Then
+        Application.ScreenUpdating = False
+        Set wbB = Workbooks.Open(sBase, UpdateLinks:=0, ReadOnly:=True)
+        AM_GravarTexto sPasta & "\Esqueleto - Base de dados.txt", AM_Esqueleto(wbB)
+        wbB.Close SaveChanges:=False
+        Application.ScreenUpdating = True
+        sRes = sRes & ", Base ok"
+    Else
+        sRes = sRes & ", >> Base nao encontrada (" & sBase & ")"
+    End If
+    AM_GerarEsqueletos = sRes
+    Exit Function
+Falha:
+    Application.ScreenUpdating = True
+    AM_GerarEsqueletos = ">> ERRO no esqueleto: " & Err.Description
+End Function
+
+Private Function AM_Esqueleto(ByVal wb As Workbook) As String
+    Dim ws As Worksheet, lo As ListObject, s As String, i As Long, c As Range
+    Dim r As Long, k As Long, sF As String, nCheio As Long, qy As Object
+    s = "ESQUELETO DE " & wb.Name & " - gerado em " & Format(Now, "dd/mm/yyyy hh:nn:ss") & " por " & Environ("COMPUTERNAME") & vbCrLf
+    s = s & "(so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)" & vbCrLf & vbCrLf
+    For Each ws In wb.Worksheets
+        s = s & "### ABA: " & ws.Name & " | " & IIf(ws.Visible = xlSheetVisible, "visivel", "OCULTA") & _
+            " | usado " & ws.UsedRange.Address(False, False) & " | protegida " & IIf(ws.ProtectContents, "sim", "nao") & vbCrLf
+        For Each lo In ws.ListObjects
+            s = s & "  TABELA " & lo.Name & " ref=" & lo.Range.Address(False, False) & " | " & lo.ListColumns.Count & " colunas | " & lo.ListRows.Count & " linhas" & vbCrLf
+            For i = 1 To lo.ListColumns.Count
+                sF = ""
+                nCheio = 0
+                If Not lo.DataBodyRange Is Nothing Then
+                    Set c = lo.DataBodyRange.Cells(1, i)
+                    If c.HasFormula Then sF = " | formula: " & c.FormulaLocal
+                    nCheio = Application.WorksheetFunction.CountA(lo.ListColumns(i).DataBodyRange)
+                End If
+                s = s & "    " & AM_Letra(lo.Range.Cells(1, i).Column) & " " & Replace(lo.ListColumns(i).Name, vbLf, " ") & " | preenchidas " & nCheio & sF & vbCrLf
+            Next i
+        Next lo
+        If ws.ListObjects.Count = 0 Then
+            ' rotulos (celulas BLOQUEADAS com texto) e formulas - nunca o que o
+            ' usuario digita nos campos de formulario (celulas desbloqueadas)
+            For r = 1 To 150
+                For k = 1 To 40
+                    Set c = ws.Cells(r, k)
+                    If c.HasFormula Then
+                        s = s & "    " & c.Address(False, False) & " = " & c.FormulaLocal & vbCrLf
+                    ElseIf c.Locked And Not IsError(c.Value) Then
+                        If Trim(CStr(c.Value)) <> "" Then s = s & "    " & c.Address(False, False) & " : " & Replace(CStr(c.Value), vbLf, " ") & vbCrLf
+                    End If
+                Next k
+            Next r
+            ' ROTULOS dos formularios (04/12/2026): ficam 2 colunas a direita do
+            ' cabecalho do bloco e sao celulas desbloqueadas, entao o laco acima
+            ' nao os via. A coluna do VALOR (a seguinte) nunca e' lida.
+            Dim rH As Long, kH As Long, rR As Long, cR As Range
+            For rH = 1 To 10
+                For kH = 1 To 40
+                    Set c = ws.Cells(rH, kH)
+                    If c.Locked And Not c.HasFormula And Not IsError(c.Value) Then
+                        ' Consultar e Modo teste: a coluna +2 e' a do VALOR digitado, nao rotulo
+                        If Trim(CStr(c.Value)) <> "" And c.Address = c.MergeArea.Cells(1, 1).Address _
+                           And LCase(Trim(CStr(c.Value))) <> "consultar" And LCase(Trim(CStr(c.Value))) <> "modo teste" Then
+                            For rR = rH + 1 To 150
+                                Set cR = ws.Cells(rR, kH + 2)
+                                If Not cR.Locked And Not cR.HasFormula And Not IsError(cR.Value) Then
+                                    If Trim(CStr(cR.Value)) <> "" Then s = s & "    " & cR.Address(False, False) & " rotulo: " & Replace(CStr(cR.Value), vbLf, " ") & vbCrLf
+                                End If
+                            Next rR
+                        End If
+                    End If
+                Next kH
+            Next rH
+        End If
+    Next ws
+    On Error Resume Next
+    s = s & vbCrLf & "### CONSULTAS DO POWER QUERY" & vbCrLf
+    For Each qy In wb.Queries
+        s = s & "  CONSULTA " & qy.Name & vbCrLf & "    " & Replace(qy.Formula, vbLf, vbLf & "    ") & vbCrLf
+    Next qy
+    On Error GoTo 0
+    AM_Esqueleto = s
+End Function
+
+Private Function AM_Letra(ByVal n As Long) As String
+    AM_Letra = Split(ThisWorkbook.Worksheets(1).Cells(1, n).Address(True, False), "$")(0)
+End Function
+
+'----------------------------------------------------------------
+' Painel: campo do bloco "Computador [M3]" (rotulo abaixo, valor a direita)
+'----------------------------------------------------------------
+Private Function AM_CampoPainel(ByVal sCampo As String) As Range
+    Dim ws As Worksheet, cB As Range, r As Long
+    For Each ws In ThisWorkbook.Worksheets
+        Set cB = ws.UsedRange.Find(What:=AM_BLOCO, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+        If Not cB Is Nothing Then
+            For r = 1 To 20
+                If AM_Norm(CStr(cB.Offset(r, 0).Value)) = AM_Norm(sCampo) Then
+                    Set AM_CampoPainel = cB.Offset(r, 1)
+                    Exit Function
+                End If
+            Next r
+            Exit Function
+        End If
+    Next ws
+End Function
+
+Private Function AM_LerCampo(ByVal sCampo As String) As String
+    Dim c As Range
+    Set c = AM_CampoPainel(sCampo)
+    If Not c Is Nothing Then AM_LerCampo = Trim(CStr(c.Value))
+End Function
+
+Private Sub AM_GravarCampo(ByVal sCampo As String, ByVal sValor As String)
+    Dim c As Range
+    Set c = AM_CampoPainel(sCampo)
+    If Not c Is Nothing Then c.Value = sValor
+End Sub
+
+Private Sub AM_Carimbar()
+    On Error Resume Next
+    Dim ws As Worksheet, c As Range, sPrim As String, sAp As String
+    sAp = AM_Apelido()
+    For Each ws In ThisWorkbook.Worksheets
+        Set c = ws.UsedRange.Find(What:="Computador [M", LookIn:=xlValues, LookAt:=xlPart, MatchCase:=False)
+        If Not c Is Nothing Then
+            sPrim = c.Address
+            Do
+                If Right(Trim(CStr(c.Value)), 1) = "]" Then c.Offset(0, 1).Value = sAp
+                Set c = ws.UsedRange.FindNext(c)
+                If c Is Nothing Then Exit Do
+            Loop While c.Address <> sPrim
+        End If
+    Next ws
+    On Error GoTo 0
+End Sub
+
+'----------------------------------------------------------------
+' TB_Computador: repositorio e apelido desta maquina
+'----------------------------------------------------------------
+Private Function AM_ValorComputador(ByVal sCab As String) As String
+    On Error Resume Next
+    Dim ws As Worksheet, lo As ListObject, i As Long, cPC As Long, cX As Long, r As Long
+    For Each ws In ThisWorkbook.Worksheets
+        For Each lo In ws.ListObjects
+            If AM_Norm(lo.Name) = "tb_computador" Then
+                For i = 1 To lo.ListColumns.Count
+                    If AM_Norm(lo.ListColumns(i).Name) = "computador" Then cPC = i
+                    If AM_Norm(lo.ListColumns(i).Name) = AM_Norm(sCab) Then cX = i
+                Next i
+                If cPC = 0 Or cX = 0 Then Exit Function
+                For r = 1 To lo.ListRows.Count
+                    If AM_Norm(CStr(lo.ListRows(r).Range.Cells(1, cPC).Value)) = AM_Norm(Environ("COMPUTERNAME")) Then
+                        AM_ValorComputador = Trim(CStr(lo.ListRows(r).Range.Cells(1, cX).Value))
+                        Exit Function
+                    End If
+                Next r
+                Exit Function
+            End If
+        Next lo
+    Next ws
+End Function
+
+Private Function AM_Apelido() As String
+    AM_Apelido = AM_ValorComputador("Apelido")
+    If AM_Apelido = "" Then AM_Apelido = Environ("COMPUTERNAME")
+End Function
+
+Private Function AM_Repo() As String
+    Dim s As String
+    s = AM_ValorComputador("Repositório")
+    If s = "" Then s = AM_REPO_PADRAO
+    If Right(s, 1) = "\" Then s = Left(s, Len(s) - 1)
+    If CreateObject("Scripting.FileSystemObject").FolderExists(s & "\.git") Then AM_Repo = s
+End Function
+
+'----------------------------------------------------------------
+' Biblioteca sincronizada do SharePoint (mesma logica do U_Biblioteca)
+'----------------------------------------------------------------
+Private Function AM_Biblioteca(ByVal sNomePasta As String) As String
+    Dim sSaida As String, v As Variant, sLin As String, p As Long, sCam As String
+    Dim sPai As String, fso As Object, dVistos As Object
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set dVistos = CreateObject("Scripting.Dictionary")
+    sSaida = AM_Cmd("reg query ""HKCU\Software\Microsoft\OneDrive\Accounts"" /s")
+    For Each v In Split(sSaida, vbCrLf)
+        sLin = Trim(CStr(v))
+        p = InStr(sLin, ":\")
+        If p > 1 Then
+            sCam = Mid(sLin, p - 1)
+            If InStr(sCam, "    REG_") > 0 Then sCam = Left(sCam, InStr(sCam, "    REG_") - 1)
+            sCam = Trim(sCam)
+            If LCase(Right(sCam, 10)) = "documentos" And InStrRev(sCam, "\") > 3 Then
+                sPai = Left(sCam, InStrRev(sCam, "\") - 1)
+                If Not dVistos.Exists(LCase(sPai)) Then
+                    dVistos.Add LCase(sPai), True
+                    If fso.FolderExists(sPai & "\" & sNomePasta) Then
+                        AM_Biblioteca = sPai & "\" & sNomePasta
+                        Exit Function
+                    End If
+                End If
+            End If
+        End If
+    Next v
+End Function
+
+'----------------------------------------------------------------
+' Utilitarios internos
+'----------------------------------------------------------------
+Private Function AM_GitExe() As String
+    Dim nRc As Long, fso As Object, oSub As Object, sCand As String, sBase As String
+    AM_Cmd "git --version", nRc
+    If nRc = 0 Then
+        AM_GitExe = "git"
+        Exit Function
+    End If
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sBase = Environ("LOCALAPPDATA") & "\GitHubDesktop"
+    If Not fso.FolderExists(sBase) Then Exit Function
+    For Each oSub In fso.GetFolder(sBase).SubFolders
+        If LCase(Left(oSub.Name, 4)) = "app-" Then
+            sCand = oSub.Path & "\resources\app\git\cmd\git.exe"
+            If fso.FileExists(sCand) Then AM_GitExe = Chr(34) & sCand & Chr(34)
+        End If
+    Next oSub
+End Function
+
+Private Function AM_Cmd(ByVal sCmd As String, Optional ByRef nRc As Long) As String
+    On Error GoTo Falha
+    Dim fso As Object, oSh As Object, sTmp As String, q As String
+    q = Chr(34)
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set oSh = CreateObject("WScript.Shell")
+    sTmp = Environ("TEMP") & "\lmu_am_" & Format(Now, "hhnnss") & ".txt"
+    nRc = oSh.Run("cmd /c " & q & sCmd & " > " & q & sTmp & q & " 2>&1" & q, 0, True)
+    If fso.FileExists(sTmp) Then
+        AM_Cmd = AM_LerTexto(sTmp)
+        fso.DeleteFile sTmp, True
+    End If
+    Exit Function
+Falha:
+    nRc = -1
+    AM_Cmd = "ERRO: " & Err.Description
+End Function
+
+Private Function AM_LerTexto(ByVal sCaminho As String) As String
+    On Error Resume Next
+    Dim oSt As Object, s As String
+    Set oSt = CreateObject("ADODB.Stream")
+    oSt.Open
+    oSt.Type = 2
+    oSt.Charset = "utf-8"
+    oSt.LoadFromFile sCaminho
+    s = oSt.ReadText
+    oSt.Close
+    If InStr(s, ChrW(65533)) > 0 Then
+        oSt.Open
+        oSt.Type = 2
+        oSt.Charset = "windows-1252"
+        oSt.LoadFromFile sCaminho
+        s = oSt.ReadText
+        oSt.Close
+    End If
+    AM_LerTexto = s
+    On Error GoTo 0
+End Function
+
+Private Sub AM_GravarTexto(ByVal sCaminho As String, ByVal sTexto As String)
+    Dim oSt As Object
+    Set oSt = CreateObject("ADODB.Stream")
+    oSt.Open
+    oSt.Type = 2
+    oSt.Charset = "utf-8"
+    oSt.WriteText sTexto
+    oSt.SaveToFile sCaminho, 2
+    oSt.Close
+End Sub
+
+Private Sub AM_LogInicio(ByVal sRepo As String)
+    Dim sPasta As String
+    sPasta = sRepo & "\Hist" & ChrW(243) & "rico de macros"
+    AM_CriarPastas sPasta
+    mLog = sPasta & "\AtualizarModulos_" & Format(Now, "dd.mm.yyyy_hh.nn.ss") & ".txt"
+    AM_GravarTexto mLog, "MACRO: AtualizarModulos" & vbCrLf & "Computador: " & AM_Apelido() & " (" & Environ("COMPUTERNAME") & ")" & vbCrLf & _
+        "Inicio: " & Format(Now, "dd/mm/yyyy hh:nn:ss") & vbCrLf & String(60, "-") & vbCrLf
+End Sub
+
+Private Sub AM_Log(ByVal sLinha As String)
+    On Error Resume Next
+    If mLog = "" Then Exit Sub
+    AM_GravarTexto mLog, AM_LerTexto(mLog) & Format(Now, "hh:nn:ss") & "  " & sLinha & vbCrLf
+    On Error GoTo 0
+End Sub
+
+Private Function AM_Norm(ByVal s As String) As String
+    Dim a As String, b As String, i As Long
+    a = "áàâãäéèêëíìîïóòôõöúùûüçÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇ"
+    b = "aaaaaeeeeiiiiooooouuuucAAAAAEEEEIIIIOOOOOUUUUC"
+    For i = 1 To Len(a)
+        s = Replace(s, Mid(a, i, 1), Mid(b, i, 1))
+    Next i
+    AM_Norm = LCase(Trim(s))
+End Function
+
+' "Modulo - DD.MM.YYYY - HH.MM.SS.txt" -> data+hora; 0 se fora do padrao
+Private Function AM_DataDoNome(ByVal sNome As String) As Date
+    On Error GoTo Fora
+    Dim p As Long, sD As String, sH As String
+    p = InStr(sNome, " - ")
+    sD = Mid(sNome, p + 3, 10)
+    sH = Mid(sNome, p + 16, 8)
+    If Mid(sD, 3, 1) <> "." Or Mid(sD, 6, 1) <> "." Or Mid(sH, 3, 1) <> "." Then Exit Function
+    AM_DataDoNome = DateSerial(CInt(Right(sD, 4)), CInt(Mid(sD, 4, 2)), CInt(Left(sD, 2))) + _
+        TimeSerial(CInt(Left(sH, 2)), CInt(Mid(sH, 4, 2)), CInt(Right(sH, 2)))
+    Exit Function
+Fora:
+    AM_DataDoNome = 0
+End Function
+
+Private Function AM_CarimboDoNome(ByVal sCaminho As String) As String
+    Dim s As String, p As Long
+    s = Mid(sCaminho, InStrRev(sCaminho, "\") + 1)
+    p = InStr(s, " - ")
+    If p > 0 Then AM_CarimboDoNome = Replace(Mid(s, p + 3), ".txt", "")
+End Function

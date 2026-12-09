@@ -1,7 +1,7 @@
 '================================================================
 ' Bloqueios - botao do painel que BLOQUEIA (protege) de uma vez o que ficou
 ' desbloqueado no Controle e na Base (auditor, 09/12/2026) - prefixo BL_
-' Versao: 09.12.2026 - 07.40.11
+' Versao: 09.12.2026 - 07.55.51
 '
 ' O desbloqueio e' manual (o gestor desprotege a aba em Revisao). Depois, um
 ' clique aqui protege tudo o que ficou aberto, sem perguntar nada:
@@ -15,17 +15,39 @@
 '    insere linha a mao - e' isso que protege o followup do Controle). Base
 '    aberta para edicao por outra pessoa: fica para a proxima vez, e avisa.
 ' Senha: U_SENHA (Utils), a mesma de todas as macros.
-' Silencioso: sem pergunta; so' a barra de status diz quantas abas bloqueou.
-' MsgBox apenas quando algo NAO pode ser bloqueado.
+' Sem pergunta. No fim: "Todas as abas bloqueadas com sucesso" ou a lista do que
+' bloqueou e do que NAO bloqueou. O Atualizar modulos tambem bloqueia (contingencia).
 '================================================================
 Option Explicit
 
-Private Const BL_VERSAO As String = "09.12.2026 - 07.40.11"
+Private Const BL_VERSAO As String = "09.12.2026 - 07.55.51"
 Private Const BL_FORA As String = "|o_painel|o_admin.|"     ' abas do Controle que nao se bloqueiam
 Private Const BL_BIB As String = "Setor de controladoria - Documentos"
 
 Public Sub BloquearTudo()
-    Dim ws As Worksheet, nC As Long, nB As Long, sAviso As String
+    ' botao "Bloquear abas" do O_Painel
+    Dim sOk As String, sFalha As String, nOk As Long
+    nOk = BL_Bloquear(sOk, sFalha)
+    If sFalha = "" Then
+        MsgBox "Todas as abas bloqueadas com sucesso." & IIf(nOk > 0, vbCrLf & vbCrLf & "Bloqueadas agora: " & nOk & vbCrLf & sOk, _
+            vbCrLf & vbCrLf & "(todas ja' estavam bloqueadas)"), vbInformation, "Bloquear abas"
+    Else
+        MsgBox "Algumas abas NAO foram bloqueadas:" & vbCrLf & sFalha & vbCrLf & _
+            IIf(sOk <> "", "Bloqueadas agora:" & vbCrLf & sOk, "Nenhuma aba foi bloqueada agora."), vbExclamation, "Bloquear abas"
+    End If
+End Sub
+
+' chamada pelo Atualizar modulos (contingencia, 09/12/2026): bloqueia em
+' silencio e devolve a linha para o log
+Public Function BL_BloquearParaLog() As String
+    Dim sOk As String, sFalha As String, nOk As Long
+    nOk = BL_Bloquear(sOk, sFalha)
+    BL_BloquearParaLog = nOk & " aba(s) bloqueada(s) agora" & IIf(sFalha <> "", " | >> NAO bloqueadas: " & Replace(Replace(sFalha, vbCrLf, "; "), "  - ", ""), "")
+End Function
+
+' bloqueia o que estiver desbloqueado; sOk/sFalha = listas (uma linha por aba); devolve quantas bloqueou
+Private Function BL_Bloquear(ByRef sOk As String, ByRef sFalha As String) As Long
+    Dim ws As Worksheet, n As Long
     On Error GoTo Falha
     Application.ScreenUpdating = False
     ' 1. Controle
@@ -39,19 +61,24 @@ Public Sub BloquearTudo()
                     UserInterfaceOnly:=True, AllowFiltering:=True, AllowFormattingColumns:=True, AllowFormattingRows:=True
                 On Error GoTo Falha
             End If
-            If BL_Protegida(ws) Then nC = nC + 1 Else sAviso = sAviso & "  - Controle: " & ws.Name & vbCrLf
+            If BL_Protegida(ws) Then
+                n = n + 1: sOk = sOk & "  - Controle: " & ws.Name & vbCrLf
+            Else
+                sFalha = sFalha & "  - Controle: " & ws.Name & vbCrLf
+            End If
         End If
     Next ws
     ' 2. Base
-    nB = BL_BloquearBase(sAviso)
+    n = n + BL_BloquearBase(sOk, sFalha)
     Application.ScreenUpdating = True
-    Application.StatusBar = "Bloqueio: " & nC & " aba(s) do Controle e " & nB & " da Base bloqueada(s) agora (" & Format(Now, "hh:nn") & ")"
-    If sAviso <> "" Then MsgBox "Nao consegui bloquear:" & vbCrLf & sAviso, vbExclamation, "Bloquear tudo"
-    Exit Sub
+    Application.StatusBar = "Bloqueio: " & n & " aba(s) bloqueada(s) agora (" & Format(Now, "hh:nn") & ")"
+    BL_Bloquear = n
+    Exit Function
 Falha:
     Application.ScreenUpdating = True
-    MsgBox "Erro " & Err.Number & ": " & Err.Description, vbCritical, "Bloquear tudo"
-End Sub
+    sFalha = sFalha & "  - erro " & Err.Number & ": " & Err.Description & vbCrLf
+    BL_Bloquear = n
+End Function
 
 Private Function BL_Protegida(ByVal ws As Worksheet) As Boolean
     BL_Protegida = ws.ProtectContents
@@ -72,7 +99,7 @@ Private Function BL_TemMenu(ByVal sAba As String) As Boolean
 End Function
 
 ' protege as abas desprotegidas da Base; devolve quantas
-Private Function BL_BloquearBase(ByRef sAviso As String) As Long
+Private Function BL_BloquearBase(ByRef sOk As String, ByRef sAviso As String) As Long
     On Error GoTo Falha
     Dim sArq As String, wb As Workbook, bFechar As Boolean, ws As Worksheet, n As Long
     sArq = U_Biblioteca(BL_BIB)
@@ -95,7 +122,11 @@ Private Function BL_BloquearBase(ByRef sAviso As String) As Long
     For Each ws In wb.Worksheets
         If Not ws.ProtectContents Then
             U_Proteger ws
-            If ws.ProtectContents Then n = n + 1 Else sAviso = sAviso & "  - Base: " & ws.Name & vbCrLf
+            If ws.ProtectContents Then
+                n = n + 1: sOk = sOk & "  - Base: " & ws.Name & vbCrLf
+            Else
+                sAviso = sAviso & "  - Base: " & ws.Name & vbCrLf
+            End If
         End If
     Next ws
     If n > 0 Then
