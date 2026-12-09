@@ -113,6 +113,7 @@ Produtividade (fluxo passo 6, pronta agora e usada depois)
 Abrir, fechar, atualizar e salvar
 - 1.41 Atualizar consultas, painel: escolher quais consultas atualizar, todas marcadas por padrão, inclui as abas dos estagiários (Macro 10 parte 1)
 - 1.42 Ao abrir: não atualizar o Power Query; registrar a abertura (Macro 4)
+- 1.61 Formulário Followup da O_Comercial (decisões do auditor 09/12): janela flutuante com 'Registrar contato' (ações: Parou de responder / Followup enviado / Cliente respondeu / Data agendada / Ligação - ligação conta como tentativa) + 'Dados do caso' recolhido; campo em branco não mexe; lote com confirmação nominal e Desfazer do lote (sem 'Registrar contato' em lote); colunas Q:AI bloqueadas depois do período de uso; rastro em B_Followup/TB_Followup (importação 09/12 11.30.00; aba criada à mão); Total de contatos sem teto (o 12 da validação não barra a macro; texto Concluído/Em andamento não é somado); encerramento só por 6 tentativas consecutivas (fórmulas). Aguardando a tabela para escrever o código
 - 1.43 Ao fechar: salvar e registrar o fechamento (Macro 5)
 - 1.44 Salvamento por evento: salvar ao lançar, ao fechar e 10 min após atualizar o Power Query (item solto)
 

@@ -1,0 +1,4 @@
+# Tabela do rastro do Followup (auditor, 09/12/2026): uma linha por lançamento do botão Followup da O_Comercial.
+# ANTES de rodar: crie à mão, na Base de dados, a aba vazia "B_Followup" (aba nova não se cria por macro nesta pasta).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+CRIAR_TABELA	Base	B_Followup!A5	TB_Followup|Cód. de registro|Data do registro|Registrador(a)|Cód. do caso|Ação|Data do contato|Qtd. de contatos|Total de contatos|Fase|Observações|Campos alterados|Valores anteriores|Cód. do lote		rastro dos lançamentos de followup (Desfazer usa Valores anteriores e Cód. do lote)
