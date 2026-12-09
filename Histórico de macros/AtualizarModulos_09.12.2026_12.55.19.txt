@@ -1,0 +1,37 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 12:55:19
+------------------------------------------------------------
+12:55:19  Versao do AtualizarModulos: 09.12.2026 - 10.34.05
+12:55:19  Repositorio: C:\Automações\LMU-Operacional
+12:55:31  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   7c9b938..680d212  main       -> origin/main
+Updating 7c9b938..680d212
+Fast-forward
+ "Pend\303\252ncias.txt"                            |    2 +-
+ .../VBA/Lancamento - 09.12.2026 - 12.51.15.txt"    | 3929 ++++++++++++++++++++
+ .../MenuDePesquisa - 09.12.2026 - 12.51.15.txt"    | 1644 ++++++++
+ 3 files changed, 5574 insertions(+), 1 deletion(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 09.12.2026 - 12.51.15.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 09.12.2026 - 12.51.15.txt"
+
+12:55:31  MODULOS NA PASTA: 10
+12:55:33    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 12.51.15.txt
+12:55:34    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 12.51.15.txt
+12:55:34    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+12:55:34  INSTALADOS: 3 | ja' atuais: 6 | erro: 0
+12:55:34  ATUALIZADOS:
+  Lancamento [09.12.2026 - 12.51.15]
+  MenuDePesquisa [09.12.2026 - 12.51.15]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+12:55:34  MENU DE PESQUISA: ok
+12:55:34  PADRONIZAR PASTAS (janela): ok
+12:55:42  BLOQUEIO: 1 aba(s) bloqueada(s) agora
+12:55:43  MODELOS: ja' atualizados (8b4b387)
+12:55:43  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+12:55:53  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+12:55:59  FIM
+12:56:04    AtualizarModulos: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\AtualizarModulos - 09.12.2026 - 10.34.05.txt
