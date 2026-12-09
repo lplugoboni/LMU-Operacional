@@ -1,0 +1,42 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 16:50:25
+------------------------------------------------------------
+16:50:25  Versao do AtualizarModulos: 09.12.2026 - 15.24.22
+16:50:25  Repositorio: C:\Automações\LMU-Operacional
+16:50:35  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   6dbff51..4e08d45  main       -> origin/main
+Updating 6dbff51..4e08d45
+Fast-forward
+ ...0 - Recebimentos parte 2 (f\303\263rmulas).txt" |  10 +-
+ ...amentos.txt => Power Query - QR_Pagamentos.txt} |   2 +-
+ "Pend\303\252ncias.txt"                            |   2 +-
+ .../AtualizarModulos - 09.12.2026 - 16.44.28.txt"  | 995 +++++++++++++++++++++
+ .../VBA/Bloqueios - 09.12.2026 - 16.44.28.txt"     | 163 ++++
+ 5 files changed, 1165 insertions(+), 7 deletions(-)
+ rename "Layouts/Financeiro/Recebimentos parte 2 (f\303\263rmulas) - aguardando o Power Query.txt" => "Importa\303\247\303\243o de dados/2026.12.09 - 16.45.00 - Recebimentos parte 2 (f\303\263rmulas).txt" (65%)
+ rename Layouts/Financeiro/{Power Query - TF_Pagamentos.txt => Power Query - QR_Pagamentos.txt} (98%)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 09.12.2026 - 16.44.28.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Bloqueios - 09.12.2026 - 16.44.28.txt"
+
+16:50:35  MODULOS NA PASTA: 10
+16:50:35    Bloqueios: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Bloqueios - 09.12.2026 - 16.44.28.txt
+16:50:38    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 13.34.04.txt
+16:50:38    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 13.18.13.txt
+16:50:38    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+16:50:38  INSTALADOS: 4 | ja' atuais: 5 | erro: 0
+16:50:38  ATUALIZADOS:
+  Bloqueios [09.12.2026 - 16.44.28]
+  Lancamento [09.12.2026 - 13.34.04]
+  MenuDePesquisa [09.12.2026 - 13.18.13]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+16:50:38  MENU DE PESQUISA: ok
+16:50:38  PADRONIZAR PASTAS (janela): ok
+16:50:46  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+16:50:46  MODELOS: ja' atualizados (8b4b387)
+16:50:47  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+16:50:55  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+16:51:02  FIM
