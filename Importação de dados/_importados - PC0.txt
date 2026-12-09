@@ -18,3 +18,4 @@
 2026.12.08 - 19.40.00 - apagar bloco histórico (o_cadastro)
 2026.12.08 - 19.41.00 - fórmulas estado e cidade (o_clínicas)
 2026.12.09 - 09.00.00 - tb_excecoes (padronizar pastas)
+2026.12.09 - 11.30.00 - tb_followup (base)
