@@ -1,0 +1,658 @@
+'================================================================
+' PadronizarPastas - botao "Padronizar Pastas" do O_Painel (auditor, 09/12/2026)
+' prefixo PZ_
+' Versao: 09.12.2026 - 08.55.43
+'
+' Campos do bloco (o bloco e' o "Computador [Mx]" que tem o campo "Pasta 1"):
+'   Modo teste       Sim (padrao, volta para Sim no fim) = so' RELATORIO, nada muda
+'   Subpastas        Sim = cria as subpastas do modelo que faltam e corrige o nome
+'                    das parecidas (so' maiuscula/acento/espaco diferentes)
+'   Arquivos modelo  Sim = cria "Checklist juridico" e "Ficha de atendimento" com o
+'                    sufixo "Versao atualizada" (so' se ainda nao houver um)
+'   Oab              Sim = copia o arquivo "OAB..." do modelo para a subpasta dele
+'                    (so' com Subpastas = Sim: o OAB mora numa subpasta do modelo)
+'   Pasta 1..5       caminho a partir de "Setor juridico - Documentos" (ex.:
+'                    "Direito previdenciario", "Processos em parceria")
+' A macro age SO' nas pastas de clientes que estao dentro de pastas "Clientes"
+' (em qualquer nivel abaixo da pasta indicada):
+'   - nome da pasta: "C0000000 - Nome [SIGLA]" (codigo antigo CSnn/Cnn vira
+'     C0000000; Nome Proprio; sigla em maiusculas); sem codigo = so' relatorio
+'   - nome dos arquivos: espacos e tracos; o trecho TODO em maiusculas ou TODO em
+'     minusculas vira Nome Proprio (trecho ja' misto fica como esta'); as palavras
+'     da lista de EXCECOES (botao "Adicionar excecao", tabela TB_Excecoes da
+'     O_Admin.) ficam sempre como estao escritas la' (CPF, RG, INSS...)
+' Relatorios: o COMPLETO (com nomes) fica no SharePoint, Arquivos de automacoes\
+' Teste\PadronizarPastas (teste) ou \Logs; no REPOSITORIO (Testes\PadronizarPastas)
+' vai so' o resumo SEM nome de cliente (LGPD): codigos dos casos e contagens.
+'================================================================
+Option Explicit
+
+Private Const PZ_VERSAO As String = "09.12.2026 - 08.55.43"
+Private Const PZ_BIB_JURID As String = "Setor jurídico - Documentos"
+Private Const PZ_BIB_CONTROL As String = "Setor de controladoria - Documentos"
+Private Const PZ_BIB_GERAIS As String = "Arquivos gerais - Documentos"
+Private Const PZ_MODELO As String = "Outros\Automações - arquivos auxiliares\Modelos\Pasta modelo - completo"
+Private Const PZ_MAX_CAMINHO As Long = 250
+Private Const PZ_TB_EXC As String = "TB_Excecoes"
+
+Private mTeste As Boolean
+Private mExc As Object          ' palavra normalizada -> grafia da excecao
+Private mFso As Object
+Private mRel As String          ' relatorio completo
+Private mRes As String          ' resumo sem nomes (repositorio)
+Private mN As Object            ' contadores
+Private mSub As Boolean
+Private mArq As Boolean
+Private mOab As Boolean
+Private mModelo As String
+
+Public Sub PadronizarPastas()
+    Dim cB As Range, i As Long, sP As String, sJur As String, cTeste As Range, sT As String, k As Variant
+    Dim sArqRel As String, sArqRes As String, sRepo As String, sResumo As String, sDiag As String
+    On Error GoTo Falha
+    Set mFso = CreateObject("Scripting.FileSystemObject")
+    Set mN = CreateObject("Scripting.Dictionary")
+    mRel = "": mRes = ""
+    Set cB = PZ_Bloco()
+    If cB Is Nothing Then
+        MsgBox "Nao achei o bloco do Padronizar Pastas no painel (o 'Computador [Mx]' que tem o campo 'Pasta 1').", vbExclamation, "Padronizar pastas"
+        Exit Sub
+    End If
+    Set cTeste = PZ_Campo(cB, "Modo teste")
+    sT = ""
+    If Not cTeste Is Nothing Then sT = U_Norm(CStr(cTeste.Value))
+    mTeste = (sT <> "nao")                ' vazio ou Sim = teste
+    mSub = (U_Norm(PZ_Valor(cB, "Subpastas")) = "sim")
+    mArq = (U_Norm(PZ_Valor(cB, "Arquivos modelo")) = "sim")
+    mOab = (U_Norm(PZ_Valor(cB, "Oab")) = "sim") And mSub
+    sJur = U_Biblioteca(PZ_BIB_JURID)
+    If sJur = "" Then MsgBox "A biblioteca '" & PZ_BIB_JURID & "' nao esta' sincronizada nesta maquina.", vbExclamation, "Padronizar pastas": Exit Sub
+    mModelo = U_Biblioteca(PZ_BIB_GERAIS) & "\" & PZ_MODELO
+    If (mSub Or mArq) And Not mFso.FolderExists(mModelo) Then
+        MsgBox "Pasta modelo nao encontrada: " & mModelo, vbExclamation, "Padronizar pastas": Exit Sub
+    End If
+    PZ_CarregarExcecoes
+    If Not mTeste Then
+        If MsgBox("Padronizar as pastas de VERDADE (modo teste = Nao)?" & vbCrLf & vbCrLf & _
+                  "Pastas e arquivos de clientes serao renomeados e criados." & vbCrLf & _
+                  "Recomendado: rodar antes em Modo teste = Sim e conferir o relatorio.", vbYesNo + vbExclamation, "Padronizar pastas") <> vbYes Then Exit Sub
+    End If
+    Application.ScreenUpdating = False
+    Application.StatusBar = "Padronizar pastas..."
+    mRel = "PADRONIZAR PASTAS " & PZ_VERSAO & " | " & Format(Now, "dd/mm/yyyy hh:nn:ss") & " | " & U_Apelido() & vbCrLf & _
+        "MODO TESTE: " & IIf(mTeste, "SIM (nada foi alterado)", "NAO") & " | Subpastas " & IIf(mSub, "Sim", "Nao") & _
+        " | Arquivos modelo " & IIf(mArq, "Sim", "Nao") & " | Oab " & IIf(mOab, "Sim", "Nao") & vbCrLf & String(60, "-") & vbCrLf
+    mRes = mRel
+    For i = 1 To 5
+        sP = Trim(PZ_Valor(cB, "Pasta " & i))
+        If sP <> "" Then
+            sP = Replace(sP, "/", "\")
+            If Left(sP, 1) = "\" Then sP = Mid(sP, 2)
+            mRel = mRel & vbCrLf & "== Pasta " & i & ": " & sP & vbCrLf
+            mRes = mRes & vbCrLf & "== Pasta " & i & ": " & sP & vbCrLf
+            If Not mFso.FolderExists(sJur & "\" & sP) Then
+                mRel = mRel & ">> nao existe" & vbCrLf: mRes = mRes & ">> nao existe" & vbCrLf
+                PZ_Conta "pastas indicadas inexistentes"
+            Else
+                PZ_AcharClientes mFso.GetFolder(sJur & "\" & sP)
+            End If
+        End If
+    Next i
+    ' resumo
+    For Each k In mN.Keys
+        sResumo = sResumo & "  " & k & ": " & mN(k) & vbCrLf
+    Next k
+    If sResumo = "" Then sResumo = "  nada a padronizar" & vbCrLf
+    mRel = mRel & vbCrLf & "RESUMO" & vbCrLf & sResumo
+    mRes = mRes & vbCrLf & "RESUMO" & vbCrLf & sResumo
+    ' relatorio completo (SharePoint)
+    sArqRel = U_Biblioteca(PZ_BIB_CONTROL)
+    If sArqRel <> "" Then
+        sArqRel = sArqRel & "\Arquivos de automações" & IIf(mTeste, "\Teste\PadronizarPastas", "\Logs")
+        PZ_CriarArvore sArqRel
+        sArqRel = sArqRel & "\" & Format(Now, "yyyy.mm.dd - hh.nn.ss") & " - Padronizar pastas" & IIf(mTeste, " TESTE", "") & ".txt"
+        U_GravarTexto sArqRel, mRel
+    End If
+    ' resumo sem nomes (repositorio)
+    sRepo = U_Repo()
+    If sRepo <> "" Then
+        PZ_CriarArvore sRepo & "\Testes\PadronizarPastas"
+        sArqRes = sRepo & "\Testes\PadronizarPastas\" & Format(Now, "yyyy.mm.dd - hh.nn.ss") & " - " & IIf(mTeste, "TESTE", "REAL") & ".txt"
+        U_GravarTexto sArqRes, mRes
+        U_AutoCommitLog sArqRes, sDiag
+    End If
+    If Not cTeste Is Nothing Then cTeste.Value = "Sim"      ' volta para o padrao
+    Application.ScreenUpdating = True
+    Application.StatusBar = False
+    MsgBox IIf(mTeste, "MODO TESTE - nada foi alterado." & vbCrLf & vbCrLf, "") & "Padronizar pastas concluido." & vbCrLf & vbCrLf & _
+        sResumo & vbCrLf & "Relatorio completo: " & IIf(sArqRel <> "", sArqRel, "(biblioteca de controladoria nao sincronizada)"), _
+        vbInformation, "Padronizar pastas"
+    Exit Sub
+Falha:
+    Application.ScreenUpdating = True
+    Application.StatusBar = False
+    MsgBox "Erro " & Err.Number & ": " & Err.Description & vbCrLf & vbCrLf & "O que ja' foi feito esta' no relatorio (se gravado).", vbCritical, "Padronizar pastas"
+End Sub
+
+'================================================================
+' Bloco e campos do painel
+'================================================================
+Private Function PZ_Bloco() As Range
+    Dim ws As Worksheet, c As Range, r As Long
+    For Each ws In ThisWorkbook.Worksheets
+        For Each c In ws.UsedRange.Cells
+            If Left(U_Norm(CStr(c.Value)), 12) = "computador [" Then
+                For r = 1 To 30
+                    If U_Norm(CStr(c.Offset(r, 0).Value)) = "pasta 1" Then Set PZ_Bloco = c: Exit Function
+                Next r
+            End If
+        Next c
+    Next ws
+End Function
+
+Private Function PZ_Campo(ByVal cB As Range, ByVal sCampo As String) As Range
+    Dim r As Long
+    For r = 1 To 30
+        If U_Norm(CStr(cB.Offset(r, 0).Value)) = U_Norm(sCampo) Then Set PZ_Campo = cB.Offset(r, 1): Exit Function
+    Next r
+End Function
+
+Private Function PZ_Valor(ByVal cB As Range, ByVal sCampo As String) As String
+    Dim c As Range
+    Set c = PZ_Campo(cB, sCampo)
+    If Not c Is Nothing Then PZ_Valor = Trim(CStr(c.Value))
+End Function
+
+'================================================================
+' Percurso: toda pasta "Clientes" abaixo da indicada; age nas filhas dela
+'================================================================
+Private Sub PZ_AcharClientes(ByVal oPasta As Object)
+    Dim oS As Object
+    For Each oS In oPasta.SubFolders
+        If U_Norm(oS.Name) = "clientes" Then
+            PZ_PastaClientes oS
+        Else
+            PZ_AcharClientes oS
+        End If
+    Next oS
+End Sub
+
+Private Sub PZ_PastaClientes(ByVal oCli As Object)
+    Dim oC As Object, col As New Collection, v As Variant
+    For Each oC In oCli.SubFolders     ' junta antes: renomear durante o For Each pula pastas
+        col.Add oC.Path
+    Next oC
+    For Each v In col
+        PZ_Cliente CStr(v)
+    Next v
+End Sub
+
+Private Sub PZ_Cliente(ByVal sPasta As String)
+    On Error GoTo Falha
+    Dim sNome As String, sNovo As String, sCod As String, sNomeCli As String, sSigla As String, sDest As String
+    PZ_Conta "pastas de clientes"
+    sNome = mFso.GetFolder(sPasta).Name
+    sNovo = PZ_NomePasta(sNome, sCod, sNomeCli, sSigla)
+    If sCod = "" Then
+        PZ_Linha "? " & sNome & " : SEM codigo de caso - nao renomeada", "? (pasta sem codigo de caso)"
+        PZ_Conta "pastas sem codigo (so' relatorio)"
+        sCod = "(sem codigo)"
+    ElseIf sNovo <> sNome Then
+        sDest = mFso.GetParentFolderName(sPasta) & "\" & sNovo
+        If mFso.FolderExists(sDest) And LCase(sDest) <> LCase(sPasta) Then
+            PZ_Linha ">> " & sNome & " -> " & sNovo & " : JA EXISTE outra pasta com esse nome - nao renomeada", ">> " & sCod & ": pasta com nome de destino ja' existente"
+            PZ_Conta "conflitos de nome de pasta"
+        Else
+            PZ_Linha "PASTA " & sNome & " -> " & sNovo, "PASTA " & sCod & ": nome padronizado"
+            PZ_Conta "pastas renomeadas"
+            If Not mTeste Then
+                PZ_Renomear sPasta, sNovo, True
+                sPasta = sDest
+            End If
+        End If
+    End If
+    ' subpastas e arquivos do modelo
+    If mSub Then PZ_Subpastas mFso.GetFolder(mModelo), sPasta, sCod
+    If mArq Then PZ_ArquivosModelo sPasta, sCod, sNomeCli
+    ' nomes de arquivos (toda a arvore do cliente)
+    If mFso.FolderExists(sPasta) Then PZ_Arquivos sPasta, sCod
+    Exit Sub
+Falha:
+    PZ_Linha ">> ERRO em " & sNome & ": " & Err.Description, ">> " & sCod & ": erro " & Err.Number
+    PZ_Conta "erros"
+End Sub
+
+'================================================================
+' Nome da pasta do cliente: "C0000000 - Nome [SIGLA]"
+'================================================================
+Private Function PZ_NomePasta(ByVal s As String, ByRef sCod As String, ByRef sNomeCli As String, ByRef sSigla As String) As String
+    Dim t As String, p As Long, sNum As String, i As Long, sResto As String
+    sCod = "": sSigla = ""
+    t = PZ_Espacos(s)
+    ' sigla entre colchetes no fim
+    If Right(t, 1) = "]" And InStr(t, "[") > 0 Then
+        p = InStrRev(t, "[")
+        sSigla = UCase(Trim(Mid(t, p + 1, Len(t) - p - 1)))
+        t = Trim(Left(t, p - 1))
+    End If
+    ' codigo no inicio: C0000123 / CS11 / C11 (com ou sem espaco/traco depois)
+    If UCase(Left(t, 1)) = "C" Then
+        i = 2
+        If UCase(Mid(t, 2, 1)) = "S" Then i = 3
+        Do While i <= Len(t) And Mid(t, i, 1) = " "
+            i = i + 1
+        Loop
+        sNum = ""
+        Do While i <= Len(t)
+            If Mid(t, i, 1) Like "[0-9]" Then sNum = sNum & Mid(t, i, 1): i = i + 1 Else Exit Do
+        Loop
+        If sNum <> "" And Len(sNum) <= 7 Then
+            sResto = Trim(Mid(t, i))
+            If Left(sResto, 1) = "-" Or Left(sResto, 1) = ChrW(8211) Then sResto = Trim(Mid(sResto, 2))
+            If sResto = "" Or (Mid(t, i, 1) = " " Or Mid(t, i, 1) = "-" Or Mid(t, i, 1) = ChrW(8211)) Then
+                sCod = "C" & Format(CLng(sNum), "0000000")
+                t = sResto
+            End If
+        End If
+    End If
+    sNomeCli = PZ_Caixa(t, True)
+    If sCod = "" Then
+        PZ_NomePasta = s
+        Exit Function
+    End If
+    PZ_NomePasta = sCod & IIf(sNomeCli <> "", " - " & sNomeCli, "") & IIf(sSigla <> "", " [" & sSigla & "]", "")
+End Function
+
+'================================================================
+' Texto: espacos/tracos e caixa
+'================================================================
+' espacos duplos, espaco nas pontas e " - " com um espaco de cada lado
+Private Function PZ_Espacos(ByVal s As String) As String
+    s = Replace(Replace(s, ChrW(160), " "), vbTab, " ")
+    s = Trim(s)
+    Do While InStr(s, "  ") > 0
+        s = Replace(s, "  ", " ")
+    Loop
+    ' "-" com espaco de UM lado ou dos dois vira " - "; colado dos dois lados
+    ' (ex.: "Proc-123", "01-2026") fica como esta'
+    Dim i As Long, c As String, sOut As String, bAntes As Boolean, bDepois As Boolean
+    For i = 1 To Len(s)
+        c = Mid(s, i, 1)
+        If c = "-" Or c = ChrW(8211) Then
+            bAntes = (i > 1): If bAntes Then bAntes = (Mid(s, i - 1, 1) = " ")
+            bDepois = (i < Len(s)): If bDepois Then bDepois = (Mid(s, i + 1, 1) = " ")
+            If bAntes Or bDepois Then
+                sOut = RTrim(sOut) & " - "
+                If bDepois Then i = i + 1          ' pula o espaco seguinte
+            Else
+                sOut = sOut & c
+            End If
+        Else
+            sOut = sOut & c
+        End If
+    Next i
+    PZ_Espacos = Trim(sOut)
+End Function
+
+' bForcar: tudo vira Nome Proprio (nome da pasta); senao so' trecho TODO maiusculo
+' ou TODO minusculo. Excecoes sempre na grafia da lista.
+Private Function PZ_Caixa(ByVal s As String, ByVal bForcar As Boolean) As String
+    Dim seg As Variant, i As Long, j As Long, w As Variant, sW As String, sOut As String, partes() As String
+    partes = Split(s, " - ")
+    For i = LBound(partes) To UBound(partes)
+        seg = partes(i)
+        If bForcar Or (UCase(seg) = seg And LCase(seg) <> seg) Or (LCase(seg) = seg And UCase(seg) <> seg) Then
+            w = Split(seg, " ")
+            For j = LBound(w) To UBound(w)
+                w(j) = PZ_Palavra(CStr(w(j)), j = LBound(w))
+            Next j
+            seg = Join(w, " ")
+        Else
+            w = Split(seg, " ")
+            For j = LBound(w) To UBound(w)
+                If mExc.Exists(PZ_ChaveExc(CStr(w(j)))) Then w(j) = PZ_AplicarExc(CStr(w(j)))
+            Next j
+            seg = Join(w, " ")
+        End If
+        partes(i) = seg
+    Next i
+    PZ_Caixa = Join(partes, " - ")
+End Function
+
+Private Function PZ_Palavra(ByVal w As String, ByVal bPrimeira As Boolean) As String
+    Dim l As String
+    If w = "" Then Exit Function
+    If mExc.Exists(PZ_ChaveExc(w)) Then PZ_Palavra = PZ_AplicarExc(w): Exit Function
+    l = LCase(w)
+    Select Case l
+        Case "da", "de", "do", "das", "dos", "e"
+            If Not bPrimeira Then PZ_Palavra = l: Exit Function
+    End Select
+    PZ_Palavra = UCase(Left(l, 1)) & Mid(l, 2)
+End Function
+
+' a excecao vale para a palavra sem a pontuacao das pontas (ex.: "(CPF)")
+Private Function PZ_ChaveExc(ByVal w As String) As String
+    PZ_ChaveExc = U_Norm(PZ_Miolo(w))
+End Function
+
+Private Function PZ_AplicarExc(ByVal w As String) As String
+    Dim m As String, p As Long
+    m = PZ_Miolo(w)
+    If m = "" Then PZ_AplicarExc = w: Exit Function
+    p = InStr(1, w, m, vbTextCompare)
+    PZ_AplicarExc = Left(w, p - 1) & mExc(U_Norm(m)) & Mid(w, p + Len(m))
+End Function
+
+Private Function PZ_Miolo(ByVal w As String) As String
+    Do While Len(w) > 0 And InStr("()[]{},;:""'", Left(w, 1)) > 0
+        w = Mid(w, 2)
+    Loop
+    Do While Len(w) > 0 And InStr("()[]{},;:""'", Right(w, 1)) > 0
+        w = Left(w, Len(w) - 1)
+    Loop
+    PZ_Miolo = w
+End Function
+
+'================================================================
+' Subpastas do modelo (recursivo)
+'================================================================
+Private Sub PZ_Subpastas(ByVal oMod As Object, ByVal sDest As String, ByVal sCod As String)
+    Dim oM As Object, sAchou As String, oD As Object, sNovo As String, oF As Object
+    For Each oM In oMod.SubFolders
+        sAchou = ""
+        If mFso.FolderExists(sDest) Then
+            For Each oD In mFso.GetFolder(sDest).SubFolders
+                If PZ_Chave(oD.Name) = PZ_Chave(oM.Name) Then sAchou = oD.Name: Exit For
+            Next oD
+        End If
+        sNovo = sDest & "\" & oM.Name
+        If sAchou = "" Then
+            If Len(sNovo) > PZ_MAX_CAMINHO Then
+                PZ_Linha ">> subpasta " & oM.Name & " em " & sDest & ": caminho longo demais - nao criada", ">> " & sCod & ": subpasta nao criada (caminho longo)"
+                PZ_Conta "nao criadas (caminho longo)"
+            Else
+                PZ_Linha "  + subpasta " & oM.Name & " (em " & mFso.GetFileName(sDest) & ")", "  + " & sCod & ": subpasta " & oM.Name
+                PZ_Conta "subpastas criadas"
+                If Not mTeste Then mFso.CreateFolder sNovo
+            End If
+        ElseIf sAchou <> oM.Name Then
+            PZ_Linha "  subpasta " & sAchou & " -> " & oM.Name, "  " & sCod & ": subpasta " & oM.Name & " (nome corrigido)"
+            PZ_Conta "subpastas com nome corrigido"
+            If Not mTeste Then PZ_Renomear sDest & "\" & sAchou, oM.Name, True
+        End If
+        ' OAB: arquivo "OAB..." desta subpasta do modelo
+        If mOab Then
+            For Each oF In oM.Files
+                If U_Norm(Left(oF.Name, 3)) = "oab" Then PZ_CopiarSeFaltar oF, sNovo, "oab", oF.Name, sCod, "OAB"
+            Next oF
+        End If
+        PZ_Subpastas oM, sNovo, sCod
+    Next oM
+End Sub
+
+' chave de comparacao de nome: sem acento, minuscula, sem espacos
+Private Function PZ_Chave(ByVal s As String) As String
+    PZ_Chave = Replace(U_Norm(s), " ", "")
+End Function
+
+'================================================================
+' Arquivos modelo "Versao atualizada" (Checklist juridico, Ficha de atendimento)
+'================================================================
+Private Sub PZ_ArquivosModelo(ByVal sPasta As String, ByVal sCod As String, ByVal sNomeCli As String)
+    PZ_ModeloRecursivo mFso.GetFolder(mModelo), sPasta, sCod, sNomeCli
+End Sub
+
+Private Sub PZ_ModeloRecursivo(ByVal oMod As Object, ByVal sDest As String, ByVal sCod As String, ByVal sNomeCli As String)
+    Dim oF As Object, oS As Object, sBase As String, sExt As String, sNovo As String
+    For Each oF In oMod.Files
+        sBase = mFso.GetBaseName(oF.Name)
+        If Left(U_Norm(sBase), 9) = "checklist" Or Left(U_Norm(sBase), 20) = "ficha de atendimento" Then
+            sExt = LCase(mFso.GetExtensionName(oF.Name))
+            sNovo = sBase & IIf(Left(sCod, 1) = "C", " - " & sCod, "") & IIf(sNomeCli <> "", " - " & sNomeCli, "") & " - Versão atualizada." & sExt
+            PZ_CopiarSeFaltar oF, sDest, U_Norm(Left(sBase, 9)), sNovo, sCod, sBase
+        End If
+    Next oF
+    For Each oS In oMod.SubFolders
+        PZ_ModeloRecursivo oS, sDest & "\" & oS.Name, sCod, sNomeCli
+    Next oS
+End Sub
+
+' copia o arquivo do modelo se a pasta ainda nao tiver: OAB = algum arquivo
+' "OAB..."; modelo = algum "<inicio> ... Versao atualizada"
+Private Sub PZ_CopiarSeFaltar(ByVal oF As Object, ByVal sDest As String, ByVal sInicio As String, ByVal sNovo As String, _
+                              ByVal sCod As String, ByVal sRotulo As String)
+    Dim oX As Object, bTem As Boolean
+    If mFso.FolderExists(sDest) Then
+        For Each oX In mFso.GetFolder(sDest).Files
+            If Left(U_Norm(oX.Name), Len(sInicio)) = sInicio Then
+                If sInicio = "oab" Or InStr(U_Norm(oX.Name), "versao atualizada") > 0 Then bTem = True: Exit For
+            End If
+        Next oX
+    End If
+    If bTem Then Exit Sub
+    If Len(sDest & "\" & sNovo) > PZ_MAX_CAMINHO Then
+        PZ_Linha ">> " & sRotulo & " em " & sDest & ": caminho longo demais - nao criado", ">> " & sCod & ": " & sRotulo & " nao criado (caminho longo)"
+        PZ_Conta "nao criados (caminho longo)"
+        Exit Sub
+    End If
+    PZ_Linha "  + arquivo " & sNovo, "  + " & sCod & ": " & sRotulo
+    PZ_Conta "arquivos do modelo criados"
+    If Not mTeste Then
+        PZ_CriarArvore sDest
+        mFso.CopyFile oF.Path, sDest & "\" & sNovo, False
+    End If
+End Sub
+
+'================================================================
+' Nomes dos arquivos (arvore do cliente)
+'================================================================
+Private Sub PZ_Arquivos(ByVal sPasta As String, ByVal sCod As String)
+    Dim oF As Object, oS As Object, col As New Collection, v As Variant, sBase As String, sExt As String, sNovo As String
+    For Each oF In mFso.GetFolder(sPasta).Files
+        col.Add oF.Path
+    Next oF
+    For Each v In col
+        sBase = mFso.GetBaseName(CStr(v))
+        sExt = mFso.GetExtensionName(CStr(v))
+        If Left(sBase, 2) <> "~$" Then
+            sNovo = PZ_Caixa(PZ_Espacos(sBase), False) & IIf(sExt <> "", "." & LCase(sExt), "")
+            If sNovo <> mFso.GetFileName(CStr(v)) Then
+                If mFso.FileExists(sPasta & "\" & sNovo) And LCase(sNovo) <> LCase(mFso.GetFileName(CStr(v))) Then
+                    PZ_Linha ">> arquivo " & mFso.GetFileName(CStr(v)) & " -> " & sNovo & " : ja' existe - nao renomeado", ">> " & sCod & ": arquivo com nome de destino ja' existente"
+                    PZ_Conta "conflitos de nome de arquivo"
+                Else
+                    PZ_Linha "  arquivo " & mFso.GetFileName(CStr(v)) & " -> " & sNovo, ""
+                    PZ_Conta "arquivos renomeados"
+                    If Not mTeste Then PZ_Renomear CStr(v), sNovo, False
+                End If
+            End If
+        End If
+    Next v
+    For Each oS In mFso.GetFolder(sPasta).SubFolders
+        PZ_Arquivos oS.Path, sCod
+    Next oS
+End Sub
+
+'================================================================
+' Utilitarios
+'================================================================
+' renomeia (inclusive so' maiuscula/minuscula, em dois passos); arquivo aberto/travado = relatorio
+Private Sub PZ_Renomear(ByVal sCaminho As String, ByVal sNovoNome As String, ByVal bPasta As Boolean)
+    Dim o As Object, sTmp As String
+    On Error GoTo Falha
+    If bPasta Then Set o = mFso.GetFolder(sCaminho) Else Set o = mFso.GetFile(sCaminho)
+    If LCase(o.Name) = LCase(sNovoNome) Then
+        sTmp = "~pz_" & Format(Timer * 100, "0") & "_" & sNovoNome
+        o.Name = sTmp
+    End If
+    o.Name = sNovoNome
+    Exit Sub
+Falha:
+    PZ_Linha ">> NAO renomeado (aberto ou travado?): " & sCaminho & " -> " & sNovoNome & " (" & Err.Description & ")", ">> renomeacao falhou (arquivo aberto ou travado)"
+    PZ_Conta "falhas ao renomear"
+End Sub
+
+Private Sub PZ_Linha(ByVal sCompleta As String, ByVal sSemNome As String)
+    mRel = mRel & sCompleta & vbCrLf
+    If sSemNome <> "" Then mRes = mRes & sSemNome & vbCrLf
+End Sub
+
+Private Sub PZ_Conta(ByVal sChave As String)
+    mN(sChave) = mN(sChave) + 1
+End Sub
+
+Private Sub PZ_CriarArvore(ByVal s As String)
+    If s = "" Then Exit Sub
+    If mFso.FolderExists(s) Then Exit Sub
+    PZ_CriarArvore mFso.GetParentFolderName(s)
+    mFso.CreateFolder s
+End Sub
+
+'================================================================
+' Excecoes de texto (TB_Excecoes, aba O_Admin.) e o botao "Adicionar excecao"
+'================================================================
+Private Sub PZ_CarregarExcecoes()
+    Dim lo As ListObject, v As Variant, i As Long, s As String
+    Set mExc = CreateObject("Scripting.Dictionary")
+    Set lo = U_Tabela(PZ_TB_EXC)
+    If lo Is Nothing Then Exit Sub
+    If lo.DataBodyRange Is Nothing Then Exit Sub
+    v = lo.ListColumns(1).DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        s = Trim(CStr(v(i, 1)))
+        If s <> "" Then mExc(U_Norm(s)) = s
+    Next i
+End Sub
+
+Public Function PZ_ExcecoesTexto() As String
+    Dim lo As ListObject, v As Variant, i As Long, s As String
+    Set lo = U_Tabela(PZ_TB_EXC)
+    If lo Is Nothing Then Exit Function
+    If lo.DataBodyRange Is Nothing Then Exit Function
+    v = lo.ListColumns(1).DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        If Trim(CStr(v(i, 1))) <> "" Then s = s & Trim(CStr(v(i, 1))) & "; "
+    Next i
+    If Len(s) > 2 Then s = Left(s, Len(s) - 2)
+    PZ_ExcecoesTexto = s
+End Function
+
+' grava a lista (separada por ";") de volta na TB_Excecoes; devolve "" ou o erro
+Public Function PZ_GravarExcecoes(ByVal sLista As String) As String
+    On Error GoTo Falha
+    Dim lo As ListObject, a As Variant, d As Object, x As Variant, n As Long, i As Long, ws As Worksheet, bProt As Boolean
+    Set lo = U_Tabela(PZ_TB_EXC)
+    If lo Is Nothing Then PZ_GravarExcecoes = "falta a tabela " & PZ_TB_EXC & " (aba O_Admin.)": Exit Function
+    Set d = CreateObject("Scripting.Dictionary")
+    For Each x In Split(Replace(Replace(sLista, vbCr, ";"), vbLf, ";"), ";")
+        If Trim(CStr(x)) <> "" Then If Not d.Exists(U_Norm(Trim(CStr(x)))) Then d(U_Norm(Trim(CStr(x)))) = Trim(CStr(x))
+    Next x
+    Set ws = lo.Range.Worksheet
+    bProt = U_Desproteger(ws)
+    If Not lo.DataBodyRange Is Nothing Then lo.DataBodyRange.ClearContents
+    n = d.Count
+    If n < 1 Then n = 1
+    lo.Resize lo.Range.Resize(n + 1, 1)
+    i = 0
+    For Each x In d.Items
+        i = i + 1
+        lo.DataBodyRange.Cells(i, 1).NumberFormat = "@"
+        lo.DataBodyRange.Cells(i, 1).Value = CStr(x)
+    Next x
+    If bProt Then U_Proteger ws
+    Exit Function
+Falha:
+    PZ_GravarExcecoes = "erro " & Err.Number & ": " & Err.Description
+End Function
+
+' BOTAO "Adicionar excecao": abre a janela com a lista
+Public Sub EditarExcecoes()
+    Dim f As Object
+    On Error Resume Next
+    Set f = VBA.UserForms.Add(PZ_FORM())
+    If Err.Number <> 0 Or f Is Nothing Then
+        On Error GoTo 0
+        MsgBox "A janela das excecoes ainda nao foi montada neste arquivo." & vbCrLf & _
+            "Rode o Atualizar modulos e tente de novo.", vbExclamation, "Excecoes de texto"
+        Exit Sub
+    End If
+    On Error GoTo 0
+    f.Show
+End Sub
+
+Public Sub PZ_ExcMontar(ByVal frm As Object)
+    frm.Caption = "Exceções de texto (Padronizar pastas)"
+    frm.Controls("tbLista").Text = PZ_ExcecoesTexto()
+End Sub
+
+Public Sub PZ_ExcSalvar(ByVal frm As Object)
+    Dim s As String
+    s = PZ_GravarExcecoes(frm.Controls("tbLista").Text)
+    If s <> "" Then
+        MsgBox s, vbExclamation, "Excecoes de texto"
+    Else
+        MsgBox "Lista de excecoes salva.", vbInformation, "Excecoes de texto"
+        Unload frm
+    End If
+End Sub
+
+Private Function PZ_FORM() As String
+    PZ_FORM = "PZ_Exc_" & Replace(Replace(Replace(PZ_VERSAO, ".", ""), "-", ""), " ", "")
+End Function
+
+' monta a janela (chamada pelo Atualizar modulos, que tem acesso ao VBA)
+Public Function PZ_GarantirForm() As Boolean
+    On Error GoTo Falha
+    Dim vbp As Object, vbc As Object, oC As Object, colApagar As New Collection, ctl As Object, s As String
+    Set vbp = ThisWorkbook.VBProject
+    For Each oC In vbp.VBComponents
+        If Left(oC.Name, 7) = "PZ_Exc_" And oC.Name <> PZ_FORM() Then colApagar.Add oC
+    Next oC
+    For Each oC In colApagar
+        vbp.VBComponents.Remove oC
+    Next oC
+    On Error Resume Next
+    Set vbc = vbp.VBComponents(PZ_FORM())
+    On Error GoTo Falha
+    If Not vbc Is Nothing Then PZ_GarantirForm = True: Exit Function
+    Set vbc = vbp.VBComponents.Add(3)
+    vbc.Name = PZ_FORM()
+    vbc.Properties("Caption") = "Exceções de texto"
+    vbc.Properties("Width") = 340
+    vbc.Properties("Height") = 230
+    vbc.Properties("BackColor") = RGB(232, 238, 248)
+    Set ctl = vbc.Designer.Controls.Add("Forms.Label.1")
+    ctl.Name = "lbAjuda": ctl.BackStyle = 0
+    ctl.Caption = "Palavras que ficam SEMPRE como escritas aqui, separadas por ; (ex.: CPF; RG; INSS; BPC; OAB)"
+    ctl.Left = 8: ctl.Top = 6: ctl.Width = 316: ctl.Height = 26
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9
+    Set ctl = vbc.Designer.Controls.Add("Forms.TextBox.1")
+    ctl.Name = "tbLista": ctl.MultiLine = True: ctl.WordWrap = True: ctl.EnterKeyBehavior = True
+    ctl.Left = 8: ctl.Top = 36: ctl.Width = 316: ctl.Height = 120
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 10
+    ctl.ScrollBars = 2
+    Set ctl = vbc.Designer.Controls.Add("Forms.CommandButton.1")
+    ctl.Name = "btSalvar": ctl.Caption = "Salvar"
+    ctl.Left = 8: ctl.Top = 164: ctl.Width = 155: ctl.Height = 22
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9
+    ctl.BackColor = RGB(31, 56, 100): ctl.ForeColor = RGB(255, 255, 255)
+    Set ctl = vbc.Designer.Controls.Add("Forms.CommandButton.1")
+    ctl.Name = "btCancelar": ctl.Caption = "Cancelar"
+    ctl.Left = 169: ctl.Top = 164: ctl.Width = 155: ctl.Height = 22
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9
+    ctl.BackColor = RGB(31, 56, 100): ctl.ForeColor = RGB(255, 255, 255)
+    vbc.Designer.Controls("btCancelar").Cancel = True
+    s = "Option Explicit" & vbCrLf & _
+        "Private Sub UserForm_Initialize(): PZ_ExcMontar Me: End Sub" & vbCrLf & _
+        "Private Sub btSalvar_Click(): PZ_ExcSalvar Me: End Sub" & vbCrLf & _
+        "Private Sub btCancelar_Click(): Unload Me: End Sub" & vbCrLf
+    With vbc.CodeModule
+        If .CountOfLines > 0 Then .DeleteLines 1, .CountOfLines
+        .AddFromString s
+    End With
+    PZ_GarantirForm = True
+    Exit Function
+Falha:
+    PZ_GarantirForm = False
+End Function
