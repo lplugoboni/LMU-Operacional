@@ -1,0 +1,62 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 10.34.05 | 09/12/2026 10:38:56 | PC1
+MODO TESTE: NAO | Limite: 1 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Setor jurídico - Documentos | Subpasta: Direito previdenciário
+PASTA C0000001: nome padronizado
+  + C0000001: subpasta 0 - Versões em imagem
+  + C0000001: subpasta 1 - Pedidos anteriores
+  + C0000001: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000001: subpasta 10 - Protocolos
+  + C0000001: subpasta 11 - Decisões e despachos
+  + C0000001: subpasta 2 - Documentos pessoais
+  + C0000001: OAB
+  + C0000001: subpasta 3 - Documentos médicos
+  + C0000001: subpasta Exames
+  + C0000001: subpasta Multidisciplinares
+  + C0000001: subpasta Fono
+  + C0000001: subpasta Psicológicos
+  + C0000001: subpasta Médicos
+  + C0000001: subpasta Cardiológicos
+  + C0000001: subpasta Neurológicos
+  + C0000001: subpasta Relatórios
+  + C0000001: subpasta Multidisciplinares
+  + C0000001: subpasta Fono
+  + C0000001: subpasta Psicológicos
+  + C0000001: subpasta Médicos
+  + C0000001: subpasta Cardiológicos
+  + C0000001: subpasta Neurológicos
+  + C0000001: subpasta 4 - Comprovantes
+  + C0000001: subpasta Despesas
+  + C0000001: subpasta Negativas
+  + C0000001: subpasta Notificações extrajudiciais
+  + C0000001: subpasta Orçamentos
+  + C0000001: subpasta Reembolsos
+  + C0000001: subpasta Renda
+  + C0000001: subpasta 5 - Documentos constitutivos
+  + C0000001: subpasta 6 - Documentos complementares
+  + C0000001: subpasta 7 - Documentos não anexados
+  + C0000001: subpasta 8 - Peças
+  + C0000001: subpasta 1 - Peça - Esfera - Instância
+  + C0000001: subpasta 9 - Para revisão
+  + C0000001: subpasta Revisados
+>> C0000001: Checklist inicial - documentos nao criado (caminho longo)
+  + C0000001: Ficha de atendimento
+>> C0000001: Checklist de documentos nao criado (caminho longo)
+  ficha C0000001: 9 preenchido(s), 11 ignorada(s), 0 diferente(s)
+
+LIMITE ATINGIDO: 1 caso(s) que precisavam de padronizacao (pastas ja' certas nao contam).
+
+Casos PADRONIZADOS: C0000001
+
+RESUMO
+  tempo: Base e ficha modelo (s): 78
+  pastas de clientes: 1
+  pastas renomeadas: 1
+  subpastas criadas: 35
+  arquivos do modelo criados: 2
+  nao criados (caminho longo): 2
+  cadastro: fichas preenchidas: 1
+  pastas que precisaram de padronizacao: 1
+  tempo medio por ficha aberta (s): 5,0
+  tempo total (s): 84
