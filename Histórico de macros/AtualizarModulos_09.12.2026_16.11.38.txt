@@ -1,0 +1,38 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 16:11:38
+------------------------------------------------------------
+16:11:38  Versao do AtualizarModulos: 09.12.2026 - 15.14.41
+16:11:38  Repositorio: C:\Automações\LMU-Operacional
+16:11:48  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   83e68d7..f0ea9fa  main       -> origin/main
+Updating 83e68d7..f0ea9fa
+Fast-forward
+ Layouts/Excel/_validar_importacao.py               |    6 +-
+ .../AtualizarModulos - 09.12.2026 - 15.24.22.txt"  |  986 +++++++++++++++
+ .../ImportacaoDeDados - 09.12.2026 - 15.23.58.txt" | 1289 ++++++++++++++++++++
+ 3 files changed, 2279 insertions(+), 2 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 09.12.2026 - 15.24.22.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 09.12.2026 - 15.23.58.txt"
+
+16:11:49  MODULOS NA PASTA: 10
+16:11:49    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 09.12.2026 - 15.23.58.txt
+16:11:51    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 13.34.04.txt
+16:11:51    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 13.18.13.txt
+16:11:51    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+16:11:51  INSTALADOS: 4 | ja' atuais: 5 | erro: 0
+16:11:51  ATUALIZADOS:
+  ImportacaoDeDados [09.12.2026 - 15.23.58]
+  Lancamento [09.12.2026 - 13.34.04]
+  MenuDePesquisa [09.12.2026 - 13.18.13]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+16:11:51  MENU DE PESQUISA: ok
+16:11:51  PADRONIZAR PASTAS (janela): ok
+16:11:59  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+16:12:00  MODELOS: ja' atualizados (8b4b387)
+16:12:00  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+16:12:12  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+16:12:18  FIM
