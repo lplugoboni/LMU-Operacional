@@ -1,0 +1,487 @@
+﻿ESQUELETO DE REFERENCIA Controle - Financeiro.xlsm - gerado em 09/12/2026 16:13:42
+(estrutura e formulas; NENHUM valor digitado)
+
+VINCULOS EXTERNOS (1):
+  https://lmuadvogados.sharepoint.com/sites/Setoresgerais/Documentos Compartilhados/Setor de contralodoria/Controles/Controle - Comercial.xlsx
+
+### ABA: QB_Jurídico | OCULTA | usado A1:BA10001 | tabelas 1 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 10001
+  L1: A=Cód. de registro | B=Cód. do caso | C=Cliente | D=Representante | E=Telefone | F=Data do registro | G=Registrador(a) | H=Cód. do caso 2 | I=Tipo | J=Serviço | K=Subtema | L=Público | M=Data do fechamento | N=Responsável pelo fechamento | O=Data do protocolo | P=Link do proc./prot. atual | Q=CPF do(a) requerente | R=CPF do(a) requerente normalizado | S=Senha gov.br | T=Nº do proc./prot. atual | U=Nº do proc/prot. originário | V=Nº do benefício (NB) | W=Advogado(a) responsável | X=Advogado(a) parceiro(a) 1 | Y=Advogado(a) parceiro(a) 2 | Z=Parte contrária | AA=Órgão | AB=Tribunal | AC=Comarca | AD=Vara/agência | AE=Valor da causa (R$) | AF=Honorários contratuais (R$) | AG=Qtde de parcelas (hon. contratuais) | AH=Honorários de benefícios atrasados (R$) | AI=Percentual do escritório (%) | AJ=Plano/SUS | AK=Tratamento completo? | AL=Cidade | AM=Estado | AN=Profissão | AO=E-mail | AP=Data de nascimento | AQ=Idade | AR=Data de venc. Cád. Único | AS=Data de venc. Relatório médico | AT=Cód. do cliente | AU=Cód. do caso 3 | AV=Data do trânsito em julgado | AW=Data do arquivamento | AX=Resultado do processo | AY=Dano moral | AZ=Honorários sucumbenciais | BA=Percentual dos honorários sucumbenciais (%) | 
+    A Cód. de registro | preenchidas 10000 | digitado: texto
+    B Cód. do caso | preenchidas 10000 | digitado: texto
+    C Cliente | preenchidas 10000 | digitado: texto
+    D Representante | preenchidas 10000 | digitado: texto
+    E Telefone | preenchidas 10000 | digitado: texto
+    F Data do registro | preenchidas 627 | digitado: texto
+    G Registrador(a) | preenchidas 627 | digitado: texto
+    H Cód. do caso 2 | preenchidas 0
+    I Tipo | preenchidas 0
+    J Serviço | preenchidas 608 | digitado: texto
+    K Subtema | preenchidas 0
+    L Público | preenchidas 95 | digitado: texto
+    M Data do fechamento | preenchidas 10 | digitado: numero
+    N Responsável pelo fechamento | preenchidas 0
+    O Data do protocolo | preenchidas 1 | digitado: texto
+    P Link do proc./prot. atual | preenchidas 17 | digitado: texto
+    Q CPF do(a) requerente | preenchidas 19 | digitado: texto
+    R CPF do(a) requerente normalizado | preenchidas 10000 | digitado: texto
+    S Senha gov.br | preenchidas 20 | digitado: texto
+    T Nº do proc./prot. atual | preenchidas 19 | digitado: texto
+    U Nº do proc/prot. originário | preenchidas 18 | digitado: texto
+    V Nº do benefício (NB) | preenchidas 16 | digitado: texto
+    W Advogado(a) responsável | preenchidas 0
+    X Advogado(a) parceiro(a) 1 | preenchidas 0
+    Y Advogado(a) parceiro(a) 2 | preenchidas 0
+    Z Parte contrária | preenchidas 0
+    AA Órgão | preenchidas 0
+    AB Tribunal | preenchidas 0
+    AC Comarca | preenchidas 0
+    AD Vara/agência | preenchidas 0
+    AE Valor da causa (R$) | preenchidas 0
+    AF Honorários contratuais (R$) | preenchidas 0
+    AG Qtde de parcelas (hon. contratuais) | preenchidas 0
+    AH Honorários de benefícios atrasados (R$) | preenchidas 0
+    AI Percentual do escritório (%) | preenchidas 0
+    AJ Plano/SUS | preenchidas 0
+    AK Tratamento completo? | preenchidas 0
+    AL Cidade | preenchidas 0
+    AM Estado | preenchidas 0
+    AN Profissão | preenchidas 0
+    AO E-mail | preenchidas 0
+    AP Data de nascimento | preenchidas 0
+    AQ Idade | preenchidas 0
+    AR Data de venc. Cád. Único | preenchidas 0
+    AS Data de venc. Relatório médico | preenchidas 0
+    AT Cód. do cliente | preenchidas 10000 | digitado: texto
+    AU Cód. do caso 3 | preenchidas 0
+    AV Data do trânsito em julgado | preenchidas 0
+    AW Data do arquivamento | preenchidas 0
+    AX Resultado do processo | preenchidas 0
+    AY Dano moral | preenchidas 0
+    AZ Honorários sucumbenciais | preenchidas 0
+    BA Percentual dos honorários sucumbenciais (%) | preenchidas 0
+### ABA: QB_Comercial | OCULTA | usado A1:P10001 | tabelas 1 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 10001
+  L1: A=Cód. de registro | B=Data do registro | C=Registrador(a) | D=Atendente inicial | E=Cliente | F=Representante | G=Já possui caso anterior? | H=Telefone | I=Data do 1º contato | J=Horário do 1º contato | K=Data da 1ª resposta humana | L=Horário da 1ª resposta humana | M=Sigla de origem | N=Cód. de origem | O=Cód. raíz do caso | P=Cód. do caso | 
+    A Cód. de registro | preenchidas 10000 | digitado: texto
+    B Data do registro | preenchidas 632 | digitado: texto
+    C Registrador(a) | preenchidas 632 | digitado: texto
+    D Atendente inicial | preenchidas 632 | digitado: texto
+    E Cliente | preenchidas 631 | digitado: texto
+    F Representante | preenchidas 131 | digitado: texto
+    G Já possui caso anterior? | preenchidas 0
+    H Telefone | preenchidas 632 | digitado: texto
+    I Data do 1º contato | preenchidas 632 | digitado: numero
+    J Horário do 1º contato | preenchidas 542 | digitado: numero
+    K Data da 1ª resposta humana | preenchidas 542 | digitado: numero
+    L Horário da 1ª resposta humana | preenchidas 541 | digitado: numero
+    M Sigla de origem | preenchidas 10000 | digitado: texto
+    N Cód. de origem | preenchidas 10000 | digitado: texto
+    O Cód. raíz do caso | preenchidas 10000 | digitado: texto
+    P Cód. do caso | preenchidas 10000 | digitado: texto
+### ABA: QB_Base_de_dados | OCULTA | usado A1 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
+### ABA: QB_Legenda | OCULTA | usado A1:G1001 | tabelas 1 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1001
+  L1: A=Cód. de registro | B=Cód. de legenda | C=Campo | D=Siglas/Cor | E=Significado/pts. | F=Sigla de ação/Msg de saudação | G=Link de página | 
+    A Cód. de registro | preenchidas 1000 | digitado: texto
+    B Cód. de legenda | preenchidas 551 | digitado: texto
+    C Campo | preenchidas 551 | digitado: texto
+    D Siglas/Cor | preenchidas 559 | digitado: texto
+    E Significado/pts. | preenchidas 500 | digitado: texto
+    F Sigla de ação/Msg de saudação | preenchidas 49 | digitado: texto
+    G Link de página | preenchidas 5 | digitado: texto
+### ABA: F_Honorários | visivel | usado A1:ES13790 | tabelas 0 | formatacoes condicionais 37
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 13790
+  L1: A=Status prox. Vec. | B=Cliente | C=Repasses pendentes | D=Qtde  Parcelas faltantes | E=Total em aberto | F=Percentual do escritório | G=Valor do escritório a receber | H=Valor quitado | I=Pagamentos | J=Repasses realizados | K=Código geral de origem | L=Serviço | M=Cód. do cliente | N=Data  próx. venc. | O=Repasses realizados | P=Boletos pendentes de envio | Q=Status atrasados | R=Status sucumbenciais | S=Forma de pgto padrão | T=Forma de pgto específica  (valor total) | U=Forma de pgto específica  (qtd de parcelas) | V=Honorários futuros estimados | W=Nº do benefício | X=Dia padrão de recebimento (INSS) | Y=CPF | Z=Senha INSS | AA=Valor total Honorários contratuais ((A-1)*D)+(B*E)+C+F | AB=Qtde  de parcelas  c/ reajuste + atrasados + sucumb. (A) | AC=Qtde de parcelas  C/ reajuste + atrasados + sucumb. (A) | AD=Valor  entrada (1ª parcela) (C) | AE=Honorários  Escritório | AF=Honorários  Dra. Marcella | AG=Honorários Dra. Miriam | AH=Valor  demais parcelas (sem reajuste) (D) | AI=Honorários  Escritório | AJ=Honorários  Dra. Marcella | AK=Honorários Dra. Miriam | AL=Valor demais parcelas (com reajuste) (E) | AM=Honorários  Escritório | AN=Honorários  Dra. Marcella | AO=Honorários Dra. Miriam | AP=Valor (atrasados) (F) | AQ=Honorários  Escritório | AR=Honorários  Dra. Marcella | AS=Honorários Dra. Miriam | AT=Valor  (sucumbenciais) | AU=Honorários  Escritório | AV=Honorários  Dra. Marcella | AW=Honorários Dra. Miriam | AX=Sucumbenciais Determinação | AY=Sucumbenciais Recebimento | AZ=Sucumbenciais Pagamento | BA=Sucumbenciais Valor pago | BB=Repasse | BC=Atrasados Recebimento | BD=Atrasados Vencimento | BE=Atrasados Pagamento | BF=Atrasados valor pago | BG=Repasse | BH=1º parcela Recebimento | BI=1º parcela Vencimento | BJ=1ª parcela Pagamento | BK=1º parcela Valor pago | BL=1ª parcela Repasse | BM=2º parcela Recebimento | BN=2º parcela Vencimento | BO=2ª parcela Pagamento | BP=2º parcela Valor pago | BQ=2ª parcela Repasse | BR=3º parcela Recebimento | BS=3º parcela Vencimento | BT=3ª parcela Pagamento | BU=3º parcela Valor pago | BV=3ª parcela Repasse | BW=4º parcela Recebimento | BX=4º parcela Vencimento | BY=4ª parcela Pagamento | BZ=4º parcela Valor pago | CA=4ª parcela Repasse | CB=5º parcela Recebimento | CC=5º parcela Vencimento | CD=5ª parcela Pagamento | CE=5º parcela Valor pago | CF=5ª parcela Repasse | CG=6º parcela Recebimento | CH=6º parcela Vencimento | CI=6ª parcela Pagamento | CJ=6º parcela Valor pago | CK=6ª parcela Repasse | CL=7º parcela Recebimento | CM=7º parcela Vencimento | CN=7ª parcela Pagamento | CO=7º parcela Valor pago | CP=7ª parcela Repasse | CQ=8º parcela Recebimento | CR=8º parcela Vencimento | CS=8ª parcela Pagamento | CT=8º parcela Valor pago | CU=8ª parcela Repasse | CV=9º parcela Recebimento | CW=9º parcela Vencimento | CX=9ª parcela Pagamento | CY=9º parcela Valor pago | CZ=9ª parcela Repasse | DA=10º parcela Recebimento | DB=10º parcela Vencimento | DC=10ª parcela Pagamento | DD=10º parcela Valor pago | DE=10ª parcela Repasse | DF=11º parcela Recebimento | DG=11º parcela Vencimento | DH=11ª parcela Pagamento | DI=11º parcela Valor pago | DJ=11ª parcela Repasse | DK=12º parcela Recebimento | DL=12º parcela Vencimento | DM=12ª parcela Pagamento | DN=12º parcela Valor pago | DO=12ª parcela Repasse | DP=13º parcela Recebimento | DQ=13º parcela Vencimento | DR=13ª parcela Pagamento | DS=13º parcela Valor pago | DT=13ª parcela Repasse | DU=14º parcela Recebimento | DV=14º parcela Vencimento | DW=14ª parcela Pagamento | DX=14º parcela Valor pago | DY=14ª parcela Repasse | DZ=15º parcela Recebimento | EA=15º parcela Vencimento | EB=15ª parcela Pagamento | EC=15º parcela Valor pago | ED=15ª parcela Repasse | EE=1 | EF=2 | EG=3 | EH=4 | EI=5 | EJ=6 | EK=7 | EL=8 | EM=9 | EN=10 | EO=11 | EP=12 | EQ=13 | ER=14 | ES=15 | 
+    A Status prox. Vec. | preenchidas 13254 | formulas 13254 (1 diferente(s)) | formula: =SE(N2="Pago";"Pago";SE(N2="Quitado";N2;SE(ÉCÉL.VAZIA(N2);"";SE((N2+30)<HOJE();"Vencido 30d+";SE((N2+14)<HOJE();"Vencido 14d+";SE(N2<HOJE();"Vencido";SE(N2=HOJE();"Vence hoje";SE(N2-HOJE()=1;"Vence amanhã";SE(E(N2-HOJE()>=2;N2-HOJE()<=4);"Vence essa semana";SE(N2-HOJE()>=5;"No prazo"))))))))))
+    B Cliente | preenchidas 10883 | formulas 10169 (1 diferente(s)) | digitado: texto | formula: =ÍNDICE('F_Dados-Honorários'!$A$1:$A$10000; CORRESP(M2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    C Repasses pendentes | preenchidas 10291 | formulas 10291 (1 diferente(s)) | formula: =I2-J2
+    D Qtde  Parcelas faltantes | preenchidas 10931 | formulas 10931 (2 diferente(s)) | formula: =(SOMA(AB2+AC2))-I2
+    E Total em aberto | preenchidas 10369 | formulas 10369 (1 diferente(s)) | formula: =SOMA(AA2;AT2;V2)-H2
+    F Percentual do escritório | preenchidas 10175 | formulas 10175 (1 diferente(s)) | formula: =ÍNDICE('F_Dados-Honorários'!$C$1:$C$10000; CORRESP(M2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    G Valor do escritório a receber | preenchidas 10137 | formulas 10137 (1 diferente(s)) | formula: =E2*F2
+    H Valor quitado | preenchidas 10119 | formulas 10119 (1 diferente(s)) | formula: =SOMA(BA2;BF2;BK2;BP2;BU2;BZ2;CE2;CJ2;CO2;CT2;CY2;DD2;DI2;DN2;DS2;DX2;EC2)
+    I Pagamentos | preenchidas 10291 | formulas 10291 (1 diferente(s)) | formula: =CONT.NÚM(AZ2;BE2;BJ2;BO2;BT2;BY2;CD2;CI2;CN2;CS2;CX2;DC2;DH2;DM2;DR2;DW2;EB2)
+    J Repasses realizados | preenchidas 10290 | formulas 10290 (1 diferente(s)) | formula: =CONT.NÚM(BB2;BG2;BL2;BQ2;BV2;CA2;CF2;CK2;CP2;CU2;CZ2;DE2;DJ2;DO2;DT2;DY2;ED2)
+    K Código geral de origem | preenchidas 10192 | formulas 10192 (1 diferente(s)) | formula: =ÍNDICE('F_Dados-Honorários'!$D$1:$D$10000; CORRESP(M2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    L Serviço | preenchidas 10883 | formulas 10248 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!$E$1:$E$10000; CORRESP(M2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    M Cód. do cliente | preenchidas 3 | digitado: texto
+    N Data  próx. venc. | preenchidas 3 | digitado: texto
+    O Repasses realizados | preenchidas 10291 | formulas 8879 (1 diferente(s)) | digitado: numero | formula: =CONT.NÚM(BG1414;BL1414;BQ1414;BV1414;CA1414;CF1414;CK1414;CP1414;CU1414;CZ1414;DE1414;DJ1414;DO1414;DT1414;DY1414;ED1414;EI1414)
+    P Boletos pendentes de envio | preenchidas 3 | digitado: numero
+    Q Status atrasados | preenchidas 10841 | formulas 10841 (2 diferente(s)) | formula: =SE(E(BD2="";BE2="");"";SE(E(BD2<>"";BD2<>"N/A";BE2="");"Agd. pgto";SE(BD2="N/A";"N/A";"Pago")))
+    R Status sucumbenciais | preenchidas 11395 | formulas 11395 (1 diferente(s)) | formula: =SE(E(AY2="";AZ2="");"";SE(E(AY2<>"";AY2<>"N/A";AZ2="");"Agd. pgto";SE(AY2="N/A";"N/A";"Pago")))
+    S Forma de pgto padrão | preenchidas 10883 | formulas 10255 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!F$1:F$10000; CORRESP(M2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    T Forma de pgto específica  (valor total) | preenchidas 10883 | formulas 10319 (2 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!G$1:G$10000; CORRESP(N2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    U Forma de pgto específica  (qtd de parcelas) | preenchidas 10883 | formulas 10255 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!H$1:H$10000; CORRESP(P2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    V Honorários futuros estimados | preenchidas 10255 | formulas 10255 (1 diferente(s)) | formula: =ÍNDICE('F_Dados-Honorários'!I$1:I$10000; CORRESP(Q2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    W Nº do benefício | preenchidas 3 | digitado: numero
+    X Dia padrão de recebimento (INSS) | preenchidas 3 | digitado: texto | validacao: N/A;1º;2º dia útil;3º dia útil;4º dia útil;5º dia útil;6º dia útil;7º dia útil;8º dia útil;9º dia útil;10º dia útil;11º dia útil;12º dia útil;13º dia útil;14º dia útil;15º dia útil
+    Y CPF | preenchidas 3 | digitado: numero
+    Z Senha INSS | preenchidas 3 | digitado: texto
+    AA Valor total Honorários contratuais ((A-1)*D)+(B*E)+C+F | preenchidas 12790 | formulas 12790 (1 diferente(s)) | formula: =SE(NÃO(ÉNÚM(AC2));((AB2-1)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);SE(NÃO(ÉNÚM(AL2));(((AB2-1)+AC2)*AH2)+AD2+SE(ÉNÚM(AP2);AP2;0);((AB2-1)*AH2)+(AC2*AL2)+AD2+SE(ÉNÚM(AP2);AP2;0)))
+    AB Qtde  de parcelas  c/ reajuste + atrasados + sucumb. (A) | preenchidas 3 | digitado: numero
+    AC Qtde de parcelas  C/ reajuste + atrasados + sucumb. (A) | preenchidas 3 | digitado: numero
+    AD Valor  entrada (1ª parcela) (C) | preenchidas 3 | digitado: numero
+    AE Honorários  Escritório | preenchidas 3 | formulas 3 (2 diferente(s)) | formula: =AD2*0,5
+    AF Honorários  Dra. Marcella | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,1
+    AG Honorários Dra. Miriam | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AD2*0,4
+    AH Valor  demais parcelas (sem reajuste) (D) | preenchidas 3 | digitado: numero
+    AI Honorários  Escritório | preenchidas 3 | formulas 3 (2 diferente(s)) | formula: =AH2*0,5
+    AJ Honorários  Dra. Marcella | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,1
+    AK Honorários Dra. Miriam | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AH2*0,4
+    AL Valor demais parcelas (com reajuste) (E) | preenchidas 3 | digitado: numero
+    AM Honorários  Escritório | preenchidas 3 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,5
+    AN Honorários  Dra. Marcella | preenchidas 3 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,1
+    AO Honorários Dra. Miriam | preenchidas 3 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =AL2*0,4
+    AP Valor (atrasados) (F) | preenchidas 3 | digitado: numero
+    AQ Honorários  Escritório | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,5
+    AR Honorários  Dra. Marcella | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,1
+    AS Honorários Dra. Miriam | preenchidas 3 | formulas 2 (1 diferente(s)) | digitado: texto | formula: =AP2*0,4
+    AT Valor  (sucumbenciais) | preenchidas 3 | digitado: texto
+    AU Honorários  Escritório | preenchidas 3 | digitado: texto
+    AV Honorários  Dra. Marcella | preenchidas 3 | digitado: texto
+    AW Honorários Dra. Miriam | preenchidas 3 | digitado: texto
+    AX Sucumbenciais Determinação | preenchidas 3 | digitado: texto
+    AY Sucumbenciais Recebimento | preenchidas 3 | digitado: texto
+    AZ Sucumbenciais Pagamento | preenchidas 3 | digitado: texto
+    BA Sucumbenciais Valor pago | preenchidas 3 | digitado: texto
+    BB Repasse | preenchidas 3 | digitado: texto
+    BC Atrasados Recebimento | preenchidas 3 | digitado: data
+    BD Atrasados Vencimento | preenchidas 11759 | formulas 11759 (2 diferente(s)) | formula: =SE(BC2="";"";SE(BC2="N/A";"N/A";BC2+2))
+    BE Atrasados Pagamento | preenchidas 3 | digitado: data
+    BF Atrasados valor pago | preenchidas 3 | digitado: numero
+    BG Repasse | preenchidas 3 | digitado: data
+    BH 1º parcela Recebimento | preenchidas 3 | digitado: data
+    BI 1º parcela Vencimento | preenchidas 12069 | formulas 12069 (1 diferente(s)) | formula: =SE(BH2="";"";SE(BH2="N/A";"N/A";BH2+2))
+    BJ 1ª parcela Pagamento | preenchidas 3 | digitado: data
+    BK 1º parcela Valor pago | preenchidas 3 | digitado: numero
+    BL 1ª parcela Repasse | preenchidas 3 | digitado: data
+    BM 2º parcela Recebimento | preenchidas 3 | digitado: data
+    BN 2º parcela Vencimento | preenchidas 11251 | formulas 11251 (1 diferente(s)) | formula: =SE(BM2="";"";SE(BM2="N/A";"N/A";BM2+2))
+    BO 2ª parcela Pagamento | preenchidas 3 | digitado: data
+    BP 2º parcela Valor pago | preenchidas 3 | digitado: numero
+    BQ 2ª parcela Repasse | preenchidas 3 | digitado: data
+    BR 3º parcela Recebimento | preenchidas 3 | digitado: data
+    BS 3º parcela Vencimento | preenchidas 11307 | formulas 11307 (1 diferente(s)) | formula: =SE(BR2="";"";SE(BR2="N/A";"N/A";BR2+2))
+    BT 3ª parcela Pagamento | preenchidas 3 | digitado: data
+    BU 3º parcela Valor pago | preenchidas 3 | digitado: numero
+    BV 3ª parcela Repasse | preenchidas 3 | digitado: data
+    BW 4º parcela Recebimento | preenchidas 3 | digitado: data
+    BX 4º parcela Vencimento | preenchidas 12075 | formulas 12075 (1 diferente(s)) | formula: =SE(BW2="";"";SE(BW2="N/A";"N/A";BW2+2))
+    BY 4ª parcela Pagamento | preenchidas 3 | digitado: data
+    BZ 4º parcela Valor pago | preenchidas 3 | digitado: numero
+    CA 4ª parcela Repasse | preenchidas 3 | digitado: data
+    CB 5º parcela Recebimento | preenchidas 2 | digitado: data
+    CC 5º parcela Vencimento | preenchidas 11202 | formulas 11202 (1 diferente(s)) | formula: =SE(CB2="";"";SE(CB2="N/A";"N/A";CB2+2))
+    CD 5ª parcela Pagamento | preenchidas 2 | digitado: data
+    CE 5º parcela Valor pago | preenchidas 2 | digitado: numero
+    CF 5ª parcela Repasse | preenchidas 3 | digitado: data
+    CG 6º parcela Recebimento | preenchidas 2 | digitado: data
+    CH 6º parcela Vencimento | preenchidas 11587 | formulas 11587 (1 diferente(s)) | formula: =SE(CG2="";"";SE(CG2="N/A";"N/A";CG2+2))
+    CI 6ª parcela Pagamento | preenchidas 2 | digitado: data
+    CJ 6º parcela Valor pago | preenchidas 2 | digitado: numero
+    CK 6ª parcela Repasse | preenchidas 3 | digitado: data
+    CL 7º parcela Recebimento | preenchidas 1018 | digitado: data
+    CM 7º parcela Vencimento | preenchidas 11376 | formulas 11376 (1 diferente(s)) | formula: =SE(CL2="";"";SE(CL2="N/A";"N/A";CL2+2))
+    CN 7ª parcela Pagamento | preenchidas 1018 | digitado: data
+    CO 7º parcela Valor pago | preenchidas 1018 | digitado: numero
+    CP 7ª parcela Repasse | preenchidas 1018 | digitado: data
+    CQ 8º parcela Recebimento | preenchidas 1018 | digitado: data
+    CR 8º parcela Vencimento | preenchidas 11595 | formulas 11595 (1 diferente(s)) | formula: =SE(CQ2="";"";SE(CQ2="N/A";"N/A";CQ2+2))
+    CS 8ª parcela Pagamento | preenchidas 1018 | digitado: data
+    CT 8º parcela Valor pago | preenchidas 1018 | digitado: numero
+    CU 8ª parcela Repasse | preenchidas 1018 | digitado: data
+    CV 9º parcela Recebimento | preenchidas 1018 | digitado: data
+    CW 9º parcela Vencimento | preenchidas 11131 | formulas 11131 (1 diferente(s)) | formula: =SE(CV2="";"";SE(CV2="N/A";"N/A";CV2+2))
+    CX 9ª parcela Pagamento | preenchidas 1018 | digitado: data
+    CY 9º parcela Valor pago | preenchidas 1018 | digitado: numero
+    CZ 9ª parcela Repasse | preenchidas 1018 | digitado: data
+    DA 10º parcela Recebimento | preenchidas 1018 | digitado: data
+    DB 10º parcela Vencimento | preenchidas 11620 | formulas 11620 (2 diferente(s)) | formula: =SE(DA2="";"";SE(DA2="N/A";"N/A";DA2+2))
+    DC 10ª parcela Pagamento | preenchidas 1018 | digitado: data
+    DD 10º parcela Valor pago | preenchidas 1018 | digitado: numero
+    DE 10ª parcela Repasse | preenchidas 1018 | digitado: data
+    DF 11º parcela Recebimento | preenchidas 1018 | digitado: data
+    DG 11º parcela Vencimento | preenchidas 11115 | formulas 11115 (2 diferente(s)) | formula: =SE(DF2="";"";SE(DF2="N/A";"N/A";DF2+2))
+    DH 11ª parcela Pagamento | preenchidas 1018 | digitado: data
+    DI 11º parcela Valor pago | preenchidas 1018 | digitado: numero
+    DJ 11ª parcela Repasse | preenchidas 1018 | digitado: data
+    DK 12º parcela Recebimento | preenchidas 1018 | digitado: data
+    DL 12º parcela Vencimento | preenchidas 11443 | formulas 11443 (1 diferente(s)) | formula: =SE(DK2="";"";SE(DK2="N/A";"N/A";DK2+2))
+    DM 12ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    DN 12º parcela Valor pago | preenchidas 1018 | digitado: numero
+    DO 12ª parcela Repasse | preenchidas 1018 | digitado: data
+    DP 13º parcela Recebimento | preenchidas 1018 | digitado: texto
+    DQ 13º parcela Vencimento | preenchidas 11763 | formulas 11763 (1 diferente(s)) | formula: =SE(DP2="";"";SE(DP2="N/A";"N/A";DP2+2))
+    DR 13ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    DS 13º parcela Valor pago | preenchidas 1018 | digitado: texto
+    DT 13ª parcela Repasse | preenchidas 1018 | digitado: texto
+    DU 14º parcela Recebimento | preenchidas 1018 | digitado: texto
+    DV 14º parcela Vencimento | preenchidas 11767 | formulas 11767 (1 diferente(s)) | formula: =SE(DU2="";"";SE(DU2="N/A";"N/A";DU2+2))
+    DW 14ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    DX 14º parcela Valor pago | preenchidas 1018 | digitado: texto
+    DY 14ª parcela Repasse | preenchidas 1018 | digitado: texto
+    DZ 15º parcela Recebimento | preenchidas 1018 | digitado: texto
+    EA 15º parcela Vencimento | preenchidas 11652 | formulas 11652 (1 diferente(s)) | formula: =SE(DZ2="";"";SE(DZ2="N/A";"N/A";DZ2+2))
+    EB 15ª parcela Pagamento | preenchidas 1018 | digitado: texto
+    EC 15º parcela Valor pago | preenchidas 1018 | digitado: texto
+    ED 15ª parcela Repasse | preenchidas 1018 | digitado: texto
+    EE 1 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =BJ2
+    EF 2 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =BO2
+    EG 3 | preenchidas 11555 | formulas 11555 (1 diferente(s)) | formula: =BT2
+    EH 4 | preenchidas 10877 | formulas 10877 (2 diferente(s)) | formula: =BY2
+    EI 5 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CD2
+    EJ 6 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CI2
+    EK 7 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CN2
+    EL 8 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CS2
+    EM 9 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =CX2
+    EN 10 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DC2
+    EO 11 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DH2
+    EP 12 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DP2
+    EQ 13 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DR2
+    ER 14 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DW2
+    ES 15 | preenchidas 10929 | formulas 10929 (1 diferente(s)) | formula: =EB2
+### ABA: F_Contratos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
+### ABA: F_Pagamentos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
+### ABA: F_Bonificações | visivel | usado A1:R13161 | tabelas 0 | formatacoes condicionais 4
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 13161
+  L1: A=Status | B=Data inicial do período | C=Data final do período | D=Data prevista para pgto | E=Data do pgto | F=Colaborador | G=Cargo | H=Função gerencial | I=Remuneração fixa | J=Vendas classe 1 | K=Vendas classe 2 | L=Vendas classe 3 | M=Pontuação de vendas | N=Pontuação de tarefas | O=Bônus de função gerencial | P=Bônus de produção | Q=Bônus de vendas | R=Total da bonificação | 
+    A Status | preenchidas 0 | validacao: Agd. cálculo;Pendente;Pago
+    B Data inicial do período | preenchidas 0
+    C Data final do período | preenchidas 0
+    D Data prevista para pgto | preenchidas 0
+    E Data do pgto | preenchidas 0
+    F Colaborador | preenchidas 0 | validacao: Pâmela;Thalia;Marcella;Luiz
+    G Cargo | preenchidas 0 | validacao: Estagiário 1; Estagiário 2; Estagiário 3; Advogado junior 1; Advogado junior 2; Advogado junior 3; Advogado pleno 1; Advogado pleno 2; Advogado pleno 3; Advogado senior 1; Advogado senior 2; Advogado senior 3; Sócio
+    H Função gerencial | preenchidas 0 | validacao: =F_Remunerações!$A$37:$A$72
+    I Remuneração fixa | preenchidas 0
+    J Vendas classe 1 | preenchidas 0
+    K Vendas classe 2 | preenchidas 0
+    L Vendas classe 3 | preenchidas 0
+    M Pontuação de vendas | preenchidas 0
+    N Pontuação de tarefas | preenchidas 0
+    O Bônus de função gerencial | preenchidas 0
+    P Bônus de produção | preenchidas 0
+    Q Bônus de vendas | preenchidas 0
+    R Total da bonificação | preenchidas 13160 | formulas 13160 (2 diferente(s)) | formula: =SOMA(O2+P2+Q2)
+### ABA: F_Projeções | visivel | usado A1:CQ3 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 3
+    A (sem rotulo) | preenchidas 1 | digitado: texto
+    B (sem rotulo) | preenchidas 1 | digitado: texto
+    C (sem rotulo) | preenchidas 1 | digitado: texto
+    D (sem rotulo) | preenchidas 1 | digitado: texto
+    E (sem rotulo) | preenchidas 1 | digitado: texto
+    F (sem rotulo) | preenchidas 1 | digitado: texto
+    G (sem rotulo) | preenchidas 1 | digitado: texto
+    H (sem rotulo) | preenchidas 1 | digitado: texto
+    I (sem rotulo) | preenchidas 1 | digitado: texto
+    J (sem rotulo) | preenchidas 1 | digitado: texto
+    K (sem rotulo) | preenchidas 1 | digitado: texto
+    L (sem rotulo) | preenchidas 1 | digitado: texto
+    M (sem rotulo) | preenchidas 1 | digitado: texto
+    N (sem rotulo) | preenchidas 1 | digitado: texto
+    O (sem rotulo) | preenchidas 1 | digitado: texto
+    P (sem rotulo) | preenchidas 1 | digitado: texto
+    Q (sem rotulo) | preenchidas 1 | digitado: texto
+    R (sem rotulo) | preenchidas 1 | digitado: texto
+    S (sem rotulo) | preenchidas 1 | digitado: texto
+    T (sem rotulo) | preenchidas 1 | digitado: texto
+    U (sem rotulo) | preenchidas 1 | digitado: texto
+    V (sem rotulo) | preenchidas 1 | digitado: texto
+    W (sem rotulo) | preenchidas 1 | digitado: texto
+    X (sem rotulo) | preenchidas 1 | digitado: texto
+    Y (sem rotulo) | preenchidas 1 | digitado: texto
+    Z (sem rotulo) | preenchidas 1 | digitado: texto
+    AA (sem rotulo) | preenchidas 1 | digitado: texto
+    AB (sem rotulo) | preenchidas 1 | digitado: texto
+    AC (sem rotulo) | preenchidas 1 | digitado: texto
+    AD (sem rotulo) | preenchidas 1 | digitado: texto
+    AE (sem rotulo) | preenchidas 1 | digitado: texto
+    AF (sem rotulo) | preenchidas 1 | digitado: texto
+    AG (sem rotulo) | preenchidas 1 | digitado: texto
+    AH (sem rotulo) | preenchidas 1 | digitado: texto
+    AI (sem rotulo) | preenchidas 1 | digitado: texto
+    AJ (sem rotulo) | preenchidas 1 | digitado: texto
+    AK (sem rotulo) | preenchidas 1 | digitado: texto
+    AL (sem rotulo) | preenchidas 1 | digitado: texto
+    AM (sem rotulo) | preenchidas 1 | digitado: texto
+    AN (sem rotulo) | preenchidas 1 | digitado: texto
+    AO (sem rotulo) | preenchidas 1 | digitado: texto
+    AP (sem rotulo) | preenchidas 1 | digitado: texto
+    AQ (sem rotulo) | preenchidas 1 | digitado: texto
+    AR (sem rotulo) | preenchidas 1 | digitado: texto
+    AS (sem rotulo) | preenchidas 1 | digitado: texto
+    AT (sem rotulo) | preenchidas 1 | digitado: texto
+    AU (sem rotulo) | preenchidas 1 | digitado: texto
+    AV (sem rotulo) | preenchidas 1 | digitado: texto
+    AW (sem rotulo) | preenchidas 1 | digitado: texto
+    AX (sem rotulo) | preenchidas 1 | digitado: texto
+    AY (sem rotulo) | preenchidas 1 | digitado: texto
+    AZ (sem rotulo) | preenchidas 1 | digitado: texto
+    BA (sem rotulo) | preenchidas 1 | digitado: texto
+    BB (sem rotulo) | preenchidas 1 | digitado: texto
+    BC (sem rotulo) | preenchidas 1 | digitado: texto
+    BD (sem rotulo) | preenchidas 1 | digitado: texto
+    BE (sem rotulo) | preenchidas 1 | digitado: texto
+    BF (sem rotulo) | preenchidas 1 | digitado: texto
+    BG (sem rotulo) | preenchidas 1 | digitado: texto
+    BH (sem rotulo) | preenchidas 1 | digitado: texto
+    BI (sem rotulo) | preenchidas 1 | digitado: texto
+    BJ (sem rotulo) | preenchidas 1 | digitado: texto
+    BK (sem rotulo) | preenchidas 1 | digitado: texto
+    BL (sem rotulo) | preenchidas 1 | digitado: texto
+    BM (sem rotulo) | preenchidas 1 | digitado: texto
+    BN (sem rotulo) | preenchidas 1 | digitado: texto
+    BO (sem rotulo) | preenchidas 1 | digitado: texto
+    BP (sem rotulo) | preenchidas 1 | digitado: texto
+    BQ (sem rotulo) | preenchidas 1 | digitado: texto
+    BR (sem rotulo) | preenchidas 1 | digitado: texto
+    BS (sem rotulo) | preenchidas 1 | digitado: texto
+    BT (sem rotulo) | preenchidas 1 | digitado: texto
+    BU (sem rotulo) | preenchidas 1 | digitado: texto
+    BV (sem rotulo) | preenchidas 1 | digitado: texto
+    BW (sem rotulo) | preenchidas 1 | digitado: texto
+    BX (sem rotulo) | preenchidas 1 | digitado: texto
+    BY (sem rotulo) | preenchidas 1 | digitado: texto
+    BZ (sem rotulo) | preenchidas 1 | digitado: texto
+    CA (sem rotulo) | preenchidas 1 | digitado: texto
+    CB (sem rotulo) | preenchidas 1 | digitado: texto
+    CC (sem rotulo) | preenchidas 1 | digitado: texto
+    CD (sem rotulo) | preenchidas 1 | digitado: texto
+    CE (sem rotulo) | preenchidas 1 | digitado: texto
+    CF (sem rotulo) | preenchidas 1 | digitado: texto
+    CG (sem rotulo) | preenchidas 1 | digitado: texto
+    CH (sem rotulo) | preenchidas 1 | digitado: texto
+    CI (sem rotulo) | preenchidas 1 | digitado: texto
+    CJ (sem rotulo) | preenchidas 1 | digitado: texto
+    CK (sem rotulo) | preenchidas 1 | digitado: texto
+    CL (sem rotulo) | preenchidas 1 | digitado: texto
+    CM (sem rotulo) | preenchidas 1 | digitado: texto
+    CN (sem rotulo) | preenchidas 1 | digitado: texto
+    CO (sem rotulo) | preenchidas 1 | digitado: texto
+    CP (sem rotulo) | preenchidas 1 | digitado: texto
+    CQ (sem rotulo) | preenchidas 1 | digitado: texto
+### ABA: F_Otimizações | visivel | usado A1:P10001 | tabelas 0 | formatacoes condicionais 5
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 10001
+  L1: A=Data Reunião | B=Status | C=Alterações Planejadas | D=Orçamento mensal | E=Código de origem | F=Origem | G=Tipo/ fonte | H=Campanha | I=Grupo | J=Anúncio | K=Serviço | L=Público | M=Objetivo | N=Sugerido | O=Definido | P=Resultados | 
+    A Data Reunião | preenchidas 8 | digitado: data
+    B Status | preenchidas 7 | digitado: texto | validacao: Em andamento;Concluído
+    C Alterações Planejadas | preenchidas 7 | digitado: texto | validacao: Geral;Inclusão;Otimização;Orçamento;Otimização e Orçamento;Suspensão;Exclusão
+    D Orçamento mensal | preenchidas 7 | digitado: texto
+    E Código de origem | preenchidas 7 | digitado: texto
+    F Origem | preenchidas 7 | digitado: texto
+    G Tipo/ fonte | preenchidas 7 | digitado: texto
+    H Campanha | preenchidas 7 | digitado: texto
+    I Grupo | preenchidas 7 | digitado: texto
+    J Anúncio | preenchidas 7 | digitado: texto
+    K Serviço | preenchidas 7 | digitado: texto
+    L Público | preenchidas 7 | digitado: texto
+    M Objetivo | preenchidas 7 | digitado: texto
+    N Sugerido | preenchidas 0
+    O Definido | preenchidas 8 | digitado: texto
+    P Resultados | preenchidas 0
+### ABA: F_Métricas | visivel | usado A1:X7 | tabelas 0 | formatacoes condicionais 2
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 7
+  L1: A=Código de origem | B=Origem | C=Tipo/fonte | D=Objetivo | E=Orçamento mensal | F=Campanha | G=Grupo | H=Anúncio | I=Serviço | J=Público | K=Honorários futuros estimado | L=Custo por clique (CPC) ideal | M=Tx de qualificação ideal | N=Tx de custos externos ideal | O=Méd. diária de chamados ideal | P=Tx de cliques (CTR) ideal | Q=Tx de chamados ideal | R=Tx de venda ideal | S=Custo por aquisição (CAC) ideal | T=Tx de protocolo ideal | U=Tx de  êxito ideal | V=Tx de  adimp. Ideal | W=Retorno total aproximado ideal sobre o invest. (ROI) total aproximado ideal | X=Retorno corrente ideal sobre invest. (ROI) corrente ideal  (regime de caixa) | 
+    A Código de origem | preenchidas 6 | digitado: texto
+    B Origem | preenchidas 6 | digitado: texto
+    C Tipo/fonte | preenchidas 6 | digitado: texto
+    D Objetivo | preenchidas 6 | digitado: texto
+    E Orçamento mensal | preenchidas 5 | digitado: numero
+    F Campanha | preenchidas 5 | digitado: texto
+    G Grupo | preenchidas 5 | digitado: texto
+    H Anúncio | preenchidas 5 | digitado: texto
+    I Serviço | preenchidas 6 | digitado: texto
+    J Público | preenchidas 6 | digitado: texto
+    K Honorários futuros estimado | preenchidas 5 | digitado: numero
+    L Custo por clique (CPC) ideal | preenchidas 5 | digitado: numero
+    M Tx de qualificação ideal | preenchidas 5 | digitado: numero
+    N Tx de custos externos ideal | preenchidas 5 | digitado: numero
+    O Méd. diária de chamados ideal | preenchidas 5 | digitado: numero
+    P Tx de cliques (CTR) ideal | preenchidas 5 | digitado: numero
+    Q Tx de chamados ideal | preenchidas 5 | digitado: numero
+    R Tx de venda ideal | preenchidas 5 | digitado: numero
+    S Custo por aquisição (CAC) ideal | preenchidas 5 | digitado: numero
+    T Tx de protocolo ideal | preenchidas 5 | digitado: numero
+    U Tx de  êxito ideal | preenchidas 5 | digitado: numero
+    V Tx de  adimp. Ideal | preenchidas 5 | digitado: numero
+    W Retorno total aproximado ideal sobre o invest. (ROI) total aproximado ideal | preenchidas 5 | digitado: numero
+    X Retorno corrente ideal sobre invest. (ROI) corrente ideal  (regime de caixa) | preenchidas 5 | digitado: numero
+### ABA: F_Remunerações | visivel | usado A1:C72 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 72
+  L1: A=Fixos | 
+    A Fixos | preenchidas 69 | digitado: texto
+    B (sem rotulo) | preenchidas 61 | digitado: texto
+    C (sem rotulo) | preenchidas 8 | formulas 2 (2 diferente(s)) | digitado: texto | formula: =C19+300
+### ABA: F_Despesas | visivel | usado A1:G1 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
+  L1: A=Data da despesa | B=Valor da despesa | C=Forma de pagamento | D=Origem | E=Grupo | F=Tipo | G=Descrição | 
+    A Data da despesa | preenchidas 0
+    B Valor da despesa | preenchidas 0
+    C Forma de pagamento | preenchidas 0
+    D Origem | preenchidas 0
+    E Grupo | preenchidas 0
+    F Tipo | preenchidas 0
+    G Descrição | preenchidas 0
+### ABA: F_Manutenções | visivel | usado A1:D5 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 5
+  L1: A=Data última manutenção | B=Item | C=Data próxima manutenção | D=Valor | 
+    A Data última manutenção | preenchidas 2 | digitado: data
+    B Item | preenchidas 4 | digitado: texto
+    C Data próxima manutenção | preenchidas 2 | digitado: data
+    D Valor | preenchidas 2 | digitado: numero
+### ABA: F_Despesas fixas | visivel | usado A1:L70 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 70
+  L1: A=Nome | B=Custo mensal | C=Redução | D=Redução 2 | 
+    A Nome | preenchidas 69 | digitado: texto
+    B Custo mensal | preenchidas 67 | formulas 6 (6 diferente(s)) | digitado: numero | formula: =SOMA(B3:B63)
+    C Redução | preenchidas 28 | formulas 1 (1 diferente(s)) | digitado: numero | formula: =SOMA(C3:C63)
+    D Redução 2 | preenchidas 11 | formulas 1 (1 diferente(s)) | digitado: numero | formula: =SOMA(D3:D63)
+### ABA: Transições | OCULTA | usado A1:N17 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 17
+  L1: A=Fase 1 | K=Marketing | 
+    A Fase 1 | preenchidas 13 | digitado: texto
+    B (sem rotulo) | preenchidas 11 | digitado: texto
+    C (sem rotulo) | preenchidas 11 | digitado: texto
+    D (sem rotulo) | preenchidas 11 | digitado: texto
+    E (sem rotulo) | preenchidas 6 | digitado: texto
+    F (sem rotulo) | preenchidas 3 | digitado: texto
+    G (sem rotulo) | preenchidas 3 | digitado: texto
+    H (sem rotulo) | preenchidas 1 | digitado: texto
+    K Marketing | preenchidas 13 | digitado: texto
+    L (sem rotulo) | preenchidas 12 | digitado: texto
+    M (sem rotulo) | preenchidas 11 | digitado: texto
+    N (sem rotulo) | preenchidas 5 | digitado: texto
+### ABA: F_Dados-Relatórios | visivel | usado A1:T10013 | tabelas 0 | formatacoes condicionais 1
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 10013
+  L1: B=Código de origem | C=Data do 1º contato | D=Horário do 1º contato | E=Data da 1ª resposta humana | F=Horário da 1ª resposta humana | G=Qualificado? | H=Inadimplente? | I=Motivo do  encerramento | J=Honorários contratuais | K=Honorários futuros estimados | L=Percentual do escritório | M=Honorários contratuais (participação do escritório) | N=Honorários futuros estimados  (participação do escritório) | 
+    A Fase | preenchidas 9999 | digitado: texto
+    B Código de origem | preenchidas 9999 | digitado: texto
+    C Data do 1º contato | preenchidas 9999 | digitado: data
+    D Horário do 1º contato | preenchidas 9999 | digitado: numero
+    E Data da 1ª resposta humana | preenchidas 9999 | digitado: numero
+    F Horário da 1ª resposta humana | preenchidas 9999 | digitado: numero
+    G Qualificado? | preenchidas 9999 | digitado: texto
+    H Inadimplente? | preenchidas 9999 | digitado: numero
+    I Motivo do  encerramento | preenchidas 9999 | digitado: numero
+    J Honorários contratuais | preenchidas 9999 | digitado: numero
+    K Honorários futuros estimados | preenchidas 9999 | digitado: numero
+    L Percentual do escritório | preenchidas 9999 | digitado: numero
+    M Honorários contratuais (participação do escritório) | preenchidas 9999 | digitado: numero
+    N Honorários futuros estimados  (participação do escritório) | preenchidas 9999 | digitado: numero
+### ABA: F_Dados-Honorários | visivel | usado A1:J10000 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 10000
+  L1: B=Cód. do cliente | C=Percentual do escritório | D=Código de origem | E=Serviço | F=Forma de pgto padrão | G=Forma de pgto específica | H=Forma de pgto específica  (qtd de parcelas) | I=Honorários futuros estimados | 
+    A Cliente | preenchidas 9999 | digitado: texto
+    B Cód. do cliente | preenchidas 9999 | digitado: texto
+    C Percentual do escritório | preenchidas 9999 | digitado: numero
+    D Código de origem | preenchidas 9999 | digitado: texto
+    E Serviço | preenchidas 9999 | digitado: texto
+    F Forma de pgto padrão | preenchidas 9999 | digitado: texto
+    G Forma de pgto específica | preenchidas 9999 | digitado: numero
+    H Forma de pgto específica  (qtd de parcelas) | preenchidas 9999 | digitado: numero
+    I Honorários futuros estimados | preenchidas 9999 | digitado: numero
