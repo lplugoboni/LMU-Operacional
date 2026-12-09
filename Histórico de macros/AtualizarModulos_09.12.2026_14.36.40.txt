@@ -1,0 +1,38 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 14:36:40
+------------------------------------------------------------
+14:36:40  Versao do AtualizarModulos: 09.12.2026 - 10.34.05
+14:36:40  Repositorio: C:\Automações\LMU-Operacional
+14:36:50  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   1855c56..af992d1  main       -> origin/main
+Updating 1855c56..af992d1
+Fast-forward
+ ...00 - O_Comercial por nome de coluna (1.26).txt" |   6 +
+ "Pend\303\252ncias.txt"                            |  18 +--
+ .../VBA/Bloqueios - 09.12.2026 - 14.08.47.txt"     | 166 +++++++++++++++++++++
+ 3 files changed, 181 insertions(+), 9 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.09 - 14.10.00 - O_Comercial por nome de coluna (1.26).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Bloqueios - 09.12.2026 - 14.08.47.txt"
+
+14:36:51  MODULOS NA PASTA: 10
+14:36:51    Bloqueios: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Bloqueios - 09.12.2026 - 14.08.47.txt
+14:36:53    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 13.34.04.txt
+14:36:53    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 13.18.13.txt
+14:36:53    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+14:36:53  INSTALADOS: 4 | ja' atuais: 5 | erro: 0
+14:36:53  ATUALIZADOS:
+  Bloqueios [09.12.2026 - 14.08.47]
+  Lancamento [09.12.2026 - 13.34.04]
+  MenuDePesquisa [09.12.2026 - 13.18.13]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+14:36:53  MENU DE PESQUISA: ok
+14:36:53  PADRONIZAR PASTAS (janela): ok
+14:37:03  BLOQUEIO: 3 aba(s) bloqueada(s) agora | sem linhas de grade: 3 aba(s)
+14:37:03  MODELOS: ja' atualizados (8b4b387)
+14:37:03  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+14:37:13  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+14:37:19  FIM
