@@ -1,0 +1,4 @@
+# Correção da parte 3 (09/12/2026): a fórmula do CPF não entrou porque a coluna estava em formato Texto.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+FORMATO	Financeiro	TF_Contratos[*].CPF	General		a coluna estava em formato Texto (parte 1) e por isso a fórmula entrou como texto
+FORMULA	Financeiro	TF_Contratos[*].CPF	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[CPF do(a) requerente normalizado];""))		CPF da Base (já vem como texto de 11 dígitos, com o zero à esquerda)
