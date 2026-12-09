@@ -24,3 +24,4 @@
 2026.12.09 - 14.10.00 - o_comercial por nome de coluna (1.26)
 2026.12.09 - 16.30.00 - recebimentos parte 1 (tabelas)
 2026.12.09 - 16.45.00 - recebimentos parte 2 (fórmulas)
+2026.12.09 - 17.40.00 - recebimentos parte 3 (contrato da base)

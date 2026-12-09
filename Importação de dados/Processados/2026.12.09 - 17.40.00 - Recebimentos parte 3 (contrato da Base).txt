@@ -1,4 +1,4 @@
-# Controle de recebimentos - PARTE 3 (auditor, 09/12/2026, decisão 3 a): a F_Contratos puxa da Base (TQB_Jurídico) pelo Cód. do caso.
+﻿# Controle de recebimentos - PARTE 3 (auditor, 09/12/2026, decisão 3 a): a F_Contratos puxa da Base (TQB_Jurídico) pelo Cód. do caso.
 # Você digita: Cód. do caso, Forma de pgto, % Dra. Marcella, % Dra. Miriam, Observações (e, se a Base não tiver os Honorários contratuais, Valor da entrada e Valor da parcela).
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 FORMULA	Financeiro	TF_Contratos[*].Cliente	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Cliente];"(caso não está na Base)"))		da Base (Jurídico)
@@ -19,3 +19,23 @@ AJUDA	Financeiro	TF_Contratos[*].% Escritório	% Escritório|Vem da Base (Percen
 AJUDA	Financeiro	TF_Contratos[*].Valor da entrada	Valor da entrada|Opcional: só entra no total se a Base não tiver os Honorários contratuais.		
 AJUDA	Financeiro	TF_Contratos[*].Valor da parcela	Valor da parcela|Opcional: só entra no total se a Base não tiver os Honorários contratuais.		
 AJUDA	Financeiro	TF_Contratos[*].Total contratado	Total contratado|Honorários contratuais da Base (ou entrada + parcelas) + atrasados + sucumbenciais.		
+
+# ===== RESULTADO 09/12/2026 17:45:36 - PC1
+# L4: OK FORMULA TF_Contratos[*].Cliente
+# L5: FALHA TF_Contratos[*].CPF - a celula nao ficou com formula
+# L6: OK FORMULA TF_Contratos[*].Serviço
+# L7: OK FORMULA TF_Contratos[*].Qtde de parcelas
+# L8: OK FORMULA TF_Contratos[*].Valor atrasados
+# L9: OK FORMULA TF_Contratos[*].Valor sucumbenciais
+# L10: OK FORMULA TF_Contratos[*].% Escritório
+# L11: OK FORMULA TF_Contratos[*].Total contratado
+# L12: OK AJUDA TF_Contratos[*].Cliente
+# L13: OK AJUDA TF_Contratos[*].CPF
+# L14: OK AJUDA TF_Contratos[*].Serviço
+# L15: OK AJUDA TF_Contratos[*].Qtde de parcelas
+# L16: OK AJUDA TF_Contratos[*].Valor atrasados
+# L17: OK AJUDA TF_Contratos[*].Valor sucumbenciais
+# L18: OK AJUDA TF_Contratos[*].% Escritório
+# L19: OK AJUDA TF_Contratos[*].Valor da entrada
+# L20: OK AJUDA TF_Contratos[*].Valor da parcela
+# L21: OK AJUDA TF_Contratos[*].Total contratado
