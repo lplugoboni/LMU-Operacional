@@ -1,0 +1,17 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 12:42:09
+------------------------------------------------------------
+12:42:09  Versao: 08.12.2026 - 18.53.15
+12:42:19  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+12:42:19  PENDENTES: 1
+12:42:42  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+12:42:42  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 11.30.00 - TB_Followup (Base).txt
+12:42:48  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+12:42:48    L4: OK CRIAR_TABELA TB_Followup em B_Followup!A5:M6
+12:43:36  CONSULTAS: 7 atualizada(s)
+12:43:43  RESULTADO: 1 ok | 0 pulada(s) | 0 falha(s)
