@@ -1,0 +1,21 @@
+# Controle de recebimentos - PARTE 3 (auditor, 09/12/2026, decisão 3 a): a F_Contratos puxa da Base (TQB_Jurídico) pelo Cód. do caso.
+# Você digita: Cód. do caso, Forma de pgto, % Dra. Marcella, % Dra. Miriam, Observações (e, se a Base não tiver os Honorários contratuais, Valor da entrada e Valor da parcela).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+FORMULA	Financeiro	TF_Contratos[*].Cliente	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Cliente];"(caso não está na Base)"))		da Base (Jurídico)
+FORMULA	Financeiro	TF_Contratos[*].CPF	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[CPF do(a) requerente normalizado];""))		da Base - liga o Asaas ao contrato
+FORMULA	Financeiro	TF_Contratos[*].Serviço	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Serviço];""))		
+FORMULA	Financeiro	TF_Contratos[*].Qtde de parcelas	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Qtde de parcelas (hon. contratuais)];""))		
+FORMULA	Financeiro	TF_Contratos[*].Valor atrasados	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Honorários de benefícios atrasados (R$)];""))		
+FORMULA	Financeiro	TF_Contratos[*].Valor sucumbenciais	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Honorários sucumbenciais];""))		
+FORMULA	Financeiro	TF_Contratos[*].% Escritório	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Percentual do escritório (%)];""))		
+FORMULA	Financeiro	TF_Contratos[*].Total contratado	=SE([@[Cód. do caso]]="";"";SE(N(PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Honorários contratuais (R$)];0))>0;N(PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Honorários contratuais (R$)];0));N([@[Valor da entrada]])+N([@[Qtde de parcelas]])*N([@[Valor da parcela]]))+N([@[Valor atrasados]])+N([@[Valor sucumbenciais]]))		
+AJUDA	Financeiro	TF_Contratos[*].Cliente	Cliente|Vem da Base (formulário Jurídico 1), pelo Cód. do caso.		
+AJUDA	Financeiro	TF_Contratos[*].CPF	CPF|Vem da Base. É por ele que a cobrança do Asaas acha este contrato.		
+AJUDA	Financeiro	TF_Contratos[*].Serviço	Serviço|Vem da Base.		
+AJUDA	Financeiro	TF_Contratos[*].Qtde de parcelas	Qtde de parcelas|Vem da Base (Qtde de parcelas do Jurídico 1).		
+AJUDA	Financeiro	TF_Contratos[*].Valor atrasados	Valor atrasados|Vem da Base (Honorários de benefícios atrasados).		
+AJUDA	Financeiro	TF_Contratos[*].Valor sucumbenciais	Valor sucumbenciais|Vem da Base (Honorários sucumbenciais).		
+AJUDA	Financeiro	TF_Contratos[*].% Escritório	% Escritório|Vem da Base (Percentual do escritório). As 3 % têm de somar 100%.		
+AJUDA	Financeiro	TF_Contratos[*].Valor da entrada	Valor da entrada|Opcional: só entra no total se a Base não tiver os Honorários contratuais.		
+AJUDA	Financeiro	TF_Contratos[*].Valor da parcela	Valor da parcela|Opcional: só entra no total se a Base não tiver os Honorários contratuais.		
+AJUDA	Financeiro	TF_Contratos[*].Total contratado	Total contratado|Honorários contratuais da Base (ou entrada + parcelas) + atrasados + sucumbenciais.		
