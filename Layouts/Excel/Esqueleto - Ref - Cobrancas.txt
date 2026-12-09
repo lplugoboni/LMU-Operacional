@@ -1,0 +1,32 @@
+﻿ESQUELETO DE REFERENCIA Cobrancas.xlsx - gerado em 09/12/2026 15:23:38
+(estrutura e formulas; NENHUM valor digitado)
+
+### ABA: Sheet0 | visivel | usado A1:Z25 | tabelas 0 | formatacoes condicionais 0
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 25
+  L1: A=Identificador | B=Identificador externo | C=Nome | D=CPF ou CNPJ | E=Email | F=Emails adicionais | G=Celular | H=Fone | I=Forma de pagamento | J=Tipo de cobrança | K=Vencimento | L=Vencimento original | M=Data de Pagamento | N=Valor | O=Valor original | P=Valor Líquido | Q=Situação | R=Número do Boleto | S=Descrição | T=Grupos | U=Data estimada de crédito | V=Número da fatura | W=Data de criação | X=Data de confirmação | Y=Data de crédito | Z=Usuário | 
+    A Identificador | preenchidas 24 | digitado: numero
+    B Identificador externo | preenchidas 24 | digitado: texto
+    C Nome | preenchidas 24 | digitado: texto
+    D CPF ou CNPJ | preenchidas 24 | digitado: texto
+    E Email | preenchidas 24 | digitado: texto
+    F Emails adicionais | preenchidas 24 | digitado: texto
+    G Celular | preenchidas 24 | digitado: texto
+    H Fone | preenchidas 24 | digitado: texto
+    I Forma de pagamento | preenchidas 24 | digitado: texto
+    J Tipo de cobrança | preenchidas 24 | digitado: texto
+    K Vencimento | preenchidas 24 | digitado: texto
+    L Vencimento original | preenchidas 24 | digitado: texto
+    M Data de Pagamento | preenchidas 24 | digitado: texto
+    N Valor | preenchidas 24 | digitado: numero
+    O Valor original | preenchidas 24 | digitado: texto
+    P Valor Líquido | preenchidas 24 | digitado: numero
+    Q Situação | preenchidas 24 | digitado: texto
+    R Número do Boleto | preenchidas 24 | digitado: texto
+    S Descrição | preenchidas 24 | digitado: texto
+    T Grupos | preenchidas 24 | digitado: texto
+    U Data estimada de crédito | preenchidas 24 | digitado: texto
+    V Número da fatura | preenchidas 24 | digitado: texto
+    W Data de criação | preenchidas 24 | digitado: texto
+    X Data de confirmação | preenchidas 24 | digitado: texto
+    Y Data de crédito | preenchidas 24 | digitado: texto
+    Z Usuário | preenchidas 24 | digitado: texto

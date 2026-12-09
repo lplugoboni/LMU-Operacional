@@ -1,0 +1,28 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 15:23:02
+------------------------------------------------------------
+15:23:02  Versao do AtualizarModulos: 09.12.2026 - 15.14.41
+15:23:02  Repositorio: C:\Automações\LMU-Operacional
+15:23:12  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+15:23:12  MODULOS NA PASTA: 10
+15:23:14    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 13.34.04.txt
+15:23:14    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 13.18.13.txt
+15:23:14    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+15:23:14  INSTALADOS: 3 | ja' atuais: 6 | erro: 0
+15:23:14  ATUALIZADOS:
+  Lancamento [09.12.2026 - 13.34.04]
+  MenuDePesquisa [09.12.2026 - 13.18.13]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+15:23:14  MENU DE PESQUISA: ok
+15:23:14  PADRONIZAR PASTAS (janela): ok
+15:23:22  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+15:23:23  MODELOS: ja' atualizados (8b4b387)
+15:23:23  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+15:23:48  ESQUELETO: Controle ok, Base ok, 2 referencia(s) ok
+15:24:03  FIM
