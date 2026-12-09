@@ -1,10 +1,8 @@
-﻿ESQUELETO DE REFERENCIA Controle - Financeiro.xlsm - gerado em 09/12/2026 16:29:36
+﻿ESQUELETO DE REFERENCIA Controle - Financeiro.xlsm - gerado em 09/12/2026 17:32:21
 (estrutura e formulas; NENHUM valor digitado)
 
-VINCULOS EXTERNOS (1):
-  https://lmuadvogados.sharepoint.com/sites/Setoresgerais/Documentos Compartilhados/Setor de contralodoria/Controles/Controle - Comercial.xlsx
-
 ### ABA: QB_Jurídico | OCULTA | usado A1:BA10001 | tabelas 1 | formatacoes condicionais 0
+  TABELA TQB_Jurídico ref=A1:BA10001 | 10000 linhas: Cód. de registro | Cód. do caso | Cliente | Representante | Telefone | Data do registro | Registrador(a) | Cód. do caso 2 | Tipo | Serviço | Subtema | Público | Data do fechamento | Responsável pelo fechamento | Data do protocolo | Link do proc./prot. atual | CPF do(a) requerente | CPF do(a) requerente normalizado | Senha gov.br | Nº do proc./prot. atual | Nº do proc/prot. originário | Nº do benefício (NB) | Advogado(a) responsável | Advogado(a) parceiro(a) 1 | Advogado(a) parceiro(a) 2 | Parte contrária | Órgão | Tribunal | Comarca | Vara/agência | Valor da causa (R$) | Honorários contratuais (R$) | Qtde de parcelas (hon. contratuais) | Honorários de benefícios atrasados (R$) | Percentual do escritório (%) | Plano/SUS | Tratamento completo? | Cidade | Estado | Profissão | E-mail | Data de nascimento | Idade | Data de venc. Cád. Único | Data de venc. Relatório médico | Cód. do cliente | Cód. do caso 3 | Data do trânsito em julgado | Data do arquivamento | Resultado do processo | Dano moral | Honorários sucumbenciais | Percentual dos honorários sucumbenciais (%) | 
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 10001
   L1: A=Cód. de registro | B=Cód. do caso | C=Cliente | D=Representante | E=Telefone | F=Data do registro | G=Registrador(a) | H=Cód. do caso 2 | I=Tipo | J=Serviço | K=Subtema | L=Público | M=Data do fechamento | N=Responsável pelo fechamento | O=Data do protocolo | P=Link do proc./prot. atual | Q=CPF do(a) requerente | R=CPF do(a) requerente normalizado | S=Senha gov.br | T=Nº do proc./prot. atual | U=Nº do proc/prot. originário | V=Nº do benefício (NB) | W=Advogado(a) responsável | X=Advogado(a) parceiro(a) 1 | Y=Advogado(a) parceiro(a) 2 | Z=Parte contrária | AA=Órgão | AB=Tribunal | AC=Comarca | AD=Vara/agência | AE=Valor da causa (R$) | AF=Honorários contratuais (R$) | AG=Qtde de parcelas (hon. contratuais) | AH=Honorários de benefícios atrasados (R$) | AI=Percentual do escritório (%) | AJ=Plano/SUS | AK=Tratamento completo? | AL=Cidade | AM=Estado | AN=Profissão | AO=E-mail | AP=Data de nascimento | AQ=Idade | AR=Data de venc. Cád. Único | AS=Data de venc. Relatório médico | AT=Cód. do cliente | AU=Cód. do caso 3 | AV=Data do trânsito em julgado | AW=Data do arquivamento | AX=Resultado do processo | AY=Dano moral | AZ=Honorários sucumbenciais | BA=Percentual dos honorários sucumbenciais (%) | 
     A Cód. de registro | preenchidas 10000 | digitado: texto
@@ -22,18 +20,18 @@ VINCULOS EXTERNOS (1):
     M Data do fechamento | preenchidas 10 | digitado: numero
     N Responsável pelo fechamento | preenchidas 0
     O Data do protocolo | preenchidas 1 | digitado: texto
-    P Link do proc./prot. atual | preenchidas 17 | digitado: texto
+    P Link do proc./prot. atual | preenchidas 18 | digitado: texto
     Q CPF do(a) requerente | preenchidas 19 | digitado: texto
     R CPF do(a) requerente normalizado | preenchidas 10000 | digitado: texto
     S Senha gov.br | preenchidas 20 | digitado: texto
-    T Nº do proc./prot. atual | preenchidas 19 | digitado: texto
-    U Nº do proc/prot. originário | preenchidas 18 | digitado: texto
+    T Nº do proc./prot. atual | preenchidas 21 | digitado: texto
+    U Nº do proc/prot. originário | preenchidas 19 | digitado: texto
     V Nº do benefício (NB) | preenchidas 16 | digitado: texto
     W Advogado(a) responsável | preenchidas 0
     X Advogado(a) parceiro(a) 1 | preenchidas 0
     Y Advogado(a) parceiro(a) 2 | preenchidas 0
     Z Parte contrária | preenchidas 0
-    AA Órgão | preenchidas 0
+    AA Órgão | preenchidas 1 | digitado: texto
     AB Tribunal | preenchidas 0
     AC Comarca | preenchidas 0
     AD Vara/agência | preenchidas 0
@@ -60,36 +58,41 @@ VINCULOS EXTERNOS (1):
     AY Dano moral | preenchidas 0
     AZ Honorários sucumbenciais | preenchidas 0
     BA Percentual dos honorários sucumbenciais (%) | preenchidas 0
-### ABA: QB_Comercial | OCULTA | usado A1:P10001 | tabelas 1 | formatacoes condicionais 0
+### ABA: QB_Comercial | OCULTA | usado A1:Q10001 | tabelas 1 | formatacoes condicionais 0
+  TABELA TQB_Comercial ref=A1:Q10001 | 10000 linhas: Cód. de registro | Data do registro | Registrador(a) | Atendente inicial | Cliente | Representante | Já possui caso anterior? | Telefone | Data do 1º contato | Horário do
+1º contato | Data da 1ª resposta
+humana | Horário da 1ª resposta humana | Sigla de origem | Cód. de origem | Cód. raíz do caso | Cód. do caso | ID do lançamento | 
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 10001
-  L1: A=Cód. de registro | B=Data do registro | C=Registrador(a) | D=Atendente inicial | E=Cliente | F=Representante | G=Já possui caso anterior? | H=Telefone | I=Data do 1º contato | J=Horário do 1º contato | K=Data da 1ª resposta humana | L=Horário da 1ª resposta humana | M=Sigla de origem | N=Cód. de origem | O=Cód. raíz do caso | P=Cód. do caso | 
+  L1: A=Cód. de registro | B=Data do registro | C=Registrador(a) | D=Atendente inicial | E=Cliente | F=Representante | G=Já possui caso anterior? | H=Telefone | I=Data do 1º contato | J=Horário do 1º contato | K=Data da 1ª resposta humana | L=Horário da 1ª resposta humana | M=Sigla de origem | N=Cód. de origem | O=Cód. raíz do caso | P=Cód. do caso | Q=ID do lançamento | 
     A Cód. de registro | preenchidas 10000 | digitado: texto
-    B Data do registro | preenchidas 632 | digitado: texto
-    C Registrador(a) | preenchidas 632 | digitado: texto
-    D Atendente inicial | preenchidas 632 | digitado: texto
-    E Cliente | preenchidas 631 | digitado: texto
-    F Representante | preenchidas 131 | digitado: texto
+    B Data do registro | preenchidas 639 | digitado: texto
+    C Registrador(a) | preenchidas 639 | digitado: texto
+    D Atendente inicial | preenchidas 639 | digitado: texto
+    E Cliente | preenchidas 638 | digitado: texto
+    F Representante | preenchidas 132 | digitado: texto
     G Já possui caso anterior? | preenchidas 0
-    H Telefone | preenchidas 632 | digitado: texto
-    I Data do 1º contato | preenchidas 632 | digitado: numero
-    J Horário do 1º contato | preenchidas 542 | digitado: numero
-    K Data da 1ª resposta humana | preenchidas 542 | digitado: numero
-    L Horário da 1ª resposta humana | preenchidas 541 | digitado: numero
+    H Telefone | preenchidas 639 | digitado: texto
+    I Data do 1º contato | preenchidas 639 | digitado: numero
+    J Horário do 1º contato | preenchidas 549 | digitado: numero
+    K Data da 1ª resposta humana | preenchidas 549 | digitado: numero
+    L Horário da 1ª resposta humana | preenchidas 548 | digitado: numero
     M Sigla de origem | preenchidas 10000 | digitado: texto
     N Cód. de origem | preenchidas 10000 | digitado: texto
     O Cód. raíz do caso | preenchidas 10000 | digitado: texto
     P Cód. do caso | preenchidas 10000 | digitado: texto
+    Q ID do lançamento | preenchidas 0
 ### ABA: QB_Base_de_dados | OCULTA | usado A1 | tabelas 0 | formatacoes condicionais 0
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
 ### ABA: QB_Legenda | OCULTA | usado A1:G1001 | tabelas 1 | formatacoes condicionais 0
+  TABELA TQB_Legenda ref=A1:G1001 | 1000 linhas: Cód. de registro | Cód. de legenda | Campo | Siglas/Cor | Significado/pts. | Sigla de ação/Msg de saudação | Link de página | 
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 1001
   L1: A=Cód. de registro | B=Cód. de legenda | C=Campo | D=Siglas/Cor | E=Significado/pts. | F=Sigla de ação/Msg de saudação | G=Link de página | 
     A Cód. de registro | preenchidas 1000 | digitado: texto
-    B Cód. de legenda | preenchidas 551 | digitado: texto
-    C Campo | preenchidas 551 | digitado: texto
-    D Siglas/Cor | preenchidas 559 | digitado: texto
-    E Significado/pts. | preenchidas 500 | digitado: texto
-    F Sigla de ação/Msg de saudação | preenchidas 49 | digitado: texto
+    B Cód. de legenda | preenchidas 566 | digitado: texto
+    C Campo | preenchidas 567 | digitado: texto
+    D Siglas/Cor | preenchidas 578 | digitado: texto
+    E Significado/pts. | preenchidas 513 | digitado: texto
+    F Sigla de ação/Msg de saudação | preenchidas 77 | digitado: texto
     G Link de página | preenchidas 5 | digitado: texto
 ### ABA: F_Honorários | visivel | usado A1:ES13790 | tabelas 0 | formatacoes condicionais 37
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 13790
@@ -113,7 +116,7 @@ VINCULOS EXTERNOS (1):
     Q Status atrasados | preenchidas 10841 | formulas 10841 (2 diferente(s)) | formula: =SE(E(BD2="";BE2="");"";SE(E(BD2<>"";BD2<>"N/A";BE2="");"Agd. pgto";SE(BD2="N/A";"N/A";"Pago")))
     R Status sucumbenciais | preenchidas 11395 | formulas 11395 (1 diferente(s)) | formula: =SE(E(AY2="";AZ2="");"";SE(E(AY2<>"";AY2<>"N/A";AZ2="");"Agd. pgto";SE(AY2="N/A";"N/A";"Pago")))
     S Forma de pgto padrão | preenchidas 10883 | formulas 10255 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!F$1:F$10000; CORRESP(M2;'F_Dados-Honorários'!$B$1:$B$10000;0))
-    T Forma de pgto específica  (valor total) | preenchidas 10883 | formulas 10319 (2 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!G$1:G$10000; CORRESP(N2;'F_Dados-Honorários'!$B$1:$B$10000;0))
+    T Forma de pgto específica  (valor total) | preenchidas 10883 | formulas 10255 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!G$1:G$10000; CORRESP(N2;'F_Dados-Honorários'!$B$1:$B$10000;0))
     U Forma de pgto específica  (qtd de parcelas) | preenchidas 10883 | formulas 10255 (1 diferente(s)) | digitado: erro | formula: =ÍNDICE('F_Dados-Honorários'!H$1:H$10000; CORRESP(P2;'F_Dados-Honorários'!$B$1:$B$10000;0))
     V Honorários futuros estimados | preenchidas 10255 | formulas 10255 (1 diferente(s)) | formula: =ÍNDICE('F_Dados-Honorários'!I$1:I$10000; CORRESP(Q2;'F_Dados-Honorários'!$B$1:$B$10000;0))
     W Nº do benefício | preenchidas 3 | digitado: numero
@@ -243,12 +246,62 @@ VINCULOS EXTERNOS (1):
     EQ 13 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DR2
     ER 14 | preenchidas 10877 | formulas 10877 (1 diferente(s)) | formula: =DW2
     ES 15 | preenchidas 10929 | formulas 10929 (1 diferente(s)) | formula: =EB2
-### ABA: F_Contratos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
-  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
-### ABA: F_Lançamentos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
-  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
-### ABA: F_Pagamentos | visivel | usado A1 | tabelas 0 | formatacoes condicionais 0
-  cabecalho: linhas 1 a 1 | dados: linhas 2 a 1
+### ABA: F_Contratos | visivel | usado A5:W6 | tabelas 1 | formatacoes condicionais 0
+  TABELA TF_Contratos ref=A5:W6 | 1 linhas: Status | Cód. do caso | Cliente | CPF | Serviço | Forma de pgto | Valor da entrada | Qtde de parcelas | Valor da parcela | Valor atrasados | Valor sucumbenciais | % Escritório | % Dra. Marcella | % Dra. Miriam | Conferência % | Total contratado | Total recebido | Total em aberto | Próximo vencimento | Repasse devido | Repasse feito | Repasse pendente | Observações | 
+  cabecalho: linhas 1 a 5 | dados: linhas 6 a 6
+    A (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";SE(N([@[Total em aberto]])<=0;"Quitado";SE(CONT.SES(QR_Pagamentos[Cód. do caso];[@[Cód. do caso]];QR_Pagamentos[Situação];"Vencido")>0;"Vencido";SE([@[Próximo vencimento]]="";"Sem cobrança";SE([@[Próximo vencimento]]-HOJE()<=7;"Vence em 7 dias";"Em dia")))))
+    B (sem rotulo) | preenchidas 1 | digitado: texto
+    C (sem rotulo) | preenchidas 1 | digitado: texto
+    D (sem rotulo) | preenchidas 1 | digitado: texto
+    E (sem rotulo) | preenchidas 1 | digitado: texto
+    F (sem rotulo) | preenchidas 1 | digitado: texto
+    G (sem rotulo) | preenchidas 1 | digitado: texto
+    H (sem rotulo) | preenchidas 1 | digitado: texto
+    I (sem rotulo) | preenchidas 1 | digitado: texto
+    J (sem rotulo) | preenchidas 1 | digitado: texto
+    K (sem rotulo) | preenchidas 1 | digitado: texto
+    L (sem rotulo) | preenchidas 1 | digitado: texto
+    M (sem rotulo) | preenchidas 1 | digitado: texto
+    N (sem rotulo) | preenchidas 1 | digitado: texto
+    O (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";SE(ARRED(N([@[% Escritório]])+N([@[% Dra. Marcella]])+N([@[% Dra. Miriam]]);4)=1;"Ok";"Soma dos % diferente de 100%"))
+    P (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";N([@[Valor da entrada]])+N([@[Qtde de parcelas]])*N([@[Valor da parcela]])+N([@[Valor atrasados]])+N([@[Valor sucumbenciais]]))
+    Q (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";SOMASES(QR_Pagamentos[Valor];QR_Pagamentos[Cód. do caso];[@[Cód. do caso]];QR_Pagamentos[Situação];"Pago";QR_Pagamentos[Tipo];"<>Repasse"))
+    R (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";N([@[Total contratado]])-N([@[Total recebido]]))
+    S (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";SEERRO(1/(1/MÍNIMOSES(QR_Pagamentos[Vencimento];QR_Pagamentos[Cód. do caso];[@[Cód. do caso]];QR_Pagamentos[Situação];"Pendente"));""))
+    T (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";N([@[Total recebido]])*(N([@[% Dra. Marcella]])+N([@[% Dra. Miriam]])))
+    U (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";SOMASES(QR_Pagamentos[Valor];QR_Pagamentos[Cód. do caso];[@[Cód. do caso]];QR_Pagamentos[Tipo];"Repasse"))
+    V (sem rotulo) | preenchidas 2 | formulas 1 (1 diferente(s)) | digitado: texto | formula: =SE([@[Cód. do caso]]="";"";N([@[Repasse devido]])-N([@[Repasse feito]]))
+    W (sem rotulo) | preenchidas 1 | digitado: texto
+### ABA: F_Lançamentos | visivel | usado A5:I6 | tabelas 1 | formatacoes condicionais 0
+  TABELA TF_Lancamentos ref=A5:I6 | 1 linhas: Cód. do caso | Tipo | Nº da parcela | Vencimento | Pagamento | Recebimento | Valor | Parceiro | Observações | 
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 6
+    A (sem rotulo) | preenchidas 1 | digitado: texto
+    B (sem rotulo) | preenchidas 1 | digitado: texto
+    C (sem rotulo) | preenchidas 1 | digitado: texto
+    D (sem rotulo) | preenchidas 1 | digitado: texto
+    E (sem rotulo) | preenchidas 1 | digitado: texto
+    F (sem rotulo) | preenchidas 1 | digitado: texto
+    G (sem rotulo) | preenchidas 1 | digitado: texto
+    H (sem rotulo) | preenchidas 1 | digitado: texto
+    I (sem rotulo) | preenchidas 1 | digitado: texto
+### ABA: F_Pagamentos | visivel | usado A5:O29 | tabelas 1 | formatacoes condicionais 0
+  TABELA QR_Pagamentos ref=A5:O29 | 24 linhas: Origem | Cód. do caso | Cliente | Tipo | Nº da parcela | Vencimento | Pagamento | Recebimento | Valor | Valor líquido | Situação | Forma | Parceiro | Observações | Identificador Asaas | 
+  cabecalho: linhas 1 a 1 | dados: linhas 2 a 29
+    A (sem rotulo) | preenchidas 25 | digitado: texto
+    B (sem rotulo) | preenchidas 25 | digitado: texto
+    C (sem rotulo) | preenchidas 25 | digitado: texto
+    D (sem rotulo) | preenchidas 25 | digitado: texto
+    E (sem rotulo) | preenchidas 1 | digitado: texto
+    F (sem rotulo) | preenchidas 25 | digitado: texto
+    G (sem rotulo) | preenchidas 17 | digitado: texto
+    H (sem rotulo) | preenchidas 24 | digitado: texto
+    I (sem rotulo) | preenchidas 25 | digitado: texto
+    J (sem rotulo) | preenchidas 25 | digitado: texto
+    K (sem rotulo) | preenchidas 25 | digitado: texto
+    L (sem rotulo) | preenchidas 25 | digitado: texto
+    M (sem rotulo) | preenchidas 1 | digitado: texto
+    N (sem rotulo) | preenchidas 25 | digitado: texto
+    O (sem rotulo) | preenchidas 25 | digitado: texto
 ### ABA: F_Bonificações | visivel | usado A1:R13161 | tabelas 0 | formatacoes condicionais 4
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 13161
   L1: A=Status | B=Data inicial do período | C=Data final do período | D=Data prevista para pgto | E=Data do pgto | F=Colaborador | G=Cargo | H=Função gerencial | I=Remuneração fixa | J=Vendas classe 1 | K=Vendas classe 2 | L=Vendas classe 3 | M=Pontuação de vendas | N=Pontuação de tarefas | O=Bônus de função gerencial | P=Bônus de produção | Q=Bônus de vendas | R=Total da bonificação | 
@@ -460,30 +513,28 @@ VINCULOS EXTERNOS (1):
     N (sem rotulo) | preenchidas 5 | digitado: texto
 ### ABA: F_Dados-Relatórios | visivel | usado A1:T10013 | tabelas 0 | formatacoes condicionais 1
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 10013
-  L1: B=Código de origem | C=Data do 1º contato | D=Horário do 1º contato | E=Data da 1ª resposta humana | F=Horário da 1ª resposta humana | G=Qualificado? | H=Inadimplente? | I=Motivo do  encerramento | J=Honorários contratuais | K=Honorários futuros estimados | L=Percentual do escritório | M=Honorários contratuais (participação do escritório) | N=Honorários futuros estimados  (participação do escritório) | 
-    A Fase | preenchidas 9999 | digitado: texto
-    B Código de origem | preenchidas 9999 | digitado: texto
-    C Data do 1º contato | preenchidas 9999 | digitado: data
-    D Horário do 1º contato | preenchidas 9999 | digitado: numero
-    E Data da 1ª resposta humana | preenchidas 9999 | digitado: numero
-    F Horário da 1ª resposta humana | preenchidas 9999 | digitado: numero
-    G Qualificado? | preenchidas 9999 | digitado: texto
-    H Inadimplente? | preenchidas 9999 | digitado: numero
-    I Motivo do  encerramento | preenchidas 9999 | digitado: numero
-    J Honorários contratuais | preenchidas 9999 | digitado: numero
-    K Honorários futuros estimados | preenchidas 9999 | digitado: numero
-    L Percentual do escritório | preenchidas 9999 | digitado: numero
-    M Honorários contratuais (participação do escritório) | preenchidas 9999 | digitado: numero
-    N Honorários futuros estimados  (participação do escritório) | preenchidas 9999 | digitado: numero
+    A (sem rotulo) | preenchidas 9999 | digitado: erro
+    B (sem rotulo) | preenchidas 9999 | digitado: erro
+    C (sem rotulo) | preenchidas 9999 | digitado: erro
+    D (sem rotulo) | preenchidas 9999 | digitado: erro
+    E (sem rotulo) | preenchidas 9999 | digitado: erro
+    F (sem rotulo) | preenchidas 9999 | digitado: erro
+    G (sem rotulo) | preenchidas 9999 | digitado: erro
+    H (sem rotulo) | preenchidas 9999 | digitado: erro
+    I (sem rotulo) | preenchidas 9999 | digitado: erro
+    J (sem rotulo) | preenchidas 9999 | digitado: erro
+    K (sem rotulo) | preenchidas 9999 | digitado: erro
+    L (sem rotulo) | preenchidas 9999 | digitado: erro
+    M (sem rotulo) | preenchidas 9999 | digitado: erro
+    N (sem rotulo) | preenchidas 9999 | digitado: erro
 ### ABA: F_Dados-Honorários | visivel | usado A1:J10000 | tabelas 0 | formatacoes condicionais 0
   cabecalho: linhas 1 a 1 | dados: linhas 2 a 10000
-  L1: B=Cód. do cliente | C=Percentual do escritório | D=Código de origem | E=Serviço | F=Forma de pgto padrão | G=Forma de pgto específica | H=Forma de pgto específica  (qtd de parcelas) | I=Honorários futuros estimados | 
-    A Cliente | preenchidas 9999 | digitado: texto
-    B Cód. do cliente | preenchidas 9999 | digitado: texto
-    C Percentual do escritório | preenchidas 9999 | digitado: numero
-    D Código de origem | preenchidas 9999 | digitado: texto
-    E Serviço | preenchidas 9999 | digitado: texto
-    F Forma de pgto padrão | preenchidas 9999 | digitado: texto
-    G Forma de pgto específica | preenchidas 9999 | digitado: numero
-    H Forma de pgto específica  (qtd de parcelas) | preenchidas 9999 | digitado: numero
-    I Honorários futuros estimados | preenchidas 9999 | digitado: numero
+    A (sem rotulo) | preenchidas 9999 | digitado: erro
+    B (sem rotulo) | preenchidas 9999 | digitado: erro
+    C (sem rotulo) | preenchidas 9999 | digitado: erro
+    D (sem rotulo) | preenchidas 9999 | digitado: erro
+    E (sem rotulo) | preenchidas 9999 | digitado: erro
+    F (sem rotulo) | preenchidas 9999 | digitado: erro
+    G (sem rotulo) | preenchidas 9999 | digitado: erro
+    H (sem rotulo) | preenchidas 9999 | digitado: erro
+    I (sem rotulo) | preenchidas 9999 | digitado: erro

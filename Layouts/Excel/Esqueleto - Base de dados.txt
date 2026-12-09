@@ -1,4 +1,4 @@
-﻿ESQUELETO DE Base de dados.xlsx - gerado em 09/12/2026 16:29:25 por PC0
+﻿ESQUELETO DE Base de dados.xlsx - gerado em 09/12/2026 17:32:11 por PC0
 (so' estrutura: abas, tabelas, cabecalhos, formulas da 1a linha de dados, contagens e rotulos protegidos - nenhum valor de dado)
 
 ### ABA: B_Legenda | visivel | usado A1:G1011 | protegida sim
