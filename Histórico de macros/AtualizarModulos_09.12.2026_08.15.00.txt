@@ -1,0 +1,36 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 08:15:00
+------------------------------------------------------------
+08:15:00  Versao do AtualizarModulos: 08.12.2026 - 19.11.30
+08:15:00  Repositorio: C:\Automações\LMU-Operacional
+08:15:11  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   6d2037c..9a256de  main       -> origin/main
+Updating 6d2037c..9a256de
+Fast-forward
+ "Pend\303\252ncias.txt"                            |   2 +-
+ .../AtualizarModulos - 09.12.2026 - 07.55.51.txt"  | 790 +++++++++++++++++++++
+ .../VBA/Bloqueios - 09.12.2026 - 07.55.51.txt"     |  59 +-
+ 3 files changed, 836 insertions(+), 15 deletions(-)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 09.12.2026 - 07.55.51.txt"
+ rename "Vers\303\265es dos c\303\263digos/VBA/Bloqueios - 09.12.2026 - 07.40.11.txt" => "Vers\303\265es dos c\303\263digos/VBA/Bloqueios - 09.12.2026 - 07.55.51.txt" (65%)
+
+08:15:11  MODULOS NA PASTA: 9
+08:15:11    Bloqueios: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Bloqueios - 09.12.2026 - 07.55.51.txt
+08:15:12    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 08.12.2026 - 19.11.09.txt
+08:15:13    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 08.12.2026 - 16.17.21.txt
+08:15:13    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 08.12.2026 - 16.17.21.txt
+08:15:13  INSTALADOS: 4 | ja' atuais: 4 | erro: 0
+08:15:13  ATUALIZADOS:
+  Bloqueios [09.12.2026 - 07.55.51]
+  Lancamento [08.12.2026 - 19.11.09]
+  MenuDePesquisa [08.12.2026 - 16.17.21]
+  Utils [08.12.2026 - 16.17.21]
+
+08:15:13  MENU DE PESQUISA: ok
+08:15:13  MODELOS: ja' atualizados (eded069)
+08:15:13  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+08:15:23  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+08:15:29  FIM
