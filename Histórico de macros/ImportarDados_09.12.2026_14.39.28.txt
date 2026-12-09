@@ -1,0 +1,17 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 14:39:28
+------------------------------------------------------------
+14:39:28  Versao: 09.12.2026 - 13.12.38
+14:39:38  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+14:39:38  PENDENTES: 1
+14:40:02  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+14:40:02  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 14.10.00 - O_Comercial por nome de coluna (1.26).txt
+14:40:02    L4: OK FORMULA TO_Comercial[*].CPF
+14:40:02    L5: OK FORMULA TO_Comercial[*].Senha Gov.br
+14:40:02    L6: OK FORMULA TO_Comercial[*].Cód. do cliente
+14:40:09  RESULTADO: 3 ok | 0 pulada(s) | 0 falha(s)
