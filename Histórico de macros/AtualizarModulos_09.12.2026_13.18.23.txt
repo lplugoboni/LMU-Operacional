@@ -1,0 +1,48 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 09/12/2026 13:18:23
+------------------------------------------------------------
+13:18:23  Versao do AtualizarModulos: 09.12.2026 - 10.34.05
+13:18:23  Repositorio: C:\Automações\LMU-Operacional
+13:18:34  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   2488527..60d9707  main       -> origin/main
+Updating 2488527..60d9707
+Fast-forward
+ .../2026.12.09 - 13.20.00 - Nomes da equipe.txt"   |   25 +
+ "Importa\303\247\303\243o de dados/_FORMATO.md"    |    4 +-
+ Layouts/Excel/_validar_importacao.py               |    6 +-
+ "Pend\303\252ncias.txt"                            |    2 +-
+ .../ImportacaoDeDados - 09.12.2026 - 13.12.38.txt" | 1214 ++++++
+ .../VBA/Lancamento - 09.12.2026 - 13.12.02.txt"    | 3956 +++++++++++++++++++
+ .../VBA/Lancamento - 09.12.2026 - 13.18.13.txt"    | 4031 ++++++++++++++++++++
+ .../MenuDePesquisa - 09.12.2026 - 13.12.02.txt"    | 1688 ++++++++
+ .../MenuDePesquisa - 09.12.2026 - 13.18.13.txt"    | 1694 ++++++++
+ 9 files changed, 12617 insertions(+), 3 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.09 - 13.20.00 - Nomes da equipe.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 09.12.2026 - 13.12.38.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 09.12.2026 - 13.12.02.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 09.12.2026 - 13.18.13.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 09.12.2026 - 13.12.02.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 09.12.2026 - 13.18.13.txt"
+
+13:18:34  MODULOS NA PASTA: 10
+13:18:34    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 09.12.2026 - 13.12.38.txt
+13:18:36    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 13.18.13.txt
+13:18:36    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 13.18.13.txt
+13:18:37    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+13:18:37  INSTALADOS: 4 | ja' atuais: 5 | erro: 0
+13:18:37  ATUALIZADOS:
+  ImportacaoDeDados [09.12.2026 - 13.12.38]
+  Lancamento [09.12.2026 - 13.18.13]
+  MenuDePesquisa [09.12.2026 - 13.18.13]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+13:18:37  MENU DE PESQUISA: ok
+13:18:37  PADRONIZAR PASTAS (janela): ok
+13:18:45  BLOQUEIO: 1 aba(s) bloqueada(s) agora
+13:18:45  MODELOS: ja' atualizados (8b4b387)
+13:18:46  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+13:18:55  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:19:02  FIM
