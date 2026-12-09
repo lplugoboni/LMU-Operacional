@@ -1,0 +1,25 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 14:03:39
+------------------------------------------------------------
+14:03:39  Versao: 09.12.2026 - 13.12.38
+14:03:49  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+14:03:49  PENDENTES: 1
+14:04:12  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+14:04:12  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 13.50.00 - Nome Tainá Ferreira.txt
+14:04:17  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+14:04:17    L3: OK NOMES TB_Comercial[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+14:04:17    L4: OK NOMES TB_Comercial[*].Atendente inicial: 392 trocado(s) | fora do mapa (3): Thalia Lopes, Marcella Marin, Luiz Phelipe
+14:04:17    L5: OK NOMES TB_Jurídico[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+14:04:17    L6: OK NOMES TB_Jurídico[*].Responsável pelo fechamento: 0 trocado(s)
+14:04:17    L7: OK NOMES TB_Histórico[*].Registrador(a): 0 trocado(s)
+14:04:17    L8: OK NOMES TB_Histórico[*].Responsável pelo caso: 0 trocado(s) | fora do mapa (3): N/A, Luiz Phelipe, Marcella Marin
+14:04:17    L9: OK NOMES TO_Comercial[*].Atendente atual: 0 trocado(s) | fora do mapa (1): Luiz Phelipe
+14:04:17    L10: OK NOMES TO_Jurídico[*].Controller: 0 trocado(s) | fora do mapa (2): Thalia Lopes, Luiz Phelipe
+14:04:18    L11: OK NOMES TO_Jurídico[*].Responsável: 0 trocado(s) | fora do mapa (2): Luiz Phelipe, Marcella Marin
+14:04:49  CONSULTAS: 7 atualizada(s)
+14:04:55  RESULTADO: 9 ok | 0 pulada(s) | 0 falha(s)
