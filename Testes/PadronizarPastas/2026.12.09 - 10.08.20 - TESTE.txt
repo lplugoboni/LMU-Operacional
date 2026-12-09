@@ -1,0 +1,218 @@
+﻿PADRONIZAR PASTAS 09.12.2026 - 09.57.14 | 09/12/2026 10:08:17 | PC1
+MODO TESTE: SIM (nada foi alterado) | Limite: 5 caso(s) a padronizar | Subpastas Sim | Arquivos modelo Sim | Oab Sim | Cadastro Sim (638 caso(s) na Base)
+------------------------------------------------------------
+
+== Pasta 1: Direito previdenciário
+PASTA C0000001: nome padronizado
+  + C0000001: subpasta 0 - Pedidos anteriores
+  + C0000001: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000001: subpasta 1 - Documentos pessoais
+  + C0000001: OAB
+  + C0000001: subpasta 10 - Decisões e despachos
+  + C0000001: subpasta 2 - Documentos médicos
+  + C0000001: subpasta Exames
+  + C0000001: subpasta Multidisciplinares
+  + C0000001: subpasta Fono
+  + C0000001: subpasta Psicológicos
+  + C0000001: subpasta Médicos
+  + C0000001: subpasta Cardiológicos
+  + C0000001: subpasta Neurológicos
+  + C0000001: subpasta Relatórios
+  + C0000001: subpasta Multidisciplinares
+  + C0000001: subpasta Fono
+  + C0000001: subpasta Psicológicos
+  + C0000001: subpasta Médicos
+  + C0000001: subpasta Cardiológicos
+  + C0000001: subpasta Neurológicos
+  + C0000001: subpasta 3 - Comprovantes
+  + C0000001: subpasta Despesas
+  + C0000001: subpasta Negativas
+  + C0000001: subpasta Notificações extrajudiciais
+  + C0000001: subpasta Orçamentos
+  + C0000001: subpasta Reembolsos
+  + C0000001: subpasta Renda
+  + C0000001: subpasta 4 - Documentos constitutivos
+  + C0000001: subpasta 5 - Documentos complementares
+  + C0000001: subpasta 6 - Documentos não anexados
+  + C0000001: subpasta 7 - Peças
+  + C0000001: subpasta 1 - Peça - Esfera - Instância
+  + C0000001: subpasta 8 - Para revisão
+  + C0000001: subpasta Revisados
+  + C0000001: subpasta 9 - Protocolos
+>> C0000001: Checklist inicial de documentos nao criado (caminho longo)
+  + C0000001: Ficha de atendimento
+>> C0000001: Checklist de documentos nao criado (caminho longo)
+  ficha C0000001: pasta sem ficha
+PASTA C0000003: nome padronizado
+  + C0000003: subpasta 0 - Pedidos anteriores
+  + C0000003: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000003: subpasta 1 - Documentos pessoais
+  + C0000003: OAB
+  + C0000003: subpasta 10 - Decisões e despachos
+  + C0000003: subpasta 2 - Documentos médicos
+  + C0000003: subpasta Exames
+  + C0000003: subpasta Multidisciplinares
+  + C0000003: subpasta Fono
+  + C0000003: subpasta Psicológicos
+  + C0000003: subpasta Médicos
+  + C0000003: subpasta Cardiológicos
+  + C0000003: subpasta Neurológicos
+  + C0000003: subpasta Relatórios
+  + C0000003: subpasta Multidisciplinares
+  + C0000003: subpasta Fono
+  + C0000003: subpasta Psicológicos
+  + C0000003: subpasta Médicos
+  + C0000003: subpasta Cardiológicos
+  + C0000003: subpasta Neurológicos
+  + C0000003: subpasta 3 - Comprovantes
+  + C0000003: subpasta Despesas
+  + C0000003: subpasta Negativas
+  + C0000003: subpasta Notificações extrajudiciais
+  + C0000003: subpasta Orçamentos
+  + C0000003: subpasta Reembolsos
+  + C0000003: subpasta Renda
+  + C0000003: subpasta 4 - Documentos constitutivos
+  + C0000003: subpasta 5 - Documentos complementares
+  + C0000003: subpasta 6 - Documentos não anexados
+  + C0000003: subpasta 7 - Peças
+  + C0000003: subpasta 1 - Peça - Esfera - Instância
+  + C0000003: subpasta 8 - Para revisão
+  + C0000003: subpasta Revisados
+  + C0000003: subpasta 9 - Protocolos
+  + C0000003: Checklist inicial de documentos
+  + C0000003: Ficha de atendimento
+  + C0000003: Checklist de documentos
+  ficha C0000003: pasta sem ficha
+  + C0000009: subpasta 0 - Pedidos anteriores
+  + C0000009: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000009: subpasta 1 - Documentos pessoais
+  + C0000009: OAB
+  + C0000009: subpasta 10 - Decisões e despachos
+  + C0000009: subpasta 2 - Documentos médicos
+  + C0000009: subpasta Exames
+  + C0000009: subpasta Multidisciplinares
+  + C0000009: subpasta Fono
+  + C0000009: subpasta Psicológicos
+  + C0000009: subpasta Médicos
+  + C0000009: subpasta Cardiológicos
+  + C0000009: subpasta Neurológicos
+  + C0000009: subpasta Relatórios
+  + C0000009: subpasta Multidisciplinares
+  + C0000009: subpasta Fono
+  + C0000009: subpasta Psicológicos
+  + C0000009: subpasta Médicos
+  + C0000009: subpasta Cardiológicos
+  + C0000009: subpasta Neurológicos
+  + C0000009: subpasta 3 - Comprovantes
+  + C0000009: subpasta Despesas
+  + C0000009: subpasta Negativas
+  + C0000009: subpasta Notificações extrajudiciais
+  + C0000009: subpasta Orçamentos
+  + C0000009: subpasta Reembolsos
+  + C0000009: subpasta Renda
+  + C0000009: subpasta 4 - Documentos constitutivos
+  + C0000009: subpasta 5 - Documentos complementares
+  + C0000009: subpasta 6 - Documentos não anexados
+  + C0000009: subpasta 7 - Peças
+  + C0000009: subpasta 1 - Peça - Esfera - Instância
+  + C0000009: subpasta 8 - Para revisão
+  + C0000009: subpasta Revisados
+  + C0000009: subpasta 9 - Protocolos
+  + C0000009: Checklist inicial de documentos
+  + C0000009: Ficha de atendimento
+>> C0000009: Checklist de documentos nao criado (caminho longo)
+  ficha C0000009: pasta sem ficha
+PASTA C0000012: nome padronizado
+  + C0000012: subpasta 0 - Pedidos anteriores
+  + C0000012: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000012: subpasta 1 - Documentos pessoais
+  + C0000012: OAB
+  + C0000012: subpasta 10 - Decisões e despachos
+  + C0000012: subpasta 2 - Documentos médicos
+  + C0000012: subpasta Exames
+  + C0000012: subpasta Multidisciplinares
+  + C0000012: subpasta Fono
+  + C0000012: subpasta Psicológicos
+  + C0000012: subpasta Médicos
+  + C0000012: subpasta Cardiológicos
+  + C0000012: subpasta Neurológicos
+  + C0000012: subpasta Relatórios
+  + C0000012: subpasta Multidisciplinares
+  + C0000012: subpasta Fono
+  + C0000012: subpasta Psicológicos
+  + C0000012: subpasta Médicos
+  + C0000012: subpasta Cardiológicos
+  + C0000012: subpasta Neurológicos
+  + C0000012: subpasta 3 - Comprovantes
+  + C0000012: subpasta Despesas
+  + C0000012: subpasta Negativas
+  + C0000012: subpasta Notificações extrajudiciais
+  + C0000012: subpasta Orçamentos
+  + C0000012: subpasta Reembolsos
+  + C0000012: subpasta Renda
+  + C0000012: subpasta 4 - Documentos constitutivos
+  + C0000012: subpasta 5 - Documentos complementares
+  + C0000012: subpasta 6 - Documentos não anexados
+  + C0000012: subpasta 7 - Peças
+  + C0000012: subpasta 1 - Peça - Esfera - Instância
+  + C0000012: subpasta 8 - Para revisão
+  + C0000012: subpasta Revisados
+  + C0000012: subpasta 9 - Protocolos
+  + C0000012: Checklist inicial de documentos
+  + C0000012: Ficha de atendimento
+  + C0000012: Checklist de documentos
+  ficha C0000012 [aba nova]: 10 preenchido(s), 12 ignorada(s), 0 diferente(s)
+  + C0000013: subpasta 0 - Pedidos anteriores
+  + C0000013: subpasta 1 - Data - Assunto - tipo (administrativo ou judicial)
+  + C0000013: subpasta 1 - Documentos pessoais
+  + C0000013: OAB
+  + C0000013: subpasta 10 - Decisões e despachos
+  + C0000013: subpasta 2 - Documentos médicos
+  + C0000013: subpasta Exames
+  + C0000013: subpasta Multidisciplinares
+  + C0000013: subpasta Fono
+  + C0000013: subpasta Psicológicos
+  + C0000013: subpasta Médicos
+  + C0000013: subpasta Cardiológicos
+  + C0000013: subpasta Neurológicos
+  + C0000013: subpasta Relatórios
+  + C0000013: subpasta Multidisciplinares
+  + C0000013: subpasta Fono
+  + C0000013: subpasta Psicológicos
+  + C0000013: subpasta Médicos
+  + C0000013: subpasta Cardiológicos
+  + C0000013: subpasta Neurológicos
+  + C0000013: subpasta 3 - Comprovantes
+  + C0000013: subpasta Despesas
+  + C0000013: subpasta Negativas
+  + C0000013: subpasta Notificações extrajudiciais
+  + C0000013: subpasta Orçamentos
+  + C0000013: subpasta Reembolsos
+  + C0000013: subpasta Renda
+  + C0000013: subpasta 4 - Documentos constitutivos
+  + C0000013: subpasta 5 - Documentos complementares
+  + C0000013: subpasta 6 - Documentos não anexados
+  + C0000013: subpasta 7 - Peças
+  + C0000013: subpasta 1 - Peça - Esfera - Instância
+  + C0000013: subpasta 8 - Para revisão
+  + C0000013: subpasta Revisados
+  + C0000013: subpasta 9 - Protocolos
+  + C0000013: Checklist inicial de documentos
+  + C0000013: Ficha de atendimento
+  + C0000013: Checklist de documentos
+  ficha C0000013: pasta sem ficha
+
+RESUMO
+  tempo: Base e ficha modelo (s): 62
+  pastas de clientes: 5
+  pastas renomeadas: 3
+  subpastas criadas: 170
+  arquivos do modelo criados: 17
+  nao criados (caminho longo): 3
+  cadastro: pasta sem ficha: 4
+  pastas que precisaram de padronizacao: 5
+  arquivos renomeados: 37
+  cadastro: aba criada (ficha antiga): 1
+  cadastro: fichas preenchidas: 1
+  tempo medio por ficha aberta (s): 0,8
+  tempo total (s): 65
