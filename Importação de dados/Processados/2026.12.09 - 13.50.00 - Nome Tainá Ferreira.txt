@@ -1,4 +1,4 @@
-# Tainá -> Tainá Ferreira (auditor, 09/12/2026)
+﻿# Tainá -> Tainá Ferreira (auditor, 09/12/2026)
 ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 NOMES	Base	TB_Comercial[*].Registrador(a)	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
 NOMES	Base	TB_Comercial[*].Atendente inicial	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
@@ -9,3 +9,14 @@ NOMES	Base	TB_Histórico[*].Responsável pelo caso	Tainá=Tainá Ferreira;Taina=
 NOMES	Controle	TO_Comercial[*].Atendente atual	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
 NOMES	Controle	TO_Jurídico[*].Controller	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
 NOMES	Controle	TO_Jurídico[*].Responsável	Tainá=Tainá Ferreira;Taina=Tainá Ferreira		nome curto -> nome e sobrenome
+
+# ===== RESULTADO 09/12/2026 14:04:18 - PC1
+# L3: OK NOMES TB_Comercial[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+# L4: OK NOMES TB_Comercial[*].Atendente inicial: 392 trocado(s) | fora do mapa (3): Thalia Lopes, Marcella Marin, Luiz Phelipe
+# L5: OK NOMES TB_Jurídico[*].Registrador(a): 0 trocado(s) | fora do mapa (1): N/I
+# L6: OK NOMES TB_Jurídico[*].Responsável pelo fechamento: 0 trocado(s)
+# L7: OK NOMES TB_Histórico[*].Registrador(a): 0 trocado(s)
+# L8: OK NOMES TB_Histórico[*].Responsável pelo caso: 0 trocado(s) | fora do mapa (3): N/A, Luiz Phelipe, Marcella Marin
+# L9: OK NOMES TO_Comercial[*].Atendente atual: 0 trocado(s) | fora do mapa (1): Luiz Phelipe
+# L10: OK NOMES TO_Jurídico[*].Controller: 0 trocado(s) | fora do mapa (2): Thalia Lopes, Luiz Phelipe
+# L11: OK NOMES TO_Jurídico[*].Responsável: 0 trocado(s) | fora do mapa (2): Luiz Phelipe, Marcella Marin

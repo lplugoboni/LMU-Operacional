@@ -1,0 +1,15 @@
+﻿MACRO: Followup TESTE
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 09/12/2026 13:27:03
+------------------------------------------------------------
+13:27:03  Versao: 09.12.2026 - 13.18.13 | 1 caso(s) | acao: Followup enviado | MODO TESTE: SIM (O_Comercial intocada)
+13:27:10  RECIBO C0000635: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Arquivos de automações\Teste\Lancamento\Recibos\20261209-132710-PC0-6126.txt
+13:27:11  MODO TESTE: copia da Base criada em C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Arquivos de automações\Teste
+13:27:11  RECIBOS PENDENTES: 1
+13:27:16    Base: 2 aba(s) desprotegida(s) para gravar
+13:27:16    coluna 'ID do lançamento' criada em TB_Followup
+13:27:16    linha livre de TB_Followup: 6 (ultima usada: nenhuma)
+13:27:16    aplicado na Base: 20261209-132710-PC0-6126 linha 6, caso C0000635
+13:27:19  MODO TESTE: consultas do Controle NAO atualizadas (elas leem a Base real)
+13:27:19  Base: rastro gravado na B_Followup (copia de TESTE) - lote L20261209132710-164 | O_Comercial NAO alterada (modo teste). | Qtd. de contatos estava 'vazio': o followup comeca agora (vai para 1). | 
