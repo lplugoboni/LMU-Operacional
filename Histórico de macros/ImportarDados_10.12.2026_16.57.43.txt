@@ -1,0 +1,57 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 10/12/2026 16:57:43
+------------------------------------------------------------
+16:57:43  Versao: 10.12.2026 - 16.52.20
+16:57:54  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+16:57:54  PENDENTES: 2
+16:58:18  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+16:58:18  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.10 - 16.31.29 - Históricos separados (Base e O_Jurídico).txt
+16:58:26  BASE aberta: C:\Users\PC Luiz\LMU Advogados\Setor de controladoria - Documentos\Base de dados.xlsx
+16:58:26    L6: OK RENOMEAR ABA:B_Histórico -> B_Hist.jur.and.
+16:58:26    L7: OK RENOMEAR TABELA:TB_Histórico -> TB_Hist.jur.and
+16:58:26    L8: OK RENOMEAR COLUNA:TB_Hist.jur.and[Observações] -> Anotações
+16:58:26    L10: OK RENOMEAR ABA:B_Followup -> B_Hist.tent.
+16:58:26    L11: OK RENOMEAR TABELA:TB_Followup -> TB_Hist.tent
+16:58:26    L12: OK RENOMEAR COLUNA:TB_Hist.tent[Observações] -> Anotações
+16:58:26    L14: OK NOVA_ABA B_Hist.com.and.
+16:58:26    L15: OK CRIAR_TABELA TB_Hist.com.and em B_Hist.com.and.!A5:N6
+16:58:26    L16: OK FORMATO TB_Hist.com.and[*].Data de registro
+16:58:26    L17: OK FORMATO TB_Hist.com.and[*].Data do andamento
+16:58:26    L18: OK FORMATO TB_Hist.com.and[*].Data para o próximo andamento
+16:58:27    L20: OK NOVA_ABA B_Hist.ped.ant.
+16:58:27    L21: OK CRIAR_TABELA TB_Hist.ped.ant em B_Hist.ped.ant.!A5:M6
+16:58:27    L22: OK FORMATO TB_Hist.ped.ant[*].Data de registro
+16:58:27    L23: OK FORMATO TB_Hist.ped.ant[*].Data do pedido/proc.
+16:58:27    L24: OK FORMATO TB_Hist.ped.ant[*].Data de decisão
+16:58:27    L26: OK RENOMEAR COLUNA:TO_Jurídico[Observações] -> Anotações
+16:58:27  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.10 - 16.52.39 - Modelos da ficha e do checklist.txt
+16:58:27  MODELO aberto: C:\Automações\LMU-Operacional\Modelos\Pasta modelo - completo\Ficha de atendimento.xlsx
+16:58:27    L7: OK RENOMEAR ABA:A.Benefícios -> A_Benefícios
+16:58:27    L8: OK RENOMEAR ABA:A.Saúde -> A_Saúde
+16:58:27    L9: OK RENOMEAR ABA:A.Aposentadoria -> A_Aposentadoria
+16:58:27    L10: OK RENOMEAR ABA:A.Cadastro -> A_Cadastro
+16:58:27    L11: OK RENOMEAR ABA:A.Ped.ant. -> A_Hist.ped.ant.
+16:58:27    L12: OK RENOMEAR ABA:A.Comercial -> A_Hist.com.and.
+16:58:27    L13: OK RENOMEAR ABA:A.Jurídico -> A_Hist.jur.and.
+16:58:27    L14: OK TEXTO A_Hist.com.and.!K3
+16:58:27    L15: OK TEXTO A_Hist.jur.and.!J3
+16:58:27    L16: OK TEXTO A_Hist.jur.and.!L3
+16:58:27    L17: OK COR A_Hist.com.and.!A4:K181
+16:58:27    L18: OK COR A_Hist.jur.and.!A4:L181
+16:58:27    L19: OK COR A_Hist.ped.ant.!A4:I408
+16:58:27    L21: OK SINCRONIZAR_MODELO Pasta modelo - simplificado/Ficha de atendimento.xlsx = Pasta modelo - completo/Ficha de atendimento.xlsx
+16:58:28  MODELO aberto: C:\Automações\LMU-Operacional\Modelos\Pasta modelo - completo\Checklist inicial de documentos.xlsx
+16:58:28    L22: OK SINCRONIZAR_MODELO Pasta modelo - simplificado/Checklist inicial de documentos.xlsx = Pasta modelo - completo/Checklist inicial de documentos.xlsx
+16:58:28    L23: OK EXCLUIR_MODELO Pasta modelo - simplificado/Checklist de documentação.xlsx
+16:58:28  MODELOS (rc=0):  Pasta modelo - completo\Ficha de atendimento.xlsx; Pasta modelo - simplificado/Ficha de atendimento.xlsx (= Pasta modelo - completo/Ficha de atendimento.xlsx); Pasta modelo - completo\Checklist inicial de documentos.xlsx; Pasta modelo - simplificado/Checklist inicial de documentos.xlsx (= Pasta modelo - completo/Checklist inicial de documentos.xlsx); Pasta modelo - simplificado/Checklist de documentação.xlsx (apagado); | [main 6d61a66] [modelos] alterados pelo Importar dados (PC1)
+ 5 files changed, 0 insertions(+), 0 deletions(-)
+ delete mode 100644 "Modelos/Pasta modelo - simplificado/Checklist de documenta\303\247\303\243o.xlsx"
+ create mode 100644 Modelos/Pasta modelo - simplificado/Checklist inicial de documentos.xlsx
+
+16:59:06  CONSULTAS: 7 atualizada(s)
+16:59:12  RESULTADO: 33 ok | 0 pulada(s) | 0 falha(s)
