@@ -1,0 +1,26 @@
+﻿# Históricos separados (auditor, 10/12/2026): uma aba por histórico na Base, nomeada pelo CONTEÚDO; o botão do Controle é 'Followup'.
+# B_Histórico -> B_Hist.jur.and. ; B_Followup -> B_Hist.com.tent. ; novas: B_Hist.com.and. e B_Hist.ped.ant. ; 'Observações' -> 'Anotações'.
+# As tabelas não levam o ponto final. Nenhum dado é apagado: renomear mantém as linhas. (Substitui o arquivo de 16.05.19, que não chegou a rodar.)
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+# --- 1. andamentos/anotações jurídicos (era B_Histórico)
+RENOMEAR	Base	ABA:B_Histórico	B_Hist.jur.and.		
+RENOMEAR	Base	TABELA:TB_Histórico	TB_Hist.jur.and		
+RENOMEAR	Base	COLUNA:TB_Hist.jur.and[Observações]	Anotações		
+# --- 2. tentativas de contato (era B_Followup)
+RENOMEAR	Base	ABA:B_Followup	B_Hist.com.tent.		
+RENOMEAR	Base	TABELA:TB_Followup	TB_Hist.com.tent		
+RENOMEAR	Base	COLUNA:TB_Hist.com.tent[Observações]	Anotações		
+# --- 3. andamentos/anotações comerciais (nova)
+NOVA_ABA	Base	B_Hist.com.and.			
+CRIAR_TABELA	Base	B_Hist.com.and.!A5	TB_Hist.com.and|Data de registro|Registrador(a)|Cód. do caso|Cliente|Data do andamento|Tipo do andamento|Tipo de pedido/processo|Serviço|Fase|Andamento|Próximo andamento|Data para o próximo andamento|Anotações|ID do lançamento		
+FORMATO	Base	TB_Hist.com.and[*].Data de registro	dd/mm/yyyy		
+FORMATO	Base	TB_Hist.com.and[*].Data do andamento	dd/mm/yyyy		
+FORMATO	Base	TB_Hist.com.and[*].Data para o próximo andamento	dd/mm/yyyy		
+# --- 4. pedidos anteriores (nova)
+NOVA_ABA	Base	B_Hist.ped.ant.			
+CRIAR_TABELA	Base	B_Hist.ped.ant.!A5	TB_Hist.ped.ant|Data de registro|Registrador(a)|Cód. do caso|Cliente|Data do pedido/proc.|Tipo|Benefício|Tentou sozinho(a) ou c/ adv.?|Data de decisão|Decisão|Motivo da negativa|Detalhamento|ID do lançamento		
+FORMATO	Base	TB_Hist.ped.ant[*].Data de registro	dd/mm/yyyy		
+FORMATO	Base	TB_Hist.ped.ant[*].Data do pedido/proc.	dd/mm/yyyy		
+FORMATO	Base	TB_Hist.ped.ant[*].Data de decisão	dd/mm/yyyy		
+# --- 5. O_Jurídico: a coluna que o Followup grava
+RENOMEAR	Controle	COLUNA:TO_Jurídico[Observações]	Anotações		

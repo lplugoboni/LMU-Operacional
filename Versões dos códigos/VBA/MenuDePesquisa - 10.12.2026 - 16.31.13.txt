@@ -1,0 +1,1979 @@
+'================================================================
+' MenuDePesquisa (era PainelDePesquisa) - pesquisa, painel de filtros e protecao das abas de trabalho
+' (era o modulo 'Filtros' ate' 07/12/2026: nome padronizado pelo auditor; o
+' Atualizar modulos remove o modulo e a janela antigos)
+' (O_Comercial, O_Juridico, O_Pos-vendas, O_Parcerias, O_Clinicas) - prefixo MP_ (era PP_ no modulo PainelDePesquisa, renomeado em 07/12/2026)
+' Versao: 10.12.2026 - 16.31.13
+'
+' Ajustes do auditor (07/12/2026, 4a rodada): UM botao na aba ("Pesquisar e
+' filtrar") abre o painel; a PESQUISA mora no topo do proprio painel (caixa de
+' texto com o cursor pronto; Enter = Filtrar). O painel fica aberto enquanto a
+' pessoa trabalha. Figuras travadas pela protecao (nao se apagam nem se movem).
+' Ajustes anteriores: o MODO VIEW e' ativado sozinho pela lupa e pelo painel (nao
+' depende de lembrar); o campo 'Data' do painel saiu (era o Proximo contato).
+'
+' Decisoes do auditor (07/12/2026):
+'  - PESQUISA: celula branca + lupa (botao). Procura so' nas colunas do tipo
+'    "Pesquisa" da TB_Filtros (Comercial: cliente, representante, telefone,
+'    CPF, codigo do caso), sem acento, maiuscula, espaco, ponto e traco; varias
+'    palavras = todas na mesma linha; traz a linha inteira.
+'  - PAINEL: janela flutuante (abre e fecha no "Painel de Opcoes"), com atalhos
+'    (Meus casos, Followups pendentes, Followups vencendo) e os campos do tipo
+'    "Campo" da TB_Filtros; listas montadas com os valores da propria coluna;
+'    campos combinados (todos tem de bater); Filtrar e Limpar.
+'  - Setas de filtro do Excel ESCONDIDAS (filtro so' pelo painel/lupa) e
+'    ORDENAR BLOQUEADO pela protecao da aba (ordenar desalinha as anotacoes dos
+'    casos das colunas que vem da consulta). Colunas com formula na 1a linha
+'    ficam travadas; as de anotacao ficam livres.
+'  - Linhas vazias (as 10000 pre-criadas sem caso) nunca aparecem.
+' Como filtra: a macro escolhe as linhas e filtra a 1a coluna da tabela pelos
+' valores delas (um filtro so', imune a acento e a qualquer combinacao).
+' TB_Filtros (aba O_Admin.): Aba | Tipo | Rotulo | Coluna
+'   Tipo: Pesquisa | Campo | Prazo (coluna do proximo contato) | Dias (Coluna = numero de dias do "vencendo")
+' A janela MP_Painel e' montada por MP_GarantirMenu (precisa de acesso ao
+' VBA: o Atualizar modulos chama na maquina do administrador; fica salva no
+' arquivo para a equipe).
+'================================================================
+Option Explicit
+Private Const MP_ACOES_FU As String = "Parou de responder;Followup enviado;Ligação sem resposta;Cliente respondeu;Data agendada p/ retomar contato"
+
+Private Const MP_VERSAO As String = "10.12.2026 - 16.31.13"
+Private Const MP_DICA As String = "Pesquisar nome, telefone, CPF ou codigo..."
+' listas do Cadastrar andamento (auditor, 08/12/2026)
+Private Const MP_PEDIDOS As String = "Admin. 1ª inst.;Admin. 2ª inst.;Jud. 1ª inst.;Jud. 2ª inst.;Jud. STJ/STF"
+Private Const MP_TIPOS As String = "Interno;Documental;Peça inicial;Processual;Pericial;Impuls.;Controle;Cobrança"
+' listas do Cadastrar da O_Comercial (as da validacao da propria ficha - 10/12/2026)
+Private Const MP_TIPOS_COM As String = "Pedidos/Processos anteriores;Pedido/Processo atual;N/A"
+Private Const MP_TENTOU As String = "Sozinho(a);C/ adv.;N/I"
+Private Const MP_DECISOES As String = "Em tramitação;Deferido;Indeferido;Parcialmente Deferido;Procedente;Improcedente;Parcialmente procedente;Desconhecido;N/A;N/I"
+Private Const MP_MOTIVOS As String = "Avaliação social;Perícia médica;Condição de segurado;Carência;Doença pré-existente;Idade;Tempo de contribuição;Outro;N/A;N/I"
+Private mBusca As Object     ' aba -> texto pesquisado
+Private mCrit As Object      ' aba -> dicionario rotulo -> valor (o que o painel aplicou)
+Private mModo As Object      ' aba -> "", "pendentes" ou "vencendo"
+Private mAberto As Object    ' aba -> True se a secao "Filtros especificos" esta' aberta
+
+' A JANELA tem o nome com a VERSAO (MP_Painel_<data+hora>): recriar uma
+' janela com o MESMO nome na mesma sessao falhava no Atualizar modulos (a
+' remocao do VBA so' termina depois) e o painel ficava quebrado/travando
+' (07/12/2026). Com nome novo a cada versao, a nova nasce sem conflito e as
+' antigas sao apagadas.
+Private Function MP_FORM() As String
+    MP_FORM = "MP_Menu_" & Replace(Replace(Replace(MP_VERSAO, ".", ""), "-", ""), " ", "")
+End Function
+
+'================================================================
+' BOTOES
+'================================================================
+' lupa: o botao fica sobre/ao lado da celula de pesquisa
+' "Painel de Opcoes": abre a janela de filtros; se ja' aberta, fecha
+' guarda o texto e mostra-o na barra (vazio = a dica)
+Private Sub MP_DefinirBusca(ByVal ws As Worksheet, ByVal s As String)
+    Dim shp As Shape
+    If mBusca Is Nothing Then Set mBusca = CreateObject("Scripting.Dictionary")
+    mBusca(ws.Name) = s
+    Set shp = MP_BarraPesquisa(ws)
+    If shp Is Nothing Then Exit Sub
+    MP_Desproteger ws
+    On Error Resume Next
+    shp.TextFrame2.TextRange.Text = IIf(s = "", MP_DICA, s)
+    shp.TextFrame2.TextRange.Font.Fill.ForeColor.RGB = IIf(s = "", RGB(150, 150, 150), RGB(30, 30, 30))
+    On Error GoTo 0
+End Sub
+
+' BOTOES: um por aba, com o sufixo da aba (cada aba tem o seu painel, montado
+' pela configuracao dela na TB_Filtros). Clicar de novo fecha.
+' Botao "Modo view" (O_Comercial, O_Juridico...): esconde a faixa de opcoes para
+' a equipe trabalhar so' na planilha; clicado com o modo ativo, DESATIVA e avisa
+' (uso do gestor/controller para ter a faixa de volta - auditor, 07/12/2026)
+Public Sub ModoView()
+    ' o Excel nao informa se a faixa foi escondida por macro (a altura continua a
+    ' mesma - medido no 1o teste: o 2o clique nao fazia nada); o estado fica
+    ' guardado aqui, valendo enquanto o Excel estiver aberto
+    Static bAtivo As Boolean
+    On Error Resume Next
+    If bAtivo Then
+        bAtivo = False
+        Application.ExecuteExcel4Macro "SHOW.TOOLBAR(""Ribbon"",True)"
+        On Error GoTo 0
+        MsgBox "Modo view DESATIVADO: a faixa de opcoes voltou." & vbCrLf & _
+            "Clique de novo em Modo view para esconde-la.", vbInformation, "Modo view"
+    Else
+        bAtivo = True
+        Application.ExecuteExcel4Macro "SHOW.TOOLBAR(""Ribbon"",False)"
+    End If
+End Sub
+
+Public Sub MenuDePesquisa_Comercial()
+    MP_Alternar "O_Comercial"
+End Sub
+
+Public Sub MenuDePesquisa_Juridico()
+    MP_Alternar "O_Jurídico"
+End Sub
+
+Public Sub MenuDePesquisa_PosVendas()
+    MP_Alternar "O_Pós_vendas"
+End Sub
+
+Public Sub MenuDePesquisa_Parcerias()
+    MP_Alternar "O_Parcerias"
+End Sub
+
+Public Sub MenuDePesquisa_Clinicas()
+    MP_Alternar "O_Clínicas"
+End Sub
+
+Public Sub MenuDePesquisa_Legenda()
+    MP_Alternar "O_Legenda"
+End Sub
+
+' a aba e' achada sem acento/maiuscula; o painel abre sobre ela
+Private Sub MP_Alternar(ByVal sAba As String)
+    Dim f As Object, ws As Worksheet
+    For Each f In VBA.UserForms
+        If f.Name = MP_FORM Then
+            Unload f
+            Exit Sub
+        End If
+    Next f
+    For Each ws In ThisWorkbook.Worksheets
+        If Replace(U_Norm(ws.Name), " ", "_") = Replace(U_Norm(sAba), " ", "_") Then
+            If Not ws Is ActiveSheet Then ws.Activate
+            Exit For
+        End If
+    Next ws
+    MP_AbrirPainel
+End Sub
+
+Private Sub MP_AbrirPainel()
+    Dim f As Object
+    For Each f In VBA.UserForms
+        If f.Name = MP_FORM Then
+            f.Controls("tbBusca").SetFocus
+            Exit Sub
+        End If
+    Next f
+    MP_LogP "abrir painel (" & MP_FORM & ")"
+    On Error Resume Next
+    Dim fNova As Object
+    Set fNova = VBA.UserForms.Add(MP_FORM)
+    If Err.Number <> 0 Or fNova Is Nothing Then
+        MP_LogP "janela nao encontrada: erro " & Err.Number & " " & Err.Description
+        On Error GoTo 0
+        MsgBox "O menu desta versao ainda nao foi montado neste arquivo." & vbCrLf & _
+            "Rode o Atualizar modulos (maquina do administrador) e tente de novo.", vbExclamation, "Menu de pesquisa"
+        Exit Sub
+    End If
+    On Error GoTo 0
+    MP_LogP "janela carregada; mostrando"
+    fNova.Show 0
+    MP_LogP "painel aberto"
+End Sub
+
+' "Atualizar planilha": atualiza as consultas do Power Query
+Public Sub AtualizarPlanilha()
+    Dim cn As WorkbookConnection, n As Long, sErr As String
+    Application.ScreenUpdating = False
+    On Error Resume Next
+    For Each cn In ThisWorkbook.Connections
+        Err.Clear
+        If cn.Type = xlConnectionTypeOLEDB Then cn.OLEDBConnection.BackgroundQuery = False
+        cn.Refresh
+        If Err.Number = 0 Then n = n + 1 Else sErr = sErr & cn.Name & ": " & Err.Description & vbCrLf
+    Next cn
+    On Error GoTo 0
+    Application.ScreenUpdating = True
+    MsgBox n & " consulta(s) atualizada(s)." & IIf(sErr <> "", vbCrLf & vbCrLf & ">> com erro:" & vbCrLf & sErr, ""), _
+        IIf(sErr <> "", vbExclamation, vbInformation), "Atualizar planilha"
+End Sub
+
+' modo view automatico (auditor, 07/12/2026): a lupa e o painel ativam o modo
+' de exibicao da pessoa ANTES de filtrar, para o filtro nao mexer na tela dos
+' colegas. Se este Excel nao deixar a macro fazer isso, avisa UMA vez por sessao.
+Private Function MP_GarantirModo(ByVal ws As Worksheet) As Boolean
+    ' MODO DE EXIBICAO POR MAQUINA (auditor, 07/12/2026): cada computador usa o
+    ' modo com o NOME DO COMPUTADOR (mesma identidade da TB_Computador). Existindo,
+    ' a macro o ativa; nao existindo, cria UMA vez (nunca duplica: procura antes).
+    ' Sem o modo da maquina ativo, a macro NAO filtra: no Padrao o filtro muda a
+    ' tela de todos que estao com o arquivo aberto.
+    Dim v As Object, x As Object, oWs As Object, i As Long, nTot As Long
+    Dim sMaq As String, nErr As Long, sErr As String
+    Set oWs = ws
+    sMaq = Environ("COMPUTERNAME")
+    On Error Resume Next
+    ' 1. ja' esta' no modo desta maquina
+    Set v = oWs.NamedSheetViews.GetActive
+    If Not v Is Nothing Then
+        If U_Norm(CStr(v.Name)) = U_Norm(sMaq) Then
+            Err.Clear
+            MP_GarantirModo = True
+            Exit Function
+        End If
+    End If
+    Set v = Nothing
+    Err.Clear
+    ' 2. procura o modo da maquina na aba
+    nTot = oWs.NamedSheetViews.Count
+    For i = 0 To nTot
+        Set x = Nothing
+        Set x = oWs.NamedSheetViews.Item(i)
+        If Not x Is Nothing Then
+            If U_Norm(CStr(x.Name)) = U_Norm(sMaq) Then Set v = x: Exit For
+        End If
+    Next i
+    Err.Clear
+    ' 2b. segunda forma de percorrer: no teste de 07/12 a 1a forma listou "nenhum"
+    '     com dois modos existindo na aba - procurar mal aqui faria a macro tentar
+    '     CRIAR de novo o modo que ja' existe
+    If v Is Nothing Then
+        For Each x In oWs.NamedSheetViews
+            If U_Norm(CStr(x.Name)) = U_Norm(sMaq) Then Set v = x: Exit For
+        Next x
+        Err.Clear
+    End If
+    MP_LogP "modo view: " & nTot & " modo(s) na aba; '" & sMaq & "' " & IIf(v Is Nothing, "nao encontrado", "encontrado")
+    ' 3. nao existe: cria
+    If v Is Nothing Then
+        Set v = oWs.NamedSheetViews.Add(sMaq)
+        nErr = Err.Number: sErr = Err.Description: Err.Clear
+        MP_LogP "modo view: criar '" & sMaq & "' -> " & IIf(v Is Nothing, "FALHOU (erro " & nErr & " " & sErr & ")", "ok")
+    End If
+    If Not v Is Nothing Then v.Activate
+    nErr = Err.Number: sErr = Err.Description: Err.Clear
+    ' prova: o modo ativo e' o da maquina
+    Set x = Nothing
+    Set x = oWs.NamedSheetViews.GetActive
+    If Not x Is Nothing Then MP_GarantirModo = (U_Norm(CStr(x.Name)) = U_Norm(sMaq))
+    Err.Clear
+    MP_LogP "modo view: '" & sMaq & "' " & IIf(MP_GarantirModo, "ativo", "NAO ativo" & IIf(nErr <> 0, " (erro " & nErr & " " & sErr & ")", ""))
+    If Not MP_GarantirModo Then
+        On Error GoTo 0
+        MsgBox "Filtro NAO aplicado: este computador ainda nao tem o seu Modo de exibicao nesta aba" & vbCrLf & _
+            "(no Padrao, o filtro mudaria a tela de todos que estao com o arquivo aberto)." & vbCrLf & vbCrLf & _
+            "A macro nao conseguiu cria-lo. Crie uma vez, so' neste computador e nesta aba:" & vbCrLf & _
+            "  1. Exibir > Modo de exibicao de planilha > Novo" & vbCrLf & _
+            "  2. Opcoes > renomeie para:  " & sMaq & vbCrLf & _
+            "Depois disso o menu ativa esse modo sozinho.", vbExclamation, "Menu de pesquisa"
+    End If
+End Function
+
+'================================================================
+' Chamadas pela janela (Public: o codigo da janela as chama)
+'================================================================
+Public Sub MP_MontarCampos(ByVal frm As Object)
+    Dim ws As Worksheet, cfg As Collection, it As Variant, lo As ListObject, i As Long, t As Single
+    Dim lb As Object, cb As Object, v As Variant, c As Long, d As Object, k As Variant, a() As String, n As Long
+    Dim colsReal As Collection, sPasso As String
+    On Error GoTo Falha
+    sPasso = "inicio"
+    MP_LogP "montar campos: inicio"
+    Set ws = ActiveSheet
+    frm.Tag = ws.Name
+    frm.Caption = "Menu de pesquisa - " & ws.Name
+    Set lo = MP_Tabela(ws)
+    Set cfg = MP_Config(ws.Name, "campo")
+    frm.Controls("tbBusca").Text = MP_TextoPesquisa(ws)
+    ' secao "Filtros especificos" (recolhivel - auditor, 07/12/2026): abre para a
+    ' DIREITA, em coluna paralela ao menu principal (para baixo ocupava quase a tela
+    ' toda); fechada, a janela mostra so' a pesquisa e os atalhos
+    ' campo RESPONSAVEL (TB_Filtros, Tipo = Responsavel; ex.: "Atendente atual"):
+    ' fica no menu principal, entre a pesquisa e os atalhos, e e' obrigatorio para
+    ' os atalhos (auditor, 07/12/2026) - nunca entra nos Filtros especificos
+    Dim cfgR As Collection
+    Set cfgR = MP_Config(ws.Name, "responsavel")
+    If Not lo Is Nothing And cfgR.Count > 0 Then
+        v = lo.DataBodyRange.Value
+        Set colsReal = MP_ColsReal(ws.Name, lo)
+        Set lb = frm.Controls.Add("Forms.Label.1", "lbResp")
+        lb.BackStyle = 0
+        lb.Caption = CStr(cfgR(1)(0))
+        lb.Left = 8: lb.Top = 51: lb.Width = 115: lb.Height = 14
+        lb.Font.Name = "Segoe UI": lb.Font.Size = 9
+        Set cb = frm.Controls.Add("Forms.ComboBox.1", "cbResp")
+        cb.Left = 125: cb.Top = 48: cb.Width = 145: cb.Height = 18
+        cb.Font.Name = "Segoe UI": cb.Font.Size = 9
+        cb.Tag = CStr(cfgR(1)(0))
+        cb.MatchRequired = False
+        MP_EncherCombo cb, v, U_Col(lo, CStr(cfgR(1)(1))), colsReal
+        MP_RestaurarCombo cb, ws.Name
+    End If
+    ' botoes: Meus casos, os atalhos da aba e Limpar tudo, em 2 colunas
+    MP_ArrumarBotoes frm, ws.Name
+    t = 8
+    If lo Is Nothing Or cfg.Count = 0 Then
+        Set lb = frm.Controls.Add("Forms.Label.1", "lbAviso")
+        lb.BackStyle = 0
+        lb.Caption = "Esta aba nao tem campos na TB_Filtros (aba O_Admin.)."
+        lb.Left = MP_X_FILTROS: lb.Top = t: lb.Width = 262: lb.Height = 30
+        t = t + 34
+    Else
+        v = lo.DataBodyRange.Value
+        Set colsReal = MP_ColsReal(ws.Name, lo)
+        For Each it In cfg
+            i = i + 1
+            MP_LogP "  campo " & i & ": " & CStr(it(0))
+            c = U_Col(lo, CStr(it(1)))
+            Set lb = frm.Controls.Add("Forms.Label.1", "lb" & i)
+        lb.BackStyle = 0
+            lb.Caption = CStr(it(0))
+            lb.Left = MP_X_FILTROS: lb.Top = t + 3: lb.Width = 115: lb.Height = 14
+            ' fonte FIXA: sem isso o Windows escolhia tamanhos diferentes por rotulo (07/12/2026)
+            lb.Font.Name = "Segoe UI": lb.Font.Size = 9
+            Set cb = frm.Controls.Add("Forms.ComboBox.1", "cb" & i)
+            cb.Left = MP_X_FILTROS + 117: cb.Top = t: cb.Width = 145: cb.Height = 18
+            cb.Font.Name = "Segoe UI": cb.Font.Size = 9
+            cb.Tag = CStr(it(0))
+            cb.MatchRequired = False
+            ' Regra "lista ..." (TB_Filtros, coluna Regra) manda na lista do campo:
+            '   lista x; y; z             -> as opcoes escritas
+            '   lista Tabela[Coluna]      -> a validacao de dados daquela coluna
+            ' sem Regra: os valores usados na propria coluna (auditor, 08/12/2026)
+            If Left(U_Norm(CStr(it(2))), 6) = "lista " Then
+                cb.List = MP_ListaDaRegra(CStr(it(2)))
+            Else
+                MP_EncherCombo cb, v, c, colsReal
+            End If
+            MP_RestaurarCombo cb, ws.Name
+            t = t + 22
+        Next it
+    End If
+    ' Filtrar no fim da secao. A janela SEMPRE abre na posicao padrao, com os
+    ' Filtros especificos recolhidos (auditor, 07/12/2026); o "(N em uso)" do
+    ' botao avisa quando ha' filtro especifico aplicado
+    frm.Controls("btFiltrar").Top = t + 6
+    frm.Controls("btFiltrar").Left = MP_X_FILTROS
+    If mAberto Is Nothing Then Set mAberto = CreateObject("Scripting.Dictionary")
+    mAberto(ws.Name) = False
+    MP_Layout frm, False
+    MP_LogP "montar campos: fim (" & i & " campo(s))"
+    On Error Resume Next   ' no Initialize a janela ainda nao esta' visivel
+    frm.Controls("tbBusca").SetFocus
+    On Error GoTo 0
+    Exit Sub
+Falha:
+    MP_LogP "montar campos: ERRO " & Err.Number & " " & Err.Description & " (campo " & i & ")"
+    MsgBox "Erro ao montar o menu (campo " & i & "): " & Err.Number & " " & Err.Description, vbCritical, "Menu de pesquisa"
+End Sub
+
+' lista do campo = valores da coluna (ate' 300, ordenados)
+Private Sub MP_EncherCombo(ByVal cb As Object, ByRef v As Variant, ByVal c As Long, ByVal colsReal As Collection)
+    Dim d As Object, n As Long, a() As String, k As Variant
+    If c = 0 Then Exit Sub
+    Set d = CreateObject("Scripting.Dictionary")
+    For n = 1 To UBound(v, 1)
+        If Not IsError(v(n, c)) Then
+            If MP_LinhaReal(v, n, colsReal) Then
+                ' "0" e' o vazio que a consulta devolve (celula vazia na Base): fora da lista
+                If Trim(CStr(v(n, c))) <> "" And Trim(CStr(v(n, c))) <> "0" Then
+                    If VarType(v(n, c)) = vbDate Then
+                        d(Format(v(n, c), "dd/mm/yyyy")) = True
+                    Else
+                        d(Trim(CStr(v(n, c)))) = True
+                    End If
+                End If
+            End If
+        End If
+        If d.Count >= 300 Then Exit For
+    Next n
+    If d.Count = 0 Then Exit Sub
+    ReDim a(0 To d.Count - 1)
+    n = 0
+    For Each k In d.Keys
+        a(n) = CStr(k)
+        n = n + 1
+    Next k
+    MP_Ordenar a
+    cb.List = a
+End Sub
+
+' valor que o campo tinha no ultimo Filtrar desta aba
+Private Sub MP_RestaurarCombo(ByVal cb As Object, ByVal sAba As String)
+    If mCrit Is Nothing Then Exit Sub
+    If Not mCrit.Exists(sAba) Then Exit Sub
+    If mCrit(sAba).Exists(CStr(cb.Tag)) Then cb.Value = mCrit(sAba)(CStr(cb.Tag))
+End Sub
+
+' abre/fecha a secao "Filtros especificos"
+Public Sub MP_AlternarFiltros(ByVal frm As Object)
+    Dim b As Boolean
+    If mAberto Is Nothing Then Set mAberto = CreateObject("Scripting.Dictionary")
+    If mAberto.Exists(CStr(frm.Tag)) Then b = CBool(mAberto(CStr(frm.Tag)))
+    mAberto(CStr(frm.Tag)) = Not b
+    MP_Layout frm, Not b
+End Sub
+
+Private Sub MP_ArrumarBotoes(ByVal frm As Object, ByVal sAba As String)
+    Dim atl As Collection, nomes As New Collection, i As Long, k As Long, b As Object
+    Dim nTopo As Single
+    Set atl = MP_Atalhos(sAba)
+    ' aba SEM responsavel (Legenda, Parcerias, Clinicas): sem "Meus casos" e os
+    ' botoes sobem para logo abaixo da pesquisa
+    If MP_Config(sAba, "responsavel").Count > 0 Then
+        nomes.Add "btMeus"
+        frm.Controls("btMeus").Visible = True
+        nTopo = 76
+    Else
+        frm.Controls("btMeus").Visible = False
+        nTopo = 50
+    End If
+    For i = 1 To 3
+        Set b = frm.Controls("btA" & i)
+        If i <= atl.Count Then
+            b.Caption = CStr(atl(i)(0))
+            b.Visible = True
+            nomes.Add "btA" & i
+        Else
+            b.Visible = False
+        End If
+    Next i
+    nomes.Add "btLimpar"
+    For k = 1 To nomes.Count
+        Set b = frm.Controls(nomes(k))
+        b.Left = IIf(k Mod 2 = 1, 8, 141)
+        b.Top = nTopo + ((k - 1) \ 2) * 24
+    Next k
+    frm.Controls("btToggle").Top = nTopo + ((nomes.Count - 1) \ 2) * 24 + 30
+End Sub
+
+' coluna da secao "Filtros especificos", a direita do menu principal
+Private Function MP_X_FILTROS() As Single
+    MP_X_FILTROS = 290
+End Function
+
+Private Sub MP_Layout(ByVal frm As Object, ByVal bAberto As Boolean)
+    Dim ctl As Object
+    For Each ctl In frm.Controls
+        If ctl.Name <> "lbBusca" And ctl.Name <> "lbResp" And ctl.Name <> "cbResp" Then
+            If Left(ctl.Name, 2) = "cb" Or Left(ctl.Name, 2) = "lb" Then ctl.Visible = bAberto
+        End If
+    Next ctl
+    frm.Controls("btFiltrar").Visible = bAberto
+    frm.Controls("btToggle").Caption = "Filtros especificos" & MP_QtdAtivos(frm) & "  " & IIf(bAberto, ChrW(9666), ChrW(9656))
+    ' fechada: so' a coluna principal, com folga abaixo do botao (nao "grudado")
+    Dim hMin As Single: hMin = frm.Controls("btToggle").Top + 60
+    If bAberto Then
+        frm.Width = MP_X_FILTROS + 262 + 16
+        frm.Height = hMin
+        If frm.Controls("btFiltrar").Top + 52 > hMin Then frm.Height = frm.Controls("btFiltrar").Top + 52
+    Else
+        frm.Width = 286
+        frm.Height = hMin
+    End If
+End Sub
+
+Private Function MP_QtdAtivos(ByVal frm As Object) As String
+    Dim ctl As Object, n As Long
+    For Each ctl In frm.Controls
+        If Left(ctl.Name, 2) = "cb" And ctl.Name <> "cbResp" Then
+            If Trim(CStr(ctl.Value)) <> "" Then n = n + 1
+        End If
+    Next ctl
+    If n > 0 Then MP_QtdAtivos = "  (" & n & " em uso)"
+End Function
+
+' atalhos: "meus" ou a posicao ("1".."3") na lista de MP_Atalhos
+Public Sub MP_Rapido(ByVal frm As Object, ByVal sQual As String)
+    ' REGRA (auditor, 08/12/2026): so' "Meus casos" EXIGE o responsavel. Nos
+    ' outros atalhos ele e' opcional: preenchido, combina com o atalho; vazio, o
+    ' atalho vale para todos os responsaveis. Excecao configuravel: Regra
+    ' "obrigatorio nos atalhos" na linha Responsavel da TB_Filtros - todos os
+    ' atalhos exigem o responsavel (regra do O_Comercial decidida em 07/12/2026).
+    Dim cb As Object, bObrig As Boolean
+    On Error Resume Next
+    Set cb = frm.Controls("cbResp")
+    On Error GoTo 0
+    bObrig = MP_RespNosAtalhos(CStr(frm.Tag))
+    If sQual = "meus" Or bObrig Then
+        If cb Is Nothing Then
+            MsgBox "Esta aba nao tem o campo do responsavel (Tipo 'Responsavel' na TB_Filtros, aba O_Admin.).", vbExclamation, "Menu de pesquisa"
+            Exit Sub
+        End If
+        If Trim(CStr(cb.Value)) = "" Then
+            MsgBox "Escolha o seu nome em '" & cb.Tag & "' e clique de novo.", vbInformation, "Menu de pesquisa"
+            cb.SetFocus
+            Exit Sub
+        End If
+    End If
+    If sQual = "meus" Then
+        MP_GuardarModo frm.Tag, ""
+    Else
+        MP_GuardarModo frm.Tag, sQual
+    End If
+    MP_Filtrar frm
+End Sub
+
+' Regra da linha Responsavel da TB_Filtros contem "obrigatorio"?
+Private Function MP_RespNosAtalhos(ByVal sAba As String) As Boolean
+    Dim cfg As Collection
+    Set cfg = MP_Config(sAba, "responsavel")
+    If cfg.Count = 0 Then Exit Function
+    MP_RespNosAtalhos = (InStr(U_Norm(CStr(cfg(1)(2))), "obrigatorio") > 0)
+End Function
+
+Public Sub MP_Filtrar(ByVal frm As Object)
+    Dim ws As Worksheet, ctl As Object, d As Object
+    Set ws = ThisWorkbook.Worksheets(CStr(frm.Tag))
+    Set d = CreateObject("Scripting.Dictionary")
+    For Each ctl In frm.Controls
+        If Left(ctl.Name, 2) = "cb" Then
+            If Trim(CStr(ctl.Value)) <> "" Then d(CStr(ctl.Tag)) = Trim(CStr(ctl.Value))
+        End If
+    Next ctl
+    If mCrit Is Nothing Then Set mCrit = CreateObject("Scripting.Dictionary")
+    Set mCrit(ws.Name) = d
+    MP_DefinirBusca ws, Trim(Replace(Replace(frm.Controls("tbBusca").Text, vbCr, " "), vbLf, " "))
+    MP_Aplicar ws, MP_TextoPesquisa(ws)
+End Sub
+
+Public Sub MP_Limpar(ByVal frm As Object)
+    Dim ws As Worksheet, ctl As Object, c As Range
+    Set ws = ThisWorkbook.Worksheets(CStr(frm.Tag))
+    For Each ctl In frm.Controls
+        If Left(ctl.Name, 2) = "cb" Then ctl.Value = ""
+    Next ctl
+    frm.Controls("tbBusca").Text = ""
+    If Not mCrit Is Nothing Then
+        If mCrit.Exists(ws.Name) Then mCrit.Remove ws.Name
+    End If
+    MP_GuardarModo ws.Name, ""
+    MP_DefinirBusca ws, ""
+    MP_Aplicar ws, ""
+End Sub
+
+'================================================================
+' MOTOR
+'================================================================
+' escolhe as linhas (pesquisa + campos do painel + atalho) e filtra a 1a coluna
+Private Sub MP_Aplicar(ByVal ws As Worksheet, ByVal sPesq As String)
+    On Error GoTo Falha
+    Dim lo As ListObject, v As Variant, i As Long, j As Long, cols As Collection, it As Variant
+    Dim palavras As Variant, sLinha As String, ok As Boolean, d As Object, k As Variant, c As Long
+    Dim vals() As String, n As Long, nTot As Long, sModo As String, nPrazo As Long
+    Dim colsReal As Collection, dCol As Object, atl As Collection, aAt As Variant
+    Dim sTipoAt As String, nAt As Long, nBt As Long, dListaAt As Object
+    Set lo = MP_Tabela(ws)
+    If lo Is Nothing Then
+        MsgBox "Esta aba nao tem tabela.", vbExclamation, "Menu de pesquisa"
+        Exit Sub
+    End If
+    Application.ScreenUpdating = False
+    MP_Desproteger ws
+    ' depois de desproteger (em aba protegida o Excel nao cria o modo); sem o modo
+    ' desta maquina ativo, NAO filtra
+    If Not MP_GarantirModo(ws) Then GoTo Fim
+    v = lo.DataBodyRange.Value
+    ' colunas da pesquisa
+    Set cols = New Collection
+    For Each it In MP_Config(ws.Name, "pesquisa")
+        c = U_Col(lo, CStr(it(1)))
+        If c > 0 Then cols.Add c
+    Next it
+    palavras = Split(Trim(MP_NormBusca(sPesq, True)), " ")
+    ' campos do painel
+    Set d = Nothing
+    If Not mCrit Is Nothing Then
+        If mCrit.Exists(ws.Name) Then Set d = mCrit(ws.Name)
+    End If
+    ' atalho em uso (sModo = posicao na lista de MP_Atalhos; "" = so' Meus casos)
+    sModo = MP_Modo(ws.Name)
+    If sModo <> "" Then
+        Set atl = MP_Atalhos(ws.Name)
+        If Val(sModo) < 1 Or Val(sModo) > atl.Count Then
+            sModo = ""
+        Else
+            aAt = atl(Val(sModo))
+            nPrazo = U_Col(lo, CStr(aAt(1)))
+            If nPrazo = 0 Then
+                Application.ScreenUpdating = True
+                MsgBox "Atalho '" & aAt(0) & "': a coluna '" & aAt(1) & "' nao existe na tabela desta aba (TB_Filtros, aba O_Admin.).", vbExclamation, "Menu de pesquisa"
+                GoTo Fim
+            End If
+            If Not MP_LerRegra(CStr(aAt(2)), sTipoAt, nAt, nBt, dListaAt) Then
+                Application.ScreenUpdating = True
+                MsgBox "Atalho '" & aAt(0) & "': regra '" & aAt(2) & "' nao entendida (TB_Filtros, coluna Regra)." & vbCrLf & _
+                    "Use: ate N | de A a B | igual x; y | exceto x; y", vbExclamation, "Menu de pesquisa"
+                GoTo Fim
+            End If
+        End If
+    End If
+
+    Set colsReal = MP_ColsReal(ws.Name, lo)
+    Set dCol = CreateObject("Scripting.Dictionary")
+    If Not d Is Nothing Then
+        For Each k In d.Keys
+            dCol(k) = MP_ColDoCampo(ws.Name, lo, CStr(k))
+        Next k
+    End If
+    ReDim vals(0 To UBound(v, 1))
+    For i = 1 To UBound(v, 1)
+        If MP_LinhaReal(v, i, colsReal) Then
+            ok = True
+            ' pesquisa: todas as palavras em alguma das colunas
+            If Trim(sPesq) <> "" Then
+                sLinha = ""
+                For Each it In cols
+                    If Not IsError(v(i, it)) Then sLinha = sLinha & "|" & MP_NormBusca(MP_Txt(v(i, it)), False)
+                Next it
+                For j = LBound(palavras) To UBound(palavras)
+                    If palavras(j) <> "" Then
+                        If InStr(sLinha, Replace(palavras(j), " ", "")) = 0 Then ok = False: Exit For
+                    End If
+                Next j
+            End If
+            ' campos do painel: igualdade sem acento/maiuscula; data compara o dia
+            If ok And Not d Is Nothing Then
+                For Each k In d.Keys
+                    c = dCol(k)
+                    If c > 0 Then
+                        If IsError(v(i, c)) Then
+                            ok = False
+                        ElseIf IsDate(d(k)) And VarType(v(i, c)) = vbDate Then
+                            If Int(CDbl(v(i, c))) <> Int(CDbl(CDate(d(k)))) Then ok = False
+                        ElseIf U_Norm(MP_Txt(v(i, c))) <> U_Norm(CStr(d(k))) Then
+                            ok = False
+                        End If
+                    End If
+                    If Not ok Then Exit For
+                Next k
+            End If
+            ' atalho
+            If ok And sModo <> "" Then ok = MP_PassaAtalho(v(i, nPrazo), sTipoAt, nAt, nBt, dListaAt)
+            If ok Then
+                vals(n) = MP_Txt(v(i, 1))
+                n = n + 1
+            End If
+            nTot = nTot + 1
+        End If
+    Next i
+
+    If lo.AutoFilter Is Nothing Then lo.Range.AutoFilter
+    If n = 0 Then
+        lo.Range.AutoFilter Field:=1, Criteria1:="=#nenhum#"
+    Else
+        ReDim Preserve vals(0 To n - 1)
+        lo.Range.AutoFilter Field:=1, Criteria1:=vals, Operator:=xlFilterValues
+    End If
+    lo.ShowAutoFilterDropDown = False
+    MP_Proteger ws
+    Application.ScreenUpdating = True
+    Dim sStatus As String
+    sStatus = n & " de " & nTot & " caso(s)"
+    If sModo <> "" Then sStatus = sStatus & " - " & CStr(aAt(0))
+    Application.StatusBar = sStatus
+    If n = 0 Then MsgBox "Nenhum caso encontrado com esses filtros.", vbInformation, "Filtros"
+Fim:
+    MP_Proteger ws
+    Application.ScreenUpdating = True
+    Exit Sub
+Falha:
+    Application.ScreenUpdating = True
+    MsgBox "Erro " & Err.Number & ": " & Err.Description, vbCritical, "Filtros"
+    On Error Resume Next
+    MP_Proteger ws
+End Sub
+
+' linha com caso de verdade: alguma coluna de pesquisa (fora codigos) preenchida
+' v vai por REFERENCIA: com ByVal o VBA COPIAVA a tabela inteira (10000 x 35)
+' a cada linha conferida - 130 mil copias ao montar o painel, e o Excel ficava
+' "Nao esta' respondendo" (a causa real dos travamentos de 07/12/2026).
+Private Function MP_LinhaReal(ByRef v As Variant, ByVal i As Long, ByVal colsReal As Collection) As Boolean
+    Dim c As Variant
+    For Each c In colsReal
+        If Not IsError(v(i, c)) Then
+            If Trim(CStr(v(i, c))) <> "" Then
+                MP_LinhaReal = True
+                Exit Function
+            End If
+        End If
+    Next c
+End Function
+
+' colunas que dizem se a linha tem caso: as de pesquisa, menos as de codigo
+Private Function MP_ColsReal(ByVal sAba As String, ByVal lo As ListObject) As Collection
+    Dim it As Variant, c As Long
+    Set MP_ColsReal = New Collection
+    For Each it In MP_Config(sAba, "pesquisa")
+        If Left(U_Norm(CStr(it(1))), 4) <> "cod." Then
+            c = U_Col(lo, CStr(it(1)))
+            If c > 0 Then MP_ColsReal.Add c
+        End If
+    Next it
+End Function
+
+' sem acento, minuscula, sem espaco/ponto/traco/parenteses/barra (bManterEspaco: separa palavras)
+Private Function MP_NormBusca(ByVal s As String, ByVal bManterEspaco As Boolean) As String
+    Dim v As Variant
+    s = U_Norm(s)
+    For Each v In Array(".", "-", "(", ")", "/", ",", ChrW(160))
+        s = Replace(s, CStr(v), "")
+    Next v
+    If Not bManterEspaco Then s = Replace(s, " ", "")
+    MP_NormBusca = s
+End Function
+
+Private Function MP_Txt(ByVal v As Variant) As String
+    If IsError(v) Then Exit Function
+    If VarType(v) = vbDate Then
+        MP_Txt = Format(v, "dd/mm/yyyy")
+    Else
+        MP_Txt = CStr(v)
+    End If
+End Function
+
+'================================================================
+' Configuracao (TB_Filtros: Aba | Tipo | Rotulo | Coluna)
+'================================================================
+Private Function MP_Config(ByVal sAba As String, ByVal sTipo As String) As Collection
+    Dim lo As ListObject, cA As Long, cT As Long, cR As Long, cC As Long, cG As Long, v As Variant, i As Long
+    Set MP_Config = New Collection
+    Set lo = U_Tabela("TB_Filtros")
+    If lo Is Nothing Then Exit Function
+    If lo.DataBodyRange Is Nothing Then Exit Function
+    cA = U_Col(lo, "Aba"): cT = U_Col(lo, "Tipo"): cR = U_Col(lo, "Rótulo"): cC = U_Col(lo, "Coluna")
+    If cA = 0 Or cT = 0 Or cR = 0 Or cC = 0 Then Exit Function
+    cG = U_Col(lo, "Regra")              ' coluna opcional (atalhos)
+    v = lo.DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        If U_Norm(CStr(v(i, cA))) = U_Norm(sAba) And U_Norm(CStr(v(i, cT))) = U_Norm(sTipo) Then
+            MP_Config.Add Array(CStr(v(i, cR)), CStr(v(i, cC)), IIf(cG > 0, CStr(v(i, IIf(cG > 0, cG, 1))), ""))
+        End If
+    Next i
+End Function
+
+' ATALHOS da aba (auditor, 07/12/2026): linhas da TB_Filtros com Tipo = Atalho,
+' na ordem da tabela (ate' 3). Cada uma: Rotulo = texto do botao, Coluna = coluna
+' que o atalho olha, Regra =
+'   ate N          data da coluna <= hoje + N        (ex.: "ate 0" = vencidos)
+'   semana         data da coluna na semana atual (domingo a sabado)
+'   de A a B       hoje + A <= data <= hoje + B      (ex.: "de 1 a 7")
+'   igual x; y     valor da coluna e' um destes       (ex.: "igual 4; 5")
+'   exceto x; y    valor da coluna NAO e' um destes
+' Sem linhas de Atalho, vale o legado do O_Comercial: Prazo + Dias viram
+' "Followups pendentes" (ate 0) e "Followups vencendo" (de 1 a Dias).
+Private Function MP_Atalhos(ByVal sAba As String) As Collection
+    Dim it As Variant, cfgP As Collection, nDias As Long
+    Set MP_Atalhos = New Collection
+    For Each it In MP_Config(sAba, "atalho")
+        If MP_Atalhos.Count < 3 Then MP_Atalhos.Add it
+    Next it
+    If MP_Atalhos.Count > 0 Then Exit Function
+    Set cfgP = MP_Config(sAba, "prazo")
+    If cfgP.Count = 0 Then Exit Function
+    nDias = 7
+    For Each it In MP_Config(sAba, "dias")
+        If IsNumeric(it(1)) Then nDias = CLng(it(1))
+    Next it
+    MP_Atalhos.Add Array("Followups pendentes", CStr(cfgP(1)(1)), "ate 0")
+    MP_Atalhos.Add Array("Followups vencendo", CStr(cfgP(1)(1)), "de 1 a " & nDias)
+End Function
+
+' le a regra: sTipo = "ate" | "de" | "igual" | "exceto"; devolve False se invalida
+Private Function MP_LerRegra(ByVal sRegra As String, sTipo As String, nA As Long, nB As Long, dLista As Object) As Boolean
+    Dim s As String, p As Variant, x As Variant
+    s = U_Norm(sRegra)
+    Set dLista = CreateObject("Scripting.Dictionary")
+    If Left(s, 4) = "ate " Then
+        If Not IsNumeric(Trim(Mid(s, 5))) Then Exit Function
+        sTipo = "ate": nB = CLng(Trim(Mid(s, 5)))
+    ElseIf Left(s, 3) = "de " And InStr(s, " a ") > 0 Then
+        p = Split(Mid(s, 4), " a ")
+        If UBound(p) <> 1 Then Exit Function
+        If Not IsNumeric(Trim(p(0))) Or Not IsNumeric(Trim(p(1))) Then Exit Function
+        sTipo = "de": nA = CLng(Trim(p(0))): nB = CLng(Trim(p(1)))
+    ElseIf s = "semana" Then
+        ' semana atual, de domingo a sabado (ex.: aniversariantes da semana)
+        sTipo = "de": nA = 1 - Weekday(Date, vbSunday): nB = nA + 6
+    ElseIf Left(s, 6) = "igual " Or Left(s, 7) = "exceto " Then
+        sTipo = IIf(Left(s, 6) = "igual ", "igual", "exceto")
+        For Each x In Split(Mid(s, IIf(sTipo = "igual", 7, 8)), ";")
+            If Trim(CStr(x)) <> "" Then dLista(U_Norm(CStr(x))) = True
+        Next x
+        If dLista.Count = 0 Then Exit Function
+    Else
+        Exit Function
+    End If
+    MP_LerRegra = True
+End Function
+
+' o valor da linha passa no atalho?
+Private Function MP_PassaAtalho(ByVal x As Variant, ByVal sTipo As String, ByVal nA As Long, ByVal nB As Long, ByVal dLista As Object) As Boolean
+    Dim nDia As Long
+    If IsError(x) Then Exit Function
+    Select Case sTipo
+        Case "ate", "de"
+            If VarType(x) = vbDate Or (IsNumeric(x) And Not IsEmpty(x) And VarType(x) <> vbString) Then
+                nDia = Int(CDbl(x)) - Int(CDbl(Date))
+                If sTipo = "ate" Then
+                    MP_PassaAtalho = (nDia <= nB)
+                Else
+                    MP_PassaAtalho = (nDia >= nA And nDia <= nB)
+                End If
+            End If
+        Case "igual"
+            MP_PassaAtalho = dLista.Exists(U_Norm(MP_Txt(x)))
+        Case "exceto"
+            MP_PassaAtalho = Not dLista.Exists(U_Norm(MP_Txt(x)))
+    End Select
+End Function
+
+Private Function MP_ColDoCampo(ByVal sAba As String, ByVal lo As ListObject, ByVal sRot As String) As Long
+    Dim it As Variant
+    Dim sTipo As Variant
+    For Each sTipo In Array("responsavel", "campo")
+        For Each it In MP_Config(sAba, CStr(sTipo))
+            If U_Norm(CStr(it(0))) = U_Norm(sRot) Then
+                MP_ColDoCampo = U_Col(lo, CStr(it(1)))
+                Exit Function
+            End If
+        Next it
+    Next sTipo
+End Function
+
+Private Function MP_Tabela(ByVal ws As Worksheet) As ListObject
+    If ws.ListObjects.Count > 0 Then Set MP_Tabela = ws.ListObjects(1)
+End Function
+
+Private Function MP_Combo(ByVal frm As Object, ByVal sInicio As String) As Object
+    Dim ctl As Object
+    For Each ctl In frm.Controls
+        If Left(ctl.Name, 2) = "cb" Then
+            If Left(U_Norm(CStr(ctl.Tag)), Len(sInicio)) = U_Norm(sInicio) Then
+                Set MP_Combo = ctl
+                Exit Function
+            End If
+        End If
+    Next ctl
+End Function
+
+Private Sub MP_GuardarModo(ByVal sAba As String, ByVal sModo As String)
+    If mModo Is Nothing Then Set mModo = CreateObject("Scripting.Dictionary")
+    mModo(sAba) = sModo
+End Sub
+
+Private Function MP_Modo(ByVal sAba As String) As String
+    If mModo Is Nothing Then Exit Function
+    If mModo.Exists(sAba) Then MP_Modo = mModo(sAba)
+End Function
+
+'================================================================
+' Celula de pesquisa: a lupa e' um botao; a celula e' a que esta' sob ela
+' (se a celula mesclada passa por baixo) ou logo a esquerda
+'================================================================
+Private Function MP_CelulaPesquisa(ByVal ws As Worksheet) As Range
+    Dim shp As Shape, c As Range
+    On Error Resume Next
+    Set shp = ws.Shapes(Application.Caller)
+    On Error GoTo 0
+    If shp Is Nothing Then
+        Set MP_CelulaPesquisa = MP_CelulaPesquisaGuardada(ws)
+        Exit Function
+    End If
+    Set c = shp.TopLeftCell
+    If Not c.MergeCells Then Set c = c.Offset(0, -1)
+    Set MP_CelulaPesquisa = c.MergeArea.Cells(1, 1)
+    MP_GuardarCelula ws, MP_CelulaPesquisa
+End Function
+
+' a celula fica guardada num nome da aba (para o painel e o Limpar acharem)
+Private Sub MP_GuardarCelula(ByVal ws As Worksheet, ByVal c As Range)
+    On Error Resume Next
+    ws.Names("MP_Pesquisa").Delete
+    ws.Names.Add Name:="MP_Pesquisa", RefersTo:="='" & ws.Name & "'!" & c.Address, Visible:=False
+End Sub
+
+Private Function MP_CelulaPesquisaGuardada(ByVal ws As Worksheet) As Range
+    On Error Resume Next
+    Set MP_CelulaPesquisaGuardada = ws.Names("MP_Pesquisa").RefersToRange
+End Function
+
+Private Function MP_TextoPesquisa(ByVal ws As Worksheet) As String
+    Dim shp As Shape
+    If Not mBusca Is Nothing Then
+        If mBusca.Exists(ws.Name) Then
+            MP_TextoPesquisa = mBusca(ws.Name)
+            Exit Function
+        End If
+    End If
+    ' depois de reabrir o arquivo: o que a barra mostra (menos a dica)
+    Set shp = MP_BarraPesquisa(ws)
+    If Not shp Is Nothing Then MP_TextoPesquisa = MP_TextoDaFigura(shp)
+    If MP_TextoPesquisa = MP_DICA Then MP_TextoPesquisa = ""
+End Function
+
+' a barra de pesquisa: a figura chamada "Pesquisa"; sem ela, a figura sem
+' macro que fica a esquerda da lupa, na mesma altura
+Private Function MP_BarraPesquisa(ByVal ws As Worksheet) As Shape
+    Dim s As Shape, lupa As Shape, sMacro As String
+    On Error Resume Next
+    Set MP_BarraPesquisa = ws.Shapes("Pesquisa")
+    If Not MP_BarraPesquisa Is Nothing Then Exit Function
+    ' so' pelo nome: sem a figura 'Pesquisa' nao ha' barra (o painel tem a pesquisa)
+
+End Function
+
+Private Function MP_TextoDaFigura(ByVal shp As Shape) As String
+    On Error Resume Next
+    MP_TextoDaFigura = Trim(Replace(Replace(shp.TextFrame2.TextRange.Text, vbCr, " "), vbLf, " "))
+End Function
+
+'================================================================
+' Protecao: travadas as colunas com formula (vem da consulta), livres as de
+' anotacao e a celula de pesquisa; filtro permitido, ordenar bloqueado
+'================================================================
+Private Sub MP_Desproteger(ByVal ws As Worksheet)
+    U_Desproteger ws
+End Sub
+
+Private Sub MP_Proteger(ByVal ws As Worksheet)
+    On Error Resume Next
+    Dim lo As ListObject, i As Long, c As Range
+    Set lo = MP_Tabela(ws)
+    If Not lo Is Nothing Then
+        For i = 1 To lo.ListColumns.Count
+            lo.ListColumns(i).DataBodyRange.Locked = lo.DataBodyRange.Cells(1, i).HasFormula
+        Next i
+        lo.HeaderRowRange.Locked = True
+    End If
+    ws.Protect Password:=U_SENHA, DrawingObjects:=True, Contents:=True, Scenarios:=True, UserInterfaceOnly:=True, _
+        AllowFiltering:=True, AllowFormattingColumns:=True, AllowFormattingRows:=True
+End Sub
+
+' Ordena a lista do campo. A versao de 07/12 17.05 normalizava (U_Norm) DENTRO
+' da comparacao de uma ordenacao quadratica: 13 campos x ate' 300 valores =
+' dezenas de milhoes de operacoes, e o Excel ficava "Nao esta' respondendo".
+' Agora: a chave normalizada e' calculada UMA vez por valor e a ordenacao e'
+' quicksort.
+Private Sub MP_Ordenar(ByRef a() As String)
+    Dim k() As String, i As Long
+    If UBound(a) <= LBound(a) Then Exit Sub
+    ReDim k(LBound(a) To UBound(a))
+    For i = LBound(a) To UBound(a)
+        k(i) = U_Norm(a(i))
+    Next i
+    MP_Quick a, k, LBound(a), UBound(a)
+End Sub
+
+Private Sub MP_Quick(ByRef a() As String, ByRef k() As String, ByVal lo As Long, ByVal hi As Long)
+    Dim i As Long, j As Long, p As String, t As String
+    i = lo: j = hi
+    p = k((lo + hi) \ 2)
+    Do While i <= j
+        Do While k(i) < p
+            i = i + 1
+        Loop
+        Do While k(j) > p
+            j = j - 1
+        Loop
+        If i <= j Then
+            t = k(i): k(i) = k(j): k(j) = t
+            t = a(i): a(i) = a(j): a(j) = t
+            i = i + 1: j = j - 1
+        End If
+    Loop
+    If lo < j Then MP_Quick a, k, lo, j
+    If i < hi Then MP_Quick a, k, i, hi
+End Sub
+
+'================================================================
+' A JANELA (montada por codigo; precisa de acesso ao VBA)
+'================================================================
+' log de diagnostico do painel (um arquivo por abertura, em Historico de macros
+' no repositorio; sem repositorio vai para a pasta temporaria). Sem dado de cliente.
+Private Sub MP_LogP(ByVal s As String)
+    Static sArq As String, tIni As Double
+    On Error Resume Next
+    If sArq = "" Or Left(s, 12) = "abrir painel" Then
+        sArq = U_LogNovo("MenuDePesquisa")
+        tIni = Timer
+    End If
+    U_Log sArq, Format(Timer - tIni, "0.00") & "s  " & s
+End Sub
+
+Private Function MP_PainelExiste() As Boolean
+    MP_PainelExiste = MP_FormExiste(MP_FORM)
+End Function
+
+' sem acesso ao VBA (maquina da equipe) responde pelo que esta' carregavel
+Private Function MP_FormExiste(ByVal sNome As String) As Boolean
+    Dim vbc As Object, f As Object
+    On Error Resume Next
+    Set vbc = ThisWorkbook.VBProject.VBComponents(sNome)
+    If Err.Number <> 0 Then
+        Err.Clear
+        Set f = VBA.UserForms.Add(sNome)
+        If Err.Number = 0 And Not f Is Nothing Then
+            Unload f
+            MP_FormExiste = True
+        End If
+        Exit Function
+    End If
+    MP_FormExiste = Not vbc Is Nothing
+End Function
+
+' cria (ou recria, se a versao mudou) a janela MP_Painel. True = existe e esta' em dia
+Public Function MP_GarantirMenu() As Boolean
+    On Error GoTo Falha
+    Dim vbp As Object, vbc As Object, ctl As Object, s As String
+    Set vbp = ThisWorkbook.VBProject
+    ' apaga as janelas de versoes antigas (e as dos nomes antigos)
+    Dim oC As Object, colApagar As New Collection
+    For Each oC In vbp.VBComponents
+        If (Left(oC.Name, 7) = "MP_Menu" And oC.Name <> MP_FORM) Or Left(oC.Name, 9) = "PP_Painel" Or Left(oC.Name, 9) = "FL_Painel" Or oC.Name = "FL_Busca" Then colApagar.Add oC
+    Next oC
+    For Each oC In colApagar
+        vbp.VBComponents.Remove oC
+    Next oC
+    On Error Resume Next
+    Set vbc = vbp.VBComponents(MP_FORM)
+    On Error GoTo Falha
+    If Not vbc Is Nothing Then
+        MP_GarantirMenu = MP_GarantirCad() And MP_GarantirFu()
+        Exit Function
+    End If
+    Set vbc = vbp.VBComponents.Add(3)
+    vbc.Name = MP_FORM
+    vbc.Properties("Caption") = "Filtros"
+    vbc.Properties("Width") = 286
+    vbc.Properties("Height") = 420
+    vbc.Properties("Tag") = MP_VERSAO
+    ' cores da planilha (auditor, 07/12/2026): fundo azul claro, botoes
+    ' azul-marinho e destaque petroleo, texto branco SEM negrito
+    vbc.Properties("BackColor") = RGB(232, 238, 248)
+    Dim lbP As Object, tbP As Object
+    Set lbP = vbc.Designer.Controls.Add("Forms.Label.1")
+    lbP.Name = "lbBusca": lbP.Caption = "Pesquisar (nome, representante, telefone, CPF ou codigo):"
+    lbP.Left = 8: lbP.Top = 6: lbP.Width = 240: lbP.Height = 12
+    lbP.Font.Name = "Segoe UI": lbP.Font.Size = 9
+    lbP.BackStyle = 0
+    Set tbP = vbc.Designer.Controls.Add("Forms.TextBox.1")
+    tbP.Name = "tbBusca": tbP.Left = 8: tbP.Top = 20: tbP.Width = 234: tbP.Height = 20
+    tbP.Font.Name = "Segoe UI": tbP.Font.Size = 10
+    ' lupa no fim da barra (auditor, 07/12/2026): pesquisa; o Filtrar fica para os campos.
+    ' Desenho da lupa = icone de pesquisa da fonte de simbolos do Windows (Segoe MDL2 Assets)
+    Dim bL As Object
+    Set bL = vbc.Designer.Controls.Add("Forms.CommandButton.1")
+    bL.Name = "btLupa": bL.Left = 244: bL.Top = 20: bL.Width = 26: bL.Height = 20
+    bL.Font.Name = "Segoe MDL2 Assets": bL.Font.Size = 10
+    bL.Caption = ChrW(&HE721)
+    bL.ControlTipText = "Pesquisar"
+    bL.BackColor = RGB(31, 56, 100): bL.ForeColor = RGB(255, 255, 255)
+    MP_Botao vbc, "btMeus", "Meus casos", 8, 76, 129
+    MP_Botao vbc, "btA1", "Atalho 1", 141, 76, 129
+    MP_Botao vbc, "btA2", "Atalho 2", 8, 100, 129
+    MP_Botao vbc, "btA3", "Atalho 3", 141, 100, 129
+    MP_Botao vbc, "btLimpar", "Limpar tudo", 141, 100, 129
+    MP_Botao vbc, "btToggle", "Filtros especificos  " & ChrW(9656), 8, 130, 262
+    MP_Botao vbc, "btFiltrar", "Filtrar", 290, 300, 262
+    vbc.Designer.Controls("btLupa").Default = True        ' Enter na pesquisa = lupa
+    vbc.Designer.Controls("btToggle").BackColor = RGB(23, 107, 135)
+    vbc.Designer.Controls("btFiltrar").BackColor = RGB(23, 107, 135)
+
+    s = "Option Explicit" & vbCrLf & _
+        "Private Sub UserForm_Initialize(): MP_MontarCampos Me: End Sub" & vbCrLf & _
+        "Private Sub btMeus_Click(): MP_Rapido Me, ""meus"": End Sub" & vbCrLf & _
+        "Private Sub btA1_Click(): MP_Rapido Me, ""1"": End Sub" & vbCrLf & _
+        "Private Sub btA2_Click(): MP_Rapido Me, ""2"": End Sub" & vbCrLf & _
+        "Private Sub btA3_Click(): MP_Rapido Me, ""3"": End Sub" & vbCrLf & _
+        "Private Sub btFiltrar_Click(): MP_Filtrar Me: End Sub" & vbCrLf & _
+        "Private Sub btLupa_Click(): MP_Filtrar Me: End Sub" & vbCrLf & _
+        "Private Sub btLimpar_Click(): MP_Limpar Me: End Sub" & vbCrLf & _
+        "Private Sub btToggle_Click(): MP_AlternarFiltros Me: End Sub" & vbCrLf & _
+        "Private Sub tbBusca_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer): If KeyCode = 27 Then Unload Me" & vbCrLf & _
+        "End Sub" & vbCrLf
+    With vbc.CodeModule
+        If .CountOfLines > 0 Then .DeleteLines 1, .CountOfLines
+        .AddFromString s
+    End With
+    MP_GarantirMenu = MP_GarantirCad() And MP_GarantirFu()
+    Exit Function
+Falha:
+    MP_GarantirMenu = False
+End Function
+
+Private Sub MP_Botao(ByVal vbc As Object, ByVal sNome As String, ByVal sTexto As String, ByVal x As Single, ByVal y As Single, ByVal w As Single)
+    Dim b As Object
+    Set b = vbc.Designer.Controls.Add("Forms.CommandButton.1")
+    b.Name = sNome
+    b.Caption = sTexto
+    b.Left = x: b.Top = y: b.Width = w: b.Height = 20
+    b.Font.Name = "Segoe UI": b.Font.Size = 9
+    b.BackColor = RGB(31, 56, 100): b.ForeColor = RGB(255, 255, 255)
+End Sub
+
+'================================================================
+' FOLLOWUP DA O_JURIDICO (era o botao "Cadastrar" - auditor, 08/12/2026; em
+' 10/12/2026: botao e janela "Followup", "Registrar", "Anotações", datas N/A e Desfazer)
+' Janela flutuante como o Menu de pesquisa; quem grava e' o modulo Lancamento
+' (LC_GravarAndamento: ficha + O_Juridico; modo teste = copia da ficha).
+'================================================================
+
+Private Function MP_CAD() As String
+    MP_CAD = "MP_Cad_" & Replace(Replace(Replace(MP_VERSAO, ".", ""), "-", ""), " ", "")
+End Function
+
+' nome antigo do botao (o Atualizar modulos troca a macro do botao)
+Public Sub CadastrarAndamento_Juridico()
+    Followup_Juridico
+End Sub
+
+Public Sub Followup_Juridico()
+    Dim f As Object
+    For Each f In VBA.UserForms
+        If f.Name = MP_CAD Then
+            f.Controls("tbCaso").SetFocus
+            Exit Sub
+        End If
+    Next f
+    On Error Resume Next
+    Set f = VBA.UserForms.Add(MP_CAD)
+    If Err.Number <> 0 Or f Is Nothing Then
+        On Error GoTo 0
+        MsgBox "A janela de cadastro desta versao ainda nao foi montada neste arquivo." & vbCrLf & _
+            "Rode o Atualizar modulos (maquina do administrador) e tente de novo.", vbExclamation, "Followup"
+        Exit Sub
+    End If
+    On Error GoTo 0
+    f.Show 0
+End Sub
+
+' chamada pelo Lancamento depois de gravar na O_Juridico
+Public Sub MP_ProtegerAba(ByVal ws As Worksheet)
+    MP_Proteger ws
+End Sub
+
+Public Sub MP_CadMontar(ByVal frm As Object)
+    On Error Resume Next
+    frm.Caption = "Followup - O_Jurídico (andamento/anotação)"
+    frm.Controls("cbTeste").List = Array("Sim", "Não")
+    frm.Controls("cbTeste").Value = "Sim"
+    ' Registrador(a): texto LIVRE (os nomes mudam muito - auditor, 08/12/2026);
+    ' a gravacao padroniza (espacos e Nome Proprio)
+    frm.Controls("cbPed").List = Split(MP_PEDIDOS & ";N/A", ";")
+    frm.Controls("cbTpA").List = MP_ListaTiposNA()
+    frm.Controls("cbTpP").List = MP_ListaTiposNA()
+    frm.Controls("tbCaso").SetFocus
+End Sub
+
+' opcoes do Tipo: as da validacao da coluna Tipo da O_Juridico; sem ela, a lista fixa
+Private Function MP_ListaDaRegra(ByVal sRegra As String) As Variant
+    Dim s As String, x As Variant, d As Object, a() As String, n As Long, k As Variant
+    s = Trim(Mid(Trim(sRegra), 7))
+    If InStr(s, "[") > 1 And Right(s, 1) = "]" Then
+        MP_ListaDaRegra = MP_ListaValidacao(Trim(Left(s, InStr(s, "[") - 1)), Mid(s, InStr(s, "[") + 1, Len(s) - InStr(s, "[") - 1), "")
+        Exit Function
+    End If
+    Set d = CreateObject("Scripting.Dictionary")
+    For Each x In Split(s, ";")
+        If Trim(CStr(x)) <> "" Then d(Trim(CStr(x))) = True
+    Next x
+    If d.Count = 0 Then MP_ListaDaRegra = Array(): Exit Function
+    ReDim a(0 To d.Count - 1)
+    For Each k In d.Keys
+        a(n) = CStr(k): n = n + 1
+    Next k
+    MP_ListaDaRegra = a
+End Function
+
+Private Function MP_ListaTipos() As Variant
+    MP_ListaTipos = MP_ListaValidacao("TO_Jurídico", "Tipo", MP_TIPOS)
+End Function
+
+' a lista do Tipo + N/A (anotacao avulsa - 10/12/2026)
+Private Function MP_ListaTiposNA() As Variant
+    Dim a As Variant, b() As String, i As Long
+    a = MP_ListaTipos()
+    If Not IsArray(a) Then MP_ListaTiposNA = Array("N/A"): Exit Function
+    If UBound(a) < LBound(a) Then MP_ListaTiposNA = Array("N/A"): Exit Function
+    ReDim b(0 To UBound(a) - LBound(a) + 1)
+    For i = LBound(a) To UBound(a)
+        b(i - LBound(a)) = CStr(a(i))
+        If U_Norm(CStr(a(i))) = "n/a" Then MP_ListaTiposNA = a: Exit Function
+    Next i
+    b(UBound(b)) = "N/A"
+    MP_ListaTiposNA = b
+End Function
+
+' lista de uma coluna: (1) a da VALIDACAO de dados da 1a celula; (2) sem ela,
+' os valores distintos ja' usados na coluna; (3) sem nada, a lista fixa sFixa
+Private Function MP_ListaValidacao(ByVal sTab As String, ByVal sCol As String, ByVal sFixa As String) As Variant
+    On Error Resume Next
+    Dim lo As ListObject, c As Long, s As String, v As Variant, x As Variant, d As Object, k As Variant, a() As String, n As Long
+    Dim bOrdenar As Boolean
+    Set d = CreateObject("Scripting.Dictionary")
+    Set lo = U_Tabela(sTab)
+    If Not lo Is Nothing Then
+        c = U_Col(lo, sCol)
+        If c > 0 Then s = lo.DataBodyRange.Cells(1, c).Validation.Formula1
+        If Left(s, 1) = "=" Then
+            v = Empty
+            v = lo.DataBodyRange.Cells(1, c).Parent.Evaluate(s)
+            If IsArray(v) Then
+                For Each x In v
+                    If Not IsError(x) Then
+                        If Trim(CStr(x)) <> "" And Trim(CStr(x)) <> "0" Then d(Trim(CStr(x))) = True
+                    End If
+                Next x
+            End If
+        ElseIf s <> "" Then
+            For Each x In Split(Replace(s, ",", ";"), ";")
+                If Trim(CStr(x)) <> "" Then d(Trim(CStr(x))) = True
+            Next x
+        End If
+        If d.Count = 0 And c > 0 Then
+            bOrdenar = True          ' valores usados: em ordem alfabetica (a validacao mantem a ordem dela)
+            v = lo.ListColumns(c).DataBodyRange.Value
+            For Each x In v
+                If Not IsError(x) Then
+                    If Trim(CStr(x)) <> "" And Trim(CStr(x)) <> "0" And U_Norm(CStr(x)) <> "n/a" Then d(Trim(CStr(x))) = True
+                End If
+            Next x
+        End If
+    End If
+    If d.Count = 0 Then
+        If sFixa <> "" Then MP_ListaValidacao = Split(sFixa, ";") Else MP_ListaValidacao = Array()
+        Exit Function
+    End If
+    ReDim a(0 To d.Count - 1)
+    For Each k In d.Keys
+        a(n) = CStr(k): n = n + 1
+    Next k
+    If bOrdenar Then MP_Ordenar a
+    MP_ListaValidacao = a
+End Function
+
+Public Sub MP_CadLimpar(ByVal frm As Object, Optional ByVal bManterRegistrador As Boolean = True)
+    Dim n As Variant
+    For Each n In Array("tbCaso", "cbPed", "tbDtA", "cbTpA", "tbDsA", "tbDtP", "cbTpP", "tbDsP", "tbObs")
+        frm.Controls(CStr(n)).Value = ""
+    Next n
+    If Not bManterRegistrador Then frm.Controls("tbReg").Value = ""
+    frm.Controls("cbTeste").Value = "Sim"
+    frm.Controls("tbCaso").SetFocus
+End Sub
+
+Public Sub MP_CadGravar(ByVal frm As Object)
+    Dim d As Object, sFalta As String, sMsg As String, sCaso As String, vA As Variant, vP As Variant, sErr As String, bCanc As Boolean
+    Dim it As Variant, sTit As String
+    sTit = "Followup - andamento/anotação"
+    For Each it In Array(Array("tbReg", "Registrador(a)"), Array("tbCaso", "Cliente ou cód. do caso"), _
+                         Array("cbPed", "Tipo de pedido/processo"), Array("tbDtA", "Data do andamento"), _
+                         Array("cbTpA", "Tipo do andamento"), Array("tbDsA", "Descrição do andamento"), _
+                         Array("tbDtP", "Data do próximo andamento"), Array("cbTpP", "Tipo do próximo andamento"), _
+                         Array("tbDsP", "Descrição do próximo andamento"))
+        If Trim(CStr(frm.Controls(CStr(it(0))).Value)) = "" Then sFalta = sFalta & "  - " & it(1) & vbCrLf
+    Next it
+    If sFalta <> "" Then
+        MsgBox "Preencha (anotação avulsa: N/A nos campos de andamento):" & vbCrLf & sFalta, vbExclamation, sTit
+        Exit Sub
+    End If
+    If Not LC_NomeCompleto(CStr(frm.Controls("tbReg").Value)) Then
+        MsgBox "Registrador(a): use o nome e mais um sobrenome (ex.: Thalia Lopes).", vbExclamation, sTit: frm.Controls("tbReg").SetFocus: Exit Sub
+    End If
+    frm.Controls("tbReg").Value = LC_NomeEquipeFinal(CStr(frm.Controls("tbReg").Value), bCanc)
+    If bCanc Then frm.Controls("tbReg").SetFocus: Exit Sub
+    If Not MP_DataOuNA(CStr(frm.Controls("tbDtA").Value), vA, sErr) Then
+        MsgBox "Data do andamento: " & sErr, vbExclamation, sTit: frm.Controls("tbDtA").SetFocus: Exit Sub
+    End If
+    If Not MP_DataOuNA(CStr(frm.Controls("tbDtP").Value), vP, sErr) Then
+        MsgBox "Data do próximo andamento: " & sErr, vbExclamation, sTit: frm.Controls("tbDtP").SetFocus: Exit Sub
+    End If
+    If VarType(vA) = vbDate Then
+        If vA > Date Then
+            MsgBox "A Data do andamento (" & Format(vA, "dd/mm/yyyy") & ") e' depois de hoje.", vbExclamation, sTit: frm.Controls("tbDtA").SetFocus: Exit Sub
+        End If
+        If VarType(vP) = vbDate Then
+            If vP < vA Then
+                MsgBox "A Data do próximo andamento e' antes da Data do andamento.", vbExclamation, sTit: frm.Controls("tbDtP").SetFocus: Exit Sub
+            End If
+        End If
+    End If
+    sCaso = LC_ResolverCaso(CStr(frm.Controls("tbCaso").Value), sMsg)
+    If sCaso = "" Then
+        MsgBox sMsg, vbExclamation, sTit
+        frm.Controls("tbCaso").SetFocus
+        Exit Sub
+    End If
+    Set d = CreateObject("Scripting.Dictionary")
+    d("setor") = "jur"
+    d("teste") = (U_Norm(CStr(frm.Controls("cbTeste").Value)) <> "nao")
+    d("registrador") = LC_NomePadrao(CStr(frm.Controls("tbReg").Value))
+    frm.Controls("tbReg").Value = d("registrador")
+    d("caso") = sCaso
+    d("pedido") = Trim(CStr(frm.Controls("cbPed").Value))
+    d("data_and") = vA
+    d("tipo_and") = Trim(CStr(frm.Controls("cbTpA").Value))
+    d("desc_and") = Trim(CStr(frm.Controls("tbDsA").Value))
+    d("data_prox") = vP
+    d("tipo_prox") = Trim(CStr(frm.Controls("cbTpP").Value))
+    d("desc_prox") = Trim(CStr(frm.Controls("tbDsP").Value))
+    d("obs") = Trim(CStr(frm.Controls("tbObs").Value))
+    If LC_GravarAndamento(d) Then MP_CadLimpar frm
+End Sub
+
+' dd/mm/aaaa (ou dd/mm: ano corrente); faixa 1990..ano+5
+Private Function MP_Data(ByVal s As String, ByRef d As Date, ByRef sErr As String) As Boolean
+    s = Trim(s)
+    If Not IsDate(s) Or InStr(s, "/") = 0 Then
+        sErr = "use dd/mm/aaaa (veio '" & s & "')."
+        Exit Function
+    End If
+    d = CDate(s)
+    If Year(d) < 1990 Or Year(d) > Year(Date) + 5 Then
+        sErr = Format(d, "dd/mm/yyyy") & " fora do intervalo esperado."
+        Exit Function
+    End If
+    MP_Data = True
+End Function
+
+' monta a janela de cadastro (chamada pelo MP_GarantirMenu)
+Private Function MP_GarantirCad() As Boolean
+    On Error GoTo Falha
+    Dim vbp As Object, vbc As Object, oC As Object, colApagar As New Collection, s As String
+    Dim y As Single, it As Variant, ctl As Object
+    Set vbp = ThisWorkbook.VBProject
+    For Each oC In vbp.VBComponents
+        If Left(oC.Name, 7) = "MP_Cad_" And oC.Name <> MP_CAD Then colApagar.Add oC
+    Next oC
+    For Each oC In colApagar
+        vbp.VBComponents.Remove oC
+    Next oC
+    MP_BotaoDaAba "O_Jurídico", "CadastrarAndamento_Juridico", "Followup_Juridico", "Followup"
+    On Error Resume Next
+    Set vbc = vbp.VBComponents(MP_CAD)
+    On Error GoTo Falha
+    If Not vbc Is Nothing Then MP_GarantirCad = True: Exit Function
+    Set vbc = vbp.VBComponents.Add(3)
+    vbc.Name = MP_CAD
+    vbc.Properties("Caption") = "Followup"
+    vbc.Properties("Width") = 432
+    vbc.Properties("Height") = 418
+    vbc.Properties("BackColor") = RGB(232, 238, 248)
+    y = 8
+    Set ctl = vbc.Designer.Controls.Add("Forms.Label.1")
+    ctl.Name = "lbAvulsa": ctl.Caption = "Em caso de anotação avulsa, preencher os campos de andamento com N/A."
+    ctl.Left = 8: ctl.Top = y: ctl.Width = 407: ctl.Height = 14
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9: ctl.Font.Bold = True: ctl.BackStyle = 0: ctl.ForeColor = RGB(128, 0, 32)
+    y = y + 20
+    ' {nome, rotulo, tipo (c=lista, t=texto, m=texto longo, d=data), largura}
+    For Each it In Array(Array("cbTeste", "Modo teste?", "c", 60), Array("tbReg", "Registrador(a)*", "t", 255), _
+            Array("tbCaso", "Cliente ou cód. do caso*", "t", 255), Array("cbPed", "Tipo de pedido/processo*", "c", 255), _
+            Array("tbDtA", "Data do andamento*", "d", 80), Array("cbTpA", "Tipo do andamento*", "c", 255), _
+            Array("tbDsA", "Descrição do andamento*", "m", 255), Array("tbDtP", "Data do próximo andamento*", "d", 80), _
+            Array("cbTpP", "Tipo do próximo andamento*", "c", 255), Array("tbDsP", "Descrição do próximo andamento*", "m", 255), _
+            Array("tbObs", "Anotações", "m", 255))
+        Set ctl = vbc.Designer.Controls.Add("Forms.Label.1")
+        ctl.Name = "lb_" & it(0): ctl.Caption = it(1)
+        ctl.Left = 8: ctl.Top = y + 3: ctl.Width = 150: ctl.Height = 14
+        ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9: ctl.BackStyle = 0
+        Set ctl = vbc.Designer.Controls.Add(IIf(it(2) = "c", "Forms.ComboBox.1", "Forms.TextBox.1"))
+        ctl.Name = it(0)
+        ctl.Left = 160: ctl.Top = y: ctl.Width = it(3)
+        ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9
+        If it(2) = "m" Then
+            ctl.Height = 44: ctl.MultiLine = True: ctl.WordWrap = True: ctl.EnterKeyBehavior = True
+            y = y + 50
+        Else
+            ctl.Height = 18
+            If it(2) = "d" Then ctl.ControlTipText = "dd/mm/aaaa ou N/A"
+            If it(2) = "c" Then ctl.MatchRequired = True
+            y = y + 24
+        End If
+    Next it
+    MP_Botao vbc, "btGravar", "Registrar", 160, y + 6, 82
+    MP_Botao vbc, "btLimparC", "Limpar", 246, y + 6, 82
+    MP_Botao vbc, "btDesfazerC", "Desfazer", 332, y + 6, 83
+    vbc.Designer.Controls("btDesfazerC").ControlTipText = "Puxa o seu ultimo lancamento (deste caso, ou de qualquer um) e pergunta se apaga"
+    vbc.Designer.Controls("btGravar").BackColor = RGB(23, 107, 135)
+    vbc.Properties("Height") = y + 60
+    s = "Option Explicit" & vbCrLf & _
+        "Private Sub UserForm_Initialize(): MP_CadMontar Me: End Sub" & vbCrLf & _
+        "Private Sub btGravar_Click(): MP_CadGravar Me: End Sub" & vbCrLf & _
+        "Private Sub btLimparC_Click(): MP_CadLimpar Me, False: End Sub" & vbCrLf & _
+        "Private Sub btDesfazerC_Click(): MP_CadDesfazer Me: End Sub" & vbCrLf
+    With vbc.CodeModule
+        If .CountOfLines > 0 Then .DeleteLines 1, .CountOfLines
+        .AddFromString s
+    End With
+    MP_GarantirCad = True
+    Exit Function
+Falha:
+    MP_GarantirCad = False
+End Function
+
+'================================================================
+' FOLLOWUP da O_Comercial (auditor, 10/12/2026). Vocabulario: "Cadastrar" e'
+' so' da O_Cadastro (criar algo novo); "Followup" e' acompanhar um caso que ja'
+' existe (O_Comercial e O_Juridico); dentro das janelas o botao e' "Registrar".
+' Em cima, sempre: Modo teste, Registrador(a), Cod.(s) do caso. Embaixo, 4
+' secoes, uma de cada vez (botoes): Tentativa de contato (o Followup de 09/12),
+' Dados do contato (o antigo "Dados do caso"), Andamento/anotacao (B_Hist.com.
+' + A_Hist.com. da ficha) e Pedido anterior (B_Hist.ped.ant. + A_Hist.ped.ant.).
+' Cada secao tem o seu Cadastrar. Os controles de cada secao levam Tag "s1".."s4".
+' Quem grava e' o Lancamento (LC_GravarFollowup, LC_GravarAndamento,
+' LC_GravarPedidoAnterior).
+'================================================================
+
+Private Function MP_FU() As String
+    MP_FU = "MP_Fu_" & Replace(Replace(Replace(MP_VERSAO, ".", ""), "-", ""), " ", "")
+End Function
+
+' {controle, coluna da O_Comercial, tipo: c = lista, t = texto, m = texto longo}
+' os 4 primeiros sao da secao Tentativa de contato; o resto, Dados do contato
+Private Function MP_FuCampos() As Variant
+    MP_FuCampos = Array(Array("cbFase", "Fase", "c"), Array("cbPend", "Pendência", "c"), Array("cbObj", "Objeção", "c"), _
+        Array("tbDetObj", "Detalhamento da objeção", "t"), _
+        Array("tbAtend", "Atendente atual", "t"), Array("cbClasse", "Classe", "c"), Array("cbServ", "Serviço", "c"), _
+        Array("tbDetServ", "Detalhamento do serviço", "t"), Array("cbSub", "Subtema", "c"), Array("cbPub", "Público", "c"), _
+        Array("cbQual", "Qualificado?", "c"), Array("tbDetQual", "Detalhamento da qualificação", "t"), _
+        Array("cbMot", "Motivo do encerramento", "c"), Array("tbDetMot", "Detalhamento", "t"))
+End Function
+
+Private Function MP_FuDoContato(ByVal sCtl As String) As Boolean
+    MP_FuDoContato = (sCtl = "cbFase" Or sCtl = "cbPend" Or sCtl = "cbObj" Or sCtl = "tbDetObj")
+End Function
+
+Public Sub Followup_Comercial()
+    Dim f As Object
+    For Each f In VBA.UserForms
+        If f.Name = MP_FU Then
+            f.Controls("tbCaso").SetFocus
+            Exit Sub
+        End If
+    Next f
+    On Error Resume Next
+    Set f = VBA.UserForms.Add(MP_FU)
+    If Err.Number <> 0 Or f Is Nothing Then
+        On Error GoTo 0
+        MsgBox "A janela do Followup desta versao ainda nao foi montada neste arquivo." & vbCrLf & _
+            "Rode o Atualizar modulos (maquina do administrador) e tente de novo.", vbExclamation, "Followup"
+        Exit Sub
+    End If
+    On Error GoTo 0
+    f.Show 0
+End Sub
+
+Public Sub MP_FuMontar(ByVal frm As Object)
+    Dim it As Variant
+    On Error Resume Next
+    frm.Caption = "Followup - O_Comercial"
+    frm.Controls("cbTeste").List = Array("Sim", "Não")
+    frm.Controls("cbTeste").Value = "Sim"
+    frm.Controls("cbAcao").List = Split(MP_ACOES_FU, ";")
+    frm.Controls("tbData").Value = Format(Date, "dd/mm/yyyy")
+    For Each it In MP_FuCampos()
+        If it(2) = "c" Then frm.Controls(CStr(it(0))).List = MP_ListaValidacao("TO_Comercial", CStr(it(1)), "")
+    Next it
+    frm.Controls("cbPedC").List = Split(MP_PEDIDOS & ";N/A", ";")
+    frm.Controls("cbTpAC").List = Split(MP_TIPOS_COM, ";")
+    frm.Controls("cbTpPed").List = Split(MP_PEDIDOS & ";N/A", ";")
+    frm.Controls("cbTentou").List = Split(MP_TENTOU, ";")
+    frm.Controls("cbDec").List = Split(MP_DECISOES, ";")
+    frm.Controls("cbMotNeg").List = Split(MP_MOTIVOS, ";")
+    MP_FuSecao frm, 1
+    frm.Controls("tbCaso").SetFocus
+End Sub
+
+' mostra so' a secao n (1..4) e ajusta a altura da janela (Tag = alturas)
+Public Sub MP_FuSecao(ByVal frm As Object, ByVal n As Long)
+    Dim ctl As Object, a As Variant, i As Long
+    On Error Resume Next
+    For Each ctl In frm.Controls
+        If Left(CStr(ctl.Tag), 1) = "s" Then ctl.Visible = (CStr(ctl.Tag) = "s" & n)
+    Next ctl
+    For i = 1 To 4
+        frm.Controls("btS" & i).BackColor = IIf(i = n, RGB(23, 107, 135), RGB(31, 56, 100))
+    Next i
+    a = Split(CStr(frm.Tag), ";")
+    If UBound(a) >= n - 1 Then frm.Height = CSng(a(n - 1))
+End Sub
+
+' limpa: n = 0 tudo (menos o Registrador, se pedido); n = 1..4 so' a secao
+Public Sub MP_FuLimpar(ByVal frm As Object, Optional ByVal bManterRegistrador As Boolean = True, Optional ByVal n As Long = 0)
+    Dim ctl As Object
+    On Error Resume Next
+    For Each ctl In frm.Controls
+        If Left(CStr(ctl.Tag), 1) = "s" And (n = 0 Or CStr(ctl.Tag) = "s" & n) Then
+            If TypeName(ctl) = "TextBox" Or TypeName(ctl) = "ComboBox" Then ctl.Value = ""
+        End If
+    Next ctl
+    frm.Controls("tbData").Value = Format(Date, "dd/mm/yyyy")
+    If n = 0 Then
+        frm.Controls("tbCaso").Value = ""
+        frm.Controls("lbAtual").Caption = ""
+        If Not bManterRegistrador Then frm.Controls("tbReg").Value = ""
+        frm.Controls("cbTeste").Value = "Sim"
+        frm.Controls("tbCaso").SetFocus
+    End If
+End Sub
+
+Public Sub MP_FuPuxar(ByVal frm As Object)
+    Dim col As Collection, sErr As String, d As Object, it As Variant, k As String
+    Set col = LC_FuCasos(CStr(frm.Controls("tbCaso").Value), sErr)
+    If col.Count = 0 Then
+        MsgBox IIf(sErr <> "", sErr, "Digite o Cód. do caso."), vbExclamation, "Followup"
+        Exit Sub
+    End If
+    If col.Count > 1 Then
+        MsgBox "Puxar dados e' de UM caso. Deixe so' um codigo no campo.", vbExclamation, "Followup"
+        Exit Sub
+    End If
+    Set d = LC_FuDados(col(1))
+    frm.Controls("tbCaso").Value = col(1)
+    On Error Resume Next
+    For Each it In MP_FuCampos()
+        k = U_Norm(CStr(it(1)))
+        If d.Exists(k) Then frm.Controls(CStr(it(0))).Value = d(k)
+    Next it
+    On Error GoTo 0
+    frm.Controls("lbAtual").Caption = col(1) & " - " & d("cliente") & vbCrLf & _
+        "Qtd. de contatos: " & IIf(d("qtd. de contatos") = "", "-", d("qtd. de contatos")) & _
+        "  |  Total: " & IIf(d("total de contatos") = "", "-", d("total de contatos")) & _
+        "  |  Último contato: " & IIf(d("ultimo contato ou data agendada") = "", "-", d("ultimo contato ou data agendada")) & _
+        IIf(d("data agendada?") = "Sim", " (agendada)", "") & _
+        "  |  Status: " & IIf(d("status followup") = "", "-", d("status followup"))
+End Sub
+
+' Registrador(a) conferido e padronizado; False = parar
+Private Function MP_FuRegistrador(ByVal frm As Object, ByVal sTit As String) As Boolean
+    Dim bCanc As Boolean
+    If Trim(CStr(frm.Controls("tbReg").Value)) = "" Then MsgBox "Preencha o Registrador(a).", vbExclamation, sTit: Exit Function
+    If Not LC_NomeCompleto(CStr(frm.Controls("tbReg").Value)) Then
+        MsgBox "Registrador(a): use o nome e mais um sobrenome (ex.: Thalia Lopes).", vbExclamation, sTit
+        frm.Controls("tbReg").SetFocus
+        Exit Function
+    End If
+    frm.Controls("tbReg").Value = LC_NomeEquipeFinal(CStr(frm.Controls("tbReg").Value), bCanc)
+    If bCanc Then frm.Controls("tbReg").SetFocus: Exit Function
+    frm.Controls("tbReg").Value = LC_NomePadrao(CStr(frm.Controls("tbReg").Value))
+    MP_FuRegistrador = True
+End Function
+
+' secao 1 (sSec = "contato") ou 2 ("dados")
+Public Sub MP_FuGravar(ByVal frm As Object, Optional ByVal sSec As String = "contato")
+    Dim col As Collection, sErr As String, d As Object, dC As Object, it As Variant, s As String, v As Variant
+    Dim sAcao As String, dt As Date, bOk As Boolean, x As Variant, bCanc As Boolean, sTit As String
+    sTit = IIf(sSec = "dados", "Dados do contato", "Tentativa de contato")
+    If Not MP_FuRegistrador(frm, sTit) Then Exit Sub
+    Set col = LC_FuCasos(CStr(frm.Controls("tbCaso").Value), sErr)
+    If sErr <> "" Then MsgBox "Cód.(s) do caso:" & vbCrLf & sErr, vbExclamation, sTit: frm.Controls("tbCaso").SetFocus: Exit Sub
+    If col.Count = 0 Then MsgBox "Digite o Cód. do caso (ou varios, para lote em Dados do contato).", vbExclamation, sTit: Exit Sub
+    If sSec = "contato" Then sAcao = Trim(CStr(frm.Controls("cbAcao").Value))
+    If sAcao <> "" Then
+        bOk = False
+        For Each x In Split(MP_ACOES_FU, ";")
+            If CStr(x) = sAcao Then bOk = True
+        Next x
+        If Not bOk Then MsgBox "Escolha o que aconteceu na lista.", vbExclamation, sTit: Exit Sub
+        If col.Count > 1 Then
+            MsgBox "Tentativa de contato e' um caso por vez (cada contato tem a sua data)." & vbCrLf & _
+                "Para lote, use a secao Dados do contato.", vbExclamation, sTit
+            Exit Sub
+        End If
+        If Not MP_Data(CStr(frm.Controls("tbData").Value), dt, sErr) Then
+            MsgBox "Data: " & sErr, vbExclamation, sTit: frm.Controls("tbData").SetFocus: Exit Sub
+        End If
+        If dt > Date And Left(U_Norm(sAcao), 13) <> "data agendada" Then
+            MsgBox "A data (" & Format(dt, "dd/mm/yyyy") & ") e' depois de hoje. So' 'Data agendada' aceita data futura.", vbExclamation, sTit
+            Exit Sub
+        End If
+    ElseIf sSec = "contato" And col.Count > 1 Then
+        MsgBox "Tentativa de contato e' um caso por vez. Para lote, use a secao Dados do contato.", vbExclamation, sTit
+        Exit Sub
+    End If
+    ' campos preenchidos DESTA secao (em branco = nao mexe); lista: o valor tem de estar nela
+    Set dC = CreateObject("Scripting.Dictionary")
+    For Each it In MP_FuCampos()
+        If MP_FuDoContato(CStr(it(0))) = (sSec = "contato") Then
+            s = Trim(CStr(frm.Controls(CStr(it(0))).Value))
+            If s <> "" Then
+                If it(2) = "c" Then
+                    v = frm.Controls(CStr(it(0))).List
+                    bOk = Not IsArray(v)
+                    If IsArray(v) Then
+                        For Each x In v
+                            If CStr(x) = s Then bOk = True: Exit For
+                        Next x
+                    End If
+                    If Not bOk Then
+                        MsgBox it(1) & ": '" & s & "' nao esta' na lista desta coluna.", vbExclamation, sTit
+                        frm.Controls(CStr(it(0))).SetFocus
+                        Exit Sub
+                    End If
+                End If
+                If LC_EhNomeEquipe(CStr(it(1))) Then
+                    If Not LC_NomeCompleto(s) Then
+                        MsgBox it(1) & ": use o nome e mais um sobrenome (ex.: Thalia Lopes).", vbExclamation, sTit
+                        Exit Sub
+                    End If
+                    s = LC_NomeEquipeFinal(s, bCanc)
+                    If bCanc Then frm.Controls(CStr(it(0))).SetFocus: Exit Sub
+                    frm.Controls(CStr(it(0))).Value = s
+                End If
+                dC(CStr(it(1))) = s
+            End If
+        End If
+    Next it
+    If sAcao = "" And dC.Count = 0 Then
+        MsgBox "Nada para gravar: " & IIf(sSec = "contato", "escolha o que aconteceu ou preencha algum campo.", "preencha algum campo."), vbExclamation, sTit
+        Exit Sub
+    End If
+    Set d = CreateObject("Scripting.Dictionary")
+    d("teste") = (U_Norm(CStr(frm.Controls("cbTeste").Value)) <> "nao")
+    d("registrador") = CStr(frm.Controls("tbReg").Value)
+    Set d("casos") = col
+    d("acao") = sAcao
+    d("data") = dt
+    d("obs") = IIf(sSec = "contato", Trim(CStr(frm.Controls("tbObs").Value)), "")
+    Set d("campos") = dC
+    If LC_GravarFollowup(d) Then MP_FuLimpar frm, True, IIf(sSec = "dados", 2, 1)
+End Sub
+
+Public Sub MP_FuDesfazer(ByVal frm As Object)
+    Dim sReg As String
+    sReg = LC_NomePadrao(CStr(frm.Controls("tbReg").Value))
+    If Not LC_NomeCompleto(sReg) Then MsgBox "Preencha o Registrador(a) com nome e sobrenome: so' se desfaz o ultimo lancamento da propria pessoa.", vbExclamation, "Followup": Exit Sub
+    frm.Controls("tbReg").Value = sReg
+    LC_DesfazerFollowup sReg, (U_Norm(CStr(frm.Controls("cbTeste").Value)) <> "nao")
+End Sub
+
+' um caso so' (secoes 3 e 4); "" = parar (a mensagem ja' saiu)
+Private Function MP_FuUmCaso(ByVal frm As Object, ByVal sTit As String) As String
+    Dim col As Collection, sErr As String
+    Set col = LC_FuCasos(CStr(frm.Controls("tbCaso").Value), sErr)
+    If sErr <> "" Then MsgBox "Cód. do caso:" & vbCrLf & sErr, vbExclamation, sTit: frm.Controls("tbCaso").SetFocus: Exit Function
+    If col.Count = 0 Then MsgBox "Digite o Cód. do caso.", vbExclamation, sTit: frm.Controls("tbCaso").SetFocus: Exit Function
+    If col.Count > 1 Then MsgBox "Esta secao e' de UM caso por vez.", vbExclamation, sTit: frm.Controls("tbCaso").SetFocus: Exit Function
+    MP_FuUmCaso = col(1)
+End Function
+
+' campos obrigatorios {controle, rotulo}; "" = todos preenchidos
+Private Function MP_FuFaltam(ByVal frm As Object, ByVal aObrig As Variant) As String
+    Dim it As Variant
+    For Each it In aObrig
+        If Trim(CStr(frm.Controls(CStr(it(0))).Value)) = "" Then MP_FuFaltam = MP_FuFaltam & "  - " & it(1) & vbCrLf
+    Next it
+End Function
+
+' secao 3: andamento/anotacao comercial
+Public Sub MP_FuGravarAnd(ByVal frm As Object)
+    Dim d As Object, sFalta As String, sCaso As String, vA As Variant, vP As Variant, sErr As String, sTit As String
+    sTit = "Andamento/anotação"
+    If Not MP_FuRegistrador(frm, sTit) Then Exit Sub
+    sCaso = MP_FuUmCaso(frm, sTit)
+    If sCaso = "" Then Exit Sub
+    sFalta = MP_FuFaltam(frm, Array(Array("cbPedC", "Tipo de pedido/processo"), Array("tbDtAC", "Data do andamento"), _
+        Array("cbTpAC", "Tipo do andamento"), Array("tbDsAC", "Andamento"), Array("tbDtPC", "Data do próximo andamento"), _
+        Array("tbDsPC", "Próximo andamento")))
+    If sFalta <> "" Then MsgBox "Preencha (anotação avulsa: N/A nos campos de andamento):" & vbCrLf & sFalta, vbExclamation, sTit: Exit Sub
+    If Not MP_DataOuNA(CStr(frm.Controls("tbDtAC").Value), vA, sErr) Then MsgBox "Data do andamento: " & sErr, vbExclamation, sTit: frm.Controls("tbDtAC").SetFocus: Exit Sub
+    If Not MP_DataOuNA(CStr(frm.Controls("tbDtPC").Value), vP, sErr) Then MsgBox "Data do próximo andamento: " & sErr, vbExclamation, sTit: frm.Controls("tbDtPC").SetFocus: Exit Sub
+    If VarType(vA) = vbDate Then
+        If vA > Date Then MsgBox "A Data do andamento (" & Format(vA, "dd/mm/yyyy") & ") e' depois de hoje.", vbExclamation, sTit: Exit Sub
+        If VarType(vP) = vbDate Then
+            If vP < vA Then MsgBox "A Data do próximo andamento e' antes da Data do andamento.", vbExclamation, sTit: Exit Sub
+        End If
+    End If
+    Set d = CreateObject("Scripting.Dictionary")
+    d("setor") = "com"
+    d("teste") = (U_Norm(CStr(frm.Controls("cbTeste").Value)) <> "nao")
+    d("registrador") = CStr(frm.Controls("tbReg").Value)
+    d("caso") = sCaso
+    d("pedido") = Trim(CStr(frm.Controls("cbPedC").Value))
+    d("data_and") = vA
+    d("tipo_and") = Trim(CStr(frm.Controls("cbTpAC").Value))
+    d("desc_and") = Trim(CStr(frm.Controls("tbDsAC").Value))
+    d("data_prox") = vP
+    d("tipo_prox") = ""
+    d("desc_prox") = Trim(CStr(frm.Controls("tbDsPC").Value))
+    d("obs") = Trim(CStr(frm.Controls("tbAnotC").Value))
+    If LC_GravarAndamento(d) Then MP_FuLimpar frm, True, 3
+End Sub
+
+' secao 4: pedido anterior
+Public Sub MP_FuGravarPed(ByVal frm As Object)
+    Dim d As Object, sFalta As String, sCaso As String, vP As Variant, vD As Variant, sErr As String, sTit As String
+    sTit = "Pedido anterior"
+    If Not MP_FuRegistrador(frm, sTit) Then Exit Sub
+    sCaso = MP_FuUmCaso(frm, sTit)
+    If sCaso = "" Then Exit Sub
+    sFalta = MP_FuFaltam(frm, Array(Array("tbDtPed", "Data do pedido/proc."), Array("cbTpPed", "Tipo"), _
+        Array("tbBenef", "Benefício"), Array("cbTentou", "Tentou sozinho(a) ou c/ adv.?"), Array("tbDtDec", "Data de decisão"), _
+        Array("cbDec", "Decisão"), Array("cbMotNeg", "Motivo da negativa")))
+    If sFalta <> "" Then MsgBox "Preencha (sem a informação: N/I; não se aplica: N/A):" & vbCrLf & sFalta, vbExclamation, sTit: Exit Sub
+    If Not MP_DataOuNA(CStr(frm.Controls("tbDtPed").Value), vP, sErr) Then MsgBox "Data do pedido/proc.: " & sErr, vbExclamation, sTit: frm.Controls("tbDtPed").SetFocus: Exit Sub
+    If Not MP_DataOuNA(CStr(frm.Controls("tbDtDec").Value), vD, sErr) Then MsgBox "Data de decisão: " & sErr, vbExclamation, sTit: frm.Controls("tbDtDec").SetFocus: Exit Sub
+    Set d = CreateObject("Scripting.Dictionary")
+    d("teste") = (U_Norm(CStr(frm.Controls("cbTeste").Value)) <> "nao")
+    d("registrador") = CStr(frm.Controls("tbReg").Value)
+    d("caso") = sCaso
+    d("data_ped") = vP
+    d("tipo") = Trim(CStr(frm.Controls("cbTpPed").Value))
+    d("beneficio") = Trim(CStr(frm.Controls("tbBenef").Value))
+    d("tentou") = Trim(CStr(frm.Controls("cbTentou").Value))
+    d("data_dec") = vD
+    d("decisao") = Trim(CStr(frm.Controls("cbDec").Value))
+    d("motivo") = Trim(CStr(frm.Controls("cbMotNeg").Value))
+    d("detalhe") = Trim(CStr(frm.Controls("tbDetPed").Value))
+    If LC_GravarPedidoAnterior(d) Then MP_FuLimpar frm, True, 4
+End Sub
+
+' DESFAZER (e consultar) das secoes 3 e 4 e do juridico (auditor, 10/12/2026):
+' puxa para a janela o SEU ultimo lancamento (do caso do campo; campo vazio =
+' de qualquer caso) e pergunta se apaga. Sim = apaga da Base e da ficha; os
+' campos ficam preenchidos para corrigir e Registrar de novo. Nao = consulta.
+Private Sub MP_DesfazerHist(ByVal frm As Object, ByVal sTipo As String, ByVal aMapa As Variant, ByVal sTit As String, ByVal bCasoPorNome As Boolean)
+    Dim sReg As String, sCaso As String, sMsg As String, d As Object, it As Variant, k As String, v As Variant, col As Collection, bTeste As Boolean
+    sReg = LC_NomePadrao(CStr(frm.Controls("tbReg").Value))
+    If Not LC_NomeCompleto(sReg) Then
+        MsgBox "Preencha o Registrador(a) com nome e sobrenome: so' se desfaz o lancamento da propria pessoa.", vbExclamation, sTit
+        frm.Controls("tbReg").SetFocus
+        Exit Sub
+    End If
+    frm.Controls("tbReg").Value = sReg
+    If Trim(CStr(frm.Controls("tbCaso").Value)) <> "" Then
+        If bCasoPorNome Then
+            sCaso = LC_ResolverCaso(CStr(frm.Controls("tbCaso").Value), sMsg)
+            If sCaso = "" Then MsgBox sMsg, vbExclamation, sTit: frm.Controls("tbCaso").SetFocus: Exit Sub
+        Else
+            sCaso = MP_FuUmCaso(frm, sTit)
+            If sCaso = "" Then Exit Sub
+        End If
+    End If
+    bTeste = (U_Norm(CStr(frm.Controls("cbTeste").Value)) <> "nao")
+    If Not LC_UltimoHist(sTipo, sReg, sCaso, bTeste, d, sMsg) Then MsgBox sMsg, vbInformation, sTit: Exit Sub
+    ' puxa para os campos
+    On Error Resume Next
+    frm.Controls("tbCaso").Value = d("_caso")
+    For Each it In aMapa
+        k = U_Norm(CStr(it(1)))
+        v = ""
+        If d.Exists(k) Then
+            v = d(k)
+        ElseIf k = "anotacoes" And d.Exists("observacoes") Then
+            v = d("observacoes")
+        End If
+        If VarType(v) = vbDate Then v = Format(v, "dd/mm/yyyy")
+        frm.Controls(CStr(it(0))).Value = CStr(v)
+    Next it
+    On Error GoTo 0
+    If MsgBox(IIf(bTeste, "MODO TESTE - so' a Base de TESTE e a copia da ficha." & vbCrLf & vbCrLf, "") & _
+              "Seu ultimo lancamento" & IIf(sCaso <> "", " neste caso", "") & " (caso " & d("_caso") & ", linha " & d("_linha") & _
+              " da Base) esta' na janela." & vbCrLf & vbCrLf & _
+              "APAGAR este lancamento da Base e da ficha?" & vbCrLf & vbCrLf & _
+              "Sim = apaga; os campos continuam preenchidos para voce corrigir e Registrar de novo." & vbCrLf & _
+              "Nao = foi so' consulta (nada muda).", vbYesNo + vbQuestion + vbDefaultButton2, sTit) <> vbYes Then Exit Sub
+    LC_ApagarHist sTipo, d, sReg, bTeste
+End Sub
+
+Public Sub MP_FuDesfazerAnd(ByVal frm As Object)
+    MP_DesfazerHist frm, "com", Array(Array("cbPedC", "Tipo de pedido/processo"), Array("tbDtAC", "Data do andamento"), _
+        Array("cbTpAC", "Tipo do andamento"), Array("tbDsAC", "Andamento"), Array("tbDtPC", "Data para o próximo andamento"), _
+        Array("tbDsPC", "Próximo andamento"), Array("tbAnotC", "Anotações")), "Desfazer andamento/anotação", False
+End Sub
+
+Public Sub MP_FuDesfazerPed(ByVal frm As Object)
+    MP_DesfazerHist frm, "ped", Array(Array("tbDtPed", "Data do pedido/proc."), Array("cbTpPed", "Tipo"), _
+        Array("tbBenef", "Benefício"), Array("cbTentou", "Tentou sozinho(a) ou c/ adv.?"), Array("tbDtDec", "Data de decisão"), _
+        Array("cbDec", "Decisão"), Array("cbMotNeg", "Motivo da negativa"), Array("tbDetPed", "Detalhamento")), "Desfazer pedido anterior", False
+End Sub
+
+Public Sub MP_CadDesfazer(ByVal frm As Object)
+    MP_DesfazerHist frm, "jur", Array(Array("cbPed", "Tipo de pedido/processo"), Array("tbDtA", "Data do andamento"), _
+        Array("cbTpA", "Tipo do andamento"), Array("tbDsA", "Andamento"), Array("tbDtP", "Data para o próximo andamento"), _
+        Array("cbTpP", "Tipo do próximo andamento"), Array("tbDsP", "Próximo andamento"), Array("tbObs", "Anotações")), _
+        "Desfazer andamento/anotação", True
+End Sub
+
+' data dd/mm/aaaa, ou N/A / N/I (anotacao avulsa / sem a informacao): v = Date ou o texto
+Private Function MP_DataOuNA(ByVal s As String, ByRef v As Variant, ByRef sErr As String) As Boolean
+    Dim d As Date
+    s = Trim(s)
+    If U_Norm(s) = "n/a" Or U_Norm(s) = "n/i" Then v = UCase(s): MP_DataOuNA = True: Exit Function
+    If Not MP_Data(s, d, sErr) Then sErr = sErr & " (ou N/A)": Exit Function
+    v = d
+    MP_DataOuNA = True
+End Function
+
+' monta a janela Cadastrar da O_Comercial (chamada pelo MP_GarantirMenu)
+Private Function MP_GarantirFu() As Boolean
+    On Error GoTo Falha
+    Dim vbp As Object, vbc As Object, oC As Object, colApagar As New Collection, s As String
+    Dim y As Single, y0 As Single, it As Variant, ctl As Object, h(1 To 4) As Single, i As Long
+    Set vbp = ThisWorkbook.VBProject
+    For Each oC In vbp.VBComponents
+        If Left(oC.Name, 6) = "MP_Fu_" And oC.Name <> MP_FU Then colApagar.Add oC
+    Next oC
+    For Each oC In colApagar
+        vbp.VBComponents.Remove oC
+    Next oC
+    MP_BotaoDaAba "O_Comercial", "Followup_Comercial", "Followup_Comercial", "Followup"
+    On Error Resume Next
+    Set vbc = vbp.VBComponents(MP_FU)
+    On Error GoTo Falha
+    If Not vbc Is Nothing Then MP_GarantirFu = True: Exit Function
+    Set vbc = vbp.VBComponents.Add(3)
+    vbc.Name = MP_FU
+    vbc.Properties("Caption") = "Followup"
+    vbc.Properties("Width") = 432
+    vbc.Properties("BackColor") = RGB(232, 238, 248)
+    y = 8
+    MP_FuCtl vbc, "cbTeste", "Modo teste?", "c", 60, y, ""
+    MP_FuCtl vbc, "tbReg", "Registrador(a)*", "t", 255, y, ""
+    MP_FuCtl vbc, "tbCaso", "Cód.(s) do caso*", "t", 170, y, ""
+    MP_Botao vbc, "btPuxar", "Puxar dados", 335, y - 24, 80
+    vbc.Designer.Controls("tbCaso").ControlTipText = "Um codigo (ou nome); varios codigos = lote, so' em Dados do contato"
+    Set ctl = vbc.Designer.Controls.Add("Forms.Label.1")
+    ctl.Name = "lbAtual": ctl.Caption = "": ctl.Left = 8: ctl.Top = y: ctl.Width = 407: ctl.Height = 26
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 8: ctl.BackStyle = 0: ctl.ForeColor = RGB(23, 107, 135)
+    y = y + 30
+    MP_Botao vbc, "btS1", "Tentativa de contato", 8, y, 100
+    MP_Botao vbc, "btS2", "Dados do contato", 110, y, 100
+    MP_Botao vbc, "btS3", "Andamento/anotação", 212, y, 100
+    MP_Botao vbc, "btS4", "Pedido anterior", 314, y, 101
+    For i = 1 To 4
+        vbc.Designer.Controls("btS" & i).Font.Size = 8
+    Next i
+    y0 = y + 30
+
+    ' 1. Tentativa de contato
+    y = y0
+    MP_FuCtl vbc, "cbAcao", "O que aconteceu?", "c", 255, y, "s1"
+    MP_FuCtl vbc, "tbData", "Data", "d", 80, y, "s1"
+    For Each it In MP_FuCampos()
+        If MP_FuDoContato(CStr(it(0))) Then MP_FuCtl vbc, CStr(it(0)), CStr(it(1)), CStr(it(2)), 255, y, "s1"
+    Next it
+    MP_FuCtl vbc, "tbObs", "Anotações", "m", 255, y, "s1"
+    MP_FuBot vbc, "btGravar1", "Registrar", 160, y + 4, 82, "s1"
+    MP_FuBot vbc, "btLimpar1", "Limpar", 246, y + 4, 82, "s1"
+    MP_FuBot vbc, "btDesfazer", "Desfazer", 332, y + 4, 83, "s1"
+    vbc.Designer.Controls("btGravar1").BackColor = RGB(23, 107, 135)
+    h(1) = y + 64
+
+    ' 2. Dados do contato (lote: varios codigos)
+    y = y0
+    MP_FuTit vbc, "lbT2", "Em branco = não mexe. Vários códigos = lote.", y, "s2"
+    For Each it In MP_FuCampos()
+        If Not MP_FuDoContato(CStr(it(0))) Then MP_FuCtl vbc, CStr(it(0)), CStr(it(1)), CStr(it(2)), 255, y, "s2"
+    Next it
+    MP_FuBot vbc, "btGravar2", "Registrar", 160, y + 4, 125, "s2"
+    MP_FuBot vbc, "btLimpar2", "Limpar", 290, y + 4, 125, "s2"
+    vbc.Designer.Controls("btGravar2").BackColor = RGB(23, 107, 135)
+    h(2) = y + 64
+
+    ' 3. Andamento/anotacao
+    y = y0
+    MP_FuTit vbc, "lbT3", "Em caso de anotação avulsa, preencher os campos de andamento com N/A.", y, "s3"
+    vbc.Designer.Controls("lbT3").ForeColor = RGB(128, 0, 32)
+    MP_FuCtl vbc, "cbPedC", "Tipo de pedido/processo*", "c", 255, y, "s3"
+    MP_FuCtl vbc, "tbDtAC", "Data do andamento*", "d", 80, y, "s3"
+    MP_FuCtl vbc, "cbTpAC", "Tipo do andamento*", "c", 255, y, "s3"
+    MP_FuCtl vbc, "tbDsAC", "Andamento*", "m", 255, y, "s3"
+    MP_FuCtl vbc, "tbDtPC", "Data do próximo andamento*", "d", 80, y, "s3"
+    MP_FuCtl vbc, "tbDsPC", "Próximo andamento*", "m", 255, y, "s3"
+    MP_FuCtl vbc, "tbAnotC", "Anotações", "m", 255, y, "s3"
+    MP_FuBot vbc, "btGravar3", "Registrar", 160, y + 4, 82, "s3"
+    MP_FuBot vbc, "btLimpar3", "Limpar", 246, y + 4, 82, "s3"
+    MP_FuBot vbc, "btDesfazer3", "Desfazer", 332, y + 4, 83, "s3"
+    vbc.Designer.Controls("btDesfazer3").ControlTipText = "Puxa o seu ultimo lancamento (deste caso, ou de qualquer um) e pergunta se apaga"
+    vbc.Designer.Controls("btGravar3").BackColor = RGB(23, 107, 135)
+    h(3) = y + 64
+
+    ' 4. Pedido anterior
+    y = y0
+    MP_FuTit vbc, "lbT4", "Sem a informação: N/I. Não se aplica: N/A.", y, "s4"
+    MP_FuCtl vbc, "tbDtPed", "Data do pedido/proc.*", "d", 80, y, "s4"
+    MP_FuCtl vbc, "cbTpPed", "Tipo*", "c", 255, y, "s4"
+    MP_FuCtl vbc, "tbBenef", "Benefício*", "t", 255, y, "s4"
+    MP_FuCtl vbc, "cbTentou", "Tentou sozinho(a) ou c/ adv.?*", "c", 255, y, "s4"
+    MP_FuCtl vbc, "tbDtDec", "Data de decisão*", "d", 80, y, "s4"
+    MP_FuCtl vbc, "cbDec", "Decisão*", "c", 255, y, "s4"
+    MP_FuCtl vbc, "cbMotNeg", "Motivo da negativa*", "c", 255, y, "s4"
+    MP_FuCtl vbc, "tbDetPed", "Detalhamento", "m", 255, y, "s4"
+    MP_FuBot vbc, "btGravar4", "Registrar", 160, y + 4, 82, "s4"
+    MP_FuBot vbc, "btLimpar4", "Limpar", 246, y + 4, 82, "s4"
+    MP_FuBot vbc, "btDesfazer4", "Desfazer", 332, y + 4, 83, "s4"
+    vbc.Designer.Controls("btDesfazer4").ControlTipText = "Puxa o seu ultimo lancamento (deste caso, ou de qualquer um) e pergunta se apaga"
+    vbc.Designer.Controls("btGravar4").BackColor = RGB(23, 107, 135)
+    h(4) = y + 64
+
+    vbc.Properties("Tag") = h(1) & ";" & h(2) & ";" & h(3) & ";" & h(4)
+    vbc.Properties("Height") = h(1)
+    s = "Option Explicit" & vbCrLf & _
+        "Private Sub UserForm_Initialize(): MP_FuMontar Me: End Sub" & vbCrLf & _
+        "Private Sub btPuxar_Click(): MP_FuPuxar Me: End Sub" & vbCrLf & _
+        "Private Sub btS1_Click(): MP_FuSecao Me, 1: End Sub" & vbCrLf & _
+        "Private Sub btS2_Click(): MP_FuSecao Me, 2: End Sub" & vbCrLf & _
+        "Private Sub btS3_Click(): MP_FuSecao Me, 3: End Sub" & vbCrLf & _
+        "Private Sub btS4_Click(): MP_FuSecao Me, 4: End Sub" & vbCrLf & _
+        "Private Sub btGravar1_Click(): MP_FuGravar Me, ""contato"": End Sub" & vbCrLf & _
+        "Private Sub btGravar2_Click(): MP_FuGravar Me, ""dados"": End Sub" & vbCrLf & _
+        "Private Sub btGravar3_Click(): MP_FuGravarAnd Me: End Sub" & vbCrLf & _
+        "Private Sub btGravar4_Click(): MP_FuGravarPed Me: End Sub" & vbCrLf & _
+        "Private Sub btLimpar1_Click(): MP_FuLimpar Me, True, 1: End Sub" & vbCrLf & _
+        "Private Sub btLimpar2_Click(): MP_FuLimpar Me, True, 2: End Sub" & vbCrLf & _
+        "Private Sub btLimpar3_Click(): MP_FuLimpar Me, True, 3: End Sub" & vbCrLf & _
+        "Private Sub btLimpar4_Click(): MP_FuLimpar Me, True, 4: End Sub" & vbCrLf & _
+        "Private Sub btDesfazer_Click(): MP_FuDesfazer Me: End Sub" & vbCrLf & _
+        "Private Sub btDesfazer3_Click(): MP_FuDesfazerAnd Me: End Sub" & vbCrLf & _
+        "Private Sub btDesfazer4_Click(): MP_FuDesfazerPed Me: End Sub" & vbCrLf
+    With vbc.CodeModule
+        If .CountOfLines > 0 Then .DeleteLines 1, .CountOfLines
+        .AddFromString s
+    End With
+    MP_GarantirFu = True
+    Exit Function
+Falha:
+    MP_GarantirFu = False
+End Function
+
+' troca a macro (e o texto) do botao da aba que chama sVelha; sem botao: nada
+Private Sub MP_BotaoDaAba(ByVal sAba As String, ByVal sVelha As String, ByVal sNova As String, ByVal sTexto As String)
+    On Error Resume Next
+    Dim ws As Worksheet, shp As Shape
+    Set ws = ThisWorkbook.Worksheets(sAba)
+    If ws Is Nothing Then Exit Sub
+    For Each shp In ws.Shapes
+        If LCase(Mid(shp.OnAction, InStrRev(shp.OnAction, "!") + 1)) = LCase(sVelha) Then
+            MP_Desproteger ws
+            shp.OnAction = sNova
+            shp.TextFrame2.TextRange.Text = sTexto
+            MP_Proteger ws
+        End If
+    Next shp
+End Sub
+
+' rotulo + campo numa linha da janela; y avanca; sSec = Tag da secao ("" = sempre visivel)
+Private Sub MP_FuCtl(ByVal vbc As Object, ByVal sNome As String, ByVal sRot As String, ByVal sTipo As String, ByVal w As Single, ByRef y As Single, ByVal sSec As String)
+    Dim ctl As Object
+    Set ctl = vbc.Designer.Controls.Add("Forms.Label.1")
+    ctl.Name = "lb_" & sNome: ctl.Caption = sRot: ctl.Tag = sSec
+    ctl.Left = 8: ctl.Top = y + 3: ctl.Width = 150: ctl.Height = 14
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9: ctl.BackStyle = 0
+    Set ctl = vbc.Designer.Controls.Add(IIf(sTipo = "c", "Forms.ComboBox.1", "Forms.TextBox.1"))
+    ctl.Name = sNome: ctl.Tag = sSec
+    ctl.Left = 160: ctl.Top = y: ctl.Width = w
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9
+    If sTipo = "m" Then
+        ctl.Height = 40: ctl.MultiLine = True: ctl.WordWrap = True: ctl.EnterKeyBehavior = True
+        y = y + 46
+    Else
+        ctl.Height = 18
+        If sTipo = "d" Then ctl.ControlTipText = "dd/mm/aaaa ou N/A"
+        y = y + 24
+    End If
+End Sub
+
+Private Sub MP_FuBot(ByVal vbc As Object, ByVal sNome As String, ByVal sTexto As String, ByVal x As Single, ByVal y As Single, ByVal w As Single, ByVal sSec As String)
+    MP_Botao vbc, sNome, sTexto, x, y, w
+    vbc.Designer.Controls(sNome).Tag = sSec
+End Sub
+
+Private Sub MP_FuTit(ByVal vbc As Object, ByVal sNome As String, ByVal sTexto As String, ByRef y As Single, ByVal sSec As String)
+    Dim ctl As Object
+    Set ctl = vbc.Designer.Controls.Add("Forms.Label.1")
+    ctl.Name = sNome: ctl.Caption = sTexto: ctl.Tag = sSec
+    ctl.Left = 8: ctl.Top = y: ctl.Width = 407: ctl.Height = 14
+    ctl.Font.Name = "Segoe UI": ctl.Font.Size = 9: ctl.Font.Bold = True: ctl.BackStyle = 0
+    ctl.ForeColor = RGB(31, 56, 100)
+    y = y + 20
+End Sub
