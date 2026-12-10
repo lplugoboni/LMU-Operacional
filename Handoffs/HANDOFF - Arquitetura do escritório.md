@@ -262,12 +262,13 @@ e da `O_Jurídico`); dentro das janelas, o botão de gravar é **Registrar**.
 
 | Base (aba / tabela) | Conteúdo | Ficha | Antes |
 |---|---|---|---|
-| `B_Hist.com.tent.` / `TB_Hist.com.tent` | tentativas de contato | — | `B_Followup` |
+| `B_Hist.tent.` / `TB_Hist.tent` | tentativas de contato | — | `B_Followup` |
 | `B_Hist.com.and.` / `TB_Hist.com.and` | andamentos/anotações comerciais | `A_Hist.com.` | — / `A.Comercial` |
 | `B_Hist.jur.and.` / `TB_Hist.jur.and` | andamentos/anotações jurídicos | `A_Hist.jur.` | `B_Histórico` / `A.Jurídico` |
 | `B_Hist.ped.ant.` / `TB_Hist.ped.ant` | pedidos anteriores | `A_Hist.ped.ant.` | — / `A.Ped.ant.` |
 
-- **Exceção consciente:** na ficha os nomes são curtos (sem `.and`), por estética: lá só há andamentos.
+- **O setor (.com./.jur.) só discrimina o `.and.`**, que é o único histórico dos dois setores; tentativas e pedidos anteriores são só do comercial (auditor, 10/12/2026).
+- **Exceção consciente:** na ficha os nomes são curtos (sem `.and`), por estética e largura das abas: lá só há andamentos de um setor por aba.
 - As outras abas da ficha passam a `A_` (`A_Benefícios`, `A_Saúde`, `A_Aposentadoria`,
   `A_Cadastro`). Ficha antiga se padroniza sozinha quando uma macro a abre para gravar
   (`U_PadronizarAbasFicha`, Utils): abas renomeadas, "Observações" → "Anotações" e o
