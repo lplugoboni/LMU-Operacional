@@ -13,5 +13,7 @@
 !Modelos/**/*.xlsm
 !Modelos/**/*.docx
 !Modelos/**/*.pdf
+# ...menos o arquivo de trava do Office (~$...), que a excecao acima traria de volta
+Modelos/**/~$*
 __pycache__/
 *.pyc
