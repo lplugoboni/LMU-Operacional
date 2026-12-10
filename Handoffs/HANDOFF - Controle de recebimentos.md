@@ -17,9 +17,9 @@ Arquivo: `Setor estratégico - Documentos\Controle - Financeiro.xlsm` (só do ge
 
 | Aba | Tabela | Quem preenche | Para que serve |
 |---|---|---|---|
-| `F_Contratos` | `TF_Contratos` | gestor (colunas brancas) | uma linha por **caso + natureza**; à esquerda o relatório (cinza-azulado), à direita o cadastro (branco) |
-| `F_Recebimentos` | `QR_Recebimentos` (Power Query) + 5 colunas de fórmula | automática | uma linha por recebimento (Asaas + à vista da F_Contratos), com o repasse **por parcela** |
-| `F_Repasses` | `TF_Repasses` | gestor | um repasse por parcela; totais no topo (feitos, pendentes, vencidos) |
+| `F_Contratos` | `TF_Contratos` | gestor (colunas brancas) | uma linha por **caso + natureza**; à esquerda o relatório (cinza-azulado, A:Q), à direita o cadastro em bloco contínuo (branco, R:AB, começando por Cód. do caso e Natureza) |
+| `F_Recebimentos` | `QR_Recebimentos` (Power Query) + 5 colunas de fórmula | automática | uma linha por recebimento (Asaas + à vista da F_Contratos), com o repasse **por parcela**; começa por Status, Cliente, Cód. do caso, Natureza, Origem |
+| `F_Repasses` | `TF_Repasses` | gestor | um repasse por parcela e parceira; à esquerda Status, Cliente, Serviço, Vencimento da parcela, Valor devido (fórmula); totais no topo (feitos, pendentes, vencidos) |
 
 `F_Recebimentos` se refaz a cada **Dados → Atualizar tudo**: nunca digitar nela.
 Cores: branco = você digita; cinza-azulado = fórmula; azul claro = consulta; texto
@@ -42,9 +42,9 @@ vinho = pendência ou vencimento.
    **Não apagar os antigos**: cobrança repetida conta uma vez (pelo Identificador
    do Asaas; vale o arquivo mais novo).
 3. **Dados → Atualizar tudo**.
-4. **Topo da `F_Contratos`:** se aparecer "Recebimentos sem vínculo com contrato",
-   filtrar a coluna Natureza da `F_Recebimentos` por VERIFICAR (o motivo está nela),
-   corrigir o cadastro e atualizar de novo.
+4. **`F_Recebimentos`:** filtrar a coluna Natureza por VERIFICAR (texto vinho; o
+   motivo está nela), corrigir o cadastro e atualizar de novo. (O aviso no topo da
+   `F_Contratos` saiu em 10/12, a pedido do auditor: menos informação na tela.)
 5. **`F_Contratos`, Status:** Vencido / Sem cobrança / Falta cadastro = o que fazer.
 
 ### C. Repasse às parceiras
@@ -53,6 +53,15 @@ vinho = pendência ou vencimento.
    parcela** (o vencimento aparece ao lado para conferir), Data do repasse, Valor
    repassado, Parceira. Não precisa atualizar: as fórmulas recalculam sozinhas.
 
+### Lançar linha nova (contratos e repasses)
+Digitar na **primeira linha vazia logo abaixo da tabela**: ela cresce sozinha e as
+fórmulas descem junto. Para chegar lá: clicar numa célula da coluna e **Ctrl + ↓**,
+depois uma linha abaixo. A ordem das linhas não importa (dá para classificar e
+filtrar à vontade). Repasse a fazer não é linha da `F_Repasses`: a lista de todos os
+repasses pendentes/vencidos é a coluna **Status do repasse** da `F_Recebimentos`;
+na `F_Repasses` o Status de cada linha diz Feito, Parcial, Pendente/Vencido (linha
+sem data) ou Parcela não encontrada.
+
 ## Como a consulta liga a cobrança do Asaas ao contrato
 1. **Caso:** o Identificador externo, se for um Cód. do caso cadastrado; senão o CPF
    (se o CPF tiver um caso só).
@@ -60,7 +69,7 @@ vinho = pendência ou vencimento.
    mesma Qtde de parcelas** (sugestão do auditor, 10/12); só valor, se a qtde não
    desempatar; só qtde, se o valor não casar com nenhum. A qtde vem do "Parcela N de
    M" do Asaas; sem ele, quantas cobranças o caso tem com aquele valor.
-3. Não ligou → Natureza = "VERIFICAR: <motivo>" e o aviso do topo da `F_Contratos`.
+3. Não ligou → Natureza = "VERIFICAR: <motivo>" (texto vinho na `F_Recebimentos`).
 4. **Data de vencimento como 3º critério: avaliada e NÃO adotada (10/12)** - exigiria
    mais uma coluna de cadastro para um empate que valor + qtde praticamente nunca
    deixam; o empate raro cai no aviso.
@@ -88,6 +97,7 @@ vinho = pendência ou vencimento.
   (o Excel as mantém a cada atualização).
 - Consultas da Base no financeiro (`QB_Jurídico` → `TQB_Jurídico`...): refeitas em
   09/12 (apontavam para o site extinto `Setoresgerais`).
+- Gerador da importação (ordem das colunas nas listas do topo): `Layouts/Financeiro/_gerar_importacao_recebimentos.py`.
 - Histórico: partes 1-3 de 09/12 (estrutura antiga, apagada pelo redesenho) em
   `Importação de dados/Processados`.
 - BI futuro: lê a Base e o Controle - Financeiro pelo Power Query, cruzando pelo Cód.

@@ -1,5 +1,5 @@
 // QR_Recebimentos - Controle de recebimentos (redesenho de 10/12/2026; substitui a QR_Pagamentos)
-// Uma linha por recebimento:
+// Uma linha por recebimento (10/12, 2a versao: Status - era Situacao - e Cliente na frente):
 //  (1) cobrancas do Asaas: todas as exportacoes da pasta "Relatórios - Asaas" (Setor estrategico),
 //      qualquer nome de arquivo .xlsx, um relatorio unico ou varios por periodo. Cobranca repetida
 //      em duas exportacoes conta UMA vez (pelo Identificador do Asaas; vale a do arquivo mais novo);
@@ -92,7 +92,7 @@ let
         Recebimento = Data([#"Data de crédito"]),
         Valor = Num([Valor]),
         #"Valor líquido" = Num([#"Valor Líquido"]),
-        #"Situação" = Situacao([#"Situação"]),
+        Status = Situacao([#"Situação"]),
         Forma = forma,
         #"Observações" = T([#"Descrição"]),
         #"Identificador Asaas" = T([Identificador])
@@ -113,7 +113,7 @@ let
         Recebimento = d,
         Valor = Num([#"Recebimento à vista (Pix/transferência) - valor"]),
         #"Valor líquido" = null,
-        #"Situação" = if d = null then "VERIFICAR: falta a data" else "Pago",
+        Status = if d = null then "VERIFICAR: falta a data" else "Pago",
         Forma = [#"Tipo de cobrança"],
         #"Observações" = null,
         #"Identificador Asaas" = null
@@ -130,8 +130,8 @@ let
     ComParcela = Table.RemoveColumns(Table.AddColumn(Numerado, "np",
         each if [#"Nº da parcela"] <> null then [#"Nº da parcela"] else [ordem], Int64.Type), {"Nº da parcela", "ordem"}),
     Final = Table.ReorderColumns(Table.RenameColumns(ComParcela, {{"np", "Nº da parcela"}}),
-        {"Origem", "Cód. do caso", "Natureza", "Cliente", "Serviço", "Nº da parcela", "Vencimento", "Pagamento",
-         "Recebimento", "Valor", "Valor líquido", "Situação", "Forma", "Observações", "Identificador Asaas"}),
+        {"Status", "Cliente", "Cód. do caso", "Natureza", "Origem", "Serviço", "Nº da parcela", "Vencimento", "Pagamento",
+         "Recebimento", "Valor", "Valor líquido", "Forma", "Observações", "Identificador Asaas"}),
     Ordenado = Table.Sort(Final, {{"Cód. do caso", Order.Ascending}, {"Natureza", Order.Ascending}, {"Vencimento", Order.Ascending}})
 in
     Ordenado
