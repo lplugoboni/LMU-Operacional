@@ -1,0 +1,185 @@
+﻿# Controle de recebimentos - REDESENHO (auditor, 10/12/2026). Substitui as partes 1 a 3 de 09/12.
+# Uma linha de F_Contratos por caso + NATUREZA (Contratual, Atrasados, Sucumbencial); F_Lançamentos vira F_Repasses (um repasse por parcela);
+# F_Pagamentos vira F_Recebimentos (consulta QR_Recebimentos, com o repasse por parcela em colunas de fórmula ao lado).
+# As tabelas de 09/12 são APAGADAS (só têm o contrato de teste; com mais de 5 linhas preenchidas nada é apagado).
+# Pix/transferência à vista: Data e Valor na linha do contrato; a consulta leva para a F_Recebimentos.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+# --- 1. tira a estrutura de 09/12
+EXCLUIR_CONSULTA	Financeiro	QR_Pagamentos			a consulta antiga, a tabela da F_Pagamentos e a conexão
+EXCLUIR_TABELA	Financeiro	TF_Contratos		<=5	tabela de 09/12 (contrato de teste)
+EXCLUIR_TABELA	Financeiro	TF_Lancamentos		<=5	tabela de 09/12 (vazia ou de teste)
+RENOMEAR	Financeiro	ABA:F_Pagamentos	F_Recebimentos		
+RENOMEAR	Financeiro	ABA:F_Lançamentos	F_Repasses		
+# --- 2. tabelas novas (formato Geral antes: a célula guarda o formato da tabela apagada)
+FORMATO	Financeiro	F_Contratos!A6:AB6	General		
+FORMATO	Financeiro	F_Repasses!A6:H6	General		
+CRIAR_TABELA	Financeiro	F_Contratos!A5	TF_Contratos|Status|Cód. do caso|Natureza|Cliente|Serviço|CPF|Parcelas pagas|Parcelas pendentes|Parcelas vencidas|Próximo vencimento|Valor previsto (Jurídico 1)|Valor contratado|Diferença|Valor recebido|Valor em aberto|Repasse devido|Repasse feito|Repasse pendente|Repasse vencido|Tipo de cobrança|Forma de pgto|Qtde de parcelas|Valor da parcela|% Dra. Marcella|% Dra. Miriam|Recebimento à vista (Pix/transferência) - data|Recebimento à vista (Pix/transferência) - valor|Observações		uma linha por caso + natureza
+CRIAR_TABELA	Financeiro	F_Repasses!A5	TF_Repasses|Cód. do caso|Natureza|Nº da parcela|Vencimento da parcela|Data do repasse|Valor repassado|Parceira|Observações		um repasse por parcela
+# --- 3. cadastro: listas e formatos
+VALIDACAO	Financeiro	TF_Contratos[*].Natureza	Contratual;Atrasados;Sucumbencial		
+VALIDACAO	Financeiro	TF_Contratos[*].Tipo de cobrança	Boleto;Cartão;Pix;Transferência		
+VALIDACAO	Financeiro	TF_Contratos[*].Forma de pgto	Parcelado;À vista		
+VALIDACAO	Financeiro	TF_Repasses[*].Natureza	Contratual;Atrasados;Sucumbencial		
+VALIDACAO	Financeiro	TF_Repasses[*].Parceira	Dra. Marcella;Dra. Miriam		
+FORMATO	Financeiro	TF_Contratos[*].Valor previsto (Jurídico 1)	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Valor contratado	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Diferença	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Valor recebido	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Valor em aberto	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Repasse devido	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Repasse feito	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Repasse pendente	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Repasse vencido	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Valor da parcela	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Recebimento à vista (Pix/transferência) - valor	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Contratos[*].Próximo vencimento	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Contratos[*].Recebimento à vista (Pix/transferência) - data	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Contratos[*].% Dra. Marcella	0%		
+FORMATO	Financeiro	TF_Contratos[*].% Dra. Miriam	0%		
+FORMATO	Financeiro	TF_Contratos[*].Parcelas pagas	0		
+FORMATO	Financeiro	TF_Contratos[*].Parcelas pendentes	0		
+FORMATO	Financeiro	TF_Contratos[*].Parcelas vencidas	0		
+FORMATO	Financeiro	TF_Contratos[*].Qtde de parcelas	0		
+FORMATO	Financeiro	TF_Repasses[*].Vencimento da parcela	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Repasses[*].Data do repasse	dd/mm/yyyy		
+FORMATO	Financeiro	TF_Repasses[*].Valor repassado	[$R$-416] #,##0.00		
+FORMATO	Financeiro	TF_Repasses[*].Nº da parcela	0		
+# --- 4. dados do caso vêm da Base (TQB_Jurídico) pelo Cód. do caso
+FORMULA	Financeiro	TF_Contratos[*].Cliente	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Cliente];"(caso não está na Base)"))		
+FORMULA	Financeiro	TF_Contratos[*].Serviço	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[Serviço];""))		
+FORMULA	Financeiro	TF_Contratos[*].CPF	=SE([@[Cód. do caso]]="";"";PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];TQB_Jurídico[CPF do(a) requerente normalizado];""))		liga a cobrança do Asaas ao caso
+FORMULA	Financeiro	TF_Contratos[*].Valor previsto (Jurídico 1)	=SE([@[Cód. do caso]]="";"";LET(p;N(PROCX([@[Cód. do caso]];TQB_Jurídico[Cód. do caso];SE([@Natureza]="Contratual";TQB_Jurídico[Honorários contratuais (R$)];SE([@Natureza]="Atrasados";TQB_Jurídico[Honorários de benefícios atrasados (R$)];TQB_Jurídico[Honorários sucumbenciais]));0));SE(OU(p=0;[@Natureza]="");"";p)))		previsão do Jurídico 1, conforme a Natureza
+FORMULA	Financeiro	TF_Contratos[*].Valor contratado	=SE([@[Cód. do caso]]="";"";N([@[Qtde de parcelas]])*N([@[Valor da parcela]]))		
+FORMULA	Financeiro	TF_Contratos[*].Diferença	=SE(OU([@[Cód. do caso]]="";[@[Valor previsto (Jurídico 1)]]="");"";N([@[Valor contratado]])-[@[Valor previsto (Jurídico 1)]])		contratado menos previsto
+# --- 5. consulta nova (Power Query): Layouts/Financeiro/Power Query - QR_Recebimentos.txt
+CONSULTA	Financeiro	QR_Recebimentos	// QR_Recebimentos - Controle de recebimentos (redesenho de 10/12/2026; substitui a QR_Pagamentos)\n// Uma linha por recebimento:\n//  (1) cobrancas do Asaas: todas as exportacoes da pasta "Relatórios - Asaas" (Setor estrategico),\n//      qualquer nome de arquivo .xlsx, um relatorio unico ou varios por periodo. Cobranca repetida\n//      em duas exportacoes conta UMA vez (pelo Identificador do Asaas; vale a do arquivo mais novo);\n//  (2) recebimento a vista por Pix/transferencia, digitado na linha do contrato (TF_Contratos).\n// Liga cada cobranca ao CONTRATO (caso + natureza) da TF_Contratos - nada vem da Descricao do Asaas:\n//  - caso: Identificador externo, se for um Cod. do caso cadastrado; senao o CPF (um caso so' com aquele CPF)\n//  - contrato: o caso tem 1 contrato -> ele; tem 2+ -> o de mesmo Valor da parcela E mesma Qtde de parcelas\n//    (so' valor, se a qtde nao desempatar; so' qtde, se o valor nao casar com nenhum)\n//  - nao ligou: Natureza = "VERIFICAR: <motivo>" (aparece no aviso do topo da F_Contratos)\n// Nº da parcela: o "Parcela N de M" do Asaas; sem ele, a ordem do vencimento dentro do contrato.\n// O repasse (devido, vencimento, feito, pendente, status) sao colunas de FORMULA ao lado desta tabela.\nlet\n    T = (x) => if x = null then "" else Text.Trim(Text.From(x)),\n    Data = (x) => if x = null or x = "" then null else try Date.From(x, "pt-BR") otherwise null,\n    Num = (x) => if x = null or x = "" then null else if x is number then x else try Number.From(x, "pt-BR") otherwise null,\n    Digitos = (x) => Text.Select(T(x), {"0".."9"}),\n    Igual = (a, b) => a <> null and b <> null and Number.Abs(a - b) < 0.01,\n\n    // contratos cadastrados (caso + natureza)\n    Contratos0 = Excel.CurrentWorkbook(){[Name = "TF_Contratos"]}[Content],\n    Contratos = Table.Buffer(Table.SelectRows(Table.TransformColumns(\n        Table.SelectColumns(Contratos0, {"Cód. do caso", "Natureza", "Cliente", "Serviço", "CPF", "Tipo de cobrança",\n            "Qtde de parcelas", "Valor da parcela", "Recebimento à vista (Pix/transferência) - data",\n            "Recebimento à vista (Pix/transferência) - valor"}),\n        {{"Cód. do caso", each Text.Upper(T(_))}, {"Natureza", T}}), each [#"Cód. do caso"] <> "")),\n    Casos = List.Distinct(Contratos[#"Cód. do caso"]),\n    CasoDe = (ext, cpf) =>\n        let e = Text.Upper(T(ext)),\n            d = Digitos(cpf),\n            l = if d = "" then {} else List.Distinct(Table.SelectRows(Contratos, each Digitos([CPF]) = d)[#"Cód. do caso"])\n        in if List.Contains(Casos, e) then [caso = e, erro = null]\n           else if List.Count(l) = 1 then [caso = l{0}, erro = null]\n           else if List.Count(l) > 1 then [caso = "VERIFICAR", erro = "o CPF tem " & Text.From(List.Count(l)) & " casos - ponha o Cód. do caso no Identificador externo da cobrança"]\n           else [caso = "VERIFICAR", erro = "cobrança sem contrato cadastrado na F_Contratos"],\n    ContratoDe = (caso, valor, qtde) =>\n        let cs = Table.SelectRows(Contratos, each [#"Cód. do caso"] = caso),\n            porV = Table.SelectRows(cs, each Igual(Num([Valor da parcela]), valor)),\n            porVQ = Table.SelectRows(porV, each qtde <> null and Num([Qtde de parcelas]) = qtde),\n            porQ = Table.SelectRows(cs, each qtde <> null and Num([Qtde de parcelas]) = qtde)\n        in if Table.RowCount(cs) = 1 then cs{0}\n           else if Table.RowCount(porVQ) = 1 then porVQ{0}\n           else if Table.RowCount(porV) = 1 then porV{0}\n           else if Table.RowCount(porV) = 0 and Table.RowCount(porQ) = 1 then porQ{0}\n           else null,\n    Situacao = (s) => let t = Text.Lower(T(s)) in\n        if Text.Contains(t, "receb") or Text.Contains(t, "confirm") then "Pago"\n        else if Text.Contains(t, "vencid") then "Vencido"\n        else if Text.Contains(t, "aguard") or Text.Contains(t, "pendent") then "Pendente"\n        else T(s),\n    // "Parcela 5 de 12" -> [n = 5, m = 12]\n    Parcela = (d) =>\n        let t = Text.Lower(T(d)),\n            p = Text.PositionOf(t, "parcela "),\n            r = if p < 0 then null else Text.Split(Text.Middle(t, p + 8, 15), " ")\n        in if r = null or List.Count(r) < 3 or r{1} <> "de" then [n = null, m = null]\n           else [n = try Number.From(r{0}) otherwise null, m = try Number.From(Text.Select(r{2}, {"0".."9"})) otherwise null],\n\n    // 1. Asaas\n    Site = SharePoint.Files("https://lmuadvogados.sharepoint.com/sites/Setorestrategico", [ApiVersion = 15]),\n    Arquivos = Table.SelectRows(Site, each Text.Contains([Folder Path], "/Relatórios - Asaas/") and Text.EndsWith(Text.Lower([Name]), ".xlsx")),\n    ComDados = Table.AddColumn(Arquivos, "Dados", each Table.PromoteHeaders(Excel.Workbook([Content], null, true){0}[Data], [PromoteAllScalars = true])),\n    Juntos = Table.ExpandTableColumn(Table.SelectColumns(ComDados, {"Date modified", "Dados"}), "Dados",\n        {"Identificador", "Identificador externo", "Nome", "CPF ou CNPJ", "Forma de pagamento", "Tipo de cobrança",\n         "Vencimento", "Data de Pagamento", "Data de crédito", "Valor", "Valor original", "Valor Líquido", "Situação", "Descrição"}),\n    MaisNovo = Table.Buffer(Table.Sort(Juntos, {{"Date modified", Order.Descending}})),\n    SemRepetir = Table.Distinct(Table.SelectRows(MaisNovo, each T([Identificador]) <> ""), {"Identificador"}),\n    // quantas cobrancas o caso tem com este valor (a qtde, quando a Descricao nao diz "de M")\n    ComCaso = Table.AddColumn(SemRepetir, "cc", each CasoDe([#"Identificador externo"], [#"CPF ou CNPJ"])),\n    ComValor = Table.AddColumn(ComCaso, "vp", each let o = Num([Valor original]) in if o <> null and o > 0 then o else Num([Valor])),\n    Contagem = Table.Buffer(Table.Group(Table.AddColumn(ComValor, "caso", each [cc][caso]), {"caso", "vp"}, {{"n", Table.RowCount}})),\n    QtdeDe = (caso, vp) => try Contagem{[caso = caso, vp = vp]}[n] otherwise null,\n    Asaas = Table.FromRecords(List.Transform(Table.ToRecords(ComValor), each\n        let cc = [cc],\n            pa = Parcela([#"Descrição"]),\n            qtde = if pa[m] <> null then pa[m] else QtdeDe(cc[caso], [vp]),\n            ct = if cc[erro] <> null then null else ContratoDe(cc[caso], [vp], qtde),\n            nat = if cc[erro] <> null then "VERIFICAR: " & cc[erro]\n                  else if ct = null then "VERIFICAR: o caso tem 2+ contratos e nenhum (ou mais de um) com este valor de parcela e esta qtde de parcelas"\n                  else ct[Natureza],\n            forma = if T([#"Tipo de cobrança"]) <> "" then T([#"Tipo de cobrança"]) else T([#"Forma de pagamento"])\n        in [\n        Origem = "Asaas",\n        #"Cód. do caso" = cc[caso],\n        Natureza = if nat = "" then "VERIFICAR: o contrato está sem Natureza na F_Contratos" else nat,\n        Cliente = if ct = null then T([Nome]) else ct[Cliente],\n        #"Serviço" = if ct = null then null else ct[#"Serviço"],\n        #"Nº da parcela" = pa[n],\n        Vencimento = Data([Vencimento]),\n        Pagamento = Data([#"Data de Pagamento"]),\n        Recebimento = Data([#"Data de crédito"]),\n        Valor = Num([Valor]),\n        #"Valor líquido" = Num([#"Valor Líquido"]),\n        #"Situação" = Situacao([#"Situação"]),\n        Forma = forma,\n        #"Observações" = T([#"Descrição"]),\n        #"Identificador Asaas" = T([Identificador])\n    ])),\n\n    // 2. a vista por Pix/transferencia (linha do contrato)\n    AVista0 = Table.SelectRows(Contratos, each Num([#"Recebimento à vista (Pix/transferência) - valor"]) <> null),\n    AVista = Table.FromRecords(List.Transform(Table.ToRecords(AVista0), each\n        let d = Data([#"Recebimento à vista (Pix/transferência) - data"]) in [\n        Origem = "À vista (Pix/transferência)",\n        #"Cód. do caso" = [#"Cód. do caso"],\n        Natureza = if [Natureza] = "" then "VERIFICAR: o contrato está sem Natureza na F_Contratos" else [Natureza],\n        Cliente = [Cliente],\n        #"Serviço" = [#"Serviço"],\n        #"Nº da parcela" = 1,\n        Vencimento = d,\n        Pagamento = d,\n        Recebimento = d,\n        Valor = Num([#"Recebimento à vista (Pix/transferência) - valor"]),\n        #"Valor líquido" = null,\n        #"Situação" = if d = null then "VERIFICAR: falta a data" else "Pago",\n        Forma = [#"Tipo de cobrança"],\n        #"Observações" = null,\n        #"Identificador Asaas" = null\n    ])),\n\n    Tudo = Table.Combine({Asaas, AVista}),\n    Tipos = Table.TransformColumnTypes(Tudo, {{"Vencimento", type date}, {"Pagamento", type date}, {"Recebimento", type date},\n        {"Valor", type number}, {"Valor líquido", type number}, {"Nº da parcela", Int64.Type}}),\n    // Nº da parcela que o Asaas nao deu: a ordem do vencimento dentro do contrato\n    Grupos = Table.Group(Table.Sort(Tipos, {{"Vencimento", Order.Ascending}}), {"Cód. do caso", "Natureza"},\n        {{"linhas", each Table.AddIndexColumn(_, "ordem", 1, 1, Int64.Type)}}),\n    Numerado = Table.ExpandTableColumn(Table.SelectColumns(Grupos, {"linhas"}), "linhas",\n        Table.ColumnNames(Tipos) & {"ordem"}),\n    ComParcela = Table.RemoveColumns(Table.AddColumn(Numerado, "np",\n        each if [#"Nº da parcela"] <> null then [#"Nº da parcela"] else [ordem], Int64.Type), {"Nº da parcela", "ordem"}),\n    Final = Table.ReorderColumns(Table.RenameColumns(ComParcela, {{"np", "Nº da parcela"}}),\n        {"Origem", "Cód. do caso", "Natureza", "Cliente", "Serviço", "Nº da parcela", "Vencimento", "Pagamento",\n         "Recebimento", "Valor", "Valor líquido", "Situação", "Forma", "Observações", "Identificador Asaas"}),\n    Ordenado = Table.Sort(Final, {{"Cód. do caso", Order.Ascending}, {"Natureza", Order.Ascending}, {"Vencimento", Order.Ascending}})\nin\n    Ordenado		
+CARREGAR_CONSULTA	Financeiro	F_Recebimentos!A5	QR_Recebimentos		é o 'Carregar para > Tabela' dos cliques
+NOVA_COLUNA	Financeiro	QR_Recebimentos	Repasse devido		fórmula ao lado da consulta (repasse por parcela)
+NOVA_COLUNA	Financeiro	QR_Recebimentos	Vencimento do repasse		fórmula ao lado da consulta (repasse por parcela)
+NOVA_COLUNA	Financeiro	QR_Recebimentos	Repasse feito		fórmula ao lado da consulta (repasse por parcela)
+NOVA_COLUNA	Financeiro	QR_Recebimentos	Repasse pendente		fórmula ao lado da consulta (repasse por parcela)
+NOVA_COLUNA	Financeiro	QR_Recebimentos	Status do repasse		fórmula ao lado da consulta (repasse por parcela)
+FORMATO	Financeiro	QR_Recebimentos[*].Vencimento	dd/mm/yyyy		
+FORMATO	Financeiro	QR_Recebimentos[*].Pagamento	dd/mm/yyyy		
+FORMATO	Financeiro	QR_Recebimentos[*].Recebimento	dd/mm/yyyy		
+FORMATO	Financeiro	QR_Recebimentos[*].Vencimento do repasse	dd/mm/yyyy		
+FORMATO	Financeiro	QR_Recebimentos[*].Valor	[$R$-416] #,##0.00		
+FORMATO	Financeiro	QR_Recebimentos[*].Valor líquido	[$R$-416] #,##0.00		
+FORMATO	Financeiro	QR_Recebimentos[*].Repasse devido	[$R$-416] #,##0.00		
+FORMATO	Financeiro	QR_Recebimentos[*].Repasse feito	[$R$-416] #,##0.00		
+FORMATO	Financeiro	QR_Recebimentos[*].Repasse pendente	[$R$-416] #,##0.00		
+FORMULA	Financeiro	QR_Recebimentos[*].Repasse devido	=SE([@Situação]<>"Pago";"";[@Valor]*(SOMASES(TF_Contratos[% Dra. Marcella];TF_Contratos[Cód. do caso];[@[Cód. do caso]];TF_Contratos[Natureza];[@Natureza])+SOMASES(TF_Contratos[% Dra. Miriam];TF_Contratos[Cód. do caso];[@[Cód. do caso]];TF_Contratos[Natureza];[@Natureza])))		só de parcela paga, sobre o valor cheio
+FORMULA	Financeiro	QR_Recebimentos[*].Vencimento do repasse	=SE(OU(N([@[Repasse devido]])=0;[@Recebimento]="");"";[@Recebimento]+2)		2 dias depois de o dinheiro entrar na conta
+FORMULA	Financeiro	QR_Recebimentos[*].Repasse feito	=SE([@[Repasse devido]]="";"";SOMASES(TF_Repasses[Valor repassado];TF_Repasses[Cód. do caso];[@[Cód. do caso]];TF_Repasses[Natureza];[@Natureza];TF_Repasses[Nº da parcela];[@[Nº da parcela]]))		
+FORMULA	Financeiro	QR_Recebimentos[*].Repasse pendente	=SE([@[Repasse devido]]="";"";MÁXIMO(0;[@[Repasse devido]]-[@[Repasse feito]]))		
+FORMULA	Financeiro	QR_Recebimentos[*].Status do repasse	=SE([@[Repasse devido]]="";"";SE([@[Repasse devido]]=0;"Sem repasse";SE([@[Repasse pendente]]<=0,005;"Feito";SE(E([@[Vencimento do repasse]]<>"";[@[Vencimento do repasse]]<HOJE());"Vencido";"Pendente"))))		
+# --- 6. relatório do contrato (lê a F_Recebimentos e a F_Repasses)
+FORMULA	Financeiro	TF_Contratos[*].Parcelas pagas	=SE([@[Cód. do caso]]="";"";CONT.SES(QR_Recebimentos[Cód. do caso];[@[Cód. do caso]];QR_Recebimentos[Natureza];[@Natureza];QR_Recebimentos[Situação];"Pago"))		
+FORMULA	Financeiro	TF_Contratos[*].Parcelas pendentes	=SE([@[Cód. do caso]]="";"";MÁXIMO(0;N([@[Qtde de parcelas]])-N([@[Parcelas pagas]])))		
+FORMULA	Financeiro	TF_Contratos[*].Parcelas vencidas	=SE([@[Cód. do caso]]="";"";CONT.SES(QR_Recebimentos[Cód. do caso];[@[Cód. do caso]];QR_Recebimentos[Natureza];[@Natureza];QR_Recebimentos[Situação];"Vencido"))		
+FORMULA	Financeiro	TF_Contratos[*].Próximo vencimento	=SE([@[Cód. do caso]]="";"";SEERRO(1/(1/MÍNIMOSES(QR_Recebimentos[Vencimento];QR_Recebimentos[Cód. do caso];[@[Cód. do caso]];QR_Recebimentos[Natureza];[@Natureza];QR_Recebimentos[Situação];"Pendente"));""))		
+FORMULA	Financeiro	TF_Contratos[*].Valor recebido	=SE([@[Cód. do caso]]="";"";SOMASES(QR_Recebimentos[Valor];QR_Recebimentos[Cód. do caso];[@[Cód. do caso]];QR_Recebimentos[Natureza];[@Natureza];QR_Recebimentos[Situação];"Pago"))		
+FORMULA	Financeiro	TF_Contratos[*].Valor em aberto	=SE([@[Cód. do caso]]="";"";MÁXIMO(0;N([@[Valor contratado]])-N([@[Valor recebido]])))		
+FORMULA	Financeiro	TF_Contratos[*].Repasse devido	=SE([@[Cód. do caso]]="";"";SOMASES(QR_Recebimentos[Repasse devido];QR_Recebimentos[Cód. do caso];[@[Cód. do caso]];QR_Recebimentos[Natureza];[@Natureza]))		
+FORMULA	Financeiro	TF_Contratos[*].Repasse feito	=SE([@[Cód. do caso]]="";"";SOMASES(TF_Repasses[Valor repassado];TF_Repasses[Cód. do caso];[@[Cód. do caso]];TF_Repasses[Natureza];[@Natureza]))		
+FORMULA	Financeiro	TF_Contratos[*].Repasse pendente	=SE([@[Cód. do caso]]="";"";MÁXIMO(0;N([@[Repasse devido]])-N([@[Repasse feito]])))		
+FORMULA	Financeiro	TF_Contratos[*].Repasse vencido	=SE([@[Cód. do caso]]="";"";SOMASES(QR_Recebimentos[Repasse pendente];QR_Recebimentos[Cód. do caso];[@[Cód. do caso]];QR_Recebimentos[Natureza];[@Natureza];QR_Recebimentos[Status do repasse];"Vencido"))		
+FORMULA	Financeiro	TF_Contratos[*].Status	=SE([@[Cód. do caso]]="";"";SE(OU([@Natureza]="";N([@[Qtde de parcelas]])=0;N([@[Valor da parcela]])=0);"Falta cadastro";SE(N([@[Valor em aberto]])<=0,005;"Quitado";SE(N([@[Parcelas vencidas]])>0;"Vencido";SE([@[Próximo vencimento]]="";"Sem cobrança";SE([@[Próximo vencimento]]-HOJE()<=7;"Vence em 7 dias";"Em dia"))))))		
+FORMULA	Financeiro	TF_Repasses[*].Vencimento da parcela	=SE([@[Cód. do caso]]="";"";SEERRO(1/(1/MÍNIMOSES(QR_Recebimentos[Vencimento];QR_Recebimentos[Cód. do caso];[@[Cód. do caso]];QR_Recebimentos[Natureza];[@Natureza];QR_Recebimentos[Nº da parcela];[@[Nº da parcela]]));"parcela não encontrada"))		
+# --- 7. topo das abas: aviso e totais
+FORMULA	Financeiro	F_Contratos!A2	=LET(n;CONT.SE(QR_Recebimentos[Natureza];"VERIFICAR*");SE(n=0;"";"Recebimentos sem vínculo com contrato: "&n&" - na F_Recebimentos, filtre a coluna Natureza por VERIFICAR (o motivo está escrito nela); corrigido o cadastro, Dados > Atualizar tudo"))	(vazio)	fica vazio quando o cadastro está em dia
+TEXTO	Financeiro	F_Recebimentos!A2	Tabela automática (cobranças do Asaas + recebimentos à vista da F_Contratos): não digite aqui. Para atualizar: Dados > Atualizar tudo.	(vazio)	
+TEXTO	Financeiro	F_Repasses!A1	Repasses feitos	(vazio)	
+FORMULA	Financeiro	F_Repasses!B1	=SOMA(TF_Repasses[Valor repassado])	(vazio)	
+TEXTO	Financeiro	F_Repasses!A2	Repasses pendentes	(vazio)	
+FORMULA	Financeiro	F_Repasses!B2	=SOMA(QR_Recebimentos[Repasse pendente])	(vazio)	
+TEXTO	Financeiro	F_Repasses!A3	Repasses vencidos	(vazio)	
+FORMULA	Financeiro	F_Repasses!B3	=SOMASES(QR_Recebimentos[Repasse pendente];QR_Recebimentos[Status do repasse];"Vencido")	(vazio)	
+FORMATO	Financeiro	F_Repasses!B1:B3	[$R$-416] #,##0.00		
+# --- 8. cores: fórmula = cinza-azulado; você digita = branco; consulta = azul claro; pendência = texto vinho
+COR	Financeiro	TF_Contratos[*].Status	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Cód. do caso	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Natureza	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Cliente	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Serviço	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].CPF	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Parcelas pagas	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Parcelas pendentes	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Parcelas vencidas	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Próximo vencimento	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Valor previsto (Jurídico 1)	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Valor contratado	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Diferença	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Valor recebido	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Valor em aberto	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Repasse devido	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Repasse feito	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Repasse pendente	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Repasse vencido	fundo=214,220,228		
+COR	Financeiro	TF_Contratos[*].Tipo de cobrança	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Forma de pgto	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Qtde de parcelas	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Valor da parcela	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].% Dra. Marcella	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].% Dra. Miriam	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Recebimento à vista (Pix/transferência) - data	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Recebimento à vista (Pix/transferência) - valor	fundo=255,255,255		
+COR	Financeiro	TF_Contratos[*].Observações	fundo=255,255,255		
+COR	Financeiro	TF_Repasses[*].Cód. do caso	fundo=255,255,255		
+COR	Financeiro	TF_Repasses[*].Natureza	fundo=255,255,255		
+COR	Financeiro	TF_Repasses[*].Nº da parcela	fundo=255,255,255		
+COR	Financeiro	TF_Repasses[*].Vencimento da parcela	fundo=214,220,228		
+COR	Financeiro	TF_Repasses[*].Data do repasse	fundo=255,255,255		
+COR	Financeiro	TF_Repasses[*].Valor repassado	fundo=255,255,255		
+COR	Financeiro	TF_Repasses[*].Parceira	fundo=255,255,255		
+COR	Financeiro	TF_Repasses[*].Observações	fundo=255,255,255		
+COR	Financeiro	QR_Recebimentos[*].Origem	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Cód. do caso	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Natureza	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Cliente	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Serviço	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Nº da parcela	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Vencimento	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Pagamento	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Recebimento	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Valor	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Valor líquido	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Situação	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Forma	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Observações	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Identificador Asaas	fundo=221,235,247		
+COR	Financeiro	QR_Recebimentos[*].Repasse devido	fundo=214,220,228		
+COR	Financeiro	QR_Recebimentos[*].Vencimento do repasse	fundo=214,220,228		
+COR	Financeiro	QR_Recebimentos[*].Repasse feito	fundo=214,220,228		
+COR	Financeiro	QR_Recebimentos[*].Repasse pendente	fundo=214,220,228		
+COR	Financeiro	QR_Recebimentos[*].Status do repasse	fundo=214,220,228		
+COR_SE	Financeiro	TF_Contratos[*].Status	Vencido;Sem cobrança;Falta cadastro|fonte=128,0,32		
+COR_SE	Financeiro	TF_Contratos[*].Parcelas vencidas	>0|fonte=128,0,32		
+COR_SE	Financeiro	TF_Contratos[*].Repasse pendente	>0|fonte=128,0,32		
+COR_SE	Financeiro	TF_Contratos[*].Repasse vencido	>0|fonte=128,0,32		
+COR_SE	Financeiro	QR_Recebimentos[*].Natureza	VERIFICAR|fonte=128,0,32		
+COR_SE	Financeiro	QR_Recebimentos[*].Situação	Vencido;VERIFICAR|fonte=128,0,32		
+COR_SE	Financeiro	QR_Recebimentos[*].Status do repasse	Vencido;Pendente|fonte=128,0,32		
+COR_SE	Financeiro	TF_Repasses[*].Vencimento da parcela	não encontrada|fonte=128,0,32		
+COR	Financeiro	F_Contratos!A2	fonte=128,0,32		
+# --- 9. ajuda ao clicar na célula
+AJUDA	Financeiro	TF_Contratos[*].Status	Status|Calculado: Falta cadastro, Quitado, Vencido, Sem cobrança (falta criar a cobrança), Vence em 7 dias ou Em dia.		
+AJUDA	Financeiro	TF_Contratos[*].Cód. do caso	Cód. do caso|Código do caso no Controle (C0000000). Um caso pode ter até 3 linhas: uma por Natureza.		
+AJUDA	Financeiro	TF_Contratos[*].Natureza	Natureza|Contratual, Atrasados ou Sucumbencial. Uma linha por natureza; é por ela que cada recebimento acha o seu contrato.		
+AJUDA	Financeiro	TF_Contratos[*].Tipo de cobrança	Tipo de cobrança|Boleto, Cartão, Pix ou Transferência.		
+AJUDA	Financeiro	TF_Contratos[*].Forma de pgto	Forma de pgto|Parcelado ou À vista.		
+AJUDA	Financeiro	TF_Contratos[*].Qtde de parcelas	Qtde de parcelas|Quantas parcelas foram cobradas (À vista = 1). Com o Valor da parcela, liga a cobrança do Asaas a este contrato quando o caso tem mais de um.		
+AJUDA	Financeiro	TF_Contratos[*].Valor da parcela	Valor da parcela|O valor de cada parcela, igual ao da cobrança no Asaas.		
+AJUDA	Financeiro	TF_Contratos[*].% Dra. Marcella	% Dra. Marcella|Parte da parceira neste contrato (vira repasse de cada parcela paga).		
+AJUDA	Financeiro	TF_Contratos[*].% Dra. Miriam	% Dra. Miriam|Parte da parceira neste contrato (vira repasse de cada parcela paga).		
+AJUDA	Financeiro	TF_Contratos[*].Recebimento à vista (Pix/transferência) - data	Recebimento à vista (Pix/transferência) - data|Só para pagamento à vista por Pix ou transferência (não vem no relatório do Asaas). Vai sozinho para a F_Recebimentos.		
+AJUDA	Financeiro	TF_Contratos[*].Recebimento à vista (Pix/transferência) - valor	Recebimento à vista (Pix/transferência) - valor|Só para pagamento à vista por Pix ou transferência. Vai sozinho para a F_Recebimentos.		
+AJUDA	Financeiro	TF_Contratos[*].Valor previsto (Jurídico 1)	Valor previsto (Jurídico 1)|Vem da Base: honorários do Jurídico 1 conforme a Natureza (os contratuais são exatos; atrasados e sucumbenciais, estimativa).		
+AJUDA	Financeiro	TF_Contratos[*].Diferença	Diferença|Valor contratado menos o previsto no Jurídico 1.		
+AJUDA	Financeiro	TF_Contratos[*].Repasse vencido	Repasse vencido|Repasse de parcela paga há mais de 2 dias e ainda não lançado na F_Repasses.		
+AJUDA	Financeiro	TF_Repasses[*].Cód. do caso	Cód. do caso|Código do caso (C0000000).		
+AJUDA	Financeiro	TF_Repasses[*].Natureza	Natureza|Contratual, Atrasados ou Sucumbencial: a do contrato da parcela.		
+AJUDA	Financeiro	TF_Repasses[*].Nº da parcela	Nº da parcela|O nº da parcela na F_Recebimentos. O vencimento aparece ao lado para conferir.		
+AJUDA	Financeiro	TF_Repasses[*].Data do repasse	Data do repasse|Data em que o valor foi repassado à parceira.		
+AJUDA	Financeiro	TF_Repasses[*].Valor repassado	Valor repassado|Valor repassado (parceiras diferentes = uma linha para cada).		
+AJUDA	Financeiro	TF_Repasses[*].Parceira	Parceira|Dra. Marcella ou Dra. Miriam.		

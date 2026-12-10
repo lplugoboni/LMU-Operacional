@@ -4,99 +4,92 @@ Montado em 09-10/12/2026 a pedido do auditor (item 1.62). Substitui a aba antiga
 `F_Honorários` (149 colunas, uma linha por cliente, vínculos externos quebrados).
 Arquivo: `Setor estratégico - Documentos\Controle - Financeiro.xlsm` (só do gestor).
 
-## 🚩 Redesenho em decisão (10/12/2026) — substitui o que está abaixo ao ser montado
+## 🚩 Regra deste arquivo: NADA depende da memória de quem lança (auditor, 10/12/2026)
 
-- **Regra deste arquivo: nada depende da memória de quem lança.** Nome de aba,
-  tabela e coluna diz o que é (ex.: "Recebimentos à vista (Pix/transferência)",
-  nunca "fora do Asaas"); nada é deduzido de ausência de informação; a natureza
-  mora no **cadastro do contrato**, nunca na Descrição do Asaas.
-- Natureza por extenso: **Contratual · Atrasados · Sucumbencial**, escrita em toda linha.
-- Abas: `F_Contratos` (uma linha por caso + natureza), `F_Recebimentos` (consulta),
-  `F_Repasses` (manual, por parcela). Financeiro fica neste arquivo; o BI lê os dois.
-- Nº da parcela em coluna própria (chave do repasse); Observações = Descrição do Asaas.
+- Nome de aba, tabela e coluna diz o que é: "Recebimento à vista (Pix/transferência)",
+  nunca "fora do Asaas".
+- Nada é deduzido da ausência de informação: a Natureza é escrita em toda linha,
+  inclusive "Contratual"; o que a consulta não liga sai como "VERIFICAR: <motivo>".
+- A Natureza mora **só no cadastro do contrato**; nada depende da Descrição do Asaas.
+- Natureza por extenso: **Contratual · Atrasados · Sucumbencial**.
 
-## As 3 abas
+## As 3 abas (redesenho de 10/12/2026 - importação "Recebimentos - redesenho")
 
 | Aba | Tabela | Quem preenche | Para que serve |
 |---|---|---|---|
-| `F_Contratos` | `TF_Contratos` | gestor (poucas colunas) | uma linha por contrato; 1ª coluna = **Status** |
-| `F_Lançamentos` | `TF_Lancamentos` | gestor | o que NÃO vem do Asaas: atrasados, sucumbenciais, pagamento fora do Asaas, **Repasse** às parceiras |
-| `F_Pagamentos` | `QR_Pagamentos` (Power Query) | automática | Asaas + lançamentos, uma linha por pagamento; consulta de um caso na vertical |
+| `F_Contratos` | `TF_Contratos` | gestor (colunas brancas) | uma linha por **caso + natureza**; à esquerda o relatório (cinza-azulado), à direita o cadastro (branco) |
+| `F_Recebimentos` | `QR_Recebimentos` (Power Query) + 5 colunas de fórmula | automática | uma linha por recebimento (Asaas + à vista da F_Contratos), com o repasse **por parcela** |
+| `F_Repasses` | `TF_Repasses` | gestor | um repasse por parcela; totais no topo (feitos, pendentes, vencidos) |
 
-`F_Pagamentos` se refaz inteira a cada **Atualizar tudo**: nunca digitar nela.
+`F_Recebimentos` se refaz a cada **Dados → Atualizar tudo**: nunca digitar nela.
+Cores: branco = você digita; cinza-azulado = fórmula; azul claro = consulta; texto
+vinho = pendência ou vencimento.
 
 ## Fluxo
 
-### A. Contrato novo (uma vez por contrato)
-1. **Controle operacional, formulário Jurídico 1:** preencher os honorários
-   (Honorários contratuais, Qtde de parcelas, Honorários de benefícios atrasados,
-   Percentual do escritório, Honorários sucumbenciais). É a fonte dos valores.
-2. **Financeiro → Dados → Atualizar tudo** (para a Base chegar).
-3. **`F_Contratos`, linha nova:** digitar **Cód. do caso**. Vêm sozinhos da Base:
-   Cliente, CPF, Serviço, Qtde de parcelas, Valor atrasados, Valor sucumbenciais,
-   % Escritório e Total contratado.
-4. Digitar: **Forma de pgto**, **% Dra. Marcella**, **% Dra. Miriam**, Observações.
-   A coluna **Conferência %** tem de dizer `Ok` (os 3 % somam 100%).
-5. Só se a Base ainda não tiver os Honorários contratuais: digitar **Valor da
-   entrada** e **Valor da parcela** (entram no Total contratado no lugar deles).
-6. **No Asaas:** criar as cobranças como sempre. Se o mesmo CPF tiver **dois
-   contratos**, preencher o **Identificador externo** da cobrança com o Cód. do caso.
+### A. Contrato novo (uma linha por natureza, quando a cobrança é criada)
+1. **`F_Contratos`, linha nova:** Cód. do caso, **Natureza**, Tipo de cobrança,
+   Forma de pgto, **Qtde de parcelas**, **Valor da parcela** (o mesmo da cobrança do
+   Asaas; à vista = 1 parcela), % Dra. Marcella, % Dra. Miriam.
+2. Cliente, Serviço, CPF e o Valor previsto (Jurídico 1) vêm sozinhos da Base.
+3. **À vista por Pix ou transferência** (não vem no relatório do Asaas): preencher
+   na mesma linha **Recebimento à vista (Pix/transferência) - data** e **- valor**.
+   A consulta o leva para a `F_Recebimentos`.
 
-### B. Todo mês (Asaas)
-1. Asaas → **Cobranças** → período do mês → **Exportar** (.xlsx).
-2. Salvar em **`Setor estratégico - Documentos\Relatórios - Asaas`**, com qualquer
-   nome. **Não apagar os antigos**: cobrança repetida em dois arquivos conta uma
-   vez (pelo Identificador do Asaas, vale o arquivo mais novo).
-3. Financeiro → **Dados → Atualizar tudo**.
-4. **`F_Pagamentos`:** conferir se alguma linha diz **"VERIFICAR: ..."** no Cód. do
-   caso (CPF sem contrato na `F_Contratos`, ou CPF com 2+ contratos sem o
-   Identificador externo).
-5. **`F_Contratos`:** filtrar a coluna **Status** = **Vencido** → quem cobrar.
+### B. Fechamento do mês (Asaas)
+1. Asaas → Cobranças → exportar em Excel (um relatório do período todo, ou vários).
+2. Salvar em **`Setor estratégico - Documentos\Relatórios - Asaas`**, com qualquer nome.
+   **Não apagar os antigos**: cobrança repetida conta uma vez (pelo Identificador
+   do Asaas; vale o arquivo mais novo).
+3. **Dados → Atualizar tudo**.
+4. **Topo da `F_Contratos`:** se aparecer "Recebimentos sem vínculo com contrato",
+   filtrar a coluna Natureza da `F_Recebimentos` por VERIFICAR (o motivo está nela),
+   corrigir o cadastro e atualizar de novo.
+5. **`F_Contratos`, Status:** Vencido / Sem cobrança / Falta cadastro = o que fazer.
 
-### C. Pagamento fora do Asaas (atrasados, sucumbenciais, dinheiro, transferência)
-1. **`F_Lançamentos`, linha nova:** Cód. do caso, Tipo, Nº da parcela (se houver),
-   Vencimento, **Pagamento** (data em que o cliente pagou; em branco = ainda não
-   pago), Recebimento (data em que entrou na conta), Valor.
-2. **Atualizar tudo.**
+### C. Repasse às parceiras
+1. **`F_Recebimentos`:** Status do repasse = Pendente ou Vencido, por parcela.
+2. Ao repassar: **`F_Repasses`**, linha nova: Cód. do caso, Natureza, **Nº da
+   parcela** (o vencimento aparece ao lado para conferir), Data do repasse, Valor
+   repassado, Parceira. Não precisa atualizar: as fórmulas recalculam sozinhas.
 
-### D. Repasse às parceiras
-1. **`F_Contratos`:** a coluna **Repasse pendente** mostra quanto falta repassar.
-2. Ao repassar: **`F_Lançamentos`**, Tipo **Repasse**, Pagamento (data do
-   repasse), Valor, **Parceiro**. **Atualizar tudo**: Repasse feito sobe e
-   Repasse pendente cai.
-
-### E. Consultar um caso
-- **`F_Pagamentos`:** filtrar o Cód. do caso (ou uma Segmentação de dados:
-  Inserir → Segmentação de Dados → Cód. do caso) → todas as parcelas na vertical.
-- **`F_Contratos`:** a linha do caso tem os totais e o Status.
+## Como a consulta liga a cobrança do Asaas ao contrato
+1. **Caso:** o Identificador externo, se for um Cód. do caso cadastrado; senão o CPF
+   (se o CPF tiver um caso só).
+2. **Contrato:** caso com 1 contrato → ele. Com 2+ → o de mesmo **Valor da parcela e
+   mesma Qtde de parcelas** (sugestão do auditor, 10/12); só valor, se a qtde não
+   desempatar; só qtde, se o valor não casar com nenhum. A qtde vem do "Parcela N de
+   M" do Asaas; sem ele, quantas cobranças o caso tem com aquele valor.
+3. Não ligou → Natureza = "VERIFICAR: <motivo>" e o aviso do topo da `F_Contratos`.
+4. **Data de vencimento como 3º critério: avaliada e NÃO adotada (10/12)** - exigiria
+   mais uma coluna de cadastro para um empate que valor + qtde praticamente nunca
+   deixam; o empate raro cai no aviso.
 
 ## Regras dos cálculos
-
-**Situação (na `F_Pagamentos`):**
-- Asaas: Recebida/Confirmada → `Pago`; Vencida → `Vencido`; Aguardando → `Pendente`;
-  outras ficam com o texto do Asaas (ex.: `Cobrança estornada`) e não contam.
-- Lançamento: Tipo Repasse → `Repasse`; com Pagamento → `Pago`; vencimento passado
-  → `Vencido`; senão `Pendente`.
-
-**`F_Contratos`:**
-- Total contratado = Honorários contratuais da Base (ou entrada + qtde × parcela) + atrasados + sucumbenciais
-- Total recebido = soma do **Valor** (cheio, decisão 09/12) dos pagamentos `Pago`, sem os repasses
-- Total em aberto = contratado − recebido
-- Próximo vencimento = o menor vencimento `Pendente`
-- **Status** (nesta ordem): `Falta valor do contrato` (contratado = 0) · `Quitado`
-  (em aberto ≤ 0) · `Vencido` (há pagamento Vencido) · `Sem cobrança` (nenhum
-  Pendente) · `Vence em 7 dias` · `Em dia`
-- Repasse devido = recebido × (% Dra. Marcella + % Dra. Miriam); feito = soma dos
-  Repasses; pendente = devido − feito
+- **Situação** (Asaas): Recebida/Confirmada → Pago; Vencida → Vencido;
+  Aguardando → Pendente; outras ficam com o texto do Asaas e não contam.
+- **Nº da parcela:** o "Parcela N de M" do Asaas; sem ele, a ordem do vencimento
+  dentro do contrato. À vista = 1.
+- **Repasse devido** (por parcela) = Valor cheio × (% Dra. Marcella + % Dra. Miriam),
+  só de parcela Paga. **Vencimento do repasse** = Recebimento + 2 dias.
+  Status do repasse: Sem repasse · Feito · Vencido · Pendente.
+- **`F_Contratos`:** Valor contratado = Qtde × Valor da parcela; Diferença = contratado
+  − previsto (Jurídico 1: contratuais exato; atrasados e sucumbenciais estimativa);
+  Valor recebido = soma dos Pagos; Valor em aberto = contratado − recebido.
+- **Status** (nesta ordem): Falta cadastro · Quitado · Vencido · Sem cobrança (falta
+  criar a cobrança) · Vence em 7 dias · Em dia.
 
 ## Técnica
-- Consulta: `Layouts/Financeiro/Power Query - QR_Pagamentos.txt` (cola-se no Editor
-  avançado). Lê a pasta pelo SharePoint (`sites/Setorestrategico`) e as tabelas
-  `TF_Contratos`/`TF_Lancamentos` do próprio arquivo. Privacidade: "Ignorar os
-  níveis de privacidade" na pasta de trabalho.
-- Consultas da Base no financeiro (`QB_Base_de_dados`, `QB_Jurídico`...): refeitas em
-  09/12 (apontavam para o site extinto `Setoresgerais`); a do Jurídico carrega em
-  `TQB_Jurídico`.
-- Estrutura criada pelo Importar dados (ARQUIVO = Financeiro): partes 1, 2, 3 e
-  correções de 09-10/12 em `Importação de dados/Processados`.
+- Consulta: `Layouts/Financeiro/Power Query - QR_Recebimentos.txt`, gravada pelo
+  Importar dados (ação `CONSULTA`) e carregada por `CARREGAR_CONSULTA`. Lê a pasta
+  pelo SharePoint (`sites/Setorestrategico`) e a `TF_Contratos`. Privacidade:
+  "Ignorar os níveis de privacidade" na pasta de trabalho.
+- O repasse por parcela são colunas de fórmula ao lado da tabela da consulta
+  (o Excel as mantém a cada atualização).
+- Consultas da Base no financeiro (`QB_Jurídico` → `TQB_Jurídico`...): refeitas em
+  09/12 (apontavam para o site extinto `Setoresgerais`).
+- Histórico: partes 1-3 de 09/12 (estrutura antiga, apagada pelo redesenho) em
+  `Importação de dados/Processados`.
+- BI futuro: lê a Base e o Controle - Financeiro pelo Power Query, cruzando pelo Cód.
+  do caso (decisão 10/12: o financeiro não vai para a Base - acesso da equipe).
 - Sem formulário (decisão 09/12): reavaliar depois de 1-2 meses de uso.

@@ -19,7 +19,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 
 | Coluna | O que é |
 |---|---|
-| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA` |
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA`, `RENOMEAR`, `EXCLUIR_TABELA`, `EXCLUIR_CONSULTA`, `CARREGAR_CONSULTA`, `COR`, `COR_SE` |
 | `ARQUIVO` | `Controle` (o Controle - Operacional), `Base` (a Base de dados) ou `Financeiro` (o Controle - Financeiro.xlsm do Setor estratégico) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
@@ -42,6 +42,12 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | `AJUDA` | ALVO como o VALIDACAO, VALOR `Título\|Texto` | mensagem que aparece ao clicar na célula (mantém a lista da validação, se houver) |
 | `NORMALIZAR_CASO` | ALVO `TB_Histórico[*].Código do caso` | troca código de caso antigo (`CS11`, `C11`) pelo atual (`C0000011`); só texto nesse formato; log só com contagens |
 | `EXCLUIR_COLUNAS` | ALVO `O_Cadastro!S:Y`, ESPERADO `S6=Histórico` | apaga as colunas (e os botões inteiros dentro delas); sem o ESPERADO conferindo, nada é apagado |
+| `RENOMEAR` | ALVO `ABA:F_Pagamentos` ou `TABELA:TF_X`, VALOR = nome novo | já renomeado (o velho não existe e o novo existe) é pulo |
+| `EXCLUIR_TABELA` | ALVO `TF_Contratos`, ESPERADO **obrigatório** `<=5` | apaga a tabela inteira; com mais linhas preenchidas que N, nada é apagado |
+| `EXCLUIR_CONSULTA` | ALVO `QR_Pagamentos` | apaga a consulta, a tabela onde ela estava carregada e a conexão |
+| `CARREGAR_CONSULTA` | ALVO `F_Recebimentos!A5`, VALOR `QR_Recebimentos` | o "Carregar para > Tabela" dos cliques: tabela com o nome da consulta, atualizada na hora |
+| `COR` | ALVO como o VALIDACAO, VALOR `fundo=214,220,228` e/ou `fonte=128,0,32` (separados por `;`) | cor fixa |
+| `COR_SE` | VALOR `Vencido;Pendente\|fonte=128,0,32` (contém o texto) ou `>0\|fonte=128,0,32` | formatação condicional; a anterior do intervalo é apagada |
 | `CONSULTA` | `QB_Comercial` (ARQUIVO = Controle) | troca a fórmula M; consulta inexistente é criada só como conexão. No VALOR, `\n` = quebra de linha |
 
 A coluna e a chave são achadas pelo **nome do cabeçalho** (sem acento e sem

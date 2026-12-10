@@ -1,0 +1,137 @@
+// QR_Recebimentos - Controle de recebimentos (redesenho de 10/12/2026; substitui a QR_Pagamentos)
+// Uma linha por recebimento:
+//  (1) cobrancas do Asaas: todas as exportacoes da pasta "Relatórios - Asaas" (Setor estrategico),
+//      qualquer nome de arquivo .xlsx, um relatorio unico ou varios por periodo. Cobranca repetida
+//      em duas exportacoes conta UMA vez (pelo Identificador do Asaas; vale a do arquivo mais novo);
+//  (2) recebimento a vista por Pix/transferencia, digitado na linha do contrato (TF_Contratos).
+// Liga cada cobranca ao CONTRATO (caso + natureza) da TF_Contratos - nada vem da Descricao do Asaas:
+//  - caso: Identificador externo, se for um Cod. do caso cadastrado; senao o CPF (um caso so' com aquele CPF)
+//  - contrato: o caso tem 1 contrato -> ele; tem 2+ -> o de mesmo Valor da parcela E mesma Qtde de parcelas
+//    (so' valor, se a qtde nao desempatar; so' qtde, se o valor nao casar com nenhum)
+//  - nao ligou: Natureza = "VERIFICAR: <motivo>" (aparece no aviso do topo da F_Contratos)
+// Nº da parcela: o "Parcela N de M" do Asaas; sem ele, a ordem do vencimento dentro do contrato.
+// O repasse (devido, vencimento, feito, pendente, status) sao colunas de FORMULA ao lado desta tabela.
+let
+    T = (x) => if x = null then "" else Text.Trim(Text.From(x)),
+    Data = (x) => if x = null or x = "" then null else try Date.From(x, "pt-BR") otherwise null,
+    Num = (x) => if x = null or x = "" then null else if x is number then x else try Number.From(x, "pt-BR") otherwise null,
+    Digitos = (x) => Text.Select(T(x), {"0".."9"}),
+    Igual = (a, b) => a <> null and b <> null and Number.Abs(a - b) < 0.01,
+
+    // contratos cadastrados (caso + natureza)
+    Contratos0 = Excel.CurrentWorkbook(){[Name = "TF_Contratos"]}[Content],
+    Contratos = Table.Buffer(Table.SelectRows(Table.TransformColumns(
+        Table.SelectColumns(Contratos0, {"Cód. do caso", "Natureza", "Cliente", "Serviço", "CPF", "Tipo de cobrança",
+            "Qtde de parcelas", "Valor da parcela", "Recebimento à vista (Pix/transferência) - data",
+            "Recebimento à vista (Pix/transferência) - valor"}),
+        {{"Cód. do caso", each Text.Upper(T(_))}, {"Natureza", T}}), each [#"Cód. do caso"] <> "")),
+    Casos = List.Distinct(Contratos[#"Cód. do caso"]),
+    CasoDe = (ext, cpf) =>
+        let e = Text.Upper(T(ext)),
+            d = Digitos(cpf),
+            l = if d = "" then {} else List.Distinct(Table.SelectRows(Contratos, each Digitos([CPF]) = d)[#"Cód. do caso"])
+        in if List.Contains(Casos, e) then [caso = e, erro = null]
+           else if List.Count(l) = 1 then [caso = l{0}, erro = null]
+           else if List.Count(l) > 1 then [caso = "VERIFICAR", erro = "o CPF tem " & Text.From(List.Count(l)) & " casos - ponha o Cód. do caso no Identificador externo da cobrança"]
+           else [caso = "VERIFICAR", erro = "cobrança sem contrato cadastrado na F_Contratos"],
+    ContratoDe = (caso, valor, qtde) =>
+        let cs = Table.SelectRows(Contratos, each [#"Cód. do caso"] = caso),
+            porV = Table.SelectRows(cs, each Igual(Num([Valor da parcela]), valor)),
+            porVQ = Table.SelectRows(porV, each qtde <> null and Num([Qtde de parcelas]) = qtde),
+            porQ = Table.SelectRows(cs, each qtde <> null and Num([Qtde de parcelas]) = qtde)
+        in if Table.RowCount(cs) = 1 then cs{0}
+           else if Table.RowCount(porVQ) = 1 then porVQ{0}
+           else if Table.RowCount(porV) = 1 then porV{0}
+           else if Table.RowCount(porV) = 0 and Table.RowCount(porQ) = 1 then porQ{0}
+           else null,
+    Situacao = (s) => let t = Text.Lower(T(s)) in
+        if Text.Contains(t, "receb") or Text.Contains(t, "confirm") then "Pago"
+        else if Text.Contains(t, "vencid") then "Vencido"
+        else if Text.Contains(t, "aguard") or Text.Contains(t, "pendent") then "Pendente"
+        else T(s),
+    // "Parcela 5 de 12" -> [n = 5, m = 12]
+    Parcela = (d) =>
+        let t = Text.Lower(T(d)),
+            p = Text.PositionOf(t, "parcela "),
+            r = if p < 0 then null else Text.Split(Text.Middle(t, p + 8, 15), " ")
+        in if r = null or List.Count(r) < 3 or r{1} <> "de" then [n = null, m = null]
+           else [n = try Number.From(r{0}) otherwise null, m = try Number.From(Text.Select(r{2}, {"0".."9"})) otherwise null],
+
+    // 1. Asaas
+    Site = SharePoint.Files("https://lmuadvogados.sharepoint.com/sites/Setorestrategico", [ApiVersion = 15]),
+    Arquivos = Table.SelectRows(Site, each Text.Contains([Folder Path], "/Relatórios - Asaas/") and Text.EndsWith(Text.Lower([Name]), ".xlsx")),
+    ComDados = Table.AddColumn(Arquivos, "Dados", each Table.PromoteHeaders(Excel.Workbook([Content], null, true){0}[Data], [PromoteAllScalars = true])),
+    Juntos = Table.ExpandTableColumn(Table.SelectColumns(ComDados, {"Date modified", "Dados"}), "Dados",
+        {"Identificador", "Identificador externo", "Nome", "CPF ou CNPJ", "Forma de pagamento", "Tipo de cobrança",
+         "Vencimento", "Data de Pagamento", "Data de crédito", "Valor", "Valor original", "Valor Líquido", "Situação", "Descrição"}),
+    MaisNovo = Table.Buffer(Table.Sort(Juntos, {{"Date modified", Order.Descending}})),
+    SemRepetir = Table.Distinct(Table.SelectRows(MaisNovo, each T([Identificador]) <> ""), {"Identificador"}),
+    // quantas cobrancas o caso tem com este valor (a qtde, quando a Descricao nao diz "de M")
+    ComCaso = Table.AddColumn(SemRepetir, "cc", each CasoDe([#"Identificador externo"], [#"CPF ou CNPJ"])),
+    ComValor = Table.AddColumn(ComCaso, "vp", each let o = Num([Valor original]) in if o <> null and o > 0 then o else Num([Valor])),
+    Contagem = Table.Buffer(Table.Group(Table.AddColumn(ComValor, "caso", each [cc][caso]), {"caso", "vp"}, {{"n", Table.RowCount}})),
+    QtdeDe = (caso, vp) => try Contagem{[caso = caso, vp = vp]}[n] otherwise null,
+    Asaas = Table.FromRecords(List.Transform(Table.ToRecords(ComValor), each
+        let cc = [cc],
+            pa = Parcela([#"Descrição"]),
+            qtde = if pa[m] <> null then pa[m] else QtdeDe(cc[caso], [vp]),
+            ct = if cc[erro] <> null then null else ContratoDe(cc[caso], [vp], qtde),
+            nat = if cc[erro] <> null then "VERIFICAR: " & cc[erro]
+                  else if ct = null then "VERIFICAR: o caso tem 2+ contratos e nenhum (ou mais de um) com este valor de parcela e esta qtde de parcelas"
+                  else ct[Natureza],
+            forma = if T([#"Tipo de cobrança"]) <> "" then T([#"Tipo de cobrança"]) else T([#"Forma de pagamento"])
+        in [
+        Origem = "Asaas",
+        #"Cód. do caso" = cc[caso],
+        Natureza = if nat = "" then "VERIFICAR: o contrato está sem Natureza na F_Contratos" else nat,
+        Cliente = if ct = null then T([Nome]) else ct[Cliente],
+        #"Serviço" = if ct = null then null else ct[#"Serviço"],
+        #"Nº da parcela" = pa[n],
+        Vencimento = Data([Vencimento]),
+        Pagamento = Data([#"Data de Pagamento"]),
+        Recebimento = Data([#"Data de crédito"]),
+        Valor = Num([Valor]),
+        #"Valor líquido" = Num([#"Valor Líquido"]),
+        #"Situação" = Situacao([#"Situação"]),
+        Forma = forma,
+        #"Observações" = T([#"Descrição"]),
+        #"Identificador Asaas" = T([Identificador])
+    ])),
+
+    // 2. a vista por Pix/transferencia (linha do contrato)
+    AVista0 = Table.SelectRows(Contratos, each Num([#"Recebimento à vista (Pix/transferência) - valor"]) <> null),
+    AVista = Table.FromRecords(List.Transform(Table.ToRecords(AVista0), each
+        let d = Data([#"Recebimento à vista (Pix/transferência) - data"]) in [
+        Origem = "À vista (Pix/transferência)",
+        #"Cód. do caso" = [#"Cód. do caso"],
+        Natureza = if [Natureza] = "" then "VERIFICAR: o contrato está sem Natureza na F_Contratos" else [Natureza],
+        Cliente = [Cliente],
+        #"Serviço" = [#"Serviço"],
+        #"Nº da parcela" = 1,
+        Vencimento = d,
+        Pagamento = d,
+        Recebimento = d,
+        Valor = Num([#"Recebimento à vista (Pix/transferência) - valor"]),
+        #"Valor líquido" = null,
+        #"Situação" = if d = null then "VERIFICAR: falta a data" else "Pago",
+        Forma = [#"Tipo de cobrança"],
+        #"Observações" = null,
+        #"Identificador Asaas" = null
+    ])),
+
+    Tudo = Table.Combine({Asaas, AVista}),
+    Tipos = Table.TransformColumnTypes(Tudo, {{"Vencimento", type date}, {"Pagamento", type date}, {"Recebimento", type date},
+        {"Valor", type number}, {"Valor líquido", type number}, {"Nº da parcela", Int64.Type}}),
+    // Nº da parcela que o Asaas nao deu: a ordem do vencimento dentro do contrato
+    Grupos = Table.Group(Table.Sort(Tipos, {{"Vencimento", Order.Ascending}}), {"Cód. do caso", "Natureza"},
+        {{"linhas", each Table.AddIndexColumn(_, "ordem", 1, 1, Int64.Type)}}),
+    Numerado = Table.ExpandTableColumn(Table.SelectColumns(Grupos, {"linhas"}), "linhas",
+        Table.ColumnNames(Tipos) & {"ordem"}),
+    ComParcela = Table.RemoveColumns(Table.AddColumn(Numerado, "np",
+        each if [#"Nº da parcela"] <> null then [#"Nº da parcela"] else [ordem], Int64.Type), {"Nº da parcela", "ordem"}),
+    Final = Table.ReorderColumns(Table.RenameColumns(ComParcela, {{"np", "Nº da parcela"}}),
+        {"Origem", "Cód. do caso", "Natureza", "Cliente", "Serviço", "Nº da parcela", "Vencimento", "Pagamento",
+         "Recebimento", "Valor", "Valor líquido", "Situação", "Forma", "Observações", "Identificador Asaas"}),
+    Ordenado = Table.Sort(Final, {{"Cód. do caso", Order.Ascending}, {"Natureza", Order.Ascending}, {"Vencimento", Order.Ascending}})
+in
+    Ordenado

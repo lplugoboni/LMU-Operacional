@@ -18,7 +18,8 @@ import unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
-ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO", "AJUDA"}
+ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO", "AJUDA",
+         "RENOMEAR", "EXCLUIR_TABELA", "EXCLUIR_CONSULTA", "CARREGAR_CONSULTA", "COR", "COR_SE"}
 
 
 def norm(s):
@@ -42,6 +43,10 @@ def ler_esqueleto(nome):
         if m:
             atual = norm(m.group(1))
             tabelas[atual] = set()
+            # esqueleto de referencia: os cabecalhos vem na propria linha da tabela
+            m2 = re.search(r"\d+ linhas: (.*)$", ln)
+            if m2:
+                tabelas[atual] |= {norm(x) for x in m2.group(1).split(" | ") if x.strip(" |")}
             continue
         m = re.match(r"\s{4}[A-Z]{1,3} (.+?) \| preenchidas", ln)
         if m and atual:
@@ -73,6 +78,44 @@ def conferir(arq, esq):
         if e is None:
             erros.append(f"L{n}: sem esqueleto do arquivo '{qual}' para conferir")
             continue
+        # 10/12/2026: estrutura - o validador SIMULA o efeito para as linhas seguintes
+        if acao == "RENOMEAR":
+            tipo, _, velho = alvo.partition(":")
+            tipo = tipo.strip().upper()
+            if tipo not in ("ABA", "TABELA") or not velho.strip() or not c[3].strip():
+                erros.append(f"L{n}: RENOMEAR usa ALVO ABA:<nome> ou TABELA:<nome> e VALOR = nome novo")
+            elif tipo == "ABA":
+                if norm(velho) in e["abas"]:
+                    e["abas"].discard(norm(velho))
+                    e["abas"].add(norm(c[3]))
+                elif norm(c[3]) not in e["abas"]:
+                    erros.append(f"L{n}: aba '{velho}' não existe no {qual}")
+            else:
+                if norm(velho) in e["tabelas"]:
+                    e["tabelas"][norm(c[3])] = e["tabelas"].pop(norm(velho))
+                elif norm(c[3]) not in e["tabelas"]:
+                    erros.append(f"L{n}: tabela '{velho}' não existe no {qual}")
+            continue
+        if acao == "EXCLUIR_TABELA":
+            if not re.match(r"^<=\d+$", c[4].strip()):
+                erros.append(f"L{n}: EXCLUIR_TABELA exige ESPERADO <=N (máximo de linhas com dado)")
+            e["tabelas"].pop(norm(alvo), None)
+            continue
+        if acao == "EXCLUIR_CONSULTA":
+            e["tabelas"].pop(norm(alvo), None)
+            e["consultas"].discard(norm(alvo))
+            continue
+        if acao == "CARREGAR_CONSULTA":
+            nome = norm(c[3])
+            if "!" not in alvo:
+                erros.append(f"L{n}: CARREGAR_CONSULTA usa ALVO Aba!Celula e VALOR = consulta")
+            elif norm(alvo.split("!")[0].strip("'")) not in e["abas"]:
+                erros.append(f"L{n}: aba '{alvo.split('!')[0]}' não existe no {qual}")
+            elif nome not in e["consultas"]:
+                erros.append(f"L{n}: a consulta '{c[3]}' não foi criada antes (CONSULTA)")
+            else:
+                e["tabelas"][nome] = set(e.get("colunas_consulta", {}).get(nome, set()))
+            continue
         if acao == "CRIAR_TABELA":
             partes = c[3].split("|")
             if "!" not in alvo or len(partes) < 2:
@@ -103,8 +146,15 @@ def conferir(arq, esq):
                 e["tabelas"][norm(alvo)].add(norm(c[3]))
             continue
         if acao == "CONSULTA":
-            if qual != "controle":
-                erros.append(f"L{n}: CONSULTA só no Controle")
+            # as colunas de saida: a lista do ULTIMO Table.ReorderColumns da formula M
+            e["consultas"].add(norm(alvo))
+            m_ = c[3].replace("\\n", " ")
+            k_ = m_.rfind("Table.ReorderColumns(")
+            if k_ >= 0:
+                listas = re.findall(r"\{([^{}]*)\}", m_[k_:])
+                if listas:
+                    melhor = max(listas, key=lambda x: x.count('"'))
+                    e.setdefault("colunas_consulta", {})[norm(alvo)] = {norm(x) for x in re.findall(r'"([^"]+)"', melhor)}
             continue
         m = re.match(r"^(.+?)\[(.+?)\](?:\.(.+))?$", alvo)
         if not m:
@@ -142,7 +192,8 @@ def conferir(arq, esq):
 
 def main():
     esq = {"controle": ler_esqueleto("Esqueleto - Controle Operacional.txt"),
-           "base": ler_esqueleto("Esqueleto - Base de dados.txt")}
+           "base": ler_esqueleto("Esqueleto - Base de dados.txt"),
+           "financeiro": ler_esqueleto("Esqueleto - Controle Financeiro.txt")}
     arqs = sys.argv[1:] or sorted(
         os.path.join(PASTA, f) for f in os.listdir(PASTA)
         if f.endswith(".txt") and not f.startswith("_"))

@@ -1,3 +1,0 @@
-# Status (10/12/2026): sem valor contratado o Status dizia 'Quitado' (em aberto = 0). Agora diz 'Falta valor do contrato'.
-ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
-FORMULA	Financeiro	TF_Contratos[*].Status	=SE([@[Cód. do caso]]="";"";SE(N([@[Total contratado]])=0;"Falta valor do contrato";SE(N([@[Total em aberto]])<=0;"Quitado";SE(CONT.SES(QR_Pagamentos[Cód. do caso];[@[Cód. do caso]];QR_Pagamentos[Situação];"Vencido")>0;"Vencido";SE([@[Próximo vencimento]]="";"Sem cobrança";SE([@[Próximo vencimento]]-HOJE()<=7;"Vence em 7 dias";"Em dia"))))))		
