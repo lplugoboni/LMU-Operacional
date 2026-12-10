@@ -1,0 +1,42 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 10/12/2026 14:28:22
+------------------------------------------------------------
+14:28:22  Versao do AtualizarModulos: 09.12.2026 - 16.44.28
+14:28:22  Repositorio: C:\Automações\LMU-Operacional
+14:28:34  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   18f2694..2a3f661  main       -> origin/main
+Updating 18f2694..2a3f661
+Fast-forward
+ Handoffs/HANDOFF - Controle de recebimentos.md     |   24 +-
+ ...os - reordena\303\247\303\243o das colunas.txt" |  190 +++
+ .../Financeiro/Power Query - QR_Recebimentos.txt   |   10 +-
+ .../Financeiro/_gerar_importacao_recebimentos.py   |  226 +++
+ "Pend\303\252ncias.txt"                            |    2 +-
+ .../ImportacaoDeDados - 10.12.2026 - 14.24.46.txt" | 1613 ++++++++++++++++++++
+ 6 files changed, 2052 insertions(+), 13 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.10 - 14.24.00 - Recebimentos - reordena\303\247\303\243o das colunas.txt"
+ create mode 100644 Layouts/Financeiro/_gerar_importacao_recebimentos.py
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 10.12.2026 - 14.24.46.txt"
+
+14:28:34  MODULOS NA PASTA: 10
+14:28:34    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 10.12.2026 - 14.24.46.txt
+14:28:36    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 09.12.2026 - 13.34.04.txt
+14:28:36    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 09.12.2026 - 13.18.13.txt
+14:28:37    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 09.12.2026 - 11.00.56.txt
+14:28:37  INSTALADOS: 4 | ja' atuais: 5 | erro: 0
+14:28:37  ATUALIZADOS:
+  ImportacaoDeDados [10.12.2026 - 14.24.46]
+  Lancamento [09.12.2026 - 13.34.04]
+  MenuDePesquisa [09.12.2026 - 13.18.13]
+  PadronizarPastas [09.12.2026 - 11.00.56]
+
+14:28:37  MENU DE PESQUISA: ok
+14:28:37  PADRONIZAR PASTAS (janela): ok
+14:28:45  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+14:28:45  MODELOS: ja' atualizados (8b4b387)
+14:28:45  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+14:28:58  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+14:29:05  FIM
