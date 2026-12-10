@@ -27,3 +27,4 @@
 2026.12.09 - 17.40.00 - recebimentos parte 3 (contrato da base)
 2026.12.09 - 17.50.00 - recebimentos parte 3 - correção do cpf
 2026.12.10 - 14.30.00 - recebimentos - redesenho (contratos, recebimentos, repasses)
+2026.12.10 - 14.24.00 - recebimentos - reordenação das colunas
