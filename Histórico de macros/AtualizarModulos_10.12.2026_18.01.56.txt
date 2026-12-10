@@ -1,0 +1,30 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 10/12/2026 18:01:56
+------------------------------------------------------------
+18:01:56  Versao do AtualizarModulos: 10.12.2026 - 17.01.32
+18:01:56  Repositorio: C:\Automações\LMU-Operacional
+18:02:06  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   ce2ce57..d20f9f3  main       -> origin/main
+Updating ce2ce57..d20f9f3
+Fast-forward
+ "Pend\303\252ncias.txt"                            |    1 +
+ .../MenuDePesquisa - 10.12.2026 - 18.01.27.txt"    | 1998 ++++++++++++++++++++
+ 2 files changed, 1999 insertions(+)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 10.12.2026 - 18.01.27.txt"
+
+18:02:06  MODULOS NA PASTA: 10
+18:02:07    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 10.12.2026 - 18.01.27.txt
+18:02:07  INSTALADOS: 1 | ja' atuais: 8 | erro: 0
+18:02:07  ATUALIZADOS:
+  MenuDePesquisa [10.12.2026 - 18.01.27]
+
+18:02:08  MENU DE PESQUISA: ok
+18:02:08  PADRONIZAR PASTAS (janela): ok
+18:02:16  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+18:02:17  MODELOS: ja' atualizados (eff7cf9)
+18:02:17  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+18:02:27  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+18:02:33  FIM

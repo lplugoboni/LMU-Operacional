@@ -1,0 +1,22 @@
+﻿MACRO: MenuDePesquisa
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 10/12/2026 18:01:04
+------------------------------------------------------------
+18:01:04  0,00s  abrir painel (MP_Menu_10122026174245)
+18:01:04  0,00s  montar campos: inicio
+18:01:04  0,26s    campo 1: Cliente
+18:01:04  0,28s    campo 2: Representante
+18:01:04  0,32s    campo 3: Status
+18:01:04  0,36s    campo 4: Próximo contato
+18:01:04  0,39s    campo 5: Score de prioridade
+18:01:04  0,43s    campo 6: Pendência
+18:01:04  0,46s    campo 7: Objeção
+18:01:04  0,50s    campo 8: Classe
+18:01:04  0,53s    campo 9: Serviço
+18:01:04  0,57s    campo 10: Público
+18:01:04  0,61s    campo 11: Qualificado?
+18:01:04  0,64s    campo 12: Motivo do encerramento
+18:01:04  0,68s  montar campos: fim (12 campo(s))
+18:01:04  0,71s  janela carregada; mostrando
+18:01:04  0,71s  painel aberto
