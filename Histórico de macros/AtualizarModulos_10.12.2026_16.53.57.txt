@@ -1,0 +1,56 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 10/12/2026 16:53:57
+------------------------------------------------------------
+16:53:57  Versao do AtualizarModulos: 09.12.2026 - 16.44.28
+16:53:57  Repositorio: C:\Automações\LMU-Operacional
+16:54:08  MODELOS: alteracoes deste PC enviadas no commit [modelos]:
+[main 3895595] [modelos] pasta Modelos atualizada (Atualizar modulos, PC1)
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ delete mode 100644 Modelos/Pasta modelo - completo/~$Ficha de atendimento.xlsx
+
+16:54:09  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   b36163f..c090ce0  main       -> origin/main
+Merge made by the 'ort' strategy.
+ .gitignore                                         |    2 +
+ .../HANDOFF - Arquitetura do escrit\303\263rio.md" |    8 +-
+ ...16.52.39 - Modelos da ficha e do checklist.txt" |   23 +
+ ...16.42.03 - Modelos da ficha e do checklist.txt" |   21 -
+ "Importa\303\247\303\243o de dados/_FORMATO.md"    |    5 +-
+ Layouts/Excel/_validar_importacao.py               |   10 +-
+ "Pend\303\252ncias.txt"                            |    2 +-
+ .../AtualizarModulos - 10.12.2026 - 16.48.08.txt"  |  997 +++++
+ .../ImportacaoDeDados - 10.12.2026 - 16.52.20.txt" | 1827 ++++++++
+ .../VBA/Lancamento - 10.12.2026 - 16.52.20.txt"    | 4606 ++++++++++++++++++++
+ .../VBA/Utils - 10.12.2026 - 16.52.20.txt"         |  519 +++
+ 11 files changed, 7989 insertions(+), 31 deletions(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.10 - 16.52.39 - Modelos da ficha e do checklist.txt"
+ delete mode 100644 "Importa\303\247\303\243o de dados/_AGUARDANDO DECIS\303\203O - 2026.12.10 - 16.42.03 - Modelos da ficha e do checklist.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 10.12.2026 - 16.48.08.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 10.12.2026 - 16.52.20.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Lancamento - 10.12.2026 - 16.52.20.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 10.12.2026 - 16.52.20.txt"
+
+16:54:09  MODULOS NA PASTA: 10
+16:54:09    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 10.12.2026 - 16.52.20.txt
+16:54:12    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 10.12.2026 - 16.52.20.txt
+16:54:13    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 10.12.2026 - 16.31.13.txt
+16:54:13    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 10.12.2026 - 16.01.30.txt
+16:54:13    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 10.12.2026 - 16.52.20.txt
+16:54:13  INSTALADOS: 5 | ja' atuais: 4 | erro: 0
+16:54:13  ATUALIZADOS:
+  ImportacaoDeDados [10.12.2026 - 16.52.20]
+  Lancamento [10.12.2026 - 16.52.20]
+  MenuDePesquisa [10.12.2026 - 16.31.13]
+  PadronizarPastas [10.12.2026 - 16.01.30]
+  Utils [10.12.2026 - 16.52.20]
+
+16:54:14  MENU DE PESQUISA: ok
+16:54:14  PADRONIZAR PASTAS (janela): ok
+16:54:25  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+16:54:26  MODELOS: 22 arquivo(s) de [Pasta modelo - completo; Pasta modelo - simplificado; ] copiados para C:\Users\PC Luiz\LMU Advogados\Arquivos gerais - Documentos\Outros\Automações - arquivos auxiliares\Modelos (3895595)
+16:54:26  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+16:54:39  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+16:54:49  FIM
