@@ -183,3 +183,175 @@ AJUDA	Financeiro	TF_Repasses[*].Nº da parcela	Nº da parcela|O nº da parcela n
 AJUDA	Financeiro	TF_Repasses[*].Data do repasse	Data do repasse|Data em que o valor foi repassado à parceira.		
 AJUDA	Financeiro	TF_Repasses[*].Valor repassado	Valor repassado|Valor repassado (parceiras diferentes = uma linha para cada).		
 AJUDA	Financeiro	TF_Repasses[*].Parceira	Parceira|Dra. Marcella ou Dra. Miriam.		
+
+# ===== RESULTADO 10/12/2026 14:07:19 - PC1
+# L8: OK EXCLUIR_CONSULTA QR_Pagamentos (consulta apagada, 1 tabela(s), 1 conexao(oes))
+# L9: OK EXCLUIR_TABELA TF_Contratos (1 linha(s) com dado apagada(s))
+# L10: OK EXCLUIR_TABELA TF_Lancamentos (0 linha(s) com dado apagada(s))
+# L11: OK RENOMEAR ABA:F_Pagamentos -> F_Recebimentos
+# L12: OK RENOMEAR ABA:F_Lançamentos -> F_Repasses
+# L14: OK FORMATO F_Contratos!A6:AB6
+# L15: OK FORMATO F_Repasses!A6:H6
+# L16: OK CRIAR_TABELA TF_Contratos em F_Contratos!A5:AB6
+# L17: OK CRIAR_TABELA TF_Repasses em F_Repasses!A5:H6
+# L19: OK VALIDACAO TF_Contratos[*].Natureza
+# L20: OK VALIDACAO TF_Contratos[*].Tipo de cobrança
+# L21: OK VALIDACAO TF_Contratos[*].Forma de pgto
+# L22: OK VALIDACAO TF_Repasses[*].Natureza
+# L23: OK VALIDACAO TF_Repasses[*].Parceira
+# L24: OK FORMATO TF_Contratos[*].Valor previsto (Jurídico 1)
+# L25: OK FORMATO TF_Contratos[*].Valor contratado
+# L26: OK FORMATO TF_Contratos[*].Diferença
+# L27: OK FORMATO TF_Contratos[*].Valor recebido
+# L28: OK FORMATO TF_Contratos[*].Valor em aberto
+# L29: OK FORMATO TF_Contratos[*].Repasse devido
+# L30: OK FORMATO TF_Contratos[*].Repasse feito
+# L31: OK FORMATO TF_Contratos[*].Repasse pendente
+# L32: OK FORMATO TF_Contratos[*].Repasse vencido
+# L33: OK FORMATO TF_Contratos[*].Valor da parcela
+# L34: OK FORMATO TF_Contratos[*].Recebimento à vista (Pix/transferência) - valor
+# L35: OK FORMATO TF_Contratos[*].Próximo vencimento
+# L36: OK FORMATO TF_Contratos[*].Recebimento à vista (Pix/transferência) - data
+# L37: OK FORMATO TF_Contratos[*].% Dra. Marcella
+# L38: OK FORMATO TF_Contratos[*].% Dra. Miriam
+# L39: OK FORMATO TF_Contratos[*].Parcelas pagas
+# L40: OK FORMATO TF_Contratos[*].Parcelas pendentes
+# L41: OK FORMATO TF_Contratos[*].Parcelas vencidas
+# L42: OK FORMATO TF_Contratos[*].Qtde de parcelas
+# L43: OK FORMATO TF_Repasses[*].Vencimento da parcela
+# L44: OK FORMATO TF_Repasses[*].Data do repasse
+# L45: OK FORMATO TF_Repasses[*].Valor repassado
+# L46: OK FORMATO TF_Repasses[*].Nº da parcela
+# L48: OK FORMULA TF_Contratos[*].Cliente
+# L49: OK FORMULA TF_Contratos[*].Serviço
+# L50: OK FORMULA TF_Contratos[*].CPF
+# L51: OK FORMULA TF_Contratos[*].Valor previsto (Jurídico 1)
+# L52: OK FORMULA TF_Contratos[*].Valor contratado
+# L53: OK FORMULA TF_Contratos[*].Diferença
+# L55: OK CONSULTA QR_Recebimentos (criada, so' conexao)
+# L56: OK CARREGAR_CONSULTA QR_Recebimentos em F_Recebimentos!A5:O29
+# L57: OK NOVA_COLUNA QR_Recebimentos[Repasse devido] em F_Recebimentos!P5
+# L58: OK NOVA_COLUNA QR_Recebimentos[Vencimento do repasse] em F_Recebimentos!Q5
+# L59: OK NOVA_COLUNA QR_Recebimentos[Repasse feito] em F_Recebimentos!R5
+# L60: OK NOVA_COLUNA QR_Recebimentos[Repasse pendente] em F_Recebimentos!S5
+# L61: OK NOVA_COLUNA QR_Recebimentos[Status do repasse] em F_Recebimentos!T5
+# L62: OK FORMATO QR_Recebimentos[*].Vencimento
+# L63: OK FORMATO QR_Recebimentos[*].Pagamento
+# L64: OK FORMATO QR_Recebimentos[*].Recebimento
+# L65: OK FORMATO QR_Recebimentos[*].Vencimento do repasse
+# L66: OK FORMATO QR_Recebimentos[*].Valor
+# L67: OK FORMATO QR_Recebimentos[*].Valor líquido
+# L68: OK FORMATO QR_Recebimentos[*].Repasse devido
+# L69: OK FORMATO QR_Recebimentos[*].Repasse feito
+# L70: OK FORMATO QR_Recebimentos[*].Repasse pendente
+# L71: OK FORMULA QR_Recebimentos[*].Repasse devido
+# L72: OK FORMULA QR_Recebimentos[*].Vencimento do repasse
+# L73: OK FORMULA QR_Recebimentos[*].Repasse feito
+# L74: OK FORMULA QR_Recebimentos[*].Repasse pendente
+# L75: OK FORMULA QR_Recebimentos[*].Status do repasse
+# L77: OK FORMULA TF_Contratos[*].Parcelas pagas
+# L78: OK FORMULA TF_Contratos[*].Parcelas pendentes
+# L79: OK FORMULA TF_Contratos[*].Parcelas vencidas
+# L80: OK FORMULA TF_Contratos[*].Próximo vencimento
+# L81: OK FORMULA TF_Contratos[*].Valor recebido
+# L82: OK FORMULA TF_Contratos[*].Valor em aberto
+# L83: OK FORMULA TF_Contratos[*].Repasse devido
+# L84: OK FORMULA TF_Contratos[*].Repasse feito
+# L85: OK FORMULA TF_Contratos[*].Repasse pendente
+# L86: OK FORMULA TF_Contratos[*].Repasse vencido
+# L87: OK FORMULA TF_Contratos[*].Status
+# L88: OK FORMULA TF_Repasses[*].Vencimento da parcela
+# L90: OK FORMULA F_Contratos!A2
+# L91: OK TEXTO F_Recebimentos!A2
+# L92: OK TEXTO F_Repasses!A1
+# L93: OK FORMULA F_Repasses!B1
+# L94: OK TEXTO F_Repasses!A2
+# L95: OK FORMULA F_Repasses!B2
+# L96: OK TEXTO F_Repasses!A3
+# L97: OK FORMULA F_Repasses!B3
+# L98: OK FORMATO F_Repasses!B1:B3
+# L100: OK COR TF_Contratos[*].Status
+# L101: OK COR TF_Contratos[*].Cód. do caso
+# L102: OK COR TF_Contratos[*].Natureza
+# L103: OK COR TF_Contratos[*].Cliente
+# L104: OK COR TF_Contratos[*].Serviço
+# L105: OK COR TF_Contratos[*].CPF
+# L106: OK COR TF_Contratos[*].Parcelas pagas
+# L107: OK COR TF_Contratos[*].Parcelas pendentes
+# L108: OK COR TF_Contratos[*].Parcelas vencidas
+# L109: OK COR TF_Contratos[*].Próximo vencimento
+# L110: OK COR TF_Contratos[*].Valor previsto (Jurídico 1)
+# L111: OK COR TF_Contratos[*].Valor contratado
+# L112: OK COR TF_Contratos[*].Diferença
+# L113: OK COR TF_Contratos[*].Valor recebido
+# L114: OK COR TF_Contratos[*].Valor em aberto
+# L115: OK COR TF_Contratos[*].Repasse devido
+# L116: OK COR TF_Contratos[*].Repasse feito
+# L117: OK COR TF_Contratos[*].Repasse pendente
+# L118: OK COR TF_Contratos[*].Repasse vencido
+# L119: OK COR TF_Contratos[*].Tipo de cobrança
+# L120: OK COR TF_Contratos[*].Forma de pgto
+# L121: OK COR TF_Contratos[*].Qtde de parcelas
+# L122: OK COR TF_Contratos[*].Valor da parcela
+# L123: OK COR TF_Contratos[*].% Dra. Marcella
+# L124: OK COR TF_Contratos[*].% Dra. Miriam
+# L125: OK COR TF_Contratos[*].Recebimento à vista (Pix/transferência) - data
+# L126: OK COR TF_Contratos[*].Recebimento à vista (Pix/transferência) - valor
+# L127: OK COR TF_Contratos[*].Observações
+# L128: OK COR TF_Repasses[*].Cód. do caso
+# L129: OK COR TF_Repasses[*].Natureza
+# L130: OK COR TF_Repasses[*].Nº da parcela
+# L131: OK COR TF_Repasses[*].Vencimento da parcela
+# L132: OK COR TF_Repasses[*].Data do repasse
+# L133: OK COR TF_Repasses[*].Valor repassado
+# L134: OK COR TF_Repasses[*].Parceira
+# L135: OK COR TF_Repasses[*].Observações
+# L136: OK COR QR_Recebimentos[*].Origem
+# L137: OK COR QR_Recebimentos[*].Cód. do caso
+# L138: OK COR QR_Recebimentos[*].Natureza
+# L139: OK COR QR_Recebimentos[*].Cliente
+# L140: OK COR QR_Recebimentos[*].Serviço
+# L141: OK COR QR_Recebimentos[*].Nº da parcela
+# L142: OK COR QR_Recebimentos[*].Vencimento
+# L143: OK COR QR_Recebimentos[*].Pagamento
+# L144: OK COR QR_Recebimentos[*].Recebimento
+# L145: OK COR QR_Recebimentos[*].Valor
+# L146: OK COR QR_Recebimentos[*].Valor líquido
+# L147: OK COR QR_Recebimentos[*].Situação
+# L148: OK COR QR_Recebimentos[*].Forma
+# L149: OK COR QR_Recebimentos[*].Observações
+# L150: OK COR QR_Recebimentos[*].Identificador Asaas
+# L151: OK COR QR_Recebimentos[*].Repasse devido
+# L152: OK COR QR_Recebimentos[*].Vencimento do repasse
+# L153: OK COR QR_Recebimentos[*].Repasse feito
+# L154: OK COR QR_Recebimentos[*].Repasse pendente
+# L155: OK COR QR_Recebimentos[*].Status do repasse
+# L156: OK COR_SE TF_Contratos[*].Status
+# L157: OK COR_SE TF_Contratos[*].Parcelas vencidas
+# L158: OK COR_SE TF_Contratos[*].Repasse pendente
+# L159: OK COR_SE TF_Contratos[*].Repasse vencido
+# L160: OK COR_SE QR_Recebimentos[*].Natureza
+# L161: OK COR_SE QR_Recebimentos[*].Situação
+# L162: OK COR_SE QR_Recebimentos[*].Status do repasse
+# L163: OK COR_SE TF_Repasses[*].Vencimento da parcela
+# L164: OK COR F_Contratos!A2
+# L166: OK AJUDA TF_Contratos[*].Status
+# L167: OK AJUDA TF_Contratos[*].Cód. do caso
+# L168: OK AJUDA TF_Contratos[*].Natureza
+# L169: OK AJUDA TF_Contratos[*].Tipo de cobrança
+# L170: OK AJUDA TF_Contratos[*].Forma de pgto
+# L171: OK AJUDA TF_Contratos[*].Qtde de parcelas
+# L172: OK AJUDA TF_Contratos[*].Valor da parcela
+# L173: OK AJUDA TF_Contratos[*].% Dra. Marcella
+# L174: OK AJUDA TF_Contratos[*].% Dra. Miriam
+# L175: OK AJUDA TF_Contratos[*].Recebimento à vista (Pix/transferência) - data
+# L176: OK AJUDA TF_Contratos[*].Recebimento à vista (Pix/transferência) - valor
+# L177: OK AJUDA TF_Contratos[*].Valor previsto (Jurídico 1)
+# L178: OK AJUDA TF_Contratos[*].Diferença
+# L179: OK AJUDA TF_Contratos[*].Repasse vencido
+# L180: OK AJUDA TF_Repasses[*].Cód. do caso
+# L181: OK AJUDA TF_Repasses[*].Natureza
+# L182: OK AJUDA TF_Repasses[*].Nº da parcela
+# L183: OK AJUDA TF_Repasses[*].Data do repasse
+# L184: OK AJUDA TF_Repasses[*].Valor repassado
+# L185: OK AJUDA TF_Repasses[*].Parceira
