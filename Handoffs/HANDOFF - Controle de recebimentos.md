@@ -4,6 +4,17 @@ Montado em 09-10/12/2026 a pedido do auditor (item 1.62). Substitui a aba antiga
 `F_Honorários` (149 colunas, uma linha por cliente, vínculos externos quebrados).
 Arquivo: `Setor estratégico - Documentos\Controle - Financeiro.xlsm` (só do gestor).
 
+## 🚩 Redesenho em decisão (10/12/2026) — substitui o que está abaixo ao ser montado
+
+- **Regra deste arquivo: nada depende da memória de quem lança.** Nome de aba,
+  tabela e coluna diz o que é (ex.: "Recebimentos à vista (Pix/transferência)",
+  nunca "fora do Asaas"); nada é deduzido de ausência de informação; a natureza
+  mora no **cadastro do contrato**, nunca na Descrição do Asaas.
+- Natureza por extenso: **Contratual · Atrasados · Sucumbencial**, escrita em toda linha.
+- Abas: `F_Contratos` (uma linha por caso + natureza), `F_Recebimentos` (consulta),
+  `F_Repasses` (manual, por parcela). Financeiro fica neste arquivo; o BI lê os dois.
+- Nº da parcela em coluna própria (chave do repasse); Observações = Descrição do Asaas.
+
 ## As 3 abas
 
 | Aba | Tabela | Quem preenche | Para que serve |
