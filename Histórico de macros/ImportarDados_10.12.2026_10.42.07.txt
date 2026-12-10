@@ -1,0 +1,17 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 10/12/2026 10:42:07
+------------------------------------------------------------
+10:42:07  Versao: 09.12.2026 - 16.21.57
+10:42:16  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+10:42:16  PENDENTES: 1
+10:42:39  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+10:42:39  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.09 - 17.50.00 - Recebimentos parte 3 - correção do CPF.txt
+10:42:39  FINANCEIRO (ja' aberto): https://lmuadvogados.sharepoint.com/sites/Setorestrategico/Documentos Compartilhados/Controle - Financeiro.xlsm
+10:42:39    L3: OK FORMATO TF_Contratos[*].CPF
+10:42:39    L4: OK FORMULA TF_Contratos[*].CPF
+10:42:49  RESULTADO: 2 ok | 0 pulada(s) | 0 falha(s)
