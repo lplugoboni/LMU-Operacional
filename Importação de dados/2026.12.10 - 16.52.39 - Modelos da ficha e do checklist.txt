@@ -1,0 +1,23 @@
+﻿# Modelos da Ficha de atendimento e do Checklist (auditor, 10/12/2026). REFERÊNCIA = pasta COMPLETA (decisão 1 a). Abas de histórico
+# com o MESMO nome da Base (A_Hist.com.and. <-> B_Hist.com.and.). Os ajustes são feitos na completa e a ficha e o checklist são
+# COPIADOS para a pasta simplificada. Checklist com um nome só nas duas pastas: 'Checklist inicial de documentos'.
+# A pasta Modelos vai ao GitHub; a equipe recebe no próximo Atualizar módulos. Feche qualquer 'Ficha de atendimento.xlsx' aberta antes.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+# --- 1. ficha de referência (pasta completa)
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Benefícios	A_Benefícios		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Saúde	A_Saúde		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Aposentadoria	A_Aposentadoria		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Cadastro	A_Cadastro		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Ped.ant.	A_Hist.ped.ant.		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Comercial	A_Hist.com.and.		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Jurídico	A_Hist.jur.and.		
+TEXTO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.com.and.!K3	Anotações	Anotações:	o mesmo nome nos históricos (sem os dois-pontos)
+TEXTO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.jur.and.!J3	Tipo do próximo andamento	Tipo do andamento	a 2ª coluna 'Tipo do andamento' é a do próximo
+TEXTO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.jur.and.!L3	Anotações	Observações	
+COR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.com.and.!A4:K181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.jur.and.!A4:L181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.ped.ant.!A4:I408	fundo=189,215,238		corpo: só consulta
+# --- 2. a pasta simplificada recebe a mesma versão
+SINCRONIZAR_MODELO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	Pasta modelo - simplificado/Ficha de atendimento.xlsx			cópia por cima
+SINCRONIZAR_MODELO	Modelo:Pasta modelo - completo/Checklist inicial de documentos.xlsx	Pasta modelo - simplificado/Checklist inicial de documentos.xlsx			nome igual nas duas pastas
+EXCLUIR_MODELO	Modelo:Pasta modelo - simplificado/Checklist de documentação.xlsx	-			o nome antigo sai (o git guarda a versão anterior)

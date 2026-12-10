@@ -19,7 +19,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
 ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO", "AJUDA",
-         "RENOMEAR", "EXCLUIR_TABELA", "EXCLUIR_CONSULTA", "CARREGAR_CONSULTA", "COR", "COR_SE", "NOVA_ABA", "SINCRONIZAR_MODELO"}
+         "RENOMEAR", "EXCLUIR_TABELA", "EXCLUIR_CONSULTA", "CARREGAR_CONSULTA", "COR", "COR_SE", "NOVA_ABA", "SINCRONIZAR_MODELO", "EXCLUIR_MODELO"}
 
 
 def norm(s):
@@ -86,6 +86,10 @@ def conferir(arq, esq):
         if acao not in ACOES:
             erros.append(f"L{n}: ACAO desconhecida '{c[0]}'")
             continue
+        if acao == "EXCLUIR_MODELO":
+            if not qual.startswith("modelo:"):
+                erros.append(f"L{n}: EXCLUIR_MODELO usa ARQUIVO = Modelo:<caminho>")
+            continue
         if qual.startswith("modelo:"):
             # ARQUIVO = Modelo:<caminho dentro de Modelos/> - confere contra o proprio arquivo
             if qual not in esq:
@@ -136,8 +140,8 @@ def conferir(arq, esq):
         if acao == "SINCRONIZAR_MODELO":
             if not qual.startswith("modelo:"):
                 erros.append(f"L{n}: SINCRONIZAR_MODELO usa ARQUIVO = Modelo:<origem> e ALVO = <destino>")
-            elif not os.path.exists(os.path.join(RAIZ, "Modelos", *alvo.replace("\\", "/").split("/"))):
-                erros.append(f"L{n}: destino não encontrado em Modelos/: '{alvo}'")
+            elif not os.path.isdir(os.path.dirname(os.path.join(RAIZ, "Modelos", *alvo.replace("\\", "/").split("/")))):
+                erros.append(f"L{n}: a pasta do destino não existe em Modelos/: '{alvo}'")
             else:
                 import copy
                 esq["modelo:" + norm(alvo)] = copy.deepcopy(e)

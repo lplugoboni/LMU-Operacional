@@ -263,19 +263,19 @@ e da `O_Jurídico`); dentro das janelas, o botão de gravar é **Registrar**.
 | Base (aba / tabela) | Conteúdo | Ficha | Antes |
 |---|---|---|---|
 | `B_Hist.tent.` / `TB_Hist.tent` | tentativas de contato | — | `B_Followup` |
-| `B_Hist.com.and.` / `TB_Hist.com.and` | andamentos/anotações comerciais | `A_Hist.com.` | — / `A.Comercial` |
-| `B_Hist.jur.and.` / `TB_Hist.jur.and` | andamentos/anotações jurídicos | `A_Hist.jur.` | `B_Histórico` / `A.Jurídico` |
+| `B_Hist.com.and.` / `TB_Hist.com.and` | andamentos/anotações comerciais | `A_Hist.com.and.` | — / `A.Comercial` |
+| `B_Hist.jur.and.` / `TB_Hist.jur.and` | andamentos/anotações jurídicos | `A_Hist.jur.and.` | `B_Histórico` / `A.Jurídico` |
 | `B_Hist.ped.ant.` / `TB_Hist.ped.ant` | pedidos anteriores | `A_Hist.ped.ant.` | — / `A.Ped.ant.` |
 
 - **O setor (.com./.jur.) só discrimina o `.and.`**, que é o único histórico dos dois setores; tentativas e pedidos anteriores são só do comercial (auditor, 10/12/2026).
-- **Exceção consciente:** na ficha os nomes são curtos (sem `.and`), por estética e largura das abas: lá só há andamentos de um setor por aba.
+- **Mesmo nome na Base e na ficha** (diretriz do auditor, 10/12/2026: a exceção dos nomes curtos na ficha foi descartada).
 - As outras abas da ficha passam a `A_` (`A_Benefícios`, `A_Saúde`, `A_Aposentadoria`,
   `A_Cadastro`). Ficha antiga se padroniza sozinha quando uma macro a abre para gravar
   (`U_PadronizarAbasFicha`, Utils): abas renomeadas, "Observações" → "Anotações" e o
   corpo dos históricos pintado de **azul** (`U_AzulHist`, RGB 189,215,238) = só consulta.
 - **"Observações" → "Anotações"** nos históricos (ficha e Base) e na coluna da `O_Jurídico`
   que o Followup grava. O Lançamento aceita os dois nomes.
-- Abas de atendimento e checklist de documentos **continuam manuais**.
+- Abas de atendimento e checklist de documentos **continuam manuais**. O checklist chama-se **Checklist inicial de documentos** nas duas pastas modelo (o geral, para fechar o contrato e entrar com o pedido; cada peça pode ter o seu checklist específico). Ficha e checklist são os mesmos nas duas pastas modelo; a referência é a pasta completa, e o Importar dados (ARQUIVO = Modelo:...) os mantém sincronizados.
 - Menus no singular (cada gravação registra um item); colunas no plural.
 - **Escala com várias atendentes:** a Base recebe tudo pelo recibo (Base ocupada = fica
   guardado e entra no próximo cadastro). Ponto fraco: ficha aberta por alguém = a linha não
