@@ -1,0 +1,32 @@
+﻿# Modelos da Ficha de atendimento (auditor, 10/12/2026): abas com os nomes novos, 'Anotações' nos históricos e o corpo dos históricos
+# em AZUL (só consulta: alimentados pelo Followup do Controle). Os dois modelos (completo e simplificado).
+# O Importar dados salva, fecha e commita a pasta Modelos; a equipe recebe no próximo Atualizar módulos.
+# Feche qualquer 'Ficha de atendimento.xlsx' aberta antes de rodar (o Excel não abre dois arquivos com o mesmo nome).
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+# --- Pasta modelo - completo
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Benefícios	A_Benefícios		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Saúde	A_Saúde		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Aposentadoria	A_Aposentadoria		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Cadastro	A_Cadastro		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Ped.ant.	A_Hist.ped.ant.		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Comercial	A_Hist.com.		
+RENOMEAR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	ABA:A.Jurídico	A_Hist.jur.		
+TEXTO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.com.!K3	Anotações	Observações	cabeçalho (pulada se você já trocou)
+TEXTO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.jur.!L3	Anotações	Observações	cabeçalho (pulada se você já trocou)
+TEXTO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.jur.!J3	Tipo do próximo andamento	Tipo do andamento	a 2ª coluna 'Tipo do andamento' era a do próximo
+COR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.com.!A4:K181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.jur.!A4:L181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.ped.ant.!A4:I408	fundo=189,215,238		corpo: só consulta
+# --- Pasta modelo - simplificado
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Benefícios	A_Benefícios		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Saúde	A_Saúde		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Aposentadoria	A_Aposentadoria		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Cadastro	A_Cadastro		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Ped.ant.	A_Hist.ped.ant.		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Comercial	A_Hist.com.		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Jurídico	A_Hist.jur.		
+TEXTO	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.com.!K3	Anotações	Observações	cabeçalho (pulada se você já trocou)
+TEXTO	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.jur.!K3	Anotações	Observações	cabeçalho (pulada se você já trocou)
+COR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.com.!A4:K181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.jur.!A4:K181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.ped.ant.!A4:I408	fundo=189,215,238		corpo: só consulta

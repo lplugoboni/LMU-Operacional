@@ -58,6 +58,23 @@ def ler_esqueleto(nome):
     return {"abas": abas, "tabelas": tabelas, "consultas": consultas}
 
 
+def ler_modelo(rel):
+    """abas (e tabelas) de um arquivo da pasta Modelos/ do repositorio"""
+    caminho = os.path.join(RAIZ, "Modelos", *rel.replace("\\", "/").split("/"))
+    if not os.path.exists(caminho):
+        return None
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(caminho)
+    except Exception:
+        return {"abas": set(), "tabelas": {}, "consultas": set(), "_ilegivel": True}
+    tabs = {}
+    for ws in wb.worksheets:
+        for t in ws.tables.values():
+            tabs[norm(t.name)] = set()
+    return {"abas": {norm(x) for x in wb.sheetnames}, "tabelas": tabs, "consultas": set()}
+
+
 def conferir(arq, esq):
     erros = []
     for n, ln in enumerate(open(arq, encoding="utf-8-sig"), 1):
@@ -69,8 +86,15 @@ def conferir(arq, esq):
         if acao not in ACOES:
             erros.append(f"L{n}: ACAO desconhecida '{c[0]}'")
             continue
-        if qual not in ("controle", "base", "financeiro"):
-            erros.append(f"L{n}: ARQUIVO deve ser Controle, Base ou Financeiro (veio '{c[1]}')")
+        if qual.startswith("modelo:"):
+            # ARQUIVO = Modelo:<caminho dentro de Modelos/> - confere contra o proprio arquivo
+            if qual not in esq:
+                esq[qual] = ler_modelo(c[1].split(":", 1)[1].strip())
+            if esq[qual] is None:
+                erros.append(f"L{n}: modelo não encontrado em Modelos/: '{c[1].split(':', 1)[1].strip()}'")
+                continue
+        elif qual not in ("controle", "base", "financeiro"):
+            erros.append(f"L{n}: ARQUIVO deve ser Controle, Base, Financeiro ou Modelo:<caminho> (veio '{c[1]}')")
             continue
         if qual == "financeiro" and esq.get(qual) is None:
             continue   # Controle - Financeiro: ainda sem esqueleto proprio (so' o formato e' conferido)

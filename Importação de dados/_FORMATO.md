@@ -20,7 +20,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | Coluna | O que é |
 |---|---|
 | `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA`, `RENOMEAR`, `EXCLUIR_TABELA`, `EXCLUIR_CONSULTA`, `CARREGAR_CONSULTA`, `COR`, `COR_SE`, `NOVA_ABA` |
-| `ARQUIVO` | `Controle` (o Controle - Operacional), `Base` (a Base de dados) ou `Financeiro` (o Controle - Financeiro.xlsm do Setor estratégico) |
+| `ARQUIVO` | `Controle` (o Controle - Operacional), `Base` (a Base de dados), `Financeiro` (o Controle - Financeiro.xlsm do Setor estratégico) ou `Modelo:<caminho dentro de Modelos/>` (ex.: `Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx`) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
 | `ESPERADO` | pré-condição: não conferindo, a linha é **pulada** e nomeada |
@@ -75,6 +75,15 @@ maiúsculas), nunca pela letra — mover coluna não quebra o arquivo.
 | `(vazio)` | a célula está vazia |
 | `=...` | a fórmula atual é esta |
 | outro texto | o valor atual é este (sem acento e sem maiúsculas) |
+
+## Modelos (ARQUIVO = Modelo:...)
+
+Altera os arquivos-modelo do repositório (ficha de atendimento, checklist...): um aberto
+por vez (dois modelos podem ter o mesmo nome de arquivo), salvo e fechado; no fim a pasta
+`Modelos` é commitada (`[modelos]`) e a **equipe recebe no próximo Atualizar módulos**, que
+copia os modelos para a pasta da equipe. Arquivo com o mesmo nome aberto no Excel = o
+modelo não abre e o arquivo de importação **fica pendente**. O validador confere as abas
+contra o próprio arquivo do repositório. O rollback é o histórico do git.
 
 ## Um arquivo nunca roda duas vezes
 
