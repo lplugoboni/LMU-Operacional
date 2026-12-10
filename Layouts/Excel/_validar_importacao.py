@@ -19,7 +19,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
 ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO", "AJUDA",
-         "RENOMEAR", "EXCLUIR_TABELA", "EXCLUIR_CONSULTA", "CARREGAR_CONSULTA", "COR", "COR_SE", "NOVA_ABA"}
+         "RENOMEAR", "EXCLUIR_TABELA", "EXCLUIR_CONSULTA", "CARREGAR_CONSULTA", "COR", "COR_SE", "NOVA_ABA", "SINCRONIZAR_MODELO"}
 
 
 def norm(s):
@@ -132,6 +132,15 @@ def conferir(arq, esq):
                     e["tabelas"][norm(c[3])] = e["tabelas"].pop(norm(velho))
                 elif norm(c[3]) not in e["tabelas"]:
                     erros.append(f"L{n}: tabela '{velho}' não existe no {qual}")
+            continue
+        if acao == "SINCRONIZAR_MODELO":
+            if not qual.startswith("modelo:"):
+                erros.append(f"L{n}: SINCRONIZAR_MODELO usa ARQUIVO = Modelo:<origem> e ALVO = <destino>")
+            elif not os.path.exists(os.path.join(RAIZ, "Modelos", *alvo.replace("\\", "/").split("/"))):
+                erros.append(f"L{n}: destino não encontrado em Modelos/: '{alvo}'")
+            else:
+                import copy
+                esq["modelo:" + norm(alvo)] = copy.deepcopy(e)
             continue
         if acao == "NOVA_ABA":
             e["abas"].add(norm(alvo))

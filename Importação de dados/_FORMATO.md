@@ -19,7 +19,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 
 | Coluna | O que é |
 |---|---|
-| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA`, `RENOMEAR`, `EXCLUIR_TABELA`, `EXCLUIR_CONSULTA`, `CARREGAR_CONSULTA`, `COR`, `COR_SE`, `NOVA_ABA` |
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA`, `RENOMEAR`, `EXCLUIR_TABELA`, `EXCLUIR_CONSULTA`, `CARREGAR_CONSULTA`, `COR`, `COR_SE`, `NOVA_ABA`, `SINCRONIZAR_MODELO` |
 | `ARQUIVO` | `Controle` (o Controle - Operacional), `Base` (a Base de dados), `Financeiro` (o Controle - Financeiro.xlsm do Setor estratégico) ou `Modelo:<caminho dentro de Modelos/>` (ex.: `Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx`) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
@@ -44,6 +44,7 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | `EXCLUIR_COLUNAS` | ALVO `O_Cadastro!S:Y`, ESPERADO `S6=Histórico` | apaga as colunas (e os botões inteiros dentro delas); sem o ESPERADO conferindo, nada é apagado |
 | `RENOMEAR` | ALVO `ABA:F_Pagamentos`, `TABELA:TF_X` ou `COLUNA:TB_X[Observações]`, VALOR = nome novo | já renomeado (o velho não existe e o novo existe) é pulo; coluna: só o cabeçalho muda |
 | `NOVA_ABA` | ALVO = nome da aba | aba nova no fim do arquivo; já existe = pulo |
+| `SINCRONIZAR_MODELO` | ARQUIVO `Modelo:<origem>`, ALVO `<destino dentro de Modelos/>` | copia o arquivo inteiro por cima do destino (a ficha e o checklist são os mesmos nas duas pastas modelo; a referência é a simplificada) |
 | `EXCLUIR_TABELA` | ALVO `TF_Contratos`, ESPERADO **obrigatório** `<=5` | apaga a tabela inteira; com mais linhas preenchidas que N, nada é apagado |
 | `EXCLUIR_CONSULTA` | ALVO `QR_Pagamentos` | apaga a consulta, a tabela onde ela estava carregada e a conexão |
 | `CARREGAR_CONSULTA` | ALVO `F_Recebimentos!A5`, VALOR `QR_Recebimentos` | o "Carregar para > Tabela" dos cliques: tabela com o nome da consulta, atualizada na hora |

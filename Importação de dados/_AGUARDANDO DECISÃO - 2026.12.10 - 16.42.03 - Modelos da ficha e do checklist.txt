@@ -1,0 +1,21 @@
+﻿# Modelos da Ficha de atendimento e do Checklist (auditor, 10/12/2026). A versão de REFERÊNCIA é a da pasta simplificada:
+# os ajustes são feitos nela e depois a ficha e o checklist são COPIADOS por cima dos da pasta completa (os dois documentos
+# são os mesmos nas duas pastas; só a organização de pastas difere). A pasta Modelos vai ao GitHub; a equipe recebe no
+# próximo Atualizar módulos. Feche qualquer 'Ficha de atendimento.xlsx' aberta antes de rodar.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+# --- 1. ficha de referência (pasta simplificada)
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Benefícios	A_Benefícios		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Saúde	A_Saúde		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Aposentadoria	A_Aposentadoria		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Cadastro	A_Cadastro		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Ped.ant.	A_Hist.ped.ant.		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Comercial	A_Hist.com.		
+RENOMEAR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	ABA:A.Jurídico	A_Hist.jur.		
+TEXTO	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.com.!K3	Anotações	Observações	cabeçalho (pulada se você já trocou)
+TEXTO	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.jur.!K3	Anotações	Observações	cabeçalho (pulada se você já trocou)
+COR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.com.!A4:K181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.jur.!A4:K181	fundo=189,215,238		corpo: só consulta
+COR	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	A_Hist.ped.ant.!A4:I408	fundo=189,215,238		corpo: só consulta
+# --- 2. a pasta completa recebe a mesma versão
+SINCRONIZAR_MODELO	Modelo:Pasta modelo - simplificado/Ficha de atendimento.xlsx	Pasta modelo - completo/Ficha de atendimento.xlsx			cópia por cima
+SINCRONIZAR_MODELO	Modelo:Pasta modelo - simplificado/Checklist de documentação.xlsx	Pasta modelo - completo/Checklist inicial - documentos.xlsx			cópia por cima (o nome do arquivo de cada pasta fica)
