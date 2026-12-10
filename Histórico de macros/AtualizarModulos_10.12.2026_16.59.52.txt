@@ -1,0 +1,28 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 10/12/2026 16:59:52
+------------------------------------------------------------
+16:59:52  Versao do AtualizarModulos: 10.12.2026 - 16.48.08
+16:59:52  Repositorio: C:\Automações\LMU-Operacional
+17:00:03  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+17:00:03  MODULOS NA PASTA: 10
+17:00:06    Lancamento: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Lancamento - 10.12.2026 - 16.52.20.txt
+17:00:06    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 10.12.2026 - 16.31.13.txt
+17:00:06    PadronizarPastas: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\PadronizarPastas - 10.12.2026 - 16.01.30.txt
+17:00:06  INSTALADOS: 3 | ja' atuais: 6 | erro: 0
+17:00:06  ATUALIZADOS:
+  Lancamento [10.12.2026 - 16.52.20]
+  MenuDePesquisa [10.12.2026 - 16.31.13]
+  PadronizarPastas [10.12.2026 - 16.01.30]
+
+17:00:06  MENU DE PESQUISA: ok
+17:00:06  PADRONIZAR PASTAS (janela): ok
+17:00:16  BLOQUEIO: 4 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+17:00:17  MODELOS: 20 arquivo(s) de [Pasta modelo - completo; Pasta modelo - simplificado; ] copiados para C:\Users\PC Luiz\LMU Advogados\Arquivos gerais - Documentos\Outros\Automações - arquivos auxiliares\Modelos (6d61a66)
+17:00:17  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+17:00:28  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+17:00:35  FIM
