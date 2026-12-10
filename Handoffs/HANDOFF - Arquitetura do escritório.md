@@ -240,6 +240,38 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 | Macro 8 "Ficha do cliente" (consolidar no Controle) | **substituída** pela ficha-arquivo criada pela macro | — |
 | Tarefas | **pronta já no MVP**, uso prático depois | com o motor de lançamento pronto, é só mais um formulário |
 
+### 🚩 Históricos separados e o Cadastrar da O_Comercial (auditor, 10/12/2026) — SUBSTITUI a linha "Histórico COMERCIAL" da tabela acima
+
+A decisão de 03/12 (histórico comercial manual na ficha, sem formulário e sem Base)
+foi revista pelo auditor depois que o Followup (09/12) levou o trabalho diário da
+atendente para o Controle:
+
+- **O_Comercial:** o botão "Followup" virou **"Cadastrar"**: Modo teste, Registrador(a)
+  e Cód. do caso em cima e 4 seções, uma de cada vez: **Tentativa de contato** (o
+  Followup), **Dados do contato** (o antigo "Dados do caso"; lote), **Andamento/anotação**
+  e **Pedido anterior**. Anotação avulsa = N/A nos campos de andamento.
+- **O_Jurídico:** o "Cadastrar" continua só com andamento; título "Cadastrar
+  andamento/anotação" e o campo "Anotações". Pedido anterior é só da fase comercial.
+- **Uma aba por histórico, com o mesmo nome na Base e na ficha** (o ponto final faz
+  parte do nome; a tabela não leva o ponto):
+
+| Base (aba / tabela) | Ficha | Antes |
+|---|---|---|
+| `B_Hist.jur.` / `TB_Hist.jur` | `A_Hist.jur.` | `B_Histórico` / `A.Jurídico` |
+| `B_Hist.followup.` / `TB_Hist.followup` | — | `B_Followup` |
+| `B_Hist.com.` / `TB_Hist.com` | `A_Hist.com.` | — / `A.Comercial` |
+| `B_Hist.ped.ant.` / `TB_Hist.ped.ant` | `A_Hist.ped.ant.` | — / `A.Ped.ant.` |
+
+- As outras abas da ficha passam a `A_` (`A_Benefícios`, `A_Saúde`, `A_Aposentadoria`,
+  `A_Cadastro`). Ficha antiga se padroniza sozinha quando uma macro a abre para gravar
+  (`U_PadronizarAbasFicha`, Utils); quem só lê acha a aba pelo nome novo ou antigo
+  (`U_AbaFicha`).
+- **"Observações" → "Anotações"** nos históricos (ficha e Base) e na coluna da
+  `O_Jurídico` que o Cadastrar grava. O Lançamento aceita os dois nomes.
+- Abas de atendimento (`A_Benefícios`, `A_Saúde`, `A_Aposentadoria`) e o checklist de
+  documentos **continuam manuais** (tabela diferente por serviço; não alimentam relatório).
+- Menus no singular (cada gravação registra um item); colunas no plural ("Anotações").
+
 ### Pasta do cliente e checklist (auditor, 03/12/2026)
 
 - Pastas dos clientes ficam em `Setor de acolhimento - Documentos`, numa
