@@ -240,6 +240,48 @@ estratégico. *Só o auditor opera, com delegação à T.I.*
 | Macro 8 "Ficha do cliente" (consolidar no Controle) | **substituída** pela ficha-arquivo criada pela macro | — |
 | Tarefas | **pronta já no MVP**, uso prático depois | com o motor de lançamento pronto, é só mais um formulário |
 
+### 🚩 Históricos separados e o Followup (auditor, 10/12/2026) — SUBSTITUI a linha "Histórico COMERCIAL" da tabela acima
+
+A decisão de 03/12 (histórico comercial manual na ficha, sem formulário e sem Base)
+foi revista pelo auditor depois que o Followup (09/12) levou o trabalho diário da
+atendente para o Controle.
+
+**Vocabulário (para ensinar a equipe):** **Cadastrar** = criar algo novo (só na
+`O_Cadastro`); **Followup** = acompanhar um caso que já existe (botão da `O_Comercial`
+e da `O_Jurídico`); dentro das janelas, o botão de gravar é **Registrar**.
+
+- **O_Comercial, botão "Followup":** Modo teste, Registrador(a) e Cód. do caso em cima e
+  4 seções, uma de cada vez: **Tentativa de contato**, **Dados do contato** (lote),
+  **Andamento/anotação** e **Pedido anterior**. Anotação avulsa = N/A nos campos de andamento.
+- **O_Jurídico, botão "Followup":** só andamento/anotação (pedido anterior é da fase comercial).
+- **Desfazer** (andamento/anotação comercial e jurídico, pedido anterior): puxa o SEU último
+  lançamento (do caso do campo, ou de qualquer caso) para a janela e pergunta se apaga.
+  Sim = apaga da Base e da ficha (e a `O_Jurídico` volta ao andamento anterior); os campos
+  ficam preenchidos para corrigir e Registrar de novo. Não = foi só consulta.
+- **Base nomeada pelo CONTEÚDO** (o ponto final faz parte do nome da aba; a tabela não leva):
+
+| Base (aba / tabela) | Conteúdo | Ficha | Antes |
+|---|---|---|---|
+| `B_Hist.tent.` / `TB_Hist.tent` | tentativas de contato | — | `B_Followup` |
+| `B_Hist.com.and.` / `TB_Hist.com.and` | andamentos/anotações comerciais | `A_Hist.com.` | — / `A.Comercial` |
+| `B_Hist.jur.and.` / `TB_Hist.jur.and` | andamentos/anotações jurídicos | `A_Hist.jur.` | `B_Histórico` / `A.Jurídico` |
+| `B_Hist.ped.ant.` / `TB_Hist.ped.ant` | pedidos anteriores | `A_Hist.ped.ant.` | — / `A.Ped.ant.` |
+
+- **O setor (.com./.jur.) só discrimina o `.and.`**, que é o único histórico dos dois setores; tentativas e pedidos anteriores são só do comercial (auditor, 10/12/2026).
+- **Exceção consciente:** na ficha os nomes são curtos (sem `.and`), por estética e largura das abas: lá só há andamentos de um setor por aba.
+- As outras abas da ficha passam a `A_` (`A_Benefícios`, `A_Saúde`, `A_Aposentadoria`,
+  `A_Cadastro`). Ficha antiga se padroniza sozinha quando uma macro a abre para gravar
+  (`U_PadronizarAbasFicha`, Utils): abas renomeadas, "Observações" → "Anotações" e o
+  corpo dos históricos pintado de **azul** (`U_AzulHist`, RGB 189,215,238) = só consulta.
+- **"Observações" → "Anotações"** nos históricos (ficha e Base) e na coluna da `O_Jurídico`
+  que o Followup grava. O Lançamento aceita os dois nomes.
+- Abas de atendimento e checklist de documentos **continuam manuais**.
+- Menus no singular (cada gravação registra um item); colunas no plural.
+- **Escala com várias atendentes:** a Base recebe tudo pelo recibo (Base ocupada = fica
+  guardado e entra no próximo cadastro). Ponto fraco: ficha aberta por alguém = a linha não
+  entra nela (o aviso diz; a Base tem o dado). Contingência a construir: "Refazer ficha a
+  partir da Base" (item 1.64).
+
 ### Pasta do cliente e checklist (auditor, 03/12/2026)
 
 - Pastas dos clientes ficam em `Setor de acolhimento - Documentos`, numa

@@ -19,8 +19,8 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 
 | Coluna | O que é |
 |---|---|
-| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA`, `RENOMEAR`, `EXCLUIR_TABELA`, `EXCLUIR_CONSULTA`, `CARREGAR_CONSULTA`, `COR`, `COR_SE` |
-| `ARQUIVO` | `Controle` (o Controle - Operacional), `Base` (a Base de dados) ou `Financeiro` (o Controle - Financeiro.xlsm do Setor estratégico) |
+| `ACAO` | `TEXTO`, `NUMERO`, `DATA`, `FORMULA`, `FORMATO`, `LIMPAR`, `NOVA_LINHA`, `CONSULTA`, `CRIAR_TABELA`, `RESTAURAR`, `NOVA_COLUNA`, `NORMALIZAR_CASO`, `EXCLUIR_COLUNAS`, `NOMES`, `VALIDACAO`, `AJUDA`, `RENOMEAR`, `EXCLUIR_TABELA`, `EXCLUIR_CONSULTA`, `CARREGAR_CONSULTA`, `COR`, `COR_SE`, `NOVA_ABA`, `SINCRONIZAR_MODELO` |
+| `ARQUIVO` | `Controle` (o Controle - Operacional), `Base` (a Base de dados), `Financeiro` (o Controle - Financeiro.xlsm do Setor estratégico) ou `Modelo:<caminho dentro de Modelos/>` (ex.: `Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx`) |
 | `ALVO` | ver abaixo |
 | `VALOR` | o que escrever |
 | `ESPERADO` | pré-condição: não conferindo, a linha é **pulada** e nomeada |
@@ -42,7 +42,9 @@ ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
 | `AJUDA` | ALVO como o VALIDACAO, VALOR `Título\|Texto` | mensagem que aparece ao clicar na célula (mantém a lista da validação, se houver) |
 | `NORMALIZAR_CASO` | ALVO `TB_Histórico[*].Código do caso` | troca código de caso antigo (`CS11`, `C11`) pelo atual (`C0000011`); só texto nesse formato; log só com contagens |
 | `EXCLUIR_COLUNAS` | ALVO `O_Cadastro!S:Y`, ESPERADO `S6=Histórico` | apaga as colunas (e os botões inteiros dentro delas); sem o ESPERADO conferindo, nada é apagado |
-| `RENOMEAR` | ALVO `ABA:F_Pagamentos` ou `TABELA:TF_X`, VALOR = nome novo | já renomeado (o velho não existe e o novo existe) é pulo |
+| `RENOMEAR` | ALVO `ABA:F_Pagamentos`, `TABELA:TF_X` ou `COLUNA:TB_X[Observações]`, VALOR = nome novo | já renomeado (o velho não existe e o novo existe) é pulo; coluna: só o cabeçalho muda |
+| `NOVA_ABA` | ALVO = nome da aba | aba nova no fim do arquivo; já existe = pulo |
+| `SINCRONIZAR_MODELO` | ARQUIVO `Modelo:<origem>`, ALVO `<destino dentro de Modelos/>` | copia o arquivo inteiro por cima do destino (a ficha e o checklist são os mesmos nas duas pastas modelo; a referência é a simplificada) |
 | `EXCLUIR_TABELA` | ALVO `TF_Contratos`, ESPERADO **obrigatório** `<=5` | apaga a tabela inteira; com mais linhas preenchidas que N, nada é apagado |
 | `EXCLUIR_CONSULTA` | ALVO `QR_Pagamentos` | apaga a consulta, a tabela onde ela estava carregada e a conexão |
 | `CARREGAR_CONSULTA` | ALVO `F_Recebimentos!A5`, VALOR `QR_Recebimentos` | o "Carregar para > Tabela" dos cliques: tabela com o nome da consulta, atualizada na hora |
@@ -74,6 +76,15 @@ maiúsculas), nunca pela letra — mover coluna não quebra o arquivo.
 | `(vazio)` | a célula está vazia |
 | `=...` | a fórmula atual é esta |
 | outro texto | o valor atual é este (sem acento e sem maiúsculas) |
+
+## Modelos (ARQUIVO = Modelo:...)
+
+Altera os arquivos-modelo do repositório (ficha de atendimento, checklist...): um aberto
+por vez (dois modelos podem ter o mesmo nome de arquivo), salvo e fechado; no fim a pasta
+`Modelos` é commitada (`[modelos]`) e a **equipe recebe no próximo Atualizar módulos**, que
+copia os modelos para a pasta da equipe. Arquivo com o mesmo nome aberto no Excel = o
+modelo não abre e o arquivo de importação **fica pendente**. O validador confere as abas
+contra o próprio arquivo do repositório. O rollback é o histórico do git.
 
 ## Um arquivo nunca roda duas vezes
 

@@ -19,7 +19,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PASTA = os.path.join(RAIZ, "Importação de dados")
 ACOES = {"TEXTO", "NUMERO", "DATA", "FORMULA", "FORMATO", "LIMPAR", "NOVA_LINHA", "CONSULTA", "CRIAR_TABELA", "RESTAURAR", "NOVA_COLUNA", "NORMALIZAR_CASO", "EXCLUIR_COLUNAS", "NOMES", "VALIDACAO", "AJUDA",
-         "RENOMEAR", "EXCLUIR_TABELA", "EXCLUIR_CONSULTA", "CARREGAR_CONSULTA", "COR", "COR_SE"}
+         "RENOMEAR", "EXCLUIR_TABELA", "EXCLUIR_CONSULTA", "CARREGAR_CONSULTA", "COR", "COR_SE", "NOVA_ABA", "SINCRONIZAR_MODELO"}
 
 
 def norm(s):
@@ -58,6 +58,23 @@ def ler_esqueleto(nome):
     return {"abas": abas, "tabelas": tabelas, "consultas": consultas}
 
 
+def ler_modelo(rel):
+    """abas (e tabelas) de um arquivo da pasta Modelos/ do repositorio"""
+    caminho = os.path.join(RAIZ, "Modelos", *rel.replace("\\", "/").split("/"))
+    if not os.path.exists(caminho):
+        return None
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(caminho)
+    except Exception:
+        return {"abas": set(), "tabelas": {}, "consultas": set(), "_ilegivel": True}
+    tabs = {}
+    for ws in wb.worksheets:
+        for t in ws.tables.values():
+            tabs[norm(t.name)] = set()
+    return {"abas": {norm(x) for x in wb.sheetnames}, "tabelas": tabs, "consultas": set()}
+
+
 def conferir(arq, esq):
     erros = []
     for n, ln in enumerate(open(arq, encoding="utf-8-sig"), 1):
@@ -69,8 +86,15 @@ def conferir(arq, esq):
         if acao not in ACOES:
             erros.append(f"L{n}: ACAO desconhecida '{c[0]}'")
             continue
-        if qual not in ("controle", "base", "financeiro"):
-            erros.append(f"L{n}: ARQUIVO deve ser Controle, Base ou Financeiro (veio '{c[1]}')")
+        if qual.startswith("modelo:"):
+            # ARQUIVO = Modelo:<caminho dentro de Modelos/> - confere contra o proprio arquivo
+            if qual not in esq:
+                esq[qual] = ler_modelo(c[1].split(":", 1)[1].strip())
+            if esq[qual] is None:
+                erros.append(f"L{n}: modelo não encontrado em Modelos/: '{c[1].split(':', 1)[1].strip()}'")
+                continue
+        elif qual not in ("controle", "base", "financeiro"):
+            erros.append(f"L{n}: ARQUIVO deve ser Controle, Base, Financeiro ou Modelo:<caminho> (veio '{c[1]}')")
             continue
         if qual == "financeiro" and esq.get(qual) is None:
             continue   # Controle - Financeiro: ainda sem esqueleto proprio (so' o formato e' conferido)
@@ -82,8 +106,21 @@ def conferir(arq, esq):
         if acao == "RENOMEAR":
             tipo, _, velho = alvo.partition(":")
             tipo = tipo.strip().upper()
-            if tipo not in ("ABA", "TABELA") or not velho.strip() or not c[3].strip():
-                erros.append(f"L{n}: RENOMEAR usa ALVO ABA:<nome> ou TABELA:<nome> e VALOR = nome novo")
+            if tipo not in ("ABA", "TABELA", "COLUNA") or not velho.strip() or not c[3].strip():
+                erros.append(f"L{n}: RENOMEAR usa ALVO ABA:<nome>, TABELA:<nome> ou COLUNA:<tabela>[<coluna>] e VALOR = nome novo")
+            elif tipo == "COLUNA":
+                m3 = re.match(r"^(.+?)\[(.+)\]$", velho.strip())
+                if not m3:
+                    erros.append(f"L{n}: RENOMEAR COLUNA usa COLUNA:Tabela[Coluna]")
+                elif norm(m3.group(1)) not in e["tabelas"]:
+                    erros.append(f"L{n}: tabela '{m3.group(1)}' não existe no {qual}")
+                else:
+                    cols = e["tabelas"][norm(m3.group(1))]
+                    if norm(m3.group(2)) in cols:
+                        cols.discard(norm(m3.group(2)))
+                        cols.add(norm(c[3]))
+                    elif norm(c[3]) not in cols:
+                        erros.append(f"L{n}: coluna '{m3.group(2)}' não existe em {m3.group(1)}")
             elif tipo == "ABA":
                 if norm(velho) in e["abas"]:
                     e["abas"].discard(norm(velho))
@@ -95,6 +132,18 @@ def conferir(arq, esq):
                     e["tabelas"][norm(c[3])] = e["tabelas"].pop(norm(velho))
                 elif norm(c[3]) not in e["tabelas"]:
                     erros.append(f"L{n}: tabela '{velho}' não existe no {qual}")
+            continue
+        if acao == "SINCRONIZAR_MODELO":
+            if not qual.startswith("modelo:"):
+                erros.append(f"L{n}: SINCRONIZAR_MODELO usa ARQUIVO = Modelo:<origem> e ALVO = <destino>")
+            elif not os.path.exists(os.path.join(RAIZ, "Modelos", *alvo.replace("\\", "/").split("/"))):
+                erros.append(f"L{n}: destino não encontrado em Modelos/: '{alvo}'")
+            else:
+                import copy
+                esq["modelo:" + norm(alvo)] = copy.deepcopy(e)
+            continue
+        if acao == "NOVA_ABA":
+            e["abas"].add(norm(alvo))
             continue
         if acao == "EXCLUIR_TABELA":
             if not re.match(r"^<=\d+$", c[4].strip()):
