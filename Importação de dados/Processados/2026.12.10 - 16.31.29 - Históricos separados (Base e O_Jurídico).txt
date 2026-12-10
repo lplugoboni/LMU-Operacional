@@ -24,3 +24,22 @@ FORMATO	Base	TB_Hist.ped.ant[*].Data do pedido/proc.	dd/mm/yyyy
 FORMATO	Base	TB_Hist.ped.ant[*].Data de decisão	dd/mm/yyyy		
 # --- 5. O_Jurídico: a coluna que o Followup grava
 RENOMEAR	Controle	COLUNA:TO_Jurídico[Observações]	Anotações		
+
+# ===== RESULTADO 10/12/2026 16:58:27 - PC1
+# L6: OK RENOMEAR ABA:B_Histórico -> B_Hist.jur.and.
+# L7: OK RENOMEAR TABELA:TB_Histórico -> TB_Hist.jur.and
+# L8: OK RENOMEAR COLUNA:TB_Hist.jur.and[Observações] -> Anotações
+# L10: OK RENOMEAR ABA:B_Followup -> B_Hist.tent.
+# L11: OK RENOMEAR TABELA:TB_Followup -> TB_Hist.tent
+# L12: OK RENOMEAR COLUNA:TB_Hist.tent[Observações] -> Anotações
+# L14: OK NOVA_ABA B_Hist.com.and.
+# L15: OK CRIAR_TABELA TB_Hist.com.and em B_Hist.com.and.!A5:N6
+# L16: OK FORMATO TB_Hist.com.and[*].Data de registro
+# L17: OK FORMATO TB_Hist.com.and[*].Data do andamento
+# L18: OK FORMATO TB_Hist.com.and[*].Data para o próximo andamento
+# L20: OK NOVA_ABA B_Hist.ped.ant.
+# L21: OK CRIAR_TABELA TB_Hist.ped.ant em B_Hist.ped.ant.!A5:M6
+# L22: OK FORMATO TB_Hist.ped.ant[*].Data de registro
+# L23: OK FORMATO TB_Hist.ped.ant[*].Data do pedido/proc.
+# L24: OK FORMATO TB_Hist.ped.ant[*].Data de decisão
+# L26: OK RENOMEAR COLUNA:TO_Jurídico[Observações] -> Anotações

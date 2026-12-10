@@ -21,3 +21,21 @@ COR	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	A_Hist.ped.ant.!A4:
 SINCRONIZAR_MODELO	Modelo:Pasta modelo - completo/Ficha de atendimento.xlsx	Pasta modelo - simplificado/Ficha de atendimento.xlsx			cópia por cima
 SINCRONIZAR_MODELO	Modelo:Pasta modelo - completo/Checklist inicial de documentos.xlsx	Pasta modelo - simplificado/Checklist inicial de documentos.xlsx			nome igual nas duas pastas
 EXCLUIR_MODELO	Modelo:Pasta modelo - simplificado/Checklist de documentação.xlsx	-			o nome antigo sai (o git guarda a versão anterior)
+
+# ===== RESULTADO 10/12/2026 16:58:28 - PC1
+# L7: OK RENOMEAR ABA:A.Benefícios -> A_Benefícios
+# L8: OK RENOMEAR ABA:A.Saúde -> A_Saúde
+# L9: OK RENOMEAR ABA:A.Aposentadoria -> A_Aposentadoria
+# L10: OK RENOMEAR ABA:A.Cadastro -> A_Cadastro
+# L11: OK RENOMEAR ABA:A.Ped.ant. -> A_Hist.ped.ant.
+# L12: OK RENOMEAR ABA:A.Comercial -> A_Hist.com.and.
+# L13: OK RENOMEAR ABA:A.Jurídico -> A_Hist.jur.and.
+# L14: OK TEXTO A_Hist.com.and.!K3
+# L15: OK TEXTO A_Hist.jur.and.!J3
+# L16: OK TEXTO A_Hist.jur.and.!L3
+# L17: OK COR A_Hist.com.and.!A4:K181
+# L18: OK COR A_Hist.jur.and.!A4:L181
+# L19: OK COR A_Hist.ped.ant.!A4:I408
+# L21: OK SINCRONIZAR_MODELO Pasta modelo - simplificado/Ficha de atendimento.xlsx = Pasta modelo - completo/Ficha de atendimento.xlsx
+# L22: OK SINCRONIZAR_MODELO Pasta modelo - simplificado/Checklist inicial de documentos.xlsx = Pasta modelo - completo/Checklist inicial de documentos.xlsx
+# L23: OK EXCLUIR_MODELO Pasta modelo - simplificado/Checklist de documentação.xlsx
