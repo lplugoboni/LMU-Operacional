@@ -1,0 +1,567 @@
+'================================================================
+' Utils - biblioteca comum do Controle - Operacional (prefixo U_)
+' Versao: 11.12.2026 - 15.37.13
+'
+' Funcoes compartilhadas por todas as macros, EXCETO o AtualizarModulos e o
+' ReinstalarM3, que sao bootstrappers e nao podem depender deste modulo
+' compilar (regra herdada do projeto SF).
+'
+' Principios (CLAUDE.md do projeto):
+'  - localizar sempre por NOME DA TABELA + NOME DA COLUNA, nunca por letra;
+'  - o campo do painel e' achado pelo rotulo do BLOCO ("Computador [Mx]") e,
+'    abaixo dele, pelo rotulo do campo - a janela nunca sai da coluna do bloco;
+'  - git sempre sincrono (WScript.Shell.Run ..., 0, True), com codigo de saida;
+'  - o caminho das bibliotecas do SharePoint e' descoberto pelo registro do
+'    OneDrive, entao nenhuma maquina precisa de caminho digitado.
+'================================================================
+Option Explicit
+
+Public Const U_VERSAO As String = "11.12.2026 - 15.37.13"
+Public Const U_REPO_PADRAO As String = "C:\Automações\LMU-Operacional"
+Public Const U_TB_COMPUTADOR As String = "TB_Computador"
+' senha de protecao das abas, UMA para todas as macros (Controle e Base). Vazia
+' ate' a macro de bloqueios (item 1.58) definir a senha - trocar so' aqui.
+Public Const U_SENHA As String = ""
+
+'----------------------------------------------------------------
+' Texto normalizado: minusculas, sem acento, espacos simples.
+'----------------------------------------------------------------
+Public Function U_Norm(ByVal s As String) As String
+    Dim a As String, b As String, i As Long
+    a = "áàâãäéèêëíìîïóòôõöúùûüçÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇ"
+    b = "aaaaaeeeeiiiiooooouuuucAAAAAEEEEIIIIOOOOOUUUUC"
+    For i = 1 To Len(a)
+        s = Replace(s, Mid(a, i, 1), Mid(b, i, 1))
+    Next i
+    s = Replace(s, vbLf, " ")
+    s = Replace(s, vbCr, " ")
+    s = LCase(Trim(s))
+    Do While InStr(s, "  ") > 0
+        s = Replace(s, "  ", " ")
+    Loop
+    U_Norm = s
+End Function
+
+'----------------------------------------------------------------
+' Tabela do Excel (ListObject) pelo nome, em qualquer aba deste arquivo.
+'----------------------------------------------------------------
+Public Function U_Tabela(ByVal sNome As String, Optional ByVal wb As Workbook) As ListObject
+    Dim ws As Worksheet, lo As ListObject
+    If wb Is Nothing Then Set wb = ThisWorkbook
+    For Each ws In wb.Worksheets
+        For Each lo In ws.ListObjects
+            If U_Norm(lo.Name) = U_Norm(sNome) Then
+                Set U_Tabela = lo
+                Exit Function
+            End If
+        Next lo
+    Next ws
+End Function
+
+'----------------------------------------------------------------
+' Indice (1..n) da coluna da tabela pelo cabecalho; 0 se nao existir.
+'----------------------------------------------------------------
+Public Function U_Col(ByVal lo As ListObject, ByVal sCabecalho As String) As Long
+    Dim i As Long
+    If lo Is Nothing Then Exit Function
+    For i = 1 To lo.ListColumns.Count
+        If U_Norm(lo.ListColumns(i).Name) = U_Norm(sCabecalho) Then
+            U_Col = i
+            Exit Function
+        End If
+    Next i
+End Function
+
+'----------------------------------------------------------------
+' Linha (indice da ListRow) desta maquina na TB_Computador.
+' Com bCriar = True, cria a linha quando nao existe (preenchendo a 1a linha
+' vazia antes de acrescentar uma nova). Devolve 0 se nao achou nem criou.
+'----------------------------------------------------------------
+Public Function U_LinhaComputador(ByVal bCriar As Boolean) As Long
+    Dim lo As ListObject, cPC As Long, i As Long, sNomePC As String
+    Set lo = U_Tabela(U_TB_COMPUTADOR)
+    If lo Is Nothing Then Exit Function
+    cPC = U_Col(lo, "Computador")
+    If cPC = 0 Then Exit Function
+    sNomePC = U_Norm(Environ("COMPUTERNAME"))
+
+    For i = 1 To lo.ListRows.Count
+        If U_Norm(CStr(lo.ListRows(i).Range.Cells(1, cPC).Value)) = sNomePC Then
+            U_LinhaComputador = i
+            Exit Function
+        End If
+    Next i
+    If Not bCriar Then Exit Function
+
+    For i = 1 To lo.ListRows.Count
+        If Trim(CStr(lo.ListRows(i).Range.Cells(1, cPC).Value)) = "" Then
+            lo.ListRows(i).Range.Cells(1, cPC).Value = Environ("COMPUTERNAME")
+            U_LinhaComputador = i
+            Exit Function
+        End If
+    Next i
+    lo.ListRows.Add
+    i = lo.ListRows.Count
+    lo.ListRows(i).Range.Cells(1, cPC).Value = Environ("COMPUTERNAME")
+    U_LinhaComputador = i
+End Function
+
+'----------------------------------------------------------------
+' Valor de uma coluna da linha desta maquina na TB_Computador ("" se nao ha).
+'----------------------------------------------------------------
+Public Function U_ValorComputador(ByVal sCabecalho As String) As String
+    Dim lo As ListObject, r As Long, c As Long
+    Set lo = U_Tabela(U_TB_COMPUTADOR)
+    r = U_LinhaComputador(False)
+    c = U_Col(lo, sCabecalho)
+    If r = 0 Or c = 0 Then Exit Function
+    U_ValorComputador = Trim(CStr(lo.ListRows(r).Range.Cells(1, c).Value))
+End Function
+
+Public Function U_Apelido() As String
+    U_Apelido = U_ValorComputador("Apelido")
+    If U_Apelido = "" Then U_Apelido = Environ("COMPUTERNAME")
+End Function
+
+'----------------------------------------------------------------
+' Pasta do repositorio nesta maquina: a coluna Repositorio da TB_Computador;
+' vazia, o caminho padrao - se existir. "" quando a maquina nao tem o
+' repositorio (maquinas da equipe).
+'----------------------------------------------------------------
+Public Function U_Repo() As String
+    Dim s As String
+    s = U_ValorComputador("Repositório")
+    If s = "" Then s = U_REPO_PADRAO
+    If Right(s, 1) = "\" Then s = Left(s, Len(s) - 1)
+    If CreateObject("Scripting.FileSystemObject").FolderExists(s & "\.git") Then U_Repo = s
+End Function
+
+'----------------------------------------------------------------
+' Celula do VALOR de um campo do painel: acha o rotulo do bloco
+' ("Computador [M3]") em qualquer aba e, abaixo dele, na MESMA coluna, o
+' rotulo do campo; o valor e' a celula a direita. Nothing se nao achar.
+'----------------------------------------------------------------
+Public Function U_CampoPainel(ByVal sBloco As String, ByVal sCampo As String) As Range
+    Dim ws As Worksheet, cB As Range, r As Long
+    For Each ws In ThisWorkbook.Worksheets
+        Set cB = ws.UsedRange.Find(What:=sBloco, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+        If Not cB Is Nothing Then
+            For r = 1 To 20
+                If U_Norm(CStr(cB.Offset(r, 0).Value)) = U_Norm(sCampo) Then
+                    Set U_CampoPainel = cB.Offset(r, 1)
+                    Exit Function
+                End If
+            Next r
+            Exit Function
+        End If
+    Next ws
+End Function
+
+Public Function U_LerCampo(ByVal sBloco As String, ByVal sCampo As String) As String
+    Dim c As Range
+    Set c = U_CampoPainel(sBloco, sCampo)
+    If Not c Is Nothing Then U_LerCampo = Trim(CStr(c.Value))
+End Function
+
+'----------------------------------------------------------------
+' Carimbo: escreve o apelido desta maquina ao lado de TODOS os rotulos
+' "Computador [Mx]" do painel. So' informativo; nenhuma macro decide por ele.
+'----------------------------------------------------------------
+Public Sub U_CarimbarComputador()
+    On Error Resume Next
+    Dim ws As Worksheet, c As Range, sPrim As String, sAp As String
+    sAp = U_Apelido()
+    For Each ws In ThisWorkbook.Worksheets
+        Set c = ws.UsedRange.Find(What:="Computador [M", LookIn:=xlValues, LookAt:=xlPart, MatchCase:=False)
+        If Not c Is Nothing Then
+            sPrim = c.Address
+            Do
+                If Right(Trim(CStr(c.Value)), 1) = "]" Then c.Offset(0, 1).Value = sAp
+                Set c = ws.UsedRange.FindNext(c)
+                If c Is Nothing Then Exit Do
+            Loop While c.Address <> sPrim
+        End If
+    Next ws
+    On Error GoTo 0
+End Sub
+
+'----------------------------------------------------------------
+' Caminho local de uma biblioteca sincronizada do SharePoint, pelo nome da
+' pasta (ex.: "Setor jurídico - Documentos"). Le o registro do OneDrive, que
+' lista o caminho de toda biblioteca sincronizada nesta maquina - por isso
+' funciona igual em D:\Onedrive - LMU\... e em C:\Users\<x>\LMU Advogados\...
+' Devolve "" se a biblioteca nao estiver sincronizada.
+'----------------------------------------------------------------
+Public Function U_Biblioteca(ByVal sNomePasta As String) As String
+    ' 🚩 A saida do reg.exe vem no codepage do console (cp850), e acento ali
+    ' chega trocado ("jurídico" vira lixo). Por isso o registro so' serve para
+    ' achar a PASTA-MAE das bibliotecas (o que termina em "Documentos", sem
+    ' acento); o nome da biblioteca e' testado com o FileSystemObject, que fala
+    ' Unicode.
+    Dim sSaida As String, v As Variant, sLin As String, p As Long, sCam As String
+    Dim sPai As String, fso As Object, dVistos As Object
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set dVistos = CreateObject("Scripting.Dictionary")
+    sSaida = U_RodarCmd("reg query ""HKCU\Software\Microsoft\OneDrive\Accounts"" /s")
+    For Each v In Split(sSaida, vbCrLf)
+        sLin = Trim(CStr(v))
+        p = InStr(sLin, ":\")
+        If p > 1 Then
+            sCam = Mid(sLin, p - 1)
+            ' a linha e' "<caminho>    REG_xxx    <valor>": corta no tipo
+            If InStr(sCam, "    REG_") > 0 Then sCam = Left(sCam, InStr(sCam, "    REG_") - 1)
+            sCam = Trim(sCam)
+            If LCase(Right(sCam, 10)) = "documentos" And InStrRev(sCam, "\") > 3 Then
+                sPai = Left(sCam, InStrRev(sCam, "\") - 1)
+                If Not dVistos.Exists(LCase(sPai)) Then
+                    dVistos.Add LCase(sPai), True
+                    If fso.FolderExists(sPai & "\" & sNomePasta) Then
+                        U_Biblioteca = sPai & "\" & sNomePasta
+                        Exit Function
+                    End If
+                End If
+            End If
+        End If
+    Next v
+End Function
+
+'----------------------------------------------------------------
+' Roda um comando do cmd e devolve o que ele escreveu (saida + erros).
+' nRc devolve o codigo de saida. Sincrono.
+'----------------------------------------------------------------
+Public Function U_RodarCmd(ByVal sCmd As String, Optional ByRef nRc As Long) As String
+    On Error GoTo Falha
+    Dim fso As Object, oSh As Object, sTmp As String, q As String
+    q = Chr(34)
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set oSh = CreateObject("WScript.Shell")
+    sTmp = Environ("TEMP") & "\lmu_cmd_" & Format(Now, "hhnnss") & ".txt"
+    nRc = oSh.Run("cmd /c " & q & sCmd & " > " & q & sTmp & q & " 2>&1" & q, 0, True)
+    If fso.FileExists(sTmp) Then
+        U_RodarCmd = U_LerTexto(sTmp)
+        fso.DeleteFile sTmp, True
+    End If
+    Exit Function
+Falha:
+    nRc = -1
+    U_RodarCmd = "ERRO ao rodar comando: " & Err.Description
+End Function
+
+'----------------------------------------------------------------
+' Executavel do git: o do PATH, senao o que vem dentro do GitHub Desktop.
+'----------------------------------------------------------------
+Public Function U_GitExe() As String
+    Dim nRc As Long, fso As Object, oPasta As Object, oSub As Object, sCand As String, sBase As String
+    U_RodarCmd "git --version", nRc
+    If nRc = 0 Then
+        U_GitExe = "git"
+        Exit Function
+    End If
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    sBase = Environ("LOCALAPPDATA") & "\GitHubDesktop"
+    If Not fso.FolderExists(sBase) Then Exit Function
+    Set oPasta = fso.GetFolder(sBase)
+    For Each oSub In oPasta.SubFolders
+        If LCase(Left(oSub.Name, 4)) = "app-" Then
+            sCand = oSub.Path & "\resources\app\git\cmd\git.exe"
+            If fso.FileExists(sCand) Then U_GitExe = Chr(34) & sCand & Chr(34)
+        End If
+    Next oSub
+End Function
+
+'----------------------------------------------------------------
+' Le arquivo texto (UTF-8, com reserva ANSI).
+'----------------------------------------------------------------
+Public Function U_LerTexto(ByVal sCaminho As String) As String
+    On Error Resume Next
+    Dim oSt As Object, s As String
+    Set oSt = CreateObject("ADODB.Stream")
+    oSt.Open
+    oSt.Type = 2
+    oSt.Charset = "utf-8"
+    oSt.LoadFromFile sCaminho
+    s = oSt.ReadText
+    oSt.Close
+    If InStr(s, ChrW(65533)) > 0 Then
+        oSt.Open
+        oSt.Type = 2
+        oSt.Charset = "windows-1252"
+        oSt.LoadFromFile sCaminho
+        s = oSt.ReadText
+        oSt.Close
+    End If
+    U_LerTexto = s
+    On Error GoTo 0
+End Function
+
+'----------------------------------------------------------------
+' Grava texto em UTF-8 (sem BOM nao e' necessario: o git e o Python leem com BOM).
+'----------------------------------------------------------------
+Public Sub U_GravarTexto(ByVal sCaminho As String, ByVal sTexto As String)
+    Dim oSt As Object
+    Set oSt = CreateObject("ADODB.Stream")
+    oSt.Open
+    oSt.Type = 2
+    oSt.Charset = "utf-8"
+    oSt.WriteText sTexto
+    oSt.SaveToFile sCaminho, 2
+    oSt.Close
+End Sub
+
+'----------------------------------------------------------------
+' Log da macro: devolve o caminho do arquivo (Historico de macros do
+' repositorio; sem repositorio, a pasta TEMP). Escrever com U_Log.
+'----------------------------------------------------------------
+Public Function U_LogNovo(ByVal sMacro As String) As String
+    Dim sRepo As String, sPasta As String
+    sRepo = U_Repo()
+    If sRepo <> "" Then
+        sPasta = sRepo & "\Hist" & ChrW(243) & "rico de macros"
+        If Dir(sPasta, vbDirectory) = "" Then MkDir sPasta
+    Else
+        sPasta = Environ("TEMP")
+    End If
+    U_LogNovo = sPasta & "\" & sMacro & "_" & Format(Now, "dd.mm.yyyy_hh.nn.ss") & ".txt"
+    U_GravarTexto U_LogNovo, "MACRO: " & sMacro & vbCrLf & _
+        "Computador: " & U_Apelido() & " (" & Environ("COMPUTERNAME") & ")" & vbCrLf & _
+        "Usuario: " & Environ("USERNAME") & vbCrLf & _
+        "Inicio: " & Format(Now, "dd/mm/yyyy hh:nn:ss") & vbCrLf & String(60, "-") & vbCrLf
+End Function
+
+Public Sub U_Log(ByVal sCaminhoLog As String, ByVal sLinha As String)
+    On Error Resume Next
+    U_GravarTexto sCaminhoLog, U_LerTexto(sCaminhoLog) & Format(Now, "hh:nn:ss") & "  " & sLinha & vbCrLf
+    On Error GoTo 0
+End Sub
+
+'----------------------------------------------------------------
+' Auto-commit do log: add (sem registrar exclusao) + commit + push com
+' reserva ( push || ( pull && push ) ). Devolve True se o git confirmou.
+' Sem repositorio nesta maquina devolve True sem fazer nada (maquina da equipe).
+'----------------------------------------------------------------
+Public Function U_AutoCommitLog(ByVal sCaminhoLog As String, Optional ByRef sDiag As String) As Boolean
+    Dim sRepo As String, sGit As String, sRel As String, sCmd As String, nRc As Long, q As String
+    q = Chr(34)
+    sRepo = U_Repo()
+    If sRepo = "" Then
+        U_AutoCommitLog = True
+        sDiag = "maquina sem repositorio - log nao enviado"
+        Exit Function
+    End If
+    sGit = U_GitExe()
+    If sGit = "" Then
+        sDiag = "git nao encontrado"
+        Exit Function
+    End If
+    sRel = Mid(sCaminhoLog, Len(sRepo) + 2)
+    sCmd = sGit & " -C " & q & sRepo & q & " add --ignore-removal " & q & sRel & q & _
+        " && " & sGit & " -C " & q & sRepo & q & " -c gc.auto=0 commit -m " & q & "[log] " & _
+        Mid(sRel, InStrRev(sRel, "\") + 1) & q & _
+        " && ( " & sGit & " -C " & q & sRepo & q & " push origin main || ( " & _
+        sGit & " -C " & q & sRepo & q & " -c gc.auto=0 -c pull.rebase=false pull --no-edit origin main && " & _
+        sGit & " -C " & q & sRepo & q & " push origin main ) )"
+    sDiag = U_RodarCmd(sCmd, nRc)
+    U_AutoCommitLog = (nRc = 0)
+End Function
+
+'----------------------------------------------------------------
+' Salva este arquivo antes da MsgBox final (a MsgBox e' modal: deixada aberta
+' e o PC desligando, o que esta' so' na memoria se perde). Nunca salva em
+' calculo manual. Devolve "" ou um aviso iniciado por ">>".
+'----------------------------------------------------------------
+Public Function U_SalvarPlanilha() As String
+    On Error GoTo Falha
+    If Application.Calculation <> xlCalculationAutomatic Then Application.Calculation = xlCalculationAutomatic
+    ThisWorkbook.Save
+    Exit Function
+Falha:
+    U_SalvarPlanilha = ">> ATENCAO: nao consegui salvar a planilha (" & Err.Description & "). Salve com Ctrl+B."
+End Function
+
+'----------------------------------------------------------------
+' PROTECAO (08/12/2026): macro que grava numa aba protegida desprotege, grava e
+' protege de novo. U_Desproteger devolve True se a aba ESTAVA protegida (para
+' saber se tem de proteger de novo no fim).
+'----------------------------------------------------------------
+Public Function U_Desproteger(ByVal ws As Worksheet) As Boolean
+    If ws Is Nothing Then Exit Function
+    If Not (ws.ProtectContents Or ws.ProtectDrawingObjects Or ws.ProtectScenarios) Then Exit Function
+    On Error Resume Next
+    ws.Unprotect U_SENHA
+    If Err.Number <> 0 Then
+        Err.Clear
+        ws.Unprotect                ' protegida sem senha antes da senha unica
+    End If
+    U_Desproteger = Not ws.ProtectContents
+    On Error GoTo 0
+End Function
+
+' protecao padrao (Base e abas sem regra propria): a configuracao unica
+' (U_ProtegerPadrao) no Controle E na Base (decisao do auditor 11/12/2026, 1a:
+' antes a Base recebia protecao total e as macros desfaziam a configuracao manual
+' dele a cada gravacao). Ordenar/excluir linha continua recusado na Base porque
+' as celulas dela sao bloqueadas. UserInterfaceOnly so' no Controle.
+Public Sub U_Proteger(ByVal ws As Worksheet)
+    If ws Is Nothing Then Exit Sub
+    U_ProtegerPadrao ws, (ws.Parent Is ThisWorkbook)
+End Sub
+
+' A CONFIGURACAO UNICA DE PROTECAO das abas do CONTROLE (auditor, 11/12/2026, com
+' o print da caixa): todas as opcoes da caixa "Proteger planilha" MARCADAS
+' (inclusive Editar cenarios), menos "Usar Filtro automatico" e "Editar objetos"
+' (desmarcado: ninguem move nem apaga os botoes - auditor, 11/12/2026):
+' a seta do filtro aparece, mas com a aba protegida ninguem clica nela (quem
+' filtra e' o Pesquisar, por macro). O que fica travado e' o conteudo das celulas
+' bloqueadas. A estrutura (criar/apagar/renomear aba) e' da protecao da PASTA
+' (U_ProtegerPasta). Antes cada macro tinha a sua linha de Protect e as abas
+' voltavam para a caixa padrao do Excel.
+' bUI = UserInterfaceOnly: a macro pode mexer na aba sem desproteger
+Public Sub U_ProtegerPadrao(ByVal ws As Worksheet, Optional ByVal bUI As Boolean = False)
+    If ws Is Nothing Then Exit Sub
+    ' protegida com outra configuracao: tira antes, para as opcoes novas valerem
+    If ws.ProtectContents Then U_Desproteger ws
+    On Error Resume Next
+    ws.Protect Password:=U_SENHA, DrawingObjects:=True, Contents:=True, Scenarios:=False, UserInterfaceOnly:=bUI, _
+        AllowFormattingCells:=True, AllowFormattingColumns:=True, AllowFormattingRows:=True, _
+        AllowInsertingColumns:=True, AllowInsertingRows:=True, AllowInsertingHyperlinks:=True, _
+        AllowDeletingColumns:=True, AllowDeletingRows:=True, AllowSorting:=True, _
+        AllowFiltering:=False, AllowUsingPivotTables:=True
+    ws.EnableSelection = xlNoRestrictions
+    On Error GoTo 0
+End Sub
+
+' PROTECAO DA PASTA DE TRABALHO (estrutura) do Controle (auditor, 11/12/2026):
+' ninguem cria, apaga, renomeia, move, oculta ou reexibe aba a mao. Quem mexe na
+' estrutura (Importar dados: NOVA_ABA, RENOMEAR ABA) tira antes e devolve depois.
+' Senha: U_SENHA. Devolve True se a pasta ESTAVA protegida e foi liberada.
+Public Function U_DesprotegerPasta(ByVal wb As Workbook) As Boolean
+    If wb Is Nothing Then Exit Function
+    If Not wb.ProtectStructure Then Exit Function
+    On Error Resume Next
+    wb.Unprotect U_SENHA
+    If wb.ProtectStructure Then Err.Clear: wb.Unprotect    ' protegida sem senha
+    On Error GoTo 0
+    U_DesprotegerPasta = Not wb.ProtectStructure
+End Function
+
+Public Sub U_ProtegerPasta(ByVal wb As Workbook)
+    If wb Is Nothing Then Exit Sub
+    If wb.ProtectStructure Then Exit Sub
+    On Error Resume Next
+    wb.Protect Password:=U_SENHA, Structure:=True, Windows:=False
+    On Error GoTo 0
+End Sub
+
+' aba do CONTROLE: a protecao do Menu de pesquisa (colunas de formula travadas,
+' digitacao livre); sem o menu, a padrao
+Public Sub U_ReprotegerControle(ByVal ws As Worksheet)
+    If ws Is Nothing Then Exit Sub
+    On Error Resume Next
+    Application.Run "MP_ProtegerAba", ws
+    If Err.Number <> 0 Then
+        Err.Clear
+        U_Proteger ws
+    End If
+    On Error GoTo 0
+End Sub
+
+'----------------------------------------------------------------
+' ABAS DA FICHA DE ATENDIMENTO (auditor, 10/12/2026): prefixo A_ e os
+' historicos com o MESMO nome da Base (B_Hist.jur.and. <-> A_Hist.jur.and. -
+' diretriz do auditor, 10/12/2026); o ponto
+' final faz parte do nome. Ficha antiga se padroniza sozinha quando uma macro
+' a abre para gravar (U_PadronizarAbasFicha); quem so' LE (ex.: a ficha modelo
+' aberta so' leitura) acha a aba pelo nome novo OU antigo (U_AbaFicha).
+' Novo <- antigos (separados por |)
+'----------------------------------------------------------------
+Private Function U_MapaAbasFicha() As Variant
+    U_MapaAbasFicha = Array( _
+        Array("A_Benefícios", "A.Benefícios"), Array("A_Saúde", "A.Saúde"), _
+        Array("A_Aposentadoria", "A.Aposentadoria"), Array("A_Cadastro", "A.Cadastro"), _
+        Array("A_Hist.ped.ant.", "A.Ped.ant.|A_Ped.ant.|A.Hist.ped.ant."), _
+        Array("A_Hist.com.and.", "A.Comercial|A_Comercial|A.Hist.com.|A_Hist.com."), _
+        Array("A_Hist.jur.and.", "A.Jurídico|A_Jurídico|A.Hist.jur.|A_Hist.jur."))
+End Function
+
+' a aba pelo nome NOVO ou por um dos antigos (sem renomear)
+Public Function U_AbaFicha(ByVal wb As Workbook, ByVal sNovo As String) As Worksheet
+    Dim ws As Worksheet, it As Variant, x As Variant
+    For Each ws In wb.Worksheets
+        If U_Norm(ws.Name) = U_Norm(sNovo) Then Set U_AbaFicha = ws: Exit Function
+    Next ws
+    For Each it In U_MapaAbasFicha()
+        If U_Norm(CStr(it(0))) = U_Norm(sNovo) Then
+            For Each x In Split(CStr(it(1)), "|")
+                For Each ws In wb.Worksheets
+                    If U_Norm(ws.Name) = U_Norm(CStr(x)) Then Set U_AbaFicha = ws: Exit Function
+                Next ws
+            Next x
+        End If
+    Next it
+End Function
+
+' renomeia as abas de nome antigo, troca o cabecalho "Observações" por
+' "Anotações" nos historicos e pinta de AZUL o corpo deles: sao alimentados
+' so' pela macro (Followup do Controle), a ficha e' consulta (auditor,
+' 10/12/2026: "para ser facil lembrar que nao sao mais alimentados ali").
+' Devolve o que mudou ("" = nada).
+Public Function U_PadronizarAbasFicha(ByVal wb As Workbook) As String
+    On Error Resume Next
+    Dim it As Variant, ws As Worksheet, sFeito As String, r As Long, c As Long
+    For Each it In U_MapaAbasFicha()
+        Set ws = Nothing
+        Set ws = U_AbaFicha(wb, CStr(it(0)))
+        If Not ws Is Nothing Then
+            If ws.Name <> CStr(it(0)) Then
+                Err.Clear
+                ws.Name = CStr(it(0))
+                If Err.Number = 0 Then sFeito = sFeito & "aba renomeada para " & it(0) & "; "
+                Err.Clear
+            End If
+            If Left(CStr(it(0)), 7) = "A_Hist." Then
+                If U_PintarHistFicha(ws) Then sFeito = sFeito & it(0) & ": fundo azul (consulta); "
+                For r = 1 To 8
+                    For c = 1 To 30
+                        If U_Norm(CStr(ws.Cells(r, c).Value)) = "observacoes" Then
+                            ws.Cells(r, c).Value = "Anotações"
+                            sFeito = sFeito & it(0) & ": Observações -> Anotações; "
+                        End If
+                    Next c
+                Next r
+            End If
+        End If
+    Next it
+    On Error GoTo 0
+    U_PadronizarAbasFicha = sFeito
+End Function
+
+' cor do corpo das abas de historico da ficha (so' consulta)
+Public Function U_AzulHist() As Long
+    U_AzulHist = RGB(189, 215, 238)
+End Function
+
+' linha do cabecalho de uma aba de historico da ficha (1-8); 0 = nao achou
+Public Function U_CabHistFicha(ByVal ws As Worksheet) As Long
+    Dim r As Long, c As Long, k As String
+    For r = 1 To 8
+        For c = 1 To 15
+            k = U_Norm(Replace(CStr(ws.Cells(r, c).Value), vbLf, " "))
+            If k = "data de registro" Or k = "data do pedido/proc." Or k = "colaborador(a)" Then U_CabHistFicha = r: Exit Function
+        Next c
+    Next r
+End Function
+
+' pinta de azul o corpo (abaixo do cabecalho, ate' a ultima coluna dele e ao
+' menos 180 linhas); True = pintou agora (False = ja' estava ou sem cabecalho)
+Public Function U_PintarHistFicha(ByVal ws As Worksheet) As Boolean
+    On Error Resume Next
+    Dim rCab As Long, cUlt As Long, rUlt As Long
+    rCab = U_CabHistFicha(ws)
+    If rCab = 0 Then Exit Function
+    If ws.Cells(rCab + 1, 1).Interior.Color = U_AzulHist() Then Exit Function
+    cUlt = ws.Cells(rCab, ws.Columns.Count).End(xlToLeft).Column
+    rUlt = ws.UsedRange.Row + ws.UsedRange.Rows.Count - 1
+    If rUlt < rCab + 180 Then rUlt = rCab + 180
+    ws.Range(ws.Cells(rCab + 1, 1), ws.Cells(rUlt, cUlt)).Interior.Color = U_AzulHist()
+    U_PintarHistFicha = (Err.Number = 0)
+End Function
