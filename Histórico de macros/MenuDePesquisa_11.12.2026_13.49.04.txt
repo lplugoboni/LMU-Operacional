@@ -1,0 +1,12 @@
+﻿MACRO: MenuDePesquisa
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 11/12/2026 13:49:04
+------------------------------------------------------------
+13:49:04  0,00s  abrir painel (MP_Pesq_11122026133319)
+13:49:04  0,01s  montar campos: inicio
+13:49:04  0,11s    campo 1: Campo
+13:49:04  0,12s    campo 2: Siglas/Cor
+13:49:04  0,14s  montar campos: fim (2 campo(s))
+13:49:04  0,14s  janela carregada; mostrando
+13:49:04  0,15s  painel aberto
