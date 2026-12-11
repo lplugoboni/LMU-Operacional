@@ -1,0 +1,20 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 11/12/2026 14:53:10
+------------------------------------------------------------
+14:53:10  Versao do AtualizarModulos: 11.12.2026 - 13.34.46
+14:53:10  Repositorio: C:\Automações\LMU-Operacional
+14:53:20  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+14:53:20  MODULOS NA PASTA: 10
+14:53:21  INSTALADOS: 0 | ja' atuais: 9 | erro: 0
+14:53:21  MENU DE PESQUISA: ok
+14:53:21  PADRONIZAR PASTAS (janela): ok
+14:53:32  BLOQUEIO: 0 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+14:53:32  MODELOS: ja' atualizados (eff7cf9)
+14:53:32  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+14:53:41  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+14:53:48  FIM
