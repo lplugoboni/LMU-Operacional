@@ -1,0 +1,180 @@
+'================================================================
+' Bloqueios - botao do painel que BLOQUEIA (protege) de uma vez o que ficou
+' desbloqueado no Controle e na Base (auditor, 09/12/2026) - prefixo BL_
+' Versao: 11.12.2026 - 15.29.42
+'
+' O desbloqueio e' manual (o gestor desprotege a aba em Revisao). Depois, um
+' clique aqui protege tudo o que ficou aberto, sem perguntar nada:
+'  - Controle: toda aba desprotegida, MENOS O_Painel e O_Admin. (onde as macros
+'    de configuracao gravam) e as abas QB_* (as consultas do Power Query nao
+'    atualizam em aba protegida). Aba com Menu de pesquisa recebe a protecao
+'    dele (formulas travadas, digitacao livre); as outras, a padrao: o que a
+'    propria aba ja' marca como bloqueado/desbloqueado (Formatar celulas >
+'    Protecao) vale, filtro e largura de coluna liberados.
+'  - Base: toda aba desprotegida, protecao total (ninguem ordena, apaga ou
+'    insere linha a mao - e' isso que protege o followup do Controle). Base
+'    aberta para edicao por outra pessoa: fica para a proxima vez, e avisa.
+' Senha: U_SENHA (Utils), a mesma de todas as macros.
+' Sem pergunta. No fim: "Todas as abas bloqueadas com sucesso" ou a lista do que
+' bloqueou e do que NAO bloqueou. O Atualizar modulos tambem bloqueia (contingencia).
+'================================================================
+Option Explicit
+
+Private Const BL_VERSAO As String = "11.12.2026 - 15.29.42"
+Private Const BL_FORA As String = "|o_painel|o_admin.|"     ' abas do Controle que nao se bloqueiam
+Private Const BL_BIB As String = "Setor de controladoria - Documentos"
+
+Public Sub BloquearTudo()
+    ' botao "Bloquear abas" do O_Painel
+    Dim sOk As String, sFalha As String, nOk As Long
+    nOk = BL_Bloquear(sOk, sFalha)
+    If sFalha = "" Then
+        MsgBox "Todas as abas bloqueadas com sucesso." & IIf(nOk > 0, vbCrLf & vbCrLf & "Bloqueadas agora: " & nOk & vbCrLf & sOk, _
+            vbCrLf & vbCrLf & "(todas ja' estavam bloqueadas)"), vbInformation, "Bloquear abas"
+    Else
+        MsgBox "Algumas abas NAO foram bloqueadas:" & vbCrLf & sFalha & vbCrLf & _
+            IIf(sOk <> "", "Bloqueadas agora:" & vbCrLf & sOk, "Nenhuma aba foi bloqueada agora."), vbExclamation, "Bloquear abas"
+    End If
+End Sub
+
+' chamada pelo Atualizar modulos (contingencia, 09/12/2026): bloqueia em
+' silencio e devolve a linha para o log
+Public Function BL_BloquearParaLog() As String
+    Dim sOk As String, sFalha As String, nOk As Long
+    nOk = BL_Bloquear(sOk, sFalha)
+    BL_BloquearParaLog = nOk & " aba(s) bloqueada(s) agora" & IIf(sFalha <> "", " | >> NAO bloqueadas: " & Replace(Replace(sFalha, vbCrLf, "; "), "  - ", ""), "") & _
+        " | sem linhas de grade: " & BL_SemGrade() & " aba(s)"
+End Function
+
+' Aparencia (auditor, 09/12/2026, em teste): as abas visiveis "O_" ficam SEM
+' linhas de grade. Para voltar, apagar esta chamada (ou BL_GRADE = True).
+Private Function BL_SemGrade() As Long
+    ' (09/12/2026) pela VISTA da aba (SheetViews), sem ativar cada aba: ativar aba
+    ' por aba custava segundos em toda rodada do Atualizar modulos
+    Const BL_GRADE As Boolean = False
+    Dim ws As Worksheet, wv As Object
+    On Error Resume Next
+    For Each ws In ThisWorkbook.Worksheets
+        If ws.Visible = xlSheetVisible And LCase(Left(ws.Name, 2)) = "o_" Then
+            Set wv = Nothing
+            Set wv = ThisWorkbook.Windows(1).SheetViews(ws.Name)
+            If Not wv Is Nothing Then
+                If wv.DisplayGridlines <> BL_GRADE Then wv.DisplayGridlines = BL_GRADE: BL_SemGrade = BL_SemGrade + 1
+            End If
+        End If
+    Next ws
+End Function
+
+' bloqueia o que estiver desbloqueado; sOk/sFalha = listas (uma linha por aba); devolve quantas bloqueou
+Private Function BL_Bloquear(ByRef sOk As String, ByRef sFalha As String) As Long
+    Dim ws As Worksheet, n As Long
+    On Error GoTo Falha
+    Application.ScreenUpdating = False
+    ' 1. Controle
+    For Each ws In ThisWorkbook.Worksheets
+        If Not BL_Protegida(ws) And InStr(BL_FORA, "|" & LCase(ws.Name) & "|") = 0 And LCase(Left(ws.Name, 3)) <> "qb_" Then
+            If BL_TemMenu(ws.Name) Then
+                U_ReprotegerControle ws
+            Else
+                U_ProtegerPadrao ws, True    ' configuracao unica do projeto (Utils, 11/12/2026)
+            End If
+            If BL_Protegida(ws) Then
+                n = n + 1: sOk = sOk & "  - Controle: " & ws.Name & vbCrLf
+            Else
+                sFalha = sFalha & "  - Controle: " & ws.Name & vbCrLf
+            End If
+        End If
+    Next ws
+    ' 1b. a PASTA do Controle (estrutura: criar/apagar/renomear aba - 11/12/2026)
+    If Not ThisWorkbook.ProtectStructure Then
+        U_ProtegerPasta ThisWorkbook
+        If ThisWorkbook.ProtectStructure Then
+            n = n + 1: sOk = sOk & "  - Controle: pasta de trabalho (estrutura)" & vbCrLf
+        Else
+            sFalha = sFalha & "  - Controle: pasta de trabalho (estrutura)" & vbCrLf
+        End If
+    End If
+    ' 2. Base
+    n = n + BL_BloquearBase(sOk, sFalha)
+    Application.ScreenUpdating = True
+    Application.StatusBar = "Bloqueio: " & n & " aba(s) bloqueada(s) agora (" & Format(Now, "hh:nn") & ")"
+    BL_Bloquear = n
+    Exit Function
+Falha:
+    Application.ScreenUpdating = True
+    sFalha = sFalha & "  - erro " & Err.Number & ": " & Err.Description & vbCrLf
+    BL_Bloquear = n
+End Function
+
+' protegida E com a configuracao unica do projeto (U_ProtegerPadrao, 11/12/2026):
+' aba protegida com a caixa padrao do Excel (ou com o AutoFiltro liberado) conta
+' como "nao bloqueada" e e' protegida de novo - e' assim que as abas que ja'
+' estavam protegidas recebem a configuracao nova no proximo Atualizar modulos
+Private Function BL_Protegida(ByVal ws As Worksheet) As Boolean
+    If Not ws.ProtectContents Then Exit Function
+    On Error Resume Next
+    With ws.Protection
+        If .AllowFiltering Or ws.ProtectDrawingObjects Or ws.ProtectScenarios Or Not .AllowFormattingCells Or Not .AllowInsertingRows Or _
+           Not .AllowDeletingRows Or Not .AllowSorting Or Not .AllowUsingPivotTables Then Exit Function
+    End With
+    On Error GoTo 0
+    BL_Protegida = True
+End Function
+
+' aba com Menu de pesquisa (linhas na TB_Filtros)
+Private Function BL_TemMenu(ByVal sAba As String) As Boolean
+    Dim lo As ListObject, c As Long, v As Variant, i As Long
+    Set lo = U_Tabela("TB_Filtros")
+    If lo Is Nothing Then Exit Function
+    If lo.DataBodyRange Is Nothing Then Exit Function
+    c = U_Col(lo, "Aba")
+    If c = 0 Then Exit Function
+    v = lo.ListColumns(c).DataBodyRange.Value
+    For i = 1 To UBound(v, 1)
+        If U_Norm(CStr(v(i, 1))) = U_Norm(sAba) Then BL_TemMenu = True: Exit Function
+    Next i
+End Function
+
+' protege as abas desprotegidas da Base; devolve quantas
+Private Function BL_BloquearBase(ByRef sOk As String, ByRef sAviso As String) As Long
+    On Error GoTo Falha
+    Dim sArq As String, wb As Workbook, bFechar As Boolean, ws As Worksheet, n As Long
+    sArq = U_Biblioteca(BL_BIB)
+    If sArq = "" Then sAviso = sAviso & "  - Base: a biblioteca '" & BL_BIB & "' nao esta' sincronizada nesta maquina" & vbCrLf: Exit Function
+    sArq = sArq & "\Base de dados.xlsx"
+    If Dir(sArq) = "" Then sAviso = sAviso & "  - Base: arquivo nao encontrado" & vbCrLf: Exit Function
+    For Each wb In Application.Workbooks
+        If LCase(wb.FullName) = LCase(sArq) Then Exit For
+    Next wb
+    If wb Is Nothing Then
+        Set wb = Workbooks.Open(sArq, UpdateLinks:=0, ReadOnly:=False)
+        bFechar = True
+        If wb.ReadOnly Then
+            wb.Close SaveChanges:=False
+            sAviso = sAviso & "  - Base: aberta para edicao por outra pessoa - fica para a proxima vez" & vbCrLf
+            Exit Function
+        End If
+        wb.Windows(1).Visible = False
+    End If
+    For Each ws In wb.Worksheets
+        If Not ws.ProtectContents Then
+            U_Proteger ws
+            If ws.ProtectContents Then
+                n = n + 1: sOk = sOk & "  - Base: " & ws.Name & vbCrLf
+            Else
+                sAviso = sAviso & "  - Base: " & ws.Name & vbCrLf
+            End If
+        End If
+    Next ws
+    If n > 0 Then
+        wb.Windows(1).Visible = True     ' salvar com a janela VISIVEL (senao a Base passa a abrir cinza)
+        wb.Save
+    End If
+    If bFechar Then wb.Windows(1).Visible = True: wb.Close SaveChanges:=False
+    BL_BloquearBase = n
+    Exit Function
+Falha:
+    sAviso = sAviso & "  - Base: erro " & Err.Number & " " & Err.Description & vbCrLf
+    On Error Resume Next
+    If bFechar And Not wb Is Nothing Then wb.Close SaveChanges:=False
+End Function
