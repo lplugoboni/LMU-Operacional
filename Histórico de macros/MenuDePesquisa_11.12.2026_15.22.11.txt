@@ -1,0 +1,20 @@
+﻿MACRO: MenuDePesquisa
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 11/12/2026 15:22:11
+------------------------------------------------------------
+15:22:11  0,00s  abrir painel (MP_Pesq_11122026145012)
+15:22:11  0,01s  montar campos: inicio
+15:22:11  0,30s    campo 1: Serviço
+15:22:11  0,30s    campo 2: Público
+15:22:11  0,32s    campo 3: Fase
+15:22:11  0,32s    campo 4: Status
+15:22:11  0,33s    campo 5: Controller
+15:22:11  0,36s    campo 6: Tipo
+15:22:11  0,40s    campo 7: Cobrança frequente?
+15:22:11  0,41s    campo 8: Status da atribuição
+15:22:11  0,45s  montar campos: fim (8 campo(s))
+15:22:11  0,48s  janela carregada; mostrando
+15:22:11  0,48s  painel aberto
+15:22:16  5,60s  modo view: 1 modo(s) na aba; 'PC0' encontrado
+15:22:16  5,61s  modo view: 'PC0' ativo
