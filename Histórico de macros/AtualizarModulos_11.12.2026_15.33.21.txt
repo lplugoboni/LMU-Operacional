@@ -1,0 +1,46 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 11/12/2026 15:33:21
+------------------------------------------------------------
+15:33:21  Versao do AtualizarModulos: 11.12.2026 - 13.34.46
+15:33:21  Repositorio: C:\Automações\LMU-Operacional
+15:33:31  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   e3f4e4b..4511c91  main       -> origin/main
+Updating e3f4e4b..4511c91
+Fast-forward
+ "Pend\303\252ncias.txt"                            |    1 +
+ .../VBA/Bloqueios - 11.12.2026 - 15.26.18.txt"     |  171 ++
+ .../VBA/Bloqueios - 11.12.2026 - 15.29.42.txt"     |  180 ++
+ .../ImportacaoDeDados - 11.12.2026 - 15.29.42.txt" | 1839 +++++++++++++++++
+ .../MenuDePesquisa - 11.12.2026 - 15.26.18.txt"    | 2102 ++++++++++++++++++++
+ .../VBA/Utils - 11.12.2026 - 15.26.18.txt"         |  548 +++++
+ .../VBA/Utils - 11.12.2026 - 15.29.42.txt"         |  572 ++++++
+ 7 files changed, 5413 insertions(+)
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Bloqueios - 11.12.2026 - 15.26.18.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Bloqueios - 11.12.2026 - 15.29.42.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/ImportacaoDeDados - 11.12.2026 - 15.29.42.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 11.12.2026 - 15.26.18.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 11.12.2026 - 15.26.18.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/Utils - 11.12.2026 - 15.29.42.txt"
+
+15:33:31  MODULOS NA PASTA: 10
+15:33:31    Bloqueios: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Bloqueios - 11.12.2026 - 15.29.42.txt
+15:33:31    ImportacaoDeDados: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\ImportacaoDeDados - 11.12.2026 - 15.29.42.txt
+15:33:32    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 11.12.2026 - 15.26.18.txt
+15:33:33    Utils: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\Utils - 11.12.2026 - 15.29.42.txt
+15:33:33  INSTALADOS: 4 | ja' atuais: 5 | erro: 0
+15:33:33  ATUALIZADOS:
+  Bloqueios [11.12.2026 - 15.29.42]
+  ImportacaoDeDados [11.12.2026 - 15.29.42]
+  MenuDePesquisa [11.12.2026 - 15.26.18]
+  Utils [11.12.2026 - 15.29.42]
+
+15:33:33  MENU DE PESQUISA: ok
+15:33:33  PADRONIZAR PASTAS (janela): ok
+15:33:41  BLOQUEIO: 3 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+15:33:41  MODELOS: ja' atualizados (eff7cf9)
+15:33:42  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+15:33:51  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+15:33:57  FIM
