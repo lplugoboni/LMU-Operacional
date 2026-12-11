@@ -1,0 +1,20 @@
+﻿MACRO: ImportarDados
+Computador: PC1 (PC0)
+Usuario: PC Luiz
+Inicio: 11/12/2026 13:48:11
+------------------------------------------------------------
+13:48:11  Versao: 10.12.2026 - 16.52.20
+13:48:21  GIT PULL (rc=0): From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+13:48:21  PENDENTES: 1
+13:48:43  BACKUP: ok em C:\Automações\LMU-Operacional\Backups
+13:48:43  ARQUIVO: C:\Automações\LMU-Operacional\Importação de dados\2026.12.11 - 13.40.00 - TB_Filtros (filtros da O_Legenda).txt
+13:48:43    L5: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Tipo].Rótulo
+13:48:44    L6: OK NOVA_LINHA TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor] (linha 79)
+13:48:44    L7: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Aba
+13:48:44    L8: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Tipo
+13:48:44    L9: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Rótulo
+13:48:44    L10: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Coluna
+13:48:51  RESULTADO: 6 ok | 0 pulada(s) | 0 falha(s)

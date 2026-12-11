@@ -1,0 +1,35 @@
+﻿MACRO: AtualizarModulos
+Computador: PC1 (PC0)
+Inicio: 11/12/2026 13:37:16
+------------------------------------------------------------
+13:37:16  Versao do AtualizarModulos: 10.12.2026 - 17.01.32
+13:37:16  Repositorio: C:\Automações\LMU-Operacional
+13:37:27  GIT PULL (rc=0):
+From https://github.com/lplugoboni/LMU-Operacional
+ * branch            main       -> FETCH_HEAD
+   f0bf511..cb9024c  main       -> origin/main
+Updating c05f4a3..cb9024c
+Fast-forward
+ ....40.00 - TB_Filtros (filtros da O_Legenda).txt" |   10 +
+ "Pend\303\252ncias.txt"                            |    3 +-
+ .../AtualizarModulos - 11.12.2026 - 13.34.46.txt"  | 1035 ++++++++++
+ .../MenuDePesquisa - 11.12.2026 - 13.33.19.txt"    | 2073 ++++++++++++++++++++
+ 4 files changed, 3120 insertions(+), 1 deletion(-)
+ create mode 100644 "Importa\303\247\303\243o de dados/2026.12.11 - 13.40.00 - TB_Filtros (filtros da O_Legenda).txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/AtualizarModulos - 11.12.2026 - 13.34.46.txt"
+ create mode 100644 "Vers\303\265es dos c\303\263digos/VBA/MenuDePesquisa - 11.12.2026 - 13.33.19.txt"
+
+13:37:27  MODULOS NA PASTA: 10
+13:37:28    MenuDePesquisa: instalado de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\MenuDePesquisa - 11.12.2026 - 13.33.19.txt
+13:37:28  INSTALADOS: 1 | ja' atuais: 8 | erro: 0
+13:37:28  ATUALIZADOS:
+  MenuDePesquisa [11.12.2026 - 13.33.19]
+
+13:37:29  MENU DE PESQUISA: ok
+13:37:29  PADRONIZAR PASTAS (janela): ok
+13:37:38  BLOQUEIO: 1 aba(s) bloqueada(s) agora | sem linhas de grade: 0 aba(s)
+13:37:38  MODELOS: ja' atualizados (eff7cf9)
+13:37:39  LOGS DE LANCAMENTO: 0 novo(s) + 0 do modo teste
+13:37:48  ESQUELETO: nao pedido (campo 'Fazer upload do excel?' = Nao)
+13:37:54    AtualizarModulos: sera' instalado por ultimo de C:\Automações\LMU-Operacional\Versões dos códigos\VBA\AtualizarModulos - 11.12.2026 - 13.34.46.txt (vale a partir da proxima rodada)
+13:37:54  FIM
