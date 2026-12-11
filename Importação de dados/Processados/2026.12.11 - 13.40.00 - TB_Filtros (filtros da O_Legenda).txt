@@ -8,3 +8,11 @@ TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Aba	O_Legenda
 TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Tipo	Campo		
 TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Rótulo	Siglas/Cor		
 TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Coluna	Siglas/Cor		
+
+# ===== RESULTADO 11/12/2026 13:48:44 - PC1
+# L5: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Tipo].Rótulo
+# L6: OK NOVA_LINHA TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor] (linha 79)
+# L7: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Aba
+# L8: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Tipo
+# L9: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Rótulo
+# L10: OK TEXTO TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Coluna

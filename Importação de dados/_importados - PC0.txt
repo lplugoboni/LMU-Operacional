@@ -30,3 +30,4 @@
 2026.12.10 - 14.24.00 - recebimentos - reordenação das colunas
 2026.12.10 - 16.31.29 - históricos separados (base e o_jurídico)
 2026.12.10 - 16.52.39 - modelos da ficha e do checklist
+2026.12.11 - 13.40.00 - tb_filtros (filtros da o_legenda)
