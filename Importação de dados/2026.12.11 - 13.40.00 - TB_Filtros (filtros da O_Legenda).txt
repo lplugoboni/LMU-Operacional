@@ -1,0 +1,10 @@
+﻿# Pesquisar da O_Legenda (auditor, 11/12/2026): palavra-chave (já configurada em 08/12) + dois filtros
+# com lista suspensa: Campo e Siglas/Cor (a lista vem da validação da coluna ou, sem ela, dos valores da aba).
+# O filtro que se chamava "Tipo" passa a se chamar "Campo", como a coluna.
+ACAO	ARQUIVO	ALVO	VALOR	ESPERADO	NOTA
+TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Tipo].Rótulo	Campo	Tipo	rótulo igual ao da coluna
+NOVA_LINHA	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor]			
+TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Aba	O_Legenda		
+TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Tipo	Campo		
+TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Rótulo	Siglas/Cor		
+TEXTO	Controle	TB_Filtros[Chave=O_Legenda|Campo|Siglas/Cor].Coluna	Siglas/Cor		
